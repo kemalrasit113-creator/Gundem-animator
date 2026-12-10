@@ -41,7 +41,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .small{font-size:13px;color:var(--mute)}
 .small a,.help a{color:var(--yel)}
 .help{font-size:14px;color:var(--mute);margin:10px 0 0;padding-left:20px}
-#pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pack{display:grid;grid-template-columns:minmax(0,520px);gap:12px}
 @media(max-width:700px){#pack{grid-template-columns:minmax(0,1fr)}}
 .pk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:#11152b;text-align:left;font-weight:400;min-height:120px}
 .pk.sel{border-color:var(--yel)}
@@ -101,10 +101,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <div class="wrap">
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
-      <h2 style="margin:0;flex:1 1 auto">⚡ Bugünün paketi · en viral 3 magazin konusu</h2>
+      <h2 style="margin:0;flex:1 1 auto">⚡ Bugünün videosu · en viral magazin konusu</h2>
       <button id="btnPack" style="flex:0 0 auto">↻ Yeniden hazırla</button>
     </div>
-    <div id="pack"><div class="empty" style="grid-column:1/-1">YouTube anahtarını girince uygulama her gün açılışta en hızlı yayılan 3 magazin & eğlence konusunu seçip senaryolarını hazırlar.</div></div>
+    <div id="pack"><div class="empty" style="grid-column:1/-1">YouTube anahtarını girince uygulama her gün açılışta en hızlı yayılan magazin & eğlence konusunu seçip senaryosunu hazırlar.</div></div>
     <div id="packStatus" class="small" style="margin-top:8px"></div>
   </div>
 </div>
@@ -481,26 +481,30 @@ function play(onEnd){
 $('btnPlay').onclick=()=>{if(playing){stopAll();return}$('btnPlay').textContent='■ Durdur';play()};
 
 /* ================= 6. KAYIT / İNDİR / PAYLAŞ ================= */
-$('btnRec').onclick=async()=>{
-  if(!cv.captureStream||!window.MediaRecorder){status('Bu tarayıcı video kaydını desteklemiyor. Android\'de Chrome, iPhone\'da Safari kullan.');return}
-  let stream;try{stream=cv.captureStream(30);audio();dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){status('Kayıt başlatılamadı: '+e.message);return}
+function recordVideo(){return new Promise(async(res,rej)=>{
+  if(!cv.captureStream||!window.MediaRecorder)return rej(new Error('Bu tarayıcı video kaydını desteklemiyor. Android\'de Chrome, iPhone\'da Safari kullan.'));
+  let stream;try{stream=cv.captureStream(30);audio();dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){return rej(e)}
   const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   const ext=mime.includes('mp4')?'mp4':'webm',rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5e6}:{}),chunks=[];
   let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{recording=false;try{lock&&lock.release()}catch(e){}
-    const type=mime.split(';')[0]||'video/webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob);
-    const name=(story.title||'animasyon').replace(/[^\wçğıöşüÇĞİÖŞÜ]+/g,'-').replace(/^-|-$/g,'')+'.'+ext;
-    const meta=`${story.yt_title||story.title}\n\n${story.yt_desc||story.hook}\n\n${(story.hashtags||[]).join(' ')}`;
-    const file=new File([blob],name,{type}),canShare=navigator.canShare&&navigator.canShare({files:[file]});
-    $('out').innerHTML=`<video controls playsinline src="${url}"></video>
-      <div class="row" style="margin-top:10px">${canShare?'<button class="go" id="btnShare">↗ YouTube\'a paylaş</button>':''}<a class="dl" href="${url}" download="${esc(name)}">⬇ İndir (${ext.toUpperCase()})</a></div>
-      <p><b>YouTube başlığı ve açıklaması:</b></p><div class="copy" id="meta">${esc(meta)}</div><button id="btnCopy" style="margin-top:8px;width:100%">Metni kopyala</button>`;
-    if(canShare)$('btnShare').onclick=()=>navigator.share({files:[file],title:story.yt_title||story.title,text:meta}).catch(()=>{});
-    $('btnCopy').onclick=()=>navigator.clipboard.writeText(meta).then(()=>$('btnCopy').textContent='Kopyalandı ✓').catch(()=>{});
-    status('Video hazır! Paylaş ya da indir.',100);$('btnRec').disabled=$('btnPlay').disabled=false;$('out').scrollIntoView({behavior:'smooth',block:'nearest'})};
-  recording=true;$('btnRec').disabled=$('btnPlay').disabled=true;status(`Kaydediliyor… (${Math.round(total)} sn) Ekranı kapatma, sekmeden çıkma.`);
-  rec.start(500);play(()=>setTimeout(()=>rec.stop(),400));
+    const type=mime.split(';')[0]||'video/webm';
+    res({blob:new Blob(chunks,{type}),ext,type,meta:`${story.yt_title||story.title}\n\n${story.yt_desc||story.hook}\n\n${(story.hashtags||[]).join(' ')}`})};
+  recording=true;rec.start(500);play(()=>setTimeout(()=>rec.stop(),400));
+})}
+$('btnRec').onclick=async()=>{
+  $('btnRec').disabled=$('btnPlay').disabled=true;status(`Kaydediliyor… (${Math.round(total)} sn) Ekranı kapatma, sekmeden çıkma.`);
+  let r;try{r=await recordVideo()}catch(e){status('Kayıt başlatılamadı: '+e.message);$('btnRec').disabled=$('btnPlay').disabled=false;return}
+  const{blob,ext,type,meta}=r,url=URL.createObjectURL(blob);
+  const name=(story.title||'animasyon').replace(/[^\wçğıöşüÇĞİÖŞÜ]+/g,'-').replace(/^-|-$/g,'')+'.'+ext;
+  const file=new File([blob],name,{type}),canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  $('out').innerHTML=`<video controls playsinline src="${url}"></video>
+    <div class="row" style="margin-top:10px">${canShare?'<button class="go" id="btnShare">↗ YouTube\'a paylaş</button>':''}<a class="dl" href="${url}" download="${esc(name)}">⬇ İndir (${ext.toUpperCase()})</a></div>
+    <p><b>YouTube başlığı ve açıklaması:</b></p><div class="copy" id="meta">${esc(meta)}</div><button id="btnCopy" style="margin-top:8px;width:100%">Metni kopyala</button>`;
+  if(canShare)$('btnShare').onclick=()=>navigator.share({files:[file],title:story.yt_title||story.title,text:meta}).catch(()=>{});
+  $('btnCopy').onclick=()=>navigator.clipboard.writeText(meta).then(()=>$('btnCopy').textContent='Kopyalandı ✓').catch(()=>{});
+  status('Video hazır! Paylaş ya da indir.',100);$('btnRec').disabled=$('btnPlay').disabled=false;$('out').scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 
 /* ================= 7. SAHNE LİSTESİ ================= */
@@ -558,13 +562,13 @@ async function buildPack(force){
   try{
     if(force||!pack||pack.date!==today()||pack.region!==$('region').value){
       const list=await getTrends('mag');
-      pack={v:2,date:today(),region:$('region').value,items:list.slice(0,3).map(v=>({v:{title:v.title,desc:v.desc,tags:v.tags,speed:v.speed},story:null}))};savePack()}
+      pack={v:2,date:today(),region:$('region').value,items:list.slice(0,1).map(v=>({v:{title:v.title,desc:v.desc,tags:v.tags,speed:v.speed},story:null}))};savePack()}
     renderPack();
     for(const [i,it] of pack.items.entries()){if(it.story)continue;
-      $('packStatus').textContent=`Senaryo ${i+1}/3 yazılıyor…`;
+      $('packStatus').textContent='Senaryo yazılıyor…';
       try{it.story=prepStory(await writeScript(topicOf(it.v)));it.err=false}catch(e){it.err=true}
       savePack();renderPack();await sleep(1500)}
-    $('packStatus').textContent=pack.items.some(it=>it.err)?'Bazı senaryolar yazılamadı, “Yeniden hazırla”ya bas.':'Bugünün 3 videosu hazır! Bir karta dokun → izle → “Sesli videoyu oluştur”.';
+    $('packStatus').textContent=pack.items.some(it=>it.err)?'Senaryo yazılamadı, “Yeniden hazırla”ya bas.':'Bugünün videosu hazır! Karta dokun → izle → “Sesli videoyu oluştur”. (Otomatik mod açıksa bu video her gün 11:30 civarı YouTube\'a kendiliğinden yüklenir.)';
   }catch(e){$('packStatus').textContent='Paket hazırlanamadı: '+e.message}
   $('btnPack').disabled=false;
 }
@@ -579,6 +583,7 @@ $('ytKey').addEventListener('change',()=>buildPack(false));
 // açılış
 cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H);cx.fillStyle='#262b4a';cx.font='700 40px Inter';cx.fillText('Monitör hazır',220,640);
 renderPack();buildPack(false);
+window.GA={getTrends,writeScript,prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story}};
 }
 </script>
 </body>

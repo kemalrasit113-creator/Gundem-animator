@@ -1,0 +1,59 @@
+name: Otomatik video
+on:
+  schedule:
+    - cron: '7 4 * * *'    # her sabah ~07:07 (TR): YouTube'daki en viral konuyu incele, senaryoyu yaz
+    - cron: '23 8 * * *'   # her gün ~11:23 (TR): videoyu oluştur ve YouTube'a yükle
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'plan = sadece incele, make = video yap ve yükle, all = hepsi'
+        default: all
+permissions:
+  contents: write
+concurrency:
+  group: otomatik
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tarayıcıyı kur
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Çalıştır
+        id: run
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PRIVACY: ${{ vars.PRIVACY || 'public' }}
+          REGION: ${{ vars.REGION || 'TR' }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          MODE="$INPUT_MODE"
+          if [ -z "$MODE" ]; then
+            if [ "$EVENT_SCHEDULE" = "7 4 * * *" ]; then MODE=plan; else MODE=make; fi
+          fi
+          echo "Mod: $MODE"
+          node auto/run.mjs "$MODE"
+      - name: Planı ve geçmişi kaydet
+        if: always()
+        run: |
+          git config user.name "gundem-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto/plan.json auto/gecmis.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Otomatik: günlük video" && git push)
+      - name: Videoyu indirilebilir yap
+        if: steps.run.outputs.video != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/
+          retention-days: 7

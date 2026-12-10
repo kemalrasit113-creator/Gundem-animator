@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube'a bağlan · Gündem Animatör</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#161a30;--line:#262b4a;--ink:#eef0ff;--mute:#9aa0c3;--red:#ff3b47;--yel:#ffd23f;--grn:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding:20px max(4vw,16px)}
+.box{max-width:560px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+h1{font-size:26px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 4px}
+input,button,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0f1328;color:var(--ink);padding:10px 12px}
+button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;margin-top:16px;cursor:pointer}
+button.sec{background:#232848;border-color:var(--line)}
+.uri{word-break:break-all;background:#0f1328;border:1px dashed var(--yel);border-radius:10px;padding:10px;font-size:14px}
+.ok{color:var(--grn);font-weight:700}.err{color:#ff8a8a}
+textarea{min-height:110px;font-size:13px;word-break:break-all}
+p{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="box" id="app">
+  <h1>YouTube'a bağlan</h1>
+  <p>Bu sayfa, otomatik yükleme için gereken <b>YouTube izin anahtarını</b> (YT_REFRESH_TOKEN) almana yardım eder. Bilgilerin sadece bu cihazda kalır.</p>
+  <label>Google'a eklemen gereken yönlendirme adresi (kopyala):</label>
+  <div class="uri" id="uri"></div>
+  <button class="sec" id="cpUri" type="button">Adresi kopyala</button>
+  <label for="cid">Client ID (İstemci kimliği)</label><input id="cid" autocomplete="off" placeholder="....apps.googleusercontent.com">
+  <label for="sec">Client secret (İstemci gizli anahtarı)</label><input id="sec" type="password" autocomplete="off" placeholder="GOCSPX-...">
+  <button id="go" type="button">YouTube hesabımla bağlan</button>
+  <p id="msg"></p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const redirect=location.origin+location.pathname;
+$('uri').textContent=redirect;
+const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{b.textContent='Kopyalandı ✓'}).catch(()=>{});
+$('cpUri').onclick=()=>copy(redirect,$('cpUri'));
+const ss={get:k=>{try{return sessionStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+$('go').onclick=()=>{
+  const cid=$('cid').value.trim(),sec=$('sec').value.trim();
+  if(!cid||!sec){$('msg').textContent='İki kutuyu da doldur.';$('msg').className='err';return}
+  const state=Math.random().toString(36).slice(2);ss.set('cid',cid);ss.set('sec',sec);ss.set('state',state);
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:cid,redirect_uri:redirect,response_type:'code',
+    scope:'https://www.googleapis.com/auth/youtube.upload',access_type:'offline',prompt:'consent',state});
+};
+const q=new URLSearchParams(location.search);
+if(q.get('error')){$('msg').textContent='Google izni reddetti: '+q.get('error');$('msg').className='err'}
+if(q.get('code')){
+  history.replaceState(null,'',redirect);
+  const cid=ss.get('cid'),sec=ss.get('sec');
+  if(!cid||q.get('state')!==ss.get('state')){$('msg').textContent='Oturum bulunamadı, baştan dene.';$('msg').className='err'}
+  else{$('msg').textContent='Bağlanıyor…';
+    fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({code:q.get('code'),client_id:cid,client_secret:sec,redirect_uri:redirect,grant_type:'authorization_code'})})
+    .then(r=>r.json()).then(j=>{
+      try{sessionStorage.clear()}catch(e){}
+      if(!j.refresh_token){$('msg').textContent='Anahtar alınamadı: '+(j.error_description||j.error||'bilinmeyen hata');$('msg').className='err';return}
+      const app=$('app');app.innerHTML='';
+      const h=document.createElement('h1');h.textContent='✅ Bağlandı!';
+      const p=document.createElement('p');p.textContent='Aşağıdaki anahtarı kopyala ve GitHub\'da YT_REFRESH_TOKEN adıyla gizli anahtar olarak ekle. Bu anahtarı kimseyle paylaşma.';
+      const ta=document.createElement('textarea');ta.readOnly=true;ta.value=j.refresh_token;
+      const b=document.createElement('button');b.type='button';b.textContent='Anahtarı kopyala';b.onclick=()=>copy(j.refresh_token,b);
+      app.append(h,p,ta,b);
+    }).catch(e=>{$('msg').textContent='Bağlantı hatası: '+e.message;$('msg').className='err'});
+  }
+}
+}
+</script>
+</body>
+</html>

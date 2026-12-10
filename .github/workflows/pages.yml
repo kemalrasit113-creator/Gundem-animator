@@ -2,6 +2,7 @@ name: Siteyi yayinla
 on:
   push:
     branches: [main]
+    paths-ignore: ['auto/plan.json', 'auto/gecmis.json']
   workflow_dispatch:
 permissions:
   contents: read
