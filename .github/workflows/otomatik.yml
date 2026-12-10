@@ -8,6 +8,9 @@ on:
       mode:
         description: 'plan = sadece incele, make = video yap ve yükle, all = hepsi'
         default: all
+      style:
+        description: 'boş = sırayla, cizgi = çizgi film, 3d = 3D adım adım yapım'
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -16,14 +19,16 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Tarayıcıyı kur
-        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+        run: |
+          npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Çalıştır
         id: run
         env:
@@ -36,6 +41,7 @@ jobs:
           REGION: ${{ vars.REGION || 'TR' }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
+          STYLE: ${{ github.event.inputs.style }}
         run: |
           MODE="$INPUT_MODE"
           if [ -z "$MODE" ]; then

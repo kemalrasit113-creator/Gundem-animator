@@ -123,8 +123,11 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 
   <div class="card" style="margin-top:16px">
     <h2>2 · Animasyon ayarları</h2>
+    <label for="style">Video tarzı</label>
+    <select id="style" style="width:100%;margin-bottom:10px"><option value="cizgi">🎭 Çizgi film · gündem konusu</option><option value="3d">🏗 3D adım adım yapım · "dereye taş dizersen…"</option></select>
     <label for="topic">Konu / olay</label>
     <textarea id="topic" rows="3" style="width:100%" placeholder="Bir trend seç ya da konuyu kendin yaz…"></textarea>
+    <div id="themes3d" class="small" style="display:none;margin-top:6px"></div>
     <div class="row" style="margin-top:10px">
       <div><label for="hook">Kanca (ilk 2 saniye)</label><select id="hook"><option value="auto">Otomatik (yapay zekâ seçsin)</option></select></div>
       <div><label for="tone">Ton</label><select id="tone"><option>komik ve esprili</option><option>magazin muhabiri gibi heyecanlı</option><option>bilgilendirici</option><option>dramatik</option></select></div>
@@ -155,7 +158,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem('ga_'+k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem('ga_'+k,v)}catch(e){}}};
 $('hook').insertAdjacentHTML('beforeend',Object.entries({merak:'Merak boşluğu',sok:'Şok iddia',sondakika:'Son dakika',geri_sayim:'Geri sayım',sondan_basla:'Sondan başlama',kim_hakli:'Kim haklı?',soru:'Doğrudan soru',mit:'Mit kırma',sir:'Sır ifşası',tepki:'Toplu tepki'}).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
-['ytKey','gmKey','gmModel','gmTts','voiceName','region','cat','tone','hook'].forEach(k=>{const v=store.get(k);if(v)$(k).value=v;$(k).addEventListener('change',()=>store.set(k,$(k).value))});
+['ytKey','gmKey','gmModel','gmTts','voiceName','region','cat','tone','hook','style'].forEach(k=>{const v=store.get(k);if(v)$(k).value=v;$(k).addEventListener('change',()=>store.set(k,$(k).value))});
 if(!store.get('ytKey'))$('setbox').open=true;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -248,15 +251,68 @@ function prepStory(s){s.tone=$('tone').value;{const want=$('hook').value;s.hookT
   if(!s.scenes.length)throw new Error('Senaryo boş döndü');return s}
 
 /* ================= 4. SES: seslendirme + müzik ================= */
+/* ---- 3D "adım adım yapım" tarzı ---- */
+const THEMES3D=['Bir dereden köye elektrik getirmek: taş setten baraja, türbine ve direklere','Dere kenarına su değirmeni kurup köyü büyütmek','Kurak vadideki tarlaları dereden sulamak','Dereyi geçmek için köprü kurup köye yol açmak','Köye temiz içme suyu getirmek: kuyu, boru ve su kulesi','Vadideki köyü rüzgâr ve güneşle aydınlatmak','Derenin kenarına balık havuzları kurmak','Boş bir vadide sıfırdan köy kurmak'];
+const KITS3D={tas_set:'derenin önüne dizilen tek sıra taş (küçük set)',tas_duvar:'üst üste taşlardan yüksek, kavisli duvar (arkasında göl oluşur)',tas_kanal:'suyu yana taşıyan taş kanal',
+  beton_baraj:'büyük beton baraj (taş setlerin yerini alır, koca göl oluşur)',boru:'barajdan aşağı inen çelik boru',kapak:'borunun başındaki kapak/vana',cark:'suyun çevirdiği çelik çark/türbin',
+  jenerator:'çarkın döndürdüğü jeneratör',santral:'küçük santral binası',direk:'köye giden elektrik direkleri ve teller',ev:'ilk ev',koy:'vadideki köy (birçok ev)',lamba:'köy yolundaki sokak lambaları',
+  degirmen:'dere kenarında dönen su değirmeni',kopru:'dere üzerinde köprü',kuyu:'taş kuyu',su_kulesi:'su deposu kulesi',ruzgar:'tepedeki rüzgâr türbinleri',gunes:'güneş paneli tarlası',
+  tarla:'ekili tarlalar',sulama:'dereden tarlaya sulama kanalı',yol:'vadiden köye inen yol',agac:'köye dikilen ağaçlar',sera:'sera',balik:'dere kenarında balık havuzları'};
+function prompt3D(theme){return `Sen Instagram ve YouTube Shorts'ta milyonlarca izlenen "adım adım mühendislik" 3D animasyonları yazan bir senaristsin.
+Tarz örneği: "Bir derenin önüne taşlar dizersen suyu durdurabilirsin. Ama su, taşların arasındaki boşluklardan sızar. Taşları üst üste koyarsan bir göl oluşur. Fakat duvarın üstüne fazla su binerse… Koca bir baraj yaparsan… Suyu bir boruyla aşağı indirip önüne bir çark koyarsan… Çarkı bir jeneratöre bağladığında köye elektrik gelir."
+Kurallar: izleyiciye "sen" diye seslen; her adım bir öncekinin SORUNUNU çözsün ("ama…", "fakat…" ile merak zinciri); sakin, merak uyandıran belgesel dili; gerçek fizik/mühendislik bilgisi ver; Türkçe.
+
+KONU: ${theme}
+
+Sahne bir vadide geçer: ortasından dere akar, iki yanında ormanlı tepeler, aşağıda geniş bir ova var. Ekrana SADECE şu yapıları koyabilirsin (anahtar: açıklama):
+${Object.entries(KITS3D).map(([k,v])=>k+': '+v).join('\n')}
+
+Yalnızca geçerli JSON döndür:
+{"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","#mühendislik","..."],
+ "scenes":[{"narration":"8-16 kelime, tek cümle","ekle":["yukarıdaki anahtarlardan 0-2 tane"],"kaldir":[],"su":null,"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
+
+Alan kuralları:
+- 8-10 sahne. Her yapı en fazla bir kez eklenir. Hikâye mantıklı sırayla kurulsun.
+- "su": suyun arkasında birikme oranı 0-1 (set/duvar/baraj eklenince 0.6-0.9 yaz), değişmiyorsa null.
+- "kamera": yakin | genis | alcak | ust | yan | dron. Arka arkaya aynı kamerayı kullanma.
+- "odak": ekranda gösterilecek yapının anahtarı (boşsa eklenen yapı).
+- "etiket": eklenen yapının 1-2 kelimelik BÜYÜK HARF adı (ör. "TAŞ KANAL", "BORU") ya da ölçü ("12 M"); gerek yoksa "".
+- "efekt": none | sizinti (setten su sızıyor) | basinc (su duvarı itiyor, kırmızı oklar) | uyari (kırmızı ! işareti, bir sorun var).
+- "zaman": gunduz | aksam | gece. Son sahnelerde "aksam" ya da "gece" ve "isik": true ile evlerin ışıklarını yakabilirsin.
+- "vurgu": anlatımdaki 1-2 önemli kelime (anlatımda geçtiği gibi).`}
+async function write3D(theme){
+  const p=prompt3D(theme||pick3DTheme());
+  if($('gmKey').value.trim()){try{
+    const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.85}});
+    return parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''))}catch(e){console.warn(e)}}
+  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}],response_format:{type:'json_object'},seed:Math.floor(Math.random()*1e6)})});
+  if(!r.ok)throw new Error('Metin servisi yanıt vermedi (HTTP '+r.status+')');
+  return parseJSON((await r.json()).choices[0].message.content);
+}
+const pick3DTheme=()=>THEMES3D[Math.floor(Math.random()*THEMES3D.length)];
+function prep3D(s){
+  s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
+  const seen=new Set();
+  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,12).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
+    return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).filter(k=>KITS3D[k]),su:x.su==null||x.su===''?null:clamp(+x.su||0),
+      kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron'],'yakin'),odak:KITS3D[x.odak]?x.odak:'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
+      efekt:pick(x.efekt,['none','sizinti','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
+  if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
+  return s;
+}
+let E3=null;
+async function eng3(){if(!E3){const m=await import('./uc.js');E3=m.createEngine(cv.width,cv.height)}return E3}
+
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
-const fullText=s=>[s.hook,...s.scenes.map(x=>x.narration),s.outro].join(' ... ');
+const fullText=s=>[s.hook,...s.scenes.map(x=>x.narration),s.outro].join(s.kind==='3d'?' … ':' ... ');
 function pcmToBuffer(b64,rate=24000){const bin=atob(b64),n=bin.length>>1,buf=audio().createBuffer(1,n,rate),d=buf.getChannelData(0);
   for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;d[i]=v/32768}return buf}
 async function makeVoice(s){
   const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: '+text}]}],
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Sakin, merak uyandıran, derin sesli bir belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla, Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
     const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
     return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
@@ -267,6 +323,13 @@ async function makeVoice(s){
 // Telifsiz, cihazda üretilen müzik (her video için tona göre)
 async function renderMusic(dur,tone){
   const sr=44100,oc=new OfflineAudioContext(2,Math.ceil(sr*dur),sr),m=oc.createGain();m.gain.value=.5;m.connect(oc.destination);
+  if(/belgesel/.test(tone)){const hz=n=>440*2**((n-69)/12),prog=[[50,57,62,65],[46,53,58,62],[43,50,55,58],[45,52,57,61]],bar=4.2;
+    const dl=oc.createDelay(1);dl.delayTime.value=.42;const fb=oc.createGain();fb.gain.value=.45;const wet=oc.createGain();wet.gain.value=.5;dl.connect(fb).connect(dl);dl.connect(wet).connect(m);
+    for(let t=0,b=0;t<dur;t+=bar,b++){const ch=prog[b%4];ch.forEach((n,j)=>{const o=oc.createOscillator(),g=oc.createGain(),f=oc.createBiquadFilter();o.type=j?'triangle':'sine';o.frequency.value=hz(n-(j?0:12));f.type='lowpass';f.frequency.value=1200;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(j?.035:.08,t+1.4);g.gain.linearRampToValueAtTime(0,t+bar+.6);o.connect(f).connect(g);g.connect(m);g.connect(dl);o.start(t);o.stop(t+bar+.7)});
+      for(let e=0;e<4;e++){const tt=t+e*bar/4+.5,o=oc.createOscillator(),g=oc.createGain();o.type='sine';o.frequency.value=hz(ch[(b+e*2)%4]+12);
+        g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.05,tt+.02);g.gain.exponentialRampToValueAtTime(.001,tt+1.6);o.connect(g);g.connect(m);g.connect(dl);o.start(tt);o.stop(tt+1.7)}}
+    return await oc.startRendering()}
   const dram=/dramatik/.test(tone),bpm=dram?84:(/bilgi/.test(tone)?96:112),beat=60/bpm;
   const prog=dram?[[57,60,64],[53,57,60],[48,52,55],[55,59,62]]:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]];
   const hz=n=>440*2**((n-69)/12);
@@ -297,6 +360,7 @@ function buildTimeline(){
   const tw=parts.reduce((a,p)=>a+weight(p),0);let t=lead;
   segs=parts.map(p=>{const d=voiceLen*weight(p)/tw;const s={start:t,dur:d};t+=d;return s});
   segs[0].start=0;segs[0].dur+=lead;total=t+1.4;
+  if(story.kind==='3d'&&E3){segs[segs.length-1].dur+=1.4;E3.build(story,segs)}
 }
 function wrap(text,maxW){const words=String(text).split(/\s+/),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(cx.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
@@ -581,9 +645,10 @@ function drawHook(type,t,lt,dur){
 }
 function badge(){box(28,40,170,48,10,'#ff3b47',4);cx.fillStyle='#fff';cx.font='800 26px Inter';cx.fillText('● GÜNDEM',44,73)}
 function frame(t){
+  if(story.kind==='3d')return frame3d(t);
   cx.setTransform(SC,0,0,SC,0,0);cx.clearRect(0,0,W,H);const n=story.scenes.length;
   if(analyser&&playing&&story.voice){const a=frame.buf||(frame.buf=new Float32Array(analyser.fftSize));analyser.getFloatTimeDomainData(a);let r=0;for(let i=0;i<a.length;i++)r+=a[i]*a[i];
-    const lv=clamp(Math.sqrt(r/a.length)*7);mouthLv+=(lv-mouthLv)*.5}else mouthLv=.25+.75*Math.abs(Math.sin(t*9))*Math.abs(Math.sin(t*3.7));
+    const lv=clamp(Math.sqrt(r/a.length)*7);mouthLv+=(lv-mouthLv)*.5}else if(story.voice){const d=story.voice.getChannelData(0),sr=story.voice.sampleRate,i0=Math.floor((t-.6)*sr);let r=0,c=0;for(let i=Math.max(0,i0);i<Math.min(d.length,i0+1024);i++){r+=d[i]*d[i];c++}mouthLv=c?clamp(Math.sqrt(r/c)*7):0}else mouthLv=.25+.75*Math.abs(Math.sin(t*9))*Math.abs(Math.sin(t*3.7));
   let i=segs.findIndex(e=>t>=e.start&&t<e.start+e.dur);if(i<0)i=t<1?0:n+1;
   const e=segs[i],lt=t-e.start,k=clamp(lt/e.dur);
   if(i===0){ // kanca: ilk sahnenin mekânı + büyük merak cümlesi
@@ -594,6 +659,42 @@ function frame(t){
     if(lt<.3){const w=ease(lt/.3);cx.fillStyle='#ff3b47';cx.beginPath();cx.moveTo(W*w*1.7-260,0);cx.lineTo(W*w*1.7+120,0);cx.lineTo(W*w*1.7-260,H);cx.lineTo(W*w*1.7-640,H);cx.fill()}}
   cx.fillStyle='#ffd23f';cx.fillRect(0,H-6,W*clamp(t/total),6);
 }
+/* ---- 3D kare: sahne + kelime kelime alt yazı + etiket / uyarı / basınç okları ---- */
+const TEAL='#41d3c9',up=w=>w.toLocaleUpperCase('tr');
+function cap3(text,k,vurgu,y=905,size=44){
+  const words=String(text).split(/\s+/).filter(Boolean);if(!words.length)return;
+  const wt=words.map(w=>w.length+2),tot=wt.reduce((a,b)=>a+b,0);let acc=0,shown=0,frac=0;
+  for(let i=0;i<words.length;i++){const a=acc/tot,b=(acc+wt[i])/tot;if(k*1.04>=a){shown=i+1;frac=clamp((k*1.04-a)/(b-a)/.5)}acc+=wt[i]}
+  const groups=[];for(let i=0;i<words.length;){let n=1,len=words[i].length;while(i+n<words.length&&n<3&&len+words[i+n].length<17){len+=words[i+n].length;n++}groups.push([i,i+n]);i+=n}
+  const g=groups.find(([a,b])=>shown-1>=a&&shown-1<b)||groups[0];const vs=(vurgu||[]).map(v=>up(v).replace(/[^\wÇĞİÖŞÜ]/g,''));
+  cx.font=`800 ${size}px Inter`;cx.letterSpacing='1.5px';cx.textAlign='left';cx.textBaseline='alphabetic';
+  const ws=words.slice(g[0],g[1]).map(up),sp=size*.32,wd=ws.map(w=>cx.measureText(w).width),full=wd.reduce((a,b)=>a+b,0)+sp*(ws.length-1);let x=W/2-full/2;
+  cx.shadowColor='rgba(0,0,0,.75)';cx.shadowBlur=14;cx.shadowOffsetY=2;
+  ws.forEach((w,j)=>{const idx=g[0]+j;if(idx<shown){cx.globalAlpha=idx===shown-1?clamp(.25+frac):1;const key=vs.some(v=>v&&w.replace(/[^\wÇĞİÖŞÜ]/g,'').startsWith(v.slice(0,Math.max(4,v.length-2))));
+    cx.fillStyle=key?TEAL:'#fff';cx.fillText(w,x,y)}x+=wd[j]+sp});
+  cx.globalAlpha=1;cx.shadowBlur=0;cx.shadowOffsetY=0;cx.letterSpacing='0px';
+}
+function tag3(text,p,a){if(!text||a<=0||!p.ok)return;cx.globalAlpha=a;cx.font='700 22px Inter';cx.letterSpacing='1px';const w=cx.measureText(text).width+26,bx=clamp(p.x+40,10,W-w-10),by=clamp(p.y-120,90,H-300);
+  cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(bx,by+34);cx.stroke();circ(p.x,p.y,5,'#fff');
+  rr(bx,by,w,34,7);cx.fillStyle='rgba(8,22,26,.78)';cx.fill();cx.strokeStyle=TEAL;cx.lineWidth=2;cx.stroke();cx.fillStyle='#fff';cx.fillText(text,bx+13,by+24);cx.letterSpacing='0px';cx.globalAlpha=1}
+function warn3(p,t,a){if(!p.ok||a<=0)return;const r=26+4*Math.sin(t*8);cx.globalAlpha=a;cx.strokeStyle='rgba(255,59,71,.5)';cx.lineWidth=3;cx.beginPath();cx.arc(p.x,p.y,r+10+((t*30)%20),0,7);cx.stroke();
+  circ(p.x,p.y,r,'rgba(20,5,8,.6)');cx.strokeStyle='#ff3b47';cx.lineWidth=4;cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.stroke();cx.fillStyle='#ff3b47';cx.font='900 34px Inter';cx.textAlign='center';cx.fillText('!',p.x,p.y+12);cx.textAlign='left';cx.globalAlpha=1}
+function press3(p,t,a){if(!p.ok||a<=0)return;cx.globalAlpha=a;cx.strokeStyle='#ff3b47';cx.fillStyle='#ff3b47';cx.lineWidth=4;
+  for(let j=0;j<6;j++){const y=p.y-50+j*20,o=((t*60+j*13)%40),x1=p.x-150+o,x2=x1+70;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x2,y);cx.stroke();cx.beginPath();cx.moveTo(x2+12,y);cx.lineTo(x2,y-7);cx.lineTo(x2,y+7);cx.fill()}cx.globalAlpha=1}
+function frame3d(t){
+  const n=story.scenes.length;let i=segs.findIndex(e=>t>=e.start&&t<e.start+e.dur);if(i<0)i=t<1?0:n+1;
+  const e=segs[i],lt=t-e.start,k=clamp(lt/(e.dur-.25));
+  cx.setTransform(1,0,0,1,0,0);
+  if(E3){E3.render(t);cx.drawImage(E3.canvas,0,0,cv.width,cv.height)}else{cx.fillStyle='#223';cx.fillRect(0,0,cv.width,cv.height)}
+  cx.setTransform(SC,0,0,SC,0,0);
+  const g=cx.createLinearGradient(0,H*.58,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=g;cx.fillRect(0,H*.58,W,H*.42);
+  const vg=cx.createRadialGradient(W/2,H*.45,H*.35,W/2,H*.45,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+  if(i===0){cap3(story.hook,k,[],905,50);if(lt<.6){cx.fillStyle=`rgba(0,0,0,${1-lt/.6})`;cx.fillRect(0,0,W,H)}}
+  else if(i>n){cap3(story.outro,k,[],905,44);if(t>total-.8){cx.fillStyle=`rgba(0,0,0,${clamp((t-total+.8)/.8)})`;cx.fillRect(0,0,W,H)}}
+  else{const sc=story.scenes[i-1],fk=E3?E3.focusOf(i).k:'vadi',p=E3?E3.project(fk,W,H):{ok:false},a=clamp((lt-.9)/.4)*clamp((e.dur-lt)/.3);
+    if(sc.etiket)tag3(sc.etiket,p,a);if(sc.efekt==='uyari')warn3(p,t,clamp((lt-.5)/.3));if(sc.efekt==='basinc')press3(p,t,clamp((lt-.4)/.4));
+    cap3(sc.narration,k,sc.vurgu)}
+}
 /* ses efektleri: geçiş "vuuş", balon "pop", zıplama "boing", şok "ding" */
 async function renderSfx(){
   const sr=44100,dur=total+1,oc=new OfflineAudioContext(1,Math.ceil(sr*dur),sr),m=oc.createGain();m.gain.value=.9;m.connect(oc.destination);
@@ -602,6 +703,9 @@ async function renderSfx(){
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.12);g.gain.linearRampToValueAtTime(0,t+.35);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.4)};
   const tone=(t,f1,f2,d,type='sine',v=.25)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(m);o.start(t);o.stop(t+d+.02)};
+  if(story.kind==='3d'){const rs=oc.createBufferSource(),rf=oc.createBiquadFilter(),rg=oc.createGain();rs.buffer=noise;rs.loop=true;rf.type='lowpass';rf.frequency.value=900;rg.gain.value=.05;rs.connect(rf).connect(rg).connect(m);rs.start(0);rs.stop(dur);
+    story.scenes.forEach((sc,i)=>{const t=segs[i+1].start;whoosh(Math.max(0,t-.1));if(sc.efekt==='uyari')tone(t+.6,660,640,.6,'sine',.18);
+      if((sc.ekle||[]).length)for(let q=0;q<3;q++)tone(t+.5+q*.18,120,60,.25,'sine',.22)});return await oc.startRendering()}
   tone(.05,880,1320,.25,'triangle',.2);
   story.scenes.forEach((sc,i)=>{const t=segs[i+1].start;whoosh(Math.max(0,t-.05));
     if(sc.bubble)tone(t+.38,500,900,.09,'sine',.3);
@@ -673,16 +777,17 @@ async function prepareAudio(force){
 async function openStory(s){
   stopAll();story=s;$('out').innerHTML='';$('btnPlay').disabled=$('btnRec').disabled=true;
   await document.fonts.ready;
-  if(!s.charMap)prepStory(s);
+  if(s.kind==='3d'){status('3D sahne hazırlanıyor…',60);await eng3()}else if(!s.charMap)prepStory(s);
   buildTimeline();renderScenes();frame(0.8);
   await prepareAudio(false);
 }
 
 /* ================= 8. ÜRET ================= */
 $('btnMake').onclick=async()=>{
-  const topic=$('topic').value.trim();if(!topic){status('Bir trend seç ya da konu yaz.');$('topic').focus();return}
+  const is3d=$('style').value==='3d';let topic=$('topic').value.trim();
+  if(!topic){if(is3d){topic=pick3DTheme();$('topic').value=topic}else{status('Bir trend seç ya da konu yaz.');$('topic').focus();return}}
   audio();$('btnMake').disabled=true;
-  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=prepStory(await writeScript(topic));if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
+  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=is3d?prep3D(await write3D(topic)):prepStory(await writeScript(topic));if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
     selIdx=-1;renderPack();await openStory(s)}
   catch(e){status('Hata: '+e.message+' — tekrar dene.')}
   $('btnMake').disabled=false;
@@ -725,10 +830,28 @@ $('pack').addEventListener('click',async e=>{const b=e.target.closest('[data-p]'
   try{await openStory(it.story)}catch(err){status('Hata: '+err.message)}});
 $('ytKey').addEventListener('change',()=>buildPack(false));
 
+const styleUI=()=>{const d=$('style').value==='3d';$('themes3d').style.display=d?'block':'none';$('hook').disabled=$('tone').disabled=d;
+  $('topic').placeholder=d?'Boş bırakırsan konuyu ben seçerim. Örnek konular aşağıda.':'Bir trend seç ya da konuyu kendin yaz…'};
+$('themes3d').innerHTML='Örnek konular: '+THEMES3D.map(x=>`<a href="#" data-th3="${esc(x)}">${esc(x)}</a>`).join(' · ');
+$('themes3d').addEventListener('click',e=>{const a=e.target.closest('[data-th3]');if(a){e.preventDefault();$('topic').value=a.dataset.th3}});
+$('style').addEventListener('change',styleUI);styleUI();
 // açılış
 cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H);cx.fillStyle='#262b4a';cx.font='700 40px Inter';cx.fillText('Monitör hazır',220,640);
 renderPack();buildPack(false);
-window.GA={getTrends,writeScript,prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+async function mixWav(){
+  const sr=48000,n=Math.ceil(total*sr),oc=new OfflineAudioContext(2,n,sr);
+  if(story.voice){const s=oc.createBufferSource();s.buffer=story.voice;s.connect(oc.destination);s.start(.6)}
+  if(story.sfx){const s=oc.createBufferSource(),g=oc.createGain();g.gain.value=.8;s.buffer=story.sfx;s.connect(g).connect(oc.destination);s.start(0)}
+  if($('music').checked&&story.music){const s=oc.createBufferSource(),g=oc.createGain();s.buffer=story.music;const v=story.voice?.22:.6;
+    g.gain.setValueAtTime(.6,0);g.gain.linearRampToValueAtTime(v,.6);g.gain.setValueAtTime(v,total-1.6);g.gain.linearRampToValueAtTime(.6,total-1.2);g.gain.linearRampToValueAtTime(0,total);s.connect(g).connect(oc.destination);s.start(0)}
+  const b=await oc.startRendering(),L=b.getChannelData(0),R=b.getChannelData(1),buf=new ArrayBuffer(44+n*4),dv=new DataView(buf);
+  const ws=(o,x)=>{for(let i=0;i<x.length;i++)dv.setUint8(o+i,x.charCodeAt(i))};ws(0,'RIFF');dv.setUint32(4,36+n*4,true);ws(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*4,true);
+  for(let i=0,o=44;i<n;i++,o+=4){dv.setInt16(o,clamp(L[i],-1,1)*32767,true);dv.setInt16(o+2,clamp(R[i],-1,1)*32767,true)}
+  const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
+}
+const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
+window.GA={getTrends,writeScript,write3D,prep3D,THEMES3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>

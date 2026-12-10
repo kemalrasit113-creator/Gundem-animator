@@ -18,3 +18,9 @@ Sonra tarayıcıda http://localhost:8000 adresini aç (Chrome veya Edge önerili
 | Ses | Tarayıcının kendi Türkçe sesi | Gerekmez |
 
 Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
+
+## Video tarzları
+- **Çizgi film · gündem**: YouTube'da o gün en hızlı yayılan magazin konusu, kod ile çizilen karakterlerle anlatılır.
+- **3D adım adım yapım**: Bir vadide "dereye taş dizersen… baraj yaparsan… çark koyarsan…" diye ilerleyen 3D anlatım (three.js, tarayıcıda, ücretsiz). Konular `THEMES3D` listesinden seçilir.
+- Otomasyon günleri sırayla değiştirir (bir gün çizgi film, bir gün 3D). Elle çalıştırırken `style` girişi ile seçilebilir.
+- Otomasyonda video kare kare çizilip ffmpeg ile MP4 (H.264, 1080×1920, 30 fps) yapılır.
