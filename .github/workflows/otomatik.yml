@@ -17,6 +17,7 @@ on:
         default: ''
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: otomatik
   cancel-in-progress: false
@@ -63,6 +64,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A auto/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Otomatik: günlük video ve rapor" && (git push || (git pull --rebase && git push)))
+      - name: Sorun varsa haber ver (GitHub bildirimi + e-posta)
+        if: always() && steps.run.outputs.uyari != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ steps.run.outputs.uyari }}
+        run: |
+          printf '%s\n\n---\n**Nasıl açılır:** YouTube Studio → İçerik → videonun yanındaki Görünürlük → **Herkese açık** → Kaydet.\nAçılmıyorsa ("kilitli" yazıyorsa) Claude'a yaz; Google denetim başvurusunu birlikte yaparız.\n' "$MSG" > body.md
+          gh issue create --title "⚠️ Video uyarısı: $(date +%d.%m.%Y)" --body-file body.md
       - name: Videoyu indirilebilir yap
         if: steps.run.outputs.video != ''
         uses: actions/upload-artifact@v4

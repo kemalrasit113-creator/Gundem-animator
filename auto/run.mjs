@@ -22,6 +22,10 @@ const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).
 const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+// Uyarı: GitHub'da "issue" açılır → sahibine e-posta/bildirim gider
+const alerts = [];
+const alert = m => { alerts.push(m); log('⚠️ UYARI:', m); };
+const flushAlerts = () => { if (alerts.length && env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `uyari<<EOF_UYARI\n${alerts.join('\n\n')}\nEOF_UYARI\n`); };
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 
@@ -137,6 +141,8 @@ async function stats() {
     for (const v of j.items || []) { const h = hist.find(x => vid(x) === v.id); if (!h) continue; channelId = channelId || v.snippet.channelId;
       Object.assign(h, { views: +v.statistics.viewCount || 0, likes: +v.statistics.likeCount || 0, comments: +v.statistics.commentCount || 0, privacy: v.status?.privacyStatus || h.privacy, statsAt: today }); }
   }
+  for (const h of hist) { const id = vid(h); if (!id || h.statsAt === today) continue; if (ageDays(h.date) <= 2) { h.privacy = 'gizli/erişilemez';
+      alert(`"${h.title}" (${h.date}) videosu dışarıdan görünmüyor, büyük ihtimalle GİZLİ: ${h.youtube}`); } }
   if (channelId) { try { const j = await page.evaluate(id => GA.ytApi('channels', { part: 'statistics', id }), channelId); chs = j.items?.[0]?.statistics; } catch { } }
   fs.writeFileSync(HIST, JSON.stringify(hist.slice(0, 400), null, 1));
   const up = hist.filter(h => h.youtube), d90 = up.filter(h => ageDays(h.date) <= 90), v90 = d90.reduce((x, h) => x + (h.views || 0), 0), subs = +(chs?.subscriberCount || 0);
@@ -213,6 +219,17 @@ async function make() {
     entry.youtube = `https://youtube.com/shorts/${j.id}`;
     entry.privacy = j.status?.privacyStatus;
     log('Yüklendi:', entry.youtube, '·', entry.privacy);
+    // Yüklemeden sonra videonun gerçekten herkese açık olduğunu dışarıdan kontrol et (YouTube bazen sonradan gizliye çeker)
+    let vis = 'bilinmiyor';
+    for (let k = 0; k < 6; k++) {
+      await page.waitForTimeout(60000);
+      const it = await page.evaluate(id => GA.ytApi('videos', { part: 'status', id }).then(r => r.items?.[0] || null).catch(() => 'hata'), j.id);
+      if (it === 'hata') continue;
+      vis = it ? it.status.privacyStatus : 'gizli (dışarıdan görünmüyor)';
+      if (vis === 'public' && k >= 2) break;
+    }
+    entry.check = vis; log('Görünürlük kontrolü:', vis);
+    if (vis !== 'public') alert(`Bugünkü video "${p.story.title}" herkese açık DEĞİL (durum: ${vis}). Link: ${entry.youtube}`);
   } else log('YouTube izni (YT_REFRESH_TOKEN) eklenmemiş: video yüklenmedi, sadece kaydedildi.');
   const hist = readJSON(HIST, []); hist.unshift(entry);
   fs.writeFileSync(HIST, JSON.stringify(hist.slice(0, 400), null, 1));
@@ -225,5 +242,5 @@ try {
   else if (mode === 'make') await make();
   else if (mode === 'stats') await stats();
   else { await plan(); await make(); }
-} catch (e) { console.error('HATA:', e.message); process.exitCode = 1; }
-finally { await browser.close(); server.close(); }
+} catch (e) { console.error('HATA:', e.message); process.exitCode = 1; alert(`Otomasyon hata verdi (${mode} ${SLOT}): ${e.message}`); }
+finally { flushAlerts(); await browser.close(); server.close(); }
