@@ -14,6 +14,8 @@ const OUT = path.join(ROOT, 'out');
 const env = process.env;
 const mode = process.argv[2] || 'all';
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
+const HOOK_TODAY = HOOK_ORDER[Math.floor(Date.parse(today) / 864e5) % HOOK_ORDER.length];
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 
@@ -33,9 +35,9 @@ page.on('pageerror', e => log('sayfa hatası:', e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
 await page.waitForFunction(() => window.GA);
 await page.evaluate(k => {
-  GA.set('ytKey', k.yt); GA.set('gmKey', k.gm); GA.set('region', k.region); GA.set('tone', k.tone);
+  GA.set('ytKey', k.yt); GA.set('hook', k.hook); GA.set('gmKey', k.gm); GA.set('region', k.region); GA.set('tone', k.tone);
   if (k.voice) GA.set('voiceName', k.voice);
-}, { yt: env.YT_API_KEY, gm: env.GEMINI_API_KEY || '', region: env.REGION || 'TR', tone: env.TONE || 'komik ve esprili', voice: env.VOICE || '' });
+}, { yt: env.YT_API_KEY, gm: env.GEMINI_API_KEY || '', region: env.REGION || 'TR', tone: env.TONE || 'komik ve esprili', hook: env.HOOK && env.HOOK !== 'rotate' ? env.HOOK : HOOK_TODAY, voice: env.VOICE || '' });
 
 async function plan() {
   const hist = readJSON(HIST, []);
@@ -54,7 +56,7 @@ async function plan() {
   }
   if (!story) throw err;
   fs.writeFileSync(PLAN, JSON.stringify({ date: today, source: { id: pick.id, title: pick.title, speed: Math.round(pick.speed) }, story }, null, 1));
-  log('Senaryo hazır:', story.title);
+  log('Senaryo hazır:', story.title, '· kanca:', story.hookType, '→', story.hook);
 }
 
 async function token() {
@@ -108,7 +110,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), r.meta);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry = { date: today, sourceId: p.source.id, source: p.source.title, title: p.story.title, voice: hasVoice };
+  const entry = { date: today, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);

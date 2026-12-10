@@ -126,6 +126,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <label for="topic">Konu / olay</label>
     <textarea id="topic" rows="3" style="width:100%" placeholder="Bir trend seç ya da konuyu kendin yaz…"></textarea>
     <div class="row" style="margin-top:10px">
+      <div><label for="hook">Kanca (ilk 2 saniye)</label><select id="hook"><option value="auto">Otomatik (yapay zekâ seçsin)</option></select></div>
       <div><label for="tone">Ton</label><select id="tone"><option>komik ve esprili</option><option>magazin muhabiri gibi heyecanlı</option><option>bilgilendirici</option><option>dramatik</option></select></div>
       <div><label for="nsc">Sahne sayısı</label><select id="nsc"><option>5</option><option selected>7</option><option>9</option></select></div>
     </div>
@@ -153,7 +154,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 {
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem('ga_'+k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem('ga_'+k,v)}catch(e){}}};
-['ytKey','gmKey','gmModel','gmTts','voiceName','region','cat','tone'].forEach(k=>{const v=store.get(k);if(v)$(k).value=v;$(k).addEventListener('change',()=>store.set(k,$(k).value))});
+$('hook').insertAdjacentHTML('beforeend',Object.entries({merak:'Merak boşluğu',sok:'Şok iddia',sondakika:'Son dakika',geri_sayim:'Geri sayım',sondan_basla:'Sondan başlama',kim_hakli:'Kim haklı?',soru:'Doğrudan soru',mit:'Mit kırma',sir:'Sır ifşası',tepki:'Toplu tepki'}).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+['ytKey','gmKey','gmModel','gmTts','voiceName','region','cat','tone','hook'].forEach(k=>{const v=store.get(k);if(v)$(k).value=v;$(k).addEventListener('change',()=>store.set(k,$(k).value))});
 if(!store.get('ytKey'))$('setbox').open=true;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -194,12 +196,13 @@ $('trends').addEventListener('click',e=>{const b=e.target.closest('button[data-i
   $('topic').value=topicOf(window._trends[+b.dataset.i]);$('topic').scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ================= 2. SENARYO ================= */
-function promptFor(topic,n,tone){return `Sen milyonlarca izlenen YouTube Shorts çizgi filmleri yazan bir senaristsin.
+function promptFor(topic,n,tone,hookType){return `Sen milyonlarca izlenen YouTube Shorts çizgi filmleri yazan bir senaristsin.
 Gündemdeki şu olayı ${n} sahnelik, ${tone}, 30-40 saniyelik bir çizgi film hikâyesine dönüştür:
 """${topic}"""
 KURALLAR:
 - Gerçek kişileri birebir canlandırma; onlardan esinlenen sevimli, uydurma isimli çizgi karakterler yarat. Doğrulanmamış iddiaları gerçekmiş gibi sunma ("iddiaya göre"). Kimseyi aşağılama.
-- "hook": izleyiciyi ilk saniyede durduran şok edici soru ya da iddia, EN FAZLA 8 kelime.
+- "hook": izleyiciyi ilk saniyede durduran cümle, EN FAZLA 8 kelime. ${hookType&&HOOKS[hookType]?`Kanca türü ZORUNLU olarak "${hookType}" olsun: ${HOOKS[hookType].tarif}.`:'Konuya en uygun kanca türünü seç.'}
+- "hookType": ${HOOKKEYS.map(k=>k+' = '+HOOKS[k].tarif).join(' | ')}
 - Her sahnenin "narration"ı KISA olsun: 8-14 kelime, konuşur gibi, akıcı Türkçe.
 - Anlatılan nesne mutlaka ekranda görünsün: karakterin eline "prop" ver ya da sahneye "prop" koy.
 - Her sahnede karakterler hareket etsin; mümkünse "action2" ile sahnenin ikinci yarısında başka bir harekete geçsinler. Sahneler, mekânlar ve hareketler birbirinden farklı olsun. Son sahne komik bir sürpriz/punchline olsun.
@@ -211,14 +214,15 @@ SEÇENEKLER:
 - prop (elde ya da sahnede): none|${PROPKEYS.join('|')}
 - fx: none|confetti|hearts|flash|rain|stars|money|speed · camera: static|zoom_in|pan|shake · pos: left|center|right
 SADECE şu JSON'u döndür:
-{"title":"kısa çarpıcı başlık, en fazla 6 kelime","hook":"...","characters":[{"id":"a","name":"Karakter adı","type":"human","hair":"long","hairColor":"#3b2416","color":"#ff3b6b","acc":"sunglasses"}],"scenes":[{"bg":"studio","narration":"...","cast":[{"id":"a","pos":"left","action":"walk_in","action2":"shock","emotion":"happy","prop":"phone"}],"speaker":"a","bubble":"karakterin kısa sözü, en fazla 5 kelime","prop":"tv","fx":"flash","camera":"zoom_in"}],"outro":"izleyiciye yorum yaptıran kapanış sorusu, en fazla 8 kelime","yt_title":"merak uyandıran YouTube başlığı, en fazla 60 karakter","yt_desc":"2 cümlelik YouTube açıklaması","hashtags":["#shorts","#..."]}
+{"title":"kısa çarpıcı başlık, en fazla 6 kelime","hookType":"merak","hook":"...","characters":[{"id":"a","name":"Karakter adı","type":"human","hair":"long","hairColor":"#3b2416","color":"#ff3b6b","acc":"sunglasses"}],"scenes":[{"bg":"studio","narration":"...","cast":[{"id":"a","pos":"left","action":"walk_in","action2":"shock","emotion":"happy","prop":"phone"}],"speaker":"a","bubble":"karakterin kısa sözü, en fazla 5 kelime","prop":"tv","fx":"flash","camera":"zoom_in"}],"outro":"izleyiciye yorum yaptıran kapanış sorusu, en fazla 8 kelime","yt_title":"merak uyandıran YouTube başlığı, en fazla 60 karakter","yt_desc":"2 cümlelik YouTube açıklaması","hashtags":["#shorts","#..."]}
 2 veya 3 karakter kullan; her sahnede 1-3 karakter olsun.`}
 function parseJSON(t){t=String(t).replace(/```json|```/g,'').trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}
 async function gemini(model,body){const gk=$('gmKey').value.trim();
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json();if(j.error)throw new Error('Gemini: '+j.error.message);return j}
-async function writeScript(topic,tone){
-  const p=promptFor(topic,+$('nsc').value,tone||$('tone').value);
+async function writeScript(topic,tone,hookType){
+  const h=hookType??$('hook').value;
+  const p=promptFor(topic,+$('nsc').value,tone||$('tone').value,h==='auto'?'':h);
   if($('gmKey').value.trim()){try{
     const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}});
     return parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''))}catch(e){console.warn(e)}}
@@ -228,7 +232,7 @@ async function writeScript(topic,tone){
   return parseJSON((await r.json()).choices[0].message.content);
 }
 const pick=(v,list,d)=>list.includes(v)?v:d,hex=(v,d)=>/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v||'')?v:d;
-function prepStory(s){s.tone=$('tone').value;s.hook=s.hook||s.title;s.outro=s.outro||'Sen ne düşünüyorsun? Yorumlara yaz!';
+function prepStory(s){s.tone=$('tone').value;{const want=$('hook').value;s.hookType=want!=='auto'&&HOOKS[want]?want:HOOKKEYS.includes(s.hookType)?s.hookType:'merak'}s.hook=s.hook||s.title;s.outro=s.outro||'Sen ne düşünüyorsun? Yorumlara yaz!';
   const COL=['#ff3b6b','#3d7bff','#ffb03f','#3ddc97','#a05cff'],HC=['#2b1a10','#f2c14e','#7a3b1f','#111','#c0392b'];
   let ch=Array.isArray(s.characters)&&s.characters.length?s.characters.slice(0,4):[{id:'a',name:'Ece',type:'human',hair:'long'},{id:'b',name:'Pati',type:'dog'}];
   s.characters=ch.map((c,i)=>({id:String(c.id||'c'+i),name:String(c.name||''),idx:i,type:pick(c.type,['human','dog','cat','robot'],'human'),hair:pick(c.hair,['short','long','bun','none'],i%2?'short':'long'),
@@ -525,6 +529,56 @@ function caption(text,p,y=300,size=60){
   lines.forEach((ln,li)=>{const lw=cx.measureText(ln).width+SP*(ln.split(' ').length-1);let x=-lw/2;const ly=li*(size*1.12)-(lines.length-1)*size*.56;
     ln.split(' ').forEach(w=>{const ww=cx.measureText(w+' ').width;cx.strokeStyle=OUT;cx.lineWidth=14;cx.strokeText(w,x,ly);cx.fillStyle=wi===active?'#ffd23f':'#fff';cx.fillText(w,x,ly);x+=ww+SP;wi++})});
   cx.restore();cx.lineJoin='miter'}
+/* ---- 10 KANCA: her biri bir cümle kalıbı + özel açılış ekranı ---- */
+const HOOKS={
+  merak:{ad:'Merak boşluğu',tarif:'cevabı videonun sonunda verilecek bir merak sorusu ("Kimse bunun nedenini bilmiyor…")'},
+  sok:{ad:'Şok iddia',tarif:'iddialı, şaşırtıcı tek cümle ("Bu olay herkesi ikiye böldü!")'},
+  sondakika:{ad:'Son dakika',tarif:'haber spikeri gibi "Son dakika: …" diye başlayan flaş cümle'},
+  geri_sayim:{ad:'Geri sayım',tarif:'"3 saniyede anlatıyorum: …" ya da "3 şeyi kimse bilmiyor" gibi sayılı vaat'},
+  sondan_basla:{ad:'Sondan başlama',tarif:'hikâyenin en çılgın anını önce söyleyen cümle ("Her şey bir simitle bitti… ama nasıl?")'},
+  kim_hakli:{ad:'Kim haklı?',tarif:'iki tarafı karşı karşıya koyan soru ("X mi haklı, Y mi?")'},
+  soru:{ad:'Doğrudan soru',tarif:'izleyiciye "sen" diye seslenen soru ("Sen olsan bunu yapar mıydın?")'},
+  mit:{ad:'Mit kırma',tarif:'yaygın bir yanlışı düzelten cümle ("Herkes bunu yanlış biliyor!")'},
+  sir:{ad:'Sır ifşası',tarif:'fısıltı gibi sır vaadi ("Sana kimsenin bilmediği bir şey söyleyeceğim…")'},
+  tepki:{ad:'Toplu tepki',tarif:'herkesin tepkisini anlatan cümle ("Bunu görenler küçük dilini yuttu!")'}
+};
+const HOOKKEYS=Object.keys(HOOKS);
+function stamp(text,x,y,a,col='#ff3b47',rot=-.12,size=84){if(a<=0)return;const sc=back(clamp(a));cx.save();cx.translate(x,y);cx.rotate(rot);cx.scale(sc,sc);
+  cx.font=`900 ${size}px Inter`;const w=cx.measureText(text).width+50;box(-w/2,-size*.8,w,size*1.15,14,col,7);cx.fillStyle='#fff';cx.fillText(text,-w/2+25,size*.18);cx.restore()}
+function vignette(a=.75,cx0=360,cy0=760,r=360){const g=cx.createRadialGradient(cx0,cy0,r*.3,cx0,cy0,r*1.6);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+function drawHook(type,t,lt,dur){
+  const ch=story.characters,n=story.scenes.length,sc0=story.scenes[0],A=ch[0]?.id,B=(ch[1]||ch[0])?.id;
+  const base=(cast,extra={})=>({...sc0,cast,speaker:null,fx:'none',camera:'zoom_in',prop:null,...extra});
+  switch(type){
+    case 'sok':drawScene(base([{id:A,pos:'center',action:'shock',emotion:'surprised'}],{fx:'flash',camera:'shake'}),t,lt,dur,false,{noBubble:true});stamp('ŞOK!',360,700,(lt-.25)/.3);break;
+    case 'sondakika':{drawScene(base([{id:A,pos:'left',action:'talk',emotion:'surprised',prop:'mic'}],{bg:'studio',prop:'tv'}),t,lt,dur,true,{noBubble:true});
+      const sl=ease(clamp(lt/.35));box(-20+(1-sl)*-400,980,470,70,0,'#ff3b47',0);cx.fillStyle='#fff';cx.font='900 44px Inter';cx.fillText('SON DAKİKA',20+(1-sl)*-400,1032);
+      box(0,1050,W,54,0,'#fff',0);cx.save();rr(0,1050,W,54,0);cx.clip();cx.fillStyle=OUT;cx.font='800 30px Inter';const tx=String(story.title).toUpperCase()+'  •  ';const tw=cx.measureText(tx).width;for(let x=-(t*160%tw);x<W;x+=tw)cx.fillText(tx,x,1088);cx.restore();break}
+    case 'geri_sayim':{drawScene(base(ch.slice(0,2).map((c,j)=>({id:c.id,pos:['left','right'][j],action:'think',emotion:'neutral'}))),t,lt,dur,false,{noBubble:true});
+      const num=3-Math.min(2,Math.floor(lt/(dur/3))),f=(lt%(dur/3))/(dur/3);circ(360,620,95+10*Math.sin(f*Math.PI),'#ffd23f',8);
+      cx.save();cx.translate(360,620);const sc=back(clamp(f*4));cx.scale(sc,sc);cx.fillStyle=OUT;cx.font='900 130px Inter';cx.fillText(String(num),-38,46);cx.restore();break}
+    case 'sondan_basla':{const last=story.scenes[n-1];cx.save();if('filter' in cx)cx.filter='grayscale(1) contrast(1.1)';drawScene({...last,speaker:null},t,lt+3,dur+3,false,{noBubble:true});cx.restore();cx.filter='none';
+      cx.fillStyle='rgba(255,255,255,.12)';for(let y=(t*400)%40;y<H;y+=40)cx.fillRect(0,y,W,3);
+      stamp('BİRAZ SONRA…',360,720,(lt-.15)/.3,'#222',-.05,62);cx.fillStyle='#fff';for(let q=0;q<2;q++){cx.beginPath();const x0=560+q*46;cx.moveTo(x0+40,112);cx.lineTo(x0,140);cx.lineTo(x0+40,168);cx.fill()}break}
+    case 'kim_hakli':{for(const [side,id,col] of [[0,A,'rgba(255,59,71,.35)'],[1,B,'rgba(61,123,255,.35)']]){cx.save();cx.beginPath();cx.rect(side*W/2,0,W/2,H);cx.clip();
+        drawScene(base([{id,pos:side?'right':'left',action:side?'point':'cheer',emotion:side?'angry':'happy'}],{camera:'static'}),t,lt,dur,false,{noBubble:true});cx.fillStyle=col;cx.fillRect(side*W/2,0,W/2,H);cx.restore()}
+      cx.fillStyle='#fff';cx.fillRect(W/2-4,0,8,H);const v=back(clamp((lt-.2)/.3));cx.save();cx.translate(360,700);cx.scale(v,v);circ(0,0,70,'#ffd23f',8);cx.fillStyle=OUT;cx.font='900 64px Inter';cx.fillText('VS',-42,22);cx.restore();
+      cx.font='900 40px Inter';cx.lineWidth=10;cx.strokeStyle=OUT;cx.lineJoin='round';[[A,90],[B,450]].forEach(([id,x])=>{const nm=(story.charMap[id]?.name||'').toUpperCase().slice(0,10);cx.strokeText(nm,x,1200);cx.fillStyle='#fff';cx.fillText(nm,x,1200)});cx.lineJoin='miter';break}
+    case 'soru':{cx.save();drawScene(base([{id:A,pos:'center',action:'point',emotion:'happy'}],{camera:'static'}),t,lt,dur,true,{noBubble:true});cx.restore();
+      const z=ease(clamp(lt/.6));vignette(.5*z);stamp('SEN?',540,560,(lt-.4)/.3,'#3d7bff',.1,70);break}
+    case 'mit':{drawScene(base(ch.slice(0,2).map((c,j)=>({id:c.id,pos:['left','right'][j],action:j?'laugh':'shock',emotion:j?'happy':'surprised'})),{prop:'book'}),t,lt,dur,false,{noBubble:true});
+      const a=clamp((lt-.2)/.25);cx.strokeStyle='#ff3b47';cx.lineCap='round';cx.lineWidth=34;cx.globalAlpha=.9;cx.beginPath();cx.moveTo(200,500);cx.lineTo(200+320*a,500+320*a);cx.moveTo(520,500);cx.lineTo(520-320*a,500+320*a);cx.stroke();cx.globalAlpha=1;
+      stamp('YANLIŞ!',360,900,(lt-.5)/.3);break}
+    case 'sir':{drawScene(base([{id:A,pos:'center',action:'think',emotion:'neutral',prop:'envelope'}],{camera:'zoom_in'}),t,lt,dur,true,{noBubble:true});
+      cx.fillStyle='rgba(5,5,20,.55)';cx.fillRect(0,0,W,H);const g=cx.createRadialGradient(360,760,40,360,760,330);g.addColorStop(0,'rgba(255,240,200,.35)');g.addColorStop(1,'rgba(255,240,200,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+      cx.globalAlpha=clamp((lt-.2)/.4);cx.font='900 70px Inter';cx.fillStyle='#fff';cx.fillText('ŞŞŞT…',230,560+Math.sin(t*3)*6);cx.globalAlpha=1;break}
+    case 'tepki':drawScene(base(ch.slice(0,3).map((c,j)=>({id:c.id,pos:['left','right','center'][j],action:'shock',emotion:'surprised'})),{fx:'speed',camera:'shake'}),t,lt,dur,false,{noBubble:true});
+      if(lt<.25){cx.fillStyle=`rgba(255,255,255,${.7*(1-lt/.25)})`;cx.fillRect(0,0,W,H)}break;
+    default: // merak
+      drawScene(base([{id:A,pos:'center',action:'hold',emotion:'surprised',prop:'envelope'}],{fx:'stars'}),t,lt,dur,false,{noBubble:true});vignette(.55);
+      cx.font='900 90px Inter';cx.lineWidth=10;cx.strokeStyle=OUT;cx.lineJoin='round';[[150,620,0],[560,560,1],[470,860,2]].forEach(([x,y,q])=>{const yy=y+Math.sin(t*3+q)*16;cx.globalAlpha=clamp((lt-q*.2)/.3);cx.strokeText('?',x,yy);cx.fillStyle='#ffd23f';cx.fillText('?',x,yy)});cx.globalAlpha=1;cx.lineJoin='miter';
+  }
+}
 function badge(){box(28,40,170,48,10,'#ff3b47',4);cx.fillStyle='#fff';cx.font='800 26px Inter';cx.fillText('● GÜNDEM',44,73)}
 function frame(t){
   cx.setTransform(SC,0,0,SC,0,0);cx.clearRect(0,0,W,H);const n=story.scenes.length;
@@ -533,8 +587,7 @@ function frame(t){
   let i=segs.findIndex(e=>t>=e.start&&t<e.start+e.dur);if(i<0)i=t<1?0:n+1;
   const e=segs[i],lt=t-e.start,k=clamp(lt/e.dur);
   if(i===0){ // kanca: ilk sahnenin mekânı + büyük merak cümlesi
-    const sc0=story.scenes[0],intro={...sc0,cast:story.characters.slice(0,3).map((c,j)=>({id:c.id,pos:['left','right','center'][j],action:j?'shock':'walk_in',emotion:'surprised'})),speaker:null,fx:'speed',camera:'zoom_in'};
-    drawScene(intro,t,lt,e.dur,false,{noBubble:true});badge();caption(story.hook,k,330,66)}
+    drawHook(story.hookType,t,lt,e.dur);cx.setTransform(SC,0,0,SC,0,0);badge();caption(story.hook,k,330,66)}
   else if(i>n){const last=story.scenes[n-1],outro={...last,cast:story.characters.slice(0,3).map((c,j)=>({id:c.id,pos:['left','right','center'][j],action:j%2?'cheer':'wave',emotion:'happy'})),speaker:null,fx:'confetti'};
     drawScene(outro,t,lt,e.dur+1.4,false,{noBubble:true});badge();caption(story.outro,k,330,62)}
   else{const sc=story.scenes[i-1];drawScene(sc,t,lt,e.dur,playing||recording);badge();caption(sc.narration,Math.min(1,k/0.92),300,58);
