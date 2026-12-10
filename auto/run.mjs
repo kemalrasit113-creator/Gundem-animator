@@ -1,7 +1,9 @@
 // Gündem Animatör — otomatik mod (GitHub Actions'ta çalışır)
-//   node auto/run.mjs plan  → sabah: en viral magazin konusunu seç, senaryoyu yaz (auto/plan.json)
-//   node auto/run.mjs make  → öğlen: videoyu oluştur, YouTube'a yükle (out/ klasörüne de kaydeder)
-//   node auto/run.mjs all   → ikisi birden (elle deneme için)
+//   node auto/run.mjs plan         → sabah: YouTube'u tara, öğlen videosunun senaryosunu yaz + kanal raporunu güncelle
+//   node auto/run.mjs make ogle    → öğlen videosunu yap ve yükle (varsayılan: çizgi film, gündem)
+//   node auto/run.mjs make aksam   → akşam videosunu yap ve yükle (varsayılan: 3D adım adım yapım)
+//   node auto/run.mjs stats        → sadece istatistik + rapor (auto/rapor.md)
+//   node auto/run.mjs all          → plan + öğlen videosu (elle deneme için)
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -9,19 +11,39 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const PLAN = path.join(ROOT, 'auto/plan.json');
 const HIST = path.join(ROOT, 'auto/gecmis.json');
+const REPORT = path.join(ROOT, 'auto/rapor.md');
 const OUT = path.join(ROOT, 'out');
 const env = process.env;
 const mode = process.argv[2] || 'all';
+const SLOT = process.argv[3] === 'aksam' ? 'aksam' : 'ogle';
+const PLAN = path.join(ROOT, `auto/plan-${SLOT}.json`);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
-const HOOK_TODAY = HOOK_ORDER[Math.floor(Date.parse(today) / 864e5) % HOOK_ORDER.length];
-// Tarz sırası: bir gün çizgi film (gündem), bir gün 3D adım adım yapım. STYLE=cizgi|3d ile sabitlenebilir.
-const DAY = Math.floor(Date.parse(today) / 864e5);
-const STYLE = ['cizgi', '3d'].includes(env.STYLE) ? env.STYLE : (DAY % 2 ? '3d' : 'cizgi');
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
+
+/* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
+function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != null && ageDays(h.date) <= days && ageDays(h.date) >= 1); }
+function styleFor(slot) {
+  if (['cizgi', '3d'].includes(env.STYLE)) return env.STYLE;
+  const m = measured(), a = m.filter(h => (h.style || 'cizgi') === 'cizgi').map(h => h.views), b = m.filter(h => h.style === '3d').map(h => h.views);
+  if (a.length >= 6 && b.length >= 6) { if (avg(b) >= avg(a) * 2.5) return '3d'; if (avg(a) >= avg(b) * 2.5) return 'cizgi'; }
+  return slot === 'aksam' ? '3d' : 'cizgi';
+}
+function hookFor() {
+  if (env.HOOK && env.HOOK !== 'auto') return env.HOOK;
+  const all = readJSON(HIST, []).filter(h => h.hookType), m = measured(45).filter(h => h.hookType);
+  const untried = HOOK_ORDER.filter(k => !all.some(h => h.hookType === k));
+  if (untried.length) return untried[0];
+  const score = k => avg(m.filter(h => h.hookType === k).map(h => h.views));
+  const best = [...HOOK_ORDER].sort((x, y) => score(y) - score(x));
+  return Math.random() < .7 ? best[Math.floor(Math.random() * 3)] : HOOK_ORDER[Math.floor(Math.random() * HOOK_ORDER.length)];
+}
+const STYLE = styleFor(SLOT);
+const VOICE = env.VOICE || (STYLE === '3d' ? 'Charon|onyx' : 'Kore|nova');
 
 if (!env.YT_API_KEY) { console.log('Kurulum bekleniyor: YT_API_KEY gizli anahtarı henüz eklenmemiş.'); process.exit(0); }
 
@@ -39,28 +61,34 @@ page.on('pageerror', e => log('sayfa hatası:', e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
 await page.waitForFunction(() => window.GA);
 await page.evaluate(k => {
-  GA.set('ytKey', k.yt); GA.set('hook', k.hook); GA.set('gmKey', k.gm); GA.set('region', k.region); GA.set('tone', k.tone);
+  GA.set('ytKey', k.yt); GA.set('gmKey', k.gm); GA.set('region', k.region); GA.set('tone', k.tone);
   if (k.voice) GA.set('voiceName', k.voice);
-}, { yt: env.YT_API_KEY, gm: env.GEMINI_API_KEY || '', region: env.REGION || 'TR', tone: env.TONE || 'komik ve esprili', hook: env.HOOK && env.HOOK !== 'rotate' ? env.HOOK : HOOK_TODAY, voice: env.VOICE || '' });
+}, { yt: env.YT_API_KEY, gm: env.GEMINI_API_KEY || '', region: env.REGION || 'TR', tone: env.TONE || 'komik ve esprili', voice: VOICE });
 
 async function plan() {
   if (STYLE === '3d') return plan3D();
   const hist = readJSON(HIST, []);
   const used = new Set(hist.map(h => h.sourceId));
-  log('YouTube trendleri inceleniyor…');
-  const list = await page.evaluate(() => GA.getTrends('mag'));
-  log(`${list.length} viral video bulundu.`);
+  log('Viral radar: YouTube trendleri ve son 48 saatin Shorts\'ları taranıyor…');
+  const list = await page.evaluate(() => GA.radar());
+  const fresh = list.filter(v => !used.has(v.id) && !v.sensitive);
+  log(`${list.length} video tarandı, ${fresh.length} uygun aday. İlk 5:`);
+  fresh.slice(0, 5).forEach(v => log(`  · ${v.title.slice(0, 70)} (${Math.round(v.speed)}/sa${v.isShort ? ', Shorts' : ''})`));
   const tr = v => /^tr/i.test(v.lang || '') || /[çğıöşüÇĞİÖŞÜ]/.test(v.title);
-  const pick = list.find(v => !used.has(v.id) && tr(v)) || list.find(v => !used.has(v.id));
-  if (!pick) throw new Error('Yeni viral konu bulunamadı.');
-  log('Seçilen konu:', pick.title, `(${Math.round(pick.speed)} izlenme/saat)`);
+  const cands = [...fresh.filter(tr).slice(0, 25), ...fresh.filter(v => !tr(v)).slice(0, 15)];
+  if (!cands.length) throw new Error('Yeni viral konu bulunamadı.');
+  const ch = await page.evaluate(([c, d]) => GA.chooseTopic(c, d).then(r => ({ ...r })), [cands, hist.slice(0, 15).map(h => h.source)]);
+  const pick = ch.v;
+  log('Seçilen konu:', pick.title, `(${Math.round(pick.speed)} izlenme/saat)`, ch.angle ? '· açımız: ' + ch.angle : '');
+  const hook = hookFor(); log('Kanca:', hook);
+  await page.evaluate(h => GA.set('hook', h), hook);
   let story, err;
   for (let a = 0; a < 3 && !story; a++) {
-    try { story = await page.evaluate(async v => GA.strip(GA.prepStory(await GA.writeScript(GA.topicOf(v)))), pick); }
+    try { story = await page.evaluate(async ([v, c]) => GA.strip(GA.prepStory(await GA.writeScript(GA.topicPlus(v, c)))), [pick, { angle: ch.angle, lessons: ch.lessons }]); }
     catch (e) { err = e; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
   if (!story) throw err;
-  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'cizgi', source: { id: pick.id, title: pick.title, speed: Math.round(pick.speed) }, story }, null, 1));
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'cizgi', source: { id: pick.id, title: pick.title, speed: Math.round(pick.speed) }, angle: ch.angle, lessons: ch.lessons, story }, null, 1));
   log('Senaryo hazır:', story.title, '· kanca:', story.hookType, '→', story.hook);
 }
 
@@ -97,6 +125,39 @@ async function renderMp4(file) {
   ff.stdin.end(); await done; await page.evaluate(() => GA.endShots()); fs.unlinkSync(wav);
 }
 
+/* ---- İstatistik ve kanal raporu (auto/rapor.md) ---- */
+const fmtN = n => Math.round(n).toLocaleString('tr-TR');
+const bar = p => '▓'.repeat(Math.round(Math.min(1, p) * 10)) + '░'.repeat(10 - Math.round(Math.min(1, p) * 10));
+async function stats() {
+  const hist = readJSON(HIST, []), vid = h => (/shorts\/([\w-]{6,})/.exec(h.youtube || '') || [])[1];
+  const ids = hist.map(vid).filter(Boolean).slice(0, 200);
+  let channelId = null, chs = null;
+  for (let i = 0; i < ids.length; i += 50) {
+    const j = await page.evaluate(q => GA.ytApi('videos', { part: 'statistics,snippet,status', id: q }), ids.slice(i, i + 50).join(','));
+    for (const v of j.items || []) { const h = hist.find(x => vid(x) === v.id); if (!h) continue; channelId = channelId || v.snippet.channelId;
+      Object.assign(h, { views: +v.statistics.viewCount || 0, likes: +v.statistics.likeCount || 0, comments: +v.statistics.commentCount || 0, privacy: v.status?.privacyStatus || h.privacy, statsAt: today }); }
+  }
+  if (channelId) { try { const j = await page.evaluate(id => GA.ytApi('channels', { part: 'statistics', id }), channelId); chs = j.items?.[0]?.statistics; } catch { } }
+  fs.writeFileSync(HIST, JSON.stringify(hist.slice(0, 400), null, 1));
+  const up = hist.filter(h => h.youtube), d90 = up.filter(h => ageDays(h.date) <= 90), v90 = d90.reduce((x, h) => x + (h.views || 0), 0), subs = +(chs?.subscriberCount || 0);
+  const m = measured(30), row = (name, arr) => `| ${name} | ${arr.length} | ${fmtN(avg(arr.map(h => h.views)))} | ${arr.length ? (100 * avg(arr.map(h => (h.likes || 0) / Math.max(1, h.views)))).toFixed(1) + '%' : '-'} |`;
+  const priv = up.filter(h => h.privacy && h.privacy !== 'public').length;
+  const L = [`# 📊 Kanal raporu — ${today}`, '', '## Para kazanma hedefi (YouTube Partner Programı)',
+    `- Abone: **${fmtN(subs)} / 1.000** ${bar(subs / 1000)} %${(subs / 10).toFixed(1)}`,
+    `- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **${fmtN(v90)} / 10.000.000** ${bar(v90 / 1e7)} %${(v90 / 1e5).toFixed(2)}`,
+    `- Yüklenen video: ${up.length} (son 90 gün: ${d90.length})${priv ? ` · ⚠️ ${priv} video herkese açık değil` : ''}`,
+    `- Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.`, '',
+    '## Hangi tarz daha çok tutuyor? (son 30 gün)', '| Tarz | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
+    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), '',
+    '## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)', '| Kanca | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
+    ...HOOK_ORDER.map(k => row(k, measured(45).filter(h => h.hookType === k))), '',
+    '## En çok izlenen 5 video', ...[...up].filter(h => h.views != null).sort((a, b) => b.views - a.views).slice(0, 5).map((h, i) => `${i + 1}. [${h.title}](${h.youtube}) — ${fmtN(h.views)} izlenme · ${h.style || 'cizgi'}${h.hookType ? ' · ' + h.hookType : ''}`), '',
+    '## Sistemin yarınki kararı', `- Öğlen: **${styleFor('ogle')}** · Akşam: **${styleFor('aksam')}** · Sıradaki kanca: **${hookFor()}**`,
+    '- Kural: bir tarz 6+ videoda diğerinin 2,5 katı izlenirse iki saatte de o tarz yapılır. Kancalar önce hepsi denenir, sonra en iyi 3 kanca ağırlıklı kullanılır.'];
+  fs.writeFileSync(REPORT, L.join('\n') + '\n');
+  log(`Rapor güncellendi: abone ${subs}, son 90 gün ${v90} izlenme.`);
+}
+
 async function token() {
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -131,13 +192,13 @@ async function upload(buf, type, s) {
 
 async function make() {
   let p = readJSON(PLAN, null);
-  if (!p || p.date !== today || (p.style || 'cizgi') !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id)) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
+  if (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id)) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
   await page.evaluate(s => GA.openStory(s), p.story);
   const hasVoice = await page.evaluate(() => !!GA.story.voice);
   log(hasVoice ? 'Seslendirme hazır.' : 'UYARI: seslendirme alınamadı, video müzikli ama anlatımsız.');
   fs.mkdirSync(OUT, { recursive: true });
-  const file = path.join(OUT, `${today}.mp4`);
+  const file = path.join(OUT, `${today}-${SLOT}.mp4`);
   log('Video kare kare çiziliyor…');
   await renderMp4(file);
   const buf = fs.readFileSync(file), r = { type: 'video/mp4' };
@@ -159,8 +220,10 @@ async function make() {
 }
 
 try {
-  if (mode === 'plan') await plan();
+  log(`Mod: ${mode} · yuva: ${SLOT} · tarz: ${STYLE}`);
+  if (mode === 'plan') { try { await stats(); } catch (e) { log('İstatistik alınamadı:', e.message); } await plan(); }
   else if (mode === 'make') await make();
+  else if (mode === 'stats') await stats();
   else { await plan(); await make(); }
 } catch (e) { console.error('HATA:', e.message); process.exitCode = 1; }
 finally { await browser.close(); server.close(); }

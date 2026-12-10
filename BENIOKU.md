@@ -24,3 +24,9 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 - **3D adım adım yapım**: Bir vadide "dereye taş dizersen… baraj yaparsan… çark koyarsan…" diye ilerleyen 3D anlatım (three.js, tarayıcıda, ücretsiz). Konular `THEMES3D` listesinden seçilir.
 - Otomasyon günleri sırayla değiştirir (bir gün çizgi film, bir gün 3D). Elle çalıştırırken `style` girişi ile seçilebilir.
 - Otomasyonda video kare kare çizilip ffmpeg ile MP4 (H.264, 1080×1920, 30 fps) yapılır.
+
+## Büyüme düzeni (günde 2 video)
+- 07:07 (TR) **plan**: Viral radar (12 kategorinin trend listesi + son 48 saatin en çok izlenen Shorts'ları) taranır, trajedi/şiddet/siyaset gibi reklam dostu olmayan konular elenir, yapay zekâ en iyi konuyu ve bizim özgün açımızı seçer. Kanal raporu `auto/rapor.md` güncellenir.
+- 11:23 (TR) **öğlen videosu**: çizgi film (gündem). 17:41 (TR) **akşam videosu**: 3D adım adım yapım.
+- Sistem izlenmelere bakarak öğrenir: kancaları sırayla dener, sonra en iyi 3 kancayı ağırlıklı kullanır; bir tarz açıkça daha iyiyse iki saatte de o tarzı yapar.
+- Telif: görüntü, müzik ve ses tamamen bizim tarafımızdan üretilir; senaryolarda gerçek kişi adı, marka, şarkı sözü ve başka videolardan cümle kullanılmaz.

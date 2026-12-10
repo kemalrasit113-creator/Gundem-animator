@@ -2,12 +2,16 @@ name: Otomatik video
 on:
   schedule:
     - cron: '7 4 * * *'    # her sabah ~07:07 (TR): YouTube'daki en viral konuyu incele, senaryoyu yaz
-    - cron: '23 8 * * *'   # her gün ~11:23 (TR): videoyu oluştur ve YouTube'a yükle
+    - cron: '23 8 * * *'   # her gün ~11:23 (TR): öğlen videosu (çizgi film, gündem)
+    - cron: '41 14 * * *'  # her gün ~17:41 (TR): akşam videosu (3D adım adım yapım)
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan = sadece incele, make = video yap ve yükle, all = hepsi'
+        description: 'plan = incele + rapor, make = video yap ve yükle, stats = sadece rapor, all = hepsi'
         default: all
+      slot:
+        description: 'make için: ogle ya da aksam'
+        default: ogle
       style:
         description: 'boş = sırayla, cizgi = çizgi film, 3d = 3D adım adım yapım'
         default: ''
@@ -41,21 +45,24 @@ jobs:
           REGION: ${{ vars.REGION || 'TR' }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_SLOT: ${{ github.event.inputs.slot }}
           STYLE: ${{ github.event.inputs.style }}
         run: |
-          MODE="$INPUT_MODE"
-          if [ -z "$MODE" ]; then
-            if [ "$EVENT_SCHEDULE" = "7 4 * * *" ]; then MODE=plan; else MODE=make; fi
-          fi
-          echo "Mod: $MODE"
-          node auto/run.mjs "$MODE"
+          MODE="$INPUT_MODE"; SLOT="${INPUT_SLOT:-ogle}"
+          case "$EVENT_SCHEDULE" in
+            "7 4 * * *") MODE=plan ;;
+            "23 8 * * *") MODE=make; SLOT=ogle ;;
+            "41 14 * * *") MODE=make; SLOT=aksam ;;
+          esac
+          echo "Mod: $MODE / $SLOT"
+          node auto/run.mjs "$MODE" "$SLOT"
       - name: Planı ve geçmişi kaydet
         if: always()
         run: |
           git config user.name "gundem-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add auto/plan.json auto/gecmis.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Otomatik: günlük video" && git push)
+          git add -A auto/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Otomatik: günlük video ve rapor" && (git push || (git pull --rebase && git push)))
       - name: Videoyu indirilebilir yap
         if: steps.run.outputs.video != ''
         uses: actions/upload-artifact@v4

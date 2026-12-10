@@ -101,7 +101,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <div class="wrap">
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
-      <h2 style="margin:0;flex:1 1 auto">⚡ Bugünün videosu · en viral magazin konusu</h2>
+      <h2 style="margin:0;flex:1 1 auto">⚡ Bugünün videosu · YouTube'un en viral konusu</h2>
       <button id="btnPack" style="flex:0 0 auto">↻ Yeniden hazırla</button>
     </div>
     <div id="pack"><div class="empty" style="grid-column:1/-1">YouTube anahtarını girince uygulama her gün açılışta en hızlı yayılan magazin & eğlence konusunu seçip senaryosunu hazırlar.</div></div>
@@ -115,7 +115,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <h2>1 · Gündemi yakala</h2>
     <div class="row">
       <div><label for="region">Ülke</label><select id="region"><option value="TR">Türkiye</option><option value="US">ABD</option><option value="GB">İngiltere</option><option value="DE">Almanya</option><option value="FR">Fransa</option><option value="JP">Japonya</option><option value="BR">Brezilya</option><option value="IN">Hindistan</option></select></div>
-      <div><label for="cat">Kategori</label><select id="cat"><option value="mag">Magazin & Eğlence (karma)</option><option value="">Tümü</option><option value="24">Eğlence</option><option value="22">İnsanlar & Bloglar</option><option value="23">Komedi</option><option value="10">Müzik</option><option value="25">Haber & Politika</option><option value="17">Spor</option><option value="20">Oyun</option><option value="28">Bilim & Teknoloji</option></select></div>
+      <div><label for="cat">Kategori</label><select id="cat"><option value="radar">🔥 Viral radar (tüm kategoriler + Shorts)</option><option value="mag">Magazin & Eğlence (karma)</option><option value="">Tümü</option><option value="24">Eğlence</option><option value="22">İnsanlar & Bloglar</option><option value="23">Komedi</option><option value="10">Müzik</option><option value="25">Haber & Politika</option><option value="17">Spor</option><option value="20">Oyun</option><option value="28">Bilim & Teknoloji</option></select></div>
       <div><label>&nbsp;</label><button class="go" id="btnTrend">Trendleri getir</button></div>
     </div>
     <div id="trends"><div class="empty">“Trendleri getir”e bas. Anahtarın yoksa aşağıya kendi konunu yazabilirsin.</div></div>
@@ -174,7 +174,50 @@ async function ytFetch(cat){
   u.search=new URLSearchParams({part:'snippet,statistics',chart:'mostPopular',regionCode:$('region').value,maxResults:'25',key,...(cat?{videoCategoryId:cat}:{})});
   const j=await (await fetch(u)).json();if(j.error)throw new Error(j.error.message);return j.items||[];
 }
+/* Viral radar: birçok kategorinin trend listesi + son 48 saatin en çok izlenen Shorts'ları.
+   Puan = saatlik izlenme × etkileşim × Shorts bonusu. Hassas (trajedi/şiddet) konular işaretlenir: reklam dostu değil. */
+const SENS=/(öldü|ölüm|vefat|cenaze|kaza|deprem|savaş|saldırı|cinayet|intihar|taciz|istismar|tecavüz|bomba|terör|yaralı|silah|kanser|seçim|parti|cumhurbaşkanı|died|death|dead|killed|murder|suicide|war|attack|shooting|abuse|crash|election)/i;
+async function ytApi(path,params){const u=new URL('https://www.googleapis.com/youtube/v3/'+path);u.search=new URLSearchParams({...params,key:$('ytKey').value.trim()});
+  const j=await (await fetch(u)).json();if(j.error)throw new Error(j.error.message);return j}
+const isoSec=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'')||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
+async function radar(opt={}){
+  const region=$('region').value,items=new Map();let err;
+  for(const c of ['','24','22','23','10','17','20','26','27','28','1','15']){try{const j=await ytApi('videos',{part:'snippet,statistics,contentDetails',chart:'mostPopular',regionCode:region,maxResults:'50',...(c?{videoCategoryId:c}:{})});
+    j.items.forEach(v=>items.has(v.id)||items.set(v.id,v))}catch(e){err=e}}
+  if(opt.shorts!==false){const after=new Date(Date.now()-48*36e5).toISOString();
+    for(const q of [{regionCode:region,relevanceLanguage:region==='TR'?'tr':'en'},{regionCode:region}]){try{
+      const sr=await ytApi('search',{part:'id',type:'video',videoDuration:'short',order:'viewCount',publishedAfter:after,maxResults:'50',...q});
+      const ids=sr.items.map(x=>x.id.videoId).filter(id=>id&&!items.has(id));
+      if(ids.length){const j=await ytApi('videos',{part:'snippet,statistics,contentDetails',id:ids.slice(0,50).join(',')});j.items.forEach(v=>items.set(v.id,v))}}catch(e){err=e}}}
+  if(!items.size&&err)throw err;
+  const now=Date.now();
+  return [...items.values()].map(v=>{const st=v.statistics||{},views=+st.viewCount||0,likes=+st.likeCount||0,com=+st.commentCount||0,hrs=Math.max(1,(now-new Date(v.snippet.publishedAt))/36e5),dur=isoSec(v.contentDetails?.duration);
+    const speed=views/hrs,eng=(likes+com*3)/Math.max(views,1),isShort=dur>0&&dur<=180;
+    return{id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,desc:(v.snippet.description||'').slice(0,400),tags:(v.snippet.tags||[]).slice(0,8).join(', '),thumb:v.snippet.thumbnails?.medium?.url||'',
+      lang:v.snippet.defaultAudioLanguage||v.snippet.defaultLanguage||'',cat:v.snippet.categoryId,views,hrs,speed,dur,isShort,eng,sensitive:SENS.test(v.snippet.title+' '+(v.snippet.tags||[]).join(' ')),
+      score:speed*(1+Math.min(eng*25,1.5))*(isShort?1.4:1)}}).sort((a,b)=>b.score-a.score);
+}
+/* Yapay zekâ bugünün en iyi konusunu seçer + kendi özgün açımızı ve "neden tuttu" derslerini çıkarır */
+async function chooseTopic(list,done){
+  const c=list.filter(v=>!v.sensitive).slice(0,40);if(!c.length)throw new Error('Uygun konu yok');
+  const fb={index:0,angle:'',lessons:[]};if(!$('gmKey').value.trim())return{v:c[0],...fb};
+  const p=`Aşağıda bugün YouTube'da (${$('region').value}) en hızlı yayılan videolar var (saatlik izlenme, süre, kategori).
+Kendi ÖZGÜN çizgi film Shorts'umuz (Türkçe, 30 sn) için EN İYİ 1 konuyu seç. Kriterler:
+1) Geniş kitlenin merak ettiği, paylaşılabilir, komik ya da şaşırtıcı bir durum; Türkiye izleyicisine hitap etsin.
+2) Çizgi filmle anlatılabilsin (gerçek görüntüye ihtiyaç duymasın).
+3) Reklam dostu olsun: trajedi, şiddet, siyaset, cinsellik, çocuk istismarı, sağlık iddiası yok.
+4) Telif riski olmasın: konuyu genel bir durum/akım olarak işleyeceğiz; kimsenin videosunu, müziğini, karakterini, markasını, cümlelerini kullanmayacağız. Gerçek kişileri değil, onlardan esinlenen uydurma karakterleri kullanacağız.
+5) Son yaptıklarımıza benzemesin: ${(done||[]).slice(0,15).join(' | ')||'—'}
+Liste:
+${c.map((v,i)=>`${i}. [${Math.round(v.speed)}/sa · ${v.dur}sn · kat ${v.cat}] ${v.title}`).join('\n')}
+SADECE JSON: {"index":0,"angle":"bizim özgün komik açımız, 1 cümle","why":"neden tutar, 1 cümle","lessons":["listedeki en çok izlenen Shorts'lardan çıkardığın 3 kısa ders: kanca, tempo, başlık tarzı"]}`;
+  try{const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.4}});
+    const r=parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''));const v=c[clamp(+r.index|0,0,c.length-1)];return{v,angle:String(r.angle||''),why:String(r.why||''),lessons:(r.lessons||[]).map(String).slice(0,4)}}
+  catch(e){console.warn(e);return{v:c[0],...fb}}
+}
+const topicPlus=(v,ch)=>topicOf(v)+(ch?.angle?`\n\nBİZİM ÖZGÜN AÇIMIZ: ${ch.angle}`:'')+(ch?.lessons?.length?`\nBugün tutan Shorts'lardan dersler (sadece tarz; içerik ve cümle KOPYALAMA): ${ch.lessons.join(' · ')}`:'');
 async function getTrends(cat){
+  if(cat==='radar')return radar();
   const cats=cat==='mag'?['24','22','23']:[cat];let items=[],err;
   for(const c of cats){try{items=items.concat(await ytFetch(c))}catch(e){err=e}}
   if(!items.length&&err)throw err;
@@ -203,7 +246,9 @@ function promptFor(topic,n,tone,hookType){return `Sen milyonlarca izlenen YouTub
 Gündemdeki şu olayı ${n} sahnelik, ${tone}, 30-40 saniyelik bir çizgi film hikâyesine dönüştür:
 """${topic}"""
 KURALLAR:
-- Gerçek kişileri birebir canlandırma; onlardan esinlenen sevimli, uydurma isimli çizgi karakterler yarat. Doğrulanmamış iddiaları gerçekmiş gibi sunma ("iddiaya göre"). Kimseyi aşağılama.
+- Gerçek kişileri birebir canlandırma ve gerçek kişi adı kullanma; onlardan esinlenen sevimli, uydurma isimli çizgi karakterler yarat. Doğrulanmamış iddiaları gerçekmiş gibi sunma. Kimseyi aşağılama.
+- TELİF: şarkı sözü, film/dizi repliği, marka, logo, bilinen çizgi film/oyun/dizi karakteri KULLANMA; kaynak videonun başlığını ve cümlelerini kopyalama. Hikâye, espriler ve başlık tamamen özgün olsun.
+- Reklam dostu ol: küfür, şiddet, cinsellik, siyaset yok. Başlık abartılı olabilir ama yalan olmasın.
 - "hook": izleyiciyi ilk saniyede durduran cümle, EN FAZLA 8 kelime. ${hookType&&HOOKS[hookType]?`Kanca türü ZORUNLU olarak "${hookType}" olsun: ${HOOKS[hookType].tarif}.`:'Konuya en uygun kanca türünü seç.'}
 - "hookType": ${HOOKKEYS.map(k=>k+' = '+HOOKS[k].tarif).join(' | ')}
 - Her sahnenin "narration"ı KISA olsun: 8-14 kelime, konuşur gibi, akıcı Türkçe.
@@ -808,17 +853,17 @@ function renderPack(){
 async function buildPack(force){
   if(!$('ytKey').value.trim()){$('packStatus').textContent='Günlük paket için ⚙ ayarlardan YouTube anahtarını gir.';return}
   if(!force&&pack&&pack.date===today()&&pack.region===$('region').value&&pack.items.every(it=>it.story)){renderPack();$('packStatus').textContent='Bugünün paketi hazır. Bir karta dokunarak aç.';return}
-  $('btnPack').disabled=true;$('packStatus').textContent='En viral magazin konuları aranıyor…';
+  $('btnPack').disabled=true;$('packStatus').textContent='YouTube\'un en hızlı yayılan videoları taranıyor…';
   try{
     if(force||!pack||pack.date!==today()||pack.region!==$('region').value){
-      const list=await getTrends('mag');
-      pack={v:2,date:today(),region:$('region').value,items:list.slice(0,1).map(v=>({v:{title:v.title,desc:v.desc,tags:v.tags,speed:v.speed},story:null}))};savePack()}
+      const ch=await chooseTopic(await radar({shorts:false}),[]),v=ch.v;
+      pack={v:2,date:today(),region:$('region').value,items:[{v:{title:v.title,desc:v.desc,tags:v.tags,speed:v.speed},ch:{angle:ch.angle,lessons:ch.lessons},story:null}]};savePack()}
     renderPack();
     for(const [i,it] of pack.items.entries()){if(it.story)continue;
       $('packStatus').textContent='Senaryo yazılıyor…';
-      try{it.story=prepStory(await writeScript(topicOf(it.v)));it.err=false}catch(e){it.err=true}
+      try{it.story=prepStory(await writeScript(topicPlus(it.v,it.ch)));it.err=false}catch(e){it.err=true}
       savePack();renderPack();await sleep(1500)}
-    $('packStatus').textContent=pack.items.some(it=>it.err)?'Senaryo yazılamadı, “Yeniden hazırla”ya bas.':'Bugünün videosu hazır! Karta dokun → izle → “Sesli videoyu oluştur”. (Otomatik mod açıksa bu video her gün 11:30 civarı YouTube\'a kendiliğinden yüklenir.)';
+    $('packStatus').textContent=pack.items.some(it=>it.err)?'Senaryo yazılamadı, “Yeniden hazırla”ya bas.':'Bugünün videosu hazır! Karta dokun → izle → “Sesli videoyu oluştur”. (Otomatik mod açıksa her gün 11:30 civarı bir çizgi film, 18:00 civarı bir 3D video YouTube\'a kendiliğinden yüklenir.)';
   }catch(e){$('packStatus').textContent='Paket hazırlanamadı: '+e.message}
   $('btnPack').disabled=false;
 }
@@ -851,7 +896,7 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={getTrends,writeScript,write3D,prep3D,THEMES3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>
