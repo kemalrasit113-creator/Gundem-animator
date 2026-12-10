@@ -1,206 +1,181 @@
 {
  "date": "2026-12-10",
  "source": {
-  "id": "hGP3VBb9-hw",
-  "title": "6 Types of BASKETBALL HOOPS 🏀",
-  "speed": 1219252
+  "id": "HwTHD61Bd6M",
+  "title": "Altı Üstü İstanbul 24. Bölüm",
+  "speed": 203723
  },
  "story": {
-  "title": "Potanın 6 Hali",
-  "hook": "Her pota aynı mı? Hiç sanmam!",
+  "title": "Sır, Plan ve Simit",
+  "hook": "Hasan’ın geçmişi açıldı, Galip’in planı da fırından çıktı!",
   "characters": [
    {
     "id": "a",
-    "name": "Potaş",
+    "name": "Hasko",
     "idx": 0,
-    "type": "robot",
-    "hair": "none",
-    "acc": "none",
-    "color": "#ff7043",
-    "hairColor": "#7a7a7a",
+    "type": "human",
+    "hair": "short",
+    "acc": "glasses",
+    "color": "#3b82f6",
+    "hairColor": "#3b2416",
     "skin": "#f2c9a5",
     "fur": "#b5835a"
    },
    {
     "id": "b",
-    "name": "Mırmır",
+    "name": "Galo",
     "idx": 1,
-    "type": "cat",
-    "hair": "short",
-    "acc": "sunglasses",
-    "color": "#42a5f5",
-    "hairColor": "#f2b66d",
+    "type": "human",
+    "hair": "bun",
+    "acc": "hat",
+    "color": "#f97316",
+    "hairColor": "#242424",
     "skin": "#e0a97e",
     "fur": "#f0a25a"
    },
    {
     "id": "c",
-    "name": "Zıpzıp",
+    "name": "Emo",
     "idx": 2,
-    "type": "dog",
-    "hair": "short",
+    "type": "human",
+    "hair": "long",
     "acc": "cap",
-    "color": "#66bb6a",
-    "hairColor": "#8b5a3c",
+    "color": "#22c55e",
+    "hairColor": "#6b4226",
     "skin": "#c68863",
     "fur": "#b5835a"
    }
   ],
   "scenes": [
    {
-    "narration": "Potaş, altı farklı potayı tanıtmak için sahaya çıkar; Mırmır ve Zıpzıp da hakemlik yapmaya hazırdır.",
-    "bg": "stadium",
+    "narration": "Hasko, geçmişinin izini sürerken eski bir zarf bulur; üstünde kocaman “Açınca şaşırma” yazmaktadır.",
+    "bg": "city",
     "cast": [
      {
       "id": "a",
       "pos": "center",
       "action": "walk_in",
-      "emotion": "happy"
-     },
-     {
-      "id": "b",
-      "pos": "left",
-      "action": "wave",
-      "emotion": "happy"
-     },
-     {
-      "id": "c",
-      "pos": "right",
-      "action": "jump",
-      "emotion": "happy"
+      "emotion": "neutral"
      }
     ],
     "speaker": "a",
-    "bubble": "Pota geçidi başlasın!",
-    "fx": "confetti",
+    "bubble": "Bu zarf niye terliyor?",
+    "fx": "none",
     "camera": "zoom_in"
    },
    {
-    "narration": "İlk pota parkta: hafif rüzgârda sallanır. Mırmır şut atar, top çemberin içinden değil yanından geçer.",
+    "narration": "Zarfı açınca Hasko öyle şaşırır ki koltukta zıplar; mektuptan yalnızca “devamı arkada” çıkar.",
+    "bg": "home",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "jump",
+      "emotion": "surprised"
+     }
+    ],
+    "speaker": "a",
+    "bubble": "Sır bile meraklı çıktı!",
+    "fx": "flash",
+    "camera": "shake"
+   },
+   {
+    "narration": "Galo, Ziyankârlılardan kurtulma planını tahtaya çizer; oklar dönüp dolaşıp kendi şapkasına bağlanır.",
+    "bg": "office",
+    "cast": [
+     {
+      "id": "b",
+      "pos": "center",
+      "action": "point",
+      "emotion": "happy"
+     }
+    ],
+    "speaker": "b",
+    "bubble": "Plan kusursuz… galiba!",
+    "fx": "stars",
+    "camera": "pan"
+   },
+   {
+    "narration": "İddiaya göre Galo’nun Tarık için de bir planı vardır; Emo, plan dosyasını yanlışlıkla piknik örtüsü sanır.",
     "bg": "park",
     "cast": [
      {
       "id": "b",
       "pos": "left",
-      "action": "jump",
-      "emotion": "surprised"
+      "action": "talk",
+      "emotion": "neutral"
      },
-     {
-      "id": "a",
-      "pos": "right",
-      "action": "laugh",
-      "emotion": "happy"
-     }
-    ],
-    "speaker": "b",
-    "bubble": "Çember yer değiştirdi!",
-    "fx": "none",
-    "camera": "pan"
-   },
-   {
-    "narration": "Mini oyuncak pota evde kapıya asılıdır. Zıpzıp kısacık bir atış yapar; top koltuğa konup dinlenir.",
-    "bg": "home",
-    "cast": [
      {
       "id": "c",
-      "pos": "center",
-      "action": "jump",
-      "emotion": "happy"
-     },
-     {
-      "id": "a",
       "pos": "right",
-      "action": "point",
+      "action": "sit",
       "emotion": "surprised"
      }
     ],
     "speaker": "c",
-    "bubble": "Asist koltuktan!",
-    "fx": "stars",
+    "bubble": "Dosyada sandviç yok mu?",
+    "fx": "none",
     "camera": "static"
    },
    {
-    "narration": "Sahildeki portatif potanın ayakları kuma gömülür. Potaş iter, Mırmır topu kaptığı gibi zıplar.",
-    "bg": "beach",
+    "narration": "Galo, Emo ve arkadaşlarına hayalleriyle aileleri arasında seçim sunar; Emo iki tarafa da el sallayıp düşünür.",
+    "bg": "stage",
     "cast": [
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "walk_in",
-      "emotion": "neutral"
-     },
-     {
-      "id": "b",
-      "pos": "right",
-      "action": "jump",
-      "emotion": "happy"
-     }
-    ],
-    "speaker": "a",
-    "bubble": "Kum savunması çok güçlü!",
-    "fx": "none",
-    "camera": "shake"
-   },
-   {
-    "narration": "Salon potası dimdik durur; Zıpzıp smaç dener, havada dönüp nazikçe yere iner ve alkış ister.",
-    "bg": "studio",
-    "cast": [
-     {
-      "id": "c",
-      "pos": "center",
-      "action": "jump",
-      "emotion": "happy"
-     },
      {
       "id": "b",
       "pos": "left",
       "action": "talk",
-      "emotion": "happy"
-     }
-    ],
-    "speaker": "c",
-    "bubble": "Smaç mıydı, dans mı?",
-    "fx": "stars",
-    "camera": "zoom_in"
-   },
-   {
-    "narration": "Son pota uzayda, sıfır yerçekiminde süzülür. Üçlü sırayla şut atar; top yörüngede tur atmayı seçer.",
-    "bg": "space",
-    "cast": [
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "dance",
-      "emotion": "happy"
-     },
-     {
-      "id": "b",
-      "pos": "center",
-      "action": "point",
-      "emotion": "surprised"
+      "emotion": "neutral"
      },
      {
       "id": "c",
       "pos": "right",
       "action": "wave",
+      "emotion": "sad"
+     }
+    ],
+    "speaker": "c",
+    "bubble": "İkisini de seçsem?",
+    "fx": "hearts",
+    "camera": "zoom_in"
+   },
+   {
+    "narration": "Hasko zarfın arkasını çevirince sır ortaya çıkar: ailece simit yemeye davetlidirler; herkes kahkahalarla fırına koşar.",
+    "bg": "city",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "laugh",
+      "emotion": "happy"
+     },
+     {
+      "id": "b",
+      "pos": "center",
+      "action": "dance",
+      "emotion": "happy"
+     },
+     {
+      "id": "c",
+      "pos": "right",
+      "action": "walk_in",
       "emotion": "happy"
      }
     ],
-    "speaker": "b",
-    "bubble": "Ribaund yörüngede!",
-    "fx": "stars",
+    "speaker": "a",
+    "bubble": "En büyük sır: susam!",
+    "fx": "confetti",
     "camera": "pan"
    }
   ],
-  "outro": "Sen hangi potada oynardın?",
-  "yt_title": "6 Farklı Basketbol Potası 🏀 | Hangisini Seçerdin?",
-  "yt_desc": "Parktan uzaya, altı potayla komik bir basketbol turuna çıkıyoruz! Sen olsan hangi potada şut atardın?",
-  "#": "x",
+  "outro": "Sen hayallerini mi seçerdin, aile sofranı mı?",
+  "yt_title": "Bir Zarf, Bin Sır! | Altı Üstü İstanbul Parodisi",
+  "yt_desc": "Hasko geçmişinin peşine düşerken Galo’nun planı ortalığı karıştırıyor. Bu sevimli çizgi film parodisi, sırları ve seçimleri kahkahayla anlatıyor.",
   "hashtags": [
    "#shorts",
-   "#basketbol",
    "#çizgifilm",
-   "#komedi"
+   "#komedi",
+   "#AltıÜstüİstanbul"
   ],
   "tone": "komik ve esprili"
  }
