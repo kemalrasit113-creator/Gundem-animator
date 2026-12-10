@@ -43,7 +43,8 @@ async function plan() {
   log('YouTube trendleri inceleniyor…');
   const list = await page.evaluate(() => GA.getTrends('mag'));
   log(`${list.length} viral video bulundu.`);
-  const pick = list.find(v => !used.has(v.id));
+  const tr = v => /^tr/i.test(v.lang || '') || /[çğıöşüÇĞİÖŞÜ]/.test(v.title);
+  const pick = list.find(v => !used.has(v.id) && tr(v)) || list.find(v => !used.has(v.id));
   if (!pick) throw new Error('Yeni viral konu bulunamadı.');
   log('Seçilen konu:', pick.title, `(${Math.round(pick.speed)} izlenme/saat)`);
   let story, err;
