@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-10",
+ "source": {
+  "id": "hGP3VBb9-hw",
+  "title": "6 Types of BASKETBALL HOOPS 🏀",
+  "speed": 1219252
+ },
+ "story": {
+  "title": "Potanın 6 Hali",
+  "hook": "Her pota aynı mı? Hiç sanmam!",
+  "characters": [
+   {
+    "id": "a",
+    "name": "Potaş",
+    "idx": 0,
+    "type": "robot",
+    "hair": "none",
+    "acc": "none",
+    "color": "#ff7043",
+    "hairColor": "#7a7a7a",
+    "skin": "#f2c9a5",
+    "fur": "#b5835a"
+   },
+   {
+    "id": "b",
+    "name": "Mırmır",
+    "idx": 1,
+    "type": "cat",
+    "hair": "short",
+    "acc": "sunglasses",
+    "color": "#42a5f5",
+    "hairColor": "#f2b66d",
+    "skin": "#e0a97e",
+    "fur": "#f0a25a"
+   },
+   {
+    "id": "c",
+    "name": "Zıpzıp",
+    "idx": 2,
+    "type": "dog",
+    "hair": "short",
+    "acc": "cap",
+    "color": "#66bb6a",
+    "hairColor": "#8b5a3c",
+    "skin": "#c68863",
+    "fur": "#b5835a"
+   }
+  ],
+  "scenes": [
+   {
+    "narration": "Potaş, altı farklı potayı tanıtmak için sahaya çıkar; Mırmır ve Zıpzıp da hakemlik yapmaya hazırdır.",
+    "bg": "stadium",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "center",
+      "action": "walk_in",
+      "emotion": "happy"
+     },
+     {
+      "id": "b",
+      "pos": "left",
+      "action": "wave",
+      "emotion": "happy"
+     },
+     {
+      "id": "c",
+      "pos": "right",
+      "action": "jump",
+      "emotion": "happy"
+     }
+    ],
+    "speaker": "a",
+    "bubble": "Pota geçidi başlasın!",
+    "fx": "confetti",
+    "camera": "zoom_in"
+   },
+   {
+    "narration": "İlk pota parkta: hafif rüzgârda sallanır. Mırmır şut atar, top çemberin içinden değil yanından geçer.",
+    "bg": "park",
+    "cast": [
+     {
+      "id": "b",
+      "pos": "left",
+      "action": "jump",
+      "emotion": "surprised"
+     },
+     {
+      "id": "a",
+      "pos": "right",
+      "action": "laugh",
+      "emotion": "happy"
+     }
+    ],
+    "speaker": "b",
+    "bubble": "Çember yer değiştirdi!",
+    "fx": "none",
+    "camera": "pan"
+   },
+   {
+    "narration": "Mini oyuncak pota evde kapıya asılıdır. Zıpzıp kısacık bir atış yapar; top koltuğa konup dinlenir.",
+    "bg": "home",
+    "cast": [
+     {
+      "id": "c",
+      "pos": "center",
+      "action": "jump",
+      "emotion": "happy"
+     },
+     {
+      "id": "a",
+      "pos": "right",
+      "action": "point",
+      "emotion": "surprised"
+     }
+    ],
+    "speaker": "c",
+    "bubble": "Asist koltuktan!",
+    "fx": "stars",
+    "camera": "static"
+   },
+   {
+    "narration": "Sahildeki portatif potanın ayakları kuma gömülür. Potaş iter, Mırmır topu kaptığı gibi zıplar.",
+    "bg": "beach",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "walk_in",
+      "emotion": "neutral"
+     },
+     {
+      "id": "b",
+      "pos": "right",
+      "action": "jump",
+      "emotion": "happy"
+     }
+    ],
+    "speaker": "a",
+    "bubble": "Kum savunması çok güçlü!",
+    "fx": "none",
+    "camera": "shake"
+   },
+   {
+    "narration": "Salon potası dimdik durur; Zıpzıp smaç dener, havada dönüp nazikçe yere iner ve alkış ister.",
+    "bg": "studio",
+    "cast": [
+     {
+      "id": "c",
+      "pos": "center",
+      "action": "jump",
+      "emotion": "happy"
+     },
+     {
+      "id": "b",
+      "pos": "left",
+      "action": "talk",
+      "emotion": "happy"
+     }
+    ],
+    "speaker": "c",
+    "bubble": "Smaç mıydı, dans mı?",
+    "fx": "stars",
+    "camera": "zoom_in"
+   },
+   {
+    "narration": "Son pota uzayda, sıfır yerçekiminde süzülür. Üçlü sırayla şut atar; top yörüngede tur atmayı seçer.",
+    "bg": "space",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "dance",
+      "emotion": "happy"
+     },
+     {
+      "id": "b",
+      "pos": "center",
+      "action": "point",
+      "emotion": "surprised"
+     },
+     {
+      "id": "c",
+      "pos": "right",
+      "action": "wave",
+      "emotion": "happy"
+     }
+    ],
+    "speaker": "b",
+    "bubble": "Ribaund yörüngede!",
+    "fx": "stars",
+    "camera": "pan"
+   }
+  ],
+  "outro": "Sen hangi potada oynardın?",
+  "yt_title": "6 Farklı Basketbol Potası 🏀 | Hangisini Seçerdin?",
+  "yt_desc": "Parktan uzaya, altı potayla komik bir basketbol turuna çıkıyoruz! Sen olsan hangi potada şut atardın?",
+  "#": "x",
+  "hashtags": [
+   "#shorts",
+   "#basketbol",
+   "#çizgifilm",
+   "#komedi"
+  ],
+  "tone": "komik ve esprili"
+ }
+}
