@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gündem Animatör</title>
+<meta name="description" content="YouTube'da viral olan magazin ve eğlence konularını yakalayıp ücretsiz yapay zekâ ile sesli, müzikli dikey animasyon videolarına çeviren uygulama.">
+<meta name="theme-color" content="#0d1020">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hızlı, enerjik bir yayın odası — ama düzenli.
-   IDEA: bir haber stüdyosunun kurgu masası: solda gündem akışı, sağda 9:16 dikey monitör.
+   IDEA: bir haber stüdyosunun kurgu masası: üstte günün paketi, solda gündem akışı, sağda 9:16 dikey monitör.
    PICTURE: canlı canvas monitör — animasyonun kendisi.
    COLOUR and TYPE: gece mavisi zemin, sıcak kırmızı "canlı" vurgusu, sarı altyazı; Archivo Black + Inter.
-   LAYOUT: üstte ayarlar şeridi, iki kolon (akış | monitör), 900px altında tek kolon. */
-:root{color-scheme:dark;--bg:#0d1020;--panel:#161a30;--line:#262b4a;--ink:#eef0ff;--mute:#9aa0c3;--red:#ff3b47;--yel:#ffd23f}
+   LAYOUT: iki kolon (akış | monitör), 900px altında tek kolon ve monitör üstte. */
+:root{color-scheme:dark;--bg:#0d1020;--panel:#161a30;--line:#262b4a;--ink:#eef0ff;--mute:#9aa0c3;--red:#ff3b47;--yel:#ffd23f;--grn:#3ddc97}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Archivo Black",Inter,sans-serif;margin:0;line-height:1.05}
@@ -21,12 +23,14 @@ header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-cont
 .live{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;padding:4px 10px;border-radius:6px;font-size:13px;margin-right:10px;vertical-align:middle}
 .live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.2}}
+.wrap{max-width:1400px;margin:auto;padding:24px max(4vw,16px) 0}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;padding:24px max(4vw,16px);max-width:1400px;margin:auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mon{order:-1}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#0f1328;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 button{cursor:pointer;font-weight:600;background:#232848}
 button.go{background:var(--red);border-color:var(--red);color:#fff}
+button.ok{background:var(--grn);border-color:var(--grn);color:#062016}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -35,12 +39,21 @@ label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
 .small{font-size:13px;color:var(--mute)}
-.small a{color:var(--yel)}
+.small a,.help a{color:var(--yel)}
+.help{font-size:14px;color:var(--mute);margin:10px 0 0;padding-left:20px}
+#pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){#pack{grid-template-columns:minmax(0,1fr)}}
+.pk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:#11152b;text-align:left;font-weight:400;min-height:120px}
+.pk.sel{border-color:var(--yel)}
+.pk .th{width:72px;aspect-ratio:9/16;border-radius:8px;background:linear-gradient(160deg,#ff3b47,#3a1d5c);background-size:cover;background-position:center}
+.pk b{display:block;font-size:15px;line-height:1.25;margin-bottom:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:#232848;color:var(--mute)}
+.badge.r{background:var(--grn);color:#062016}.badge.w{background:var(--yel);color:#2a2000}
 #trends{display:grid;gap:10px;margin-top:14px}
 .tr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line);background:#11152b}
 .tr img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#222}
 .tr b{display:block;font-size:15px;line-height:1.3}
-.tr .heat{font-weight:700;color:var(--yel);white-space:nowrap;font-size:13px}
+.heat{font-weight:700;color:var(--yel);white-space:nowrap;font-size:13px}
 @media(max-width:520px){.tr{grid-template-columns:88px minmax(0,1fr)}.tr img{width:88px}.tr button{grid-column:1/-1}}
 .mon{position:sticky;top:12px;align-self:start}
 @media(max-width:900px){.mon{position:static}}
@@ -51,9 +64,12 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .sc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
 .sc canvas{width:64px;aspect-ratio:9/16;border-radius:6px;background:#222}
 .sc textarea{width:100%;min-height:70px;resize:vertical;font-size:15px}
-#out video{width:100%;border-radius:12px;margin-top:10px}
-#out a{color:var(--yel);font-weight:700}
+#out video{width:100%;border-radius:12px;margin-top:10px;max-height:60vh;background:#000}
+#out a.dl{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--grn);color:#062016;font-weight:700;text-decoration:none}
+#out .copy{white-space:pre-wrap;background:#0f1328;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font-size:14px}
 .empty{padding:24px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px;color:var(--mute)}
+.chk input{min-height:auto;width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){.live i{animation:none}}
 </style>
 </head>
@@ -61,20 +77,38 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <header>
   <div>
     <h1><span class="live"><i></i>GÜNDEM</span>Animatör</h1>
-    <div class="small">YouTube'da viral olan konuları yakala → yapay zekâ senaryo yazsın → çizgi film tarzı dikey video çıksın.</div>
+    <div class="small">Viral magazin konularını yakala → yapay zekâ senaryo yazsın, çizsin, seslendirsin → sesli dikey video hazır.</div>
   </div>
   <details style="flex:1 1 420px" id="setbox">
     <summary>⚙ API ayarları (ücretsiz)</summary>
     <div class="keys">
       <div><label for="ytKey">YouTube Data API anahtarı</label><input id="ytKey" type="password" placeholder="AIza..." autocomplete="off">
         <div class="small"><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Ücretsiz al</a> · günlük 10.000 birim</div></div>
-      <div><label for="gmKey">Gemini API anahtarı (isteğe bağlı)</label><input id="gmKey" type="password" placeholder="AIza..." autocomplete="off">
-        <div class="small"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz al</a> · boşsa Pollinations kullanılır</div></div>
-      <div><label for="gmModel">Gemini modeli</label><input id="gmModel" value="gemini-2.5-flash"></div>
+      <div><label for="gmKey">Gemini API anahtarı (önerilir)</label><input id="gmKey" type="password" placeholder="AIza..." autocomplete="off">
+        <div class="small"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz al</a> · daha iyi senaryo ve ses. Boşsa Pollinations kullanılır.</div></div>
+      <div><label for="gmModel">Gemini metin modeli</label><input id="gmModel" value="gemini-2.5-flash"></div>
+      <div><label for="gmTts">Gemini ses modeli</label><input id="gmTts" value="gemini-2.5-flash-preview-tts"></div>
+      <div><label for="voiceName">Ses</label><select id="voiceName">
+        <option value="Kore|nova">Kadın – net</option><option value="Puck|echo">Erkek – enerjik</option><option value="Aoede|shimmer">Kadın – sıcak</option><option value="Charon|onyx">Erkek – tok</option></select></div>
       <div><label for="imgModel">Görsel modeli (Pollinations)</label><select id="imgModel"><option>flux</option><option>turbo</option></select></div>
     </div>
+    <ol class="help">
+      <li>YouTube anahtarı: bağlantıyı aç → “Etkinleştir” → sol menüden “Kimlik bilgileri” → “Kimlik bilgisi oluştur → API anahtarı”.</li>
+      <li>Anahtarlar yalnızca bu cihazda saklanır, hiçbir yere gönderilmez (sadece ilgili API'ye).</li>
+    </ol>
   </details>
 </header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2 style="margin:0;flex:1 1 auto">⚡ Bugünün paketi · en viral 3 magazin konusu</h2>
+      <button id="btnPack" style="flex:0 0 auto">↻ Yeniden hazırla</button>
+    </div>
+    <div id="pack"><div class="empty" style="grid-column:1/-1">YouTube anahtarını girince uygulama her gün açılışta en hızlı yayılan 3 magazin & eğlence konusunu seçip senaryolarını hazırlar.</div></div>
+    <div id="packStatus" class="small" style="margin-top:8px"></div>
+  </div>
+</div>
 
 <main>
 <section>
@@ -82,10 +116,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <h2>1 · Gündemi yakala</h2>
     <div class="row">
       <div><label for="region">Ülke</label><select id="region"><option value="TR">Türkiye</option><option value="US">ABD</option><option value="GB">İngiltere</option><option value="DE">Almanya</option><option value="FR">Fransa</option><option value="JP">Japonya</option><option value="BR">Brezilya</option><option value="IN">Hindistan</option></select></div>
-      <div><label for="cat">Kategori</label><select id="cat"><option value="">Tümü</option><option value="25">Haber & Politika</option><option value="24">Eğlence</option><option value="17">Spor</option><option value="20">Oyun</option><option value="28">Bilim & Teknoloji</option><option value="10">Müzik</option><option value="23">Komedi</option><option value="22">İnsanlar & Bloglar</option></select></div>
+      <div><label for="cat">Kategori</label><select id="cat"><option value="mag">Magazin & Eğlence (karma)</option><option value="">Tümü</option><option value="24">Eğlence</option><option value="22">İnsanlar & Bloglar</option><option value="23">Komedi</option><option value="10">Müzik</option><option value="25">Haber & Politika</option><option value="17">Spor</option><option value="20">Oyun</option><option value="28">Bilim & Teknoloji</option></select></div>
       <div><label>&nbsp;</label><button class="go" id="btnTrend">Trendleri getir</button></div>
     </div>
-    <div id="trends"><div class="empty">YouTube anahtarını ⚙ ayarlara girip “Trendleri getir”e bas.<br>Anahtarın yoksa aşağıya kendi konunu yazabilirsin.</div></div>
+    <div id="trends"><div class="empty">“Trendleri getir”e bas. Anahtarın yoksa aşağıya kendi konunu yazabilirsin.</div></div>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -99,12 +133,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <option value="flat 2D vector cartoon, bold outlines, bright colors">2D düz çizim</option>
         <option value="comic book panel, halftone, dramatic ink lines">Çizgi roman</option>
         <option value="claymation style, plasticine figures, handmade miniature set">Kil animasyon</option></select></div>
-      <div><label for="tone">Ton</label><select id="tone"><option>komik ve esprili</option><option>bilgilendirici</option><option>dramatik</option><option>çocuklara uygun</option></select></div>
+      <div><label for="tone">Ton</label><select id="tone"><option>komik ve esprili</option><option>magazin muhabiri gibi heyecanlı</option><option>bilgilendirici</option><option>dramatik</option></select></div>
       <div><label for="nsc">Sahne sayısı</label><select id="nsc"><option>4</option><option selected>6</option><option>8</option></select></div>
     </div>
-    <div class="row" style="margin-top:12px">
-      <button class="go" id="btnMake">✦ Animasyonu üret</button>
-    </div>
+    <div class="row" style="margin-top:12px"><button class="go" id="btnMake">✦ Animasyonu üret</button></div>
     <div id="status"></div>
     <div class="bar"><i id="prog"></i></div>
     <div id="scenes"></div>
@@ -116,9 +148,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   <canvas id="cv" width="720" height="1280"></canvas>
   <div class="row">
     <button id="btnPlay" disabled>▶ Oynat</button>
-    <button id="btnRec" disabled>⏺ Video indir (WebM)</button>
+    <button id="btnRec" class="ok" disabled>⏺ Sesli videoyu oluştur</button>
   </div>
-  <label class="small" style="margin-top:10px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="voice" checked style="min-height:auto"> Önizlemede sesli anlatım (tarayıcı sesi)</label>
+  <label class="chk"><input type="checkbox" id="music" checked> Arka plan müziği</label>
+  <div class="small">Kayıt sırasında ekranı açık ve bu sekmede tut.</div>
   <div id="out" class="small"></div>
 </aside>
 </main>
@@ -127,157 +160,279 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 {
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem('ga_'+k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem('ga_'+k,v)}catch(e){}}};
-['ytKey','gmKey','gmModel','region','cat','style','tone','imgModel'].forEach(k=>{const v=store.get(k);if(v)$(k).value=v;$(k).addEventListener('change',()=>store.set(k,$(k).value))});
+['ytKey','gmKey','gmModel','gmTts','voiceName','region','cat','style','tone','imgModel'].forEach(k=>{const v=store.get(k);if(v)$(k).value=v;$(k).addEventListener('change',()=>store.set(k,$(k).value))});
 if(!store.get('ytKey'))$('setbox').open=true;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const status=(t,p)=>{$('status').textContent=t;if(p!=null)$('prog').style.width=p+'%'};
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+' Mn':n>=1e3?(n/1e3).toFixed(0)+' B':String(n);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ---------- 1. TRENDLER ---------- */
-$('btnTrend').onclick=async()=>{
+/* ================= 1. TRENDLER ================= */
+async function ytFetch(cat){
   const key=$('ytKey').value.trim();
-  if(!key){$('setbox').open=true;$('ytKey').focus();status('Önce YouTube API anahtarını gir.');return}
-  status('Trendler çekiliyor…');
   const u=new URL('https://www.googleapis.com/youtube/v3/videos');
-  u.search=new URLSearchParams({part:'snippet,statistics',chart:'mostPopular',regionCode:$('region').value,maxResults:'25',key,...($('cat').value?{videoCategoryId:$('cat').value}:{})});
+  u.search=new URLSearchParams({part:'snippet,statistics',chart:'mostPopular',regionCode:$('region').value,maxResults:'25',key,...(cat?{videoCategoryId:cat}:{})});
+  const j=await (await fetch(u)).json();if(j.error)throw new Error(j.error.message);return j.items||[];
+}
+async function getTrends(cat){
+  const cats=cat==='mag'?['24','22','23']:[cat];let items=[],err;
+  for(const c of cats){try{items=items.concat(await ytFetch(c))}catch(e){err=e}}
+  if(!items.length&&err)throw err;
+  const now=Date.now(),seen=new Set();
+  return items.filter(v=>!seen.has(v.id)&&seen.add(v.id)).map(v=>{const views=+v.statistics.viewCount||0;const hrs=Math.max(1,(now-new Date(v.snippet.publishedAt))/36e5);
+    return{id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,desc:(v.snippet.description||'').slice(0,400),tags:(v.snippet.tags||[]).slice(0,8).join(', '),thumb:v.snippet.thumbnails?.medium?.url||'',views,hrs,speed:views/hrs}})
+    .sort((a,b)=>b.speed-a.speed);
+}
+const topicOf=v=>`${v.title}\n\nAçıklama: ${v.desc}\nEtiketler: ${v.tags}`;
+$('btnTrend').onclick=async()=>{
+  if(!$('ytKey').value.trim()){$('setbox').open=true;$('ytKey').focus();status('Önce YouTube API anahtarını gir.');return}
+  status('Trendler çekiliyor…');
   try{
-    const r=await fetch(u);const j=await r.json();
-    if(j.error)throw new Error(j.error.message);
-    const now=Date.now();
-    const list=(j.items||[]).map(v=>{const views=+v.statistics.viewCount||0;const hrs=Math.max(1,(now-new Date(v.snippet.publishedAt))/36e5);
-      return{id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,desc:(v.snippet.description||'').slice(0,400),tags:(v.snippet.tags||[]).slice(0,8).join(', '),thumb:v.snippet.thumbnails?.medium?.url||'',views,hrs,speed:views/hrs}})
-      .sort((a,b)=>b.speed-a.speed);
-    window._trends=list;
+    const list=await getTrends($('cat').value);window._trends=list;
     $('trends').innerHTML=list.length?list.map((v,i)=>`<div class="tr"><img src="${esc(v.thumb)}" alt="" loading="lazy">
       <div><b>${esc(v.title)}</b><span class="small">${esc(v.ch)} · ${fmt(v.views)} izlenme · ${Math.round(v.hrs)} sa önce</span><div class="heat">🔥 ${fmt(Math.round(v.speed))} izlenme/saat</div></div>
       <button data-i="${i}">Bunu seç</button></div>`).join(''):'<div class="empty">Bu kategori için trend bulunamadı.</div>';
     status(`${list.length} trend bulundu — viral hızına göre sıralandı.`,0);
   }catch(e){status('YouTube hatası: '+e.message)}
 };
-$('trends').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const v=window._trends[+b.dataset.i];
-  $('topic').value=`${v.title}\n\nAçıklama: ${v.desc}\nEtiketler: ${v.tags}`;$('topic').scrollIntoView({behavior:'smooth',block:'center'})});
+$('trends').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;
+  $('topic').value=topicOf(window._trends[+b.dataset.i]);$('topic').scrollIntoView({behavior:'smooth',block:'center'})});
 
-/* ---------- 2. SENARYO (ücretsiz LLM) ---------- */
+/* ================= 2. SENARYO ================= */
 function promptFor(topic,n,tone){return `Sen viral YouTube Shorts animasyonları yazan bir senaristsin.
 Gündemdeki şu olayı ${n} sahnelik, ${tone} bir kısa animasyon hikâyesine dönüştür:
 """${topic}"""
-Kurallar: Gerçek kişilerin yüzünü çizdirme; onları sevimli, genel çizgi film karakterleri olarak tasvir et. Video görüntülerini kopyalama, olayı kendi hikâyenle anlat. Doğrulanmamış iddiaları gerçekmiş gibi sunma.
+Kurallar: Gerçek kişilerin yüzünü çizdirme; onları sevimli, genel çizgi film karakterleri olarak tasvir et. Video görüntülerini kopyalama, olayı kendi hikâyenle anlat. Doğrulanmamış iddiaları gerçekmiş gibi sunma; "iddiaya göre" gibi ifadeler kullan. Kimseyi aşağılama.
 SADECE şu JSON'u döndür:
-{"title":"kısa çarpıcı başlık (Türkçe, en fazla 6 kelime)","hook":"ilk 2 saniyelik merak cümlesi","scenes":[{"narration":"Türkçe anlatım, 12-22 kelime","image_prompt":"English visual description of the scene, characters, setting, action, camera angle; no text in image"}],"hashtags":["#..."]}`}
-
+{"title":"kısa çarpıcı başlık (Türkçe, en fazla 6 kelime)","hook":"izleyiciyi yakalayan ilk cümle, en fazla 10 kelime","scenes":[{"narration":"Türkçe anlatım, 12-22 kelime","image_prompt":"English visual description of the scene, characters, setting, action, camera angle; no text in image"}],"outro":"izleyiciye yorum yaptıran kapanış sorusu, en fazla 8 kelime","yt_title":"YouTube başlığı, en fazla 70 karakter","yt_desc":"2 cümlelik YouTube açıklaması","hashtags":["#shorts","#..."]}`}
 function parseJSON(t){t=String(t).replace(/```json|```/g,'').trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}
-
-async function writeScript(topic){
-  const n=+$('nsc').value,tone=$('tone').value,p=promptFor(topic,n,tone),gk=$('gmKey').value.trim();
-  if(gk){
-    const m=$('gmModel').value.trim()||'gemini-2.5-flash';
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}})});
-    const j=await r.json();if(j.error)throw new Error('Gemini: '+j.error.message);
-    return parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''));
-  }
+async function gemini(model,body){const gk=$('gmKey').value.trim();
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();if(j.error)throw new Error('Gemini: '+j.error.message);return j}
+async function writeScript(topic,tone){
+  const p=promptFor(topic,+$('nsc').value,tone||$('tone').value);
+  if($('gmKey').value.trim()){try{
+    const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}});
+    return parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''))}catch(e){console.warn(e)}}
   const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}],response_format:{type:'json_object'},seed:Math.floor(Math.random()*1e6)})});
-  if(!r.ok)throw new Error('Pollinations metin: HTTP '+r.status);
-  const j=await r.json();return parseJSON(j.choices[0].message.content);
+  if(!r.ok)throw new Error('Metin servisi yanıt vermedi (HTTP '+r.status+')');
+  return parseJSON((await r.json()).choices[0].message.content);
 }
+function prepStory(s){s.seed=Math.floor(Math.random()*1e6);s.style=$('style').value;s.tone=$('tone').value;s.hook=s.hook||s.title;s.outro=s.outro||'Sen ne düşünüyorsun? Yorumlara yaz!';
+  s.scenes.forEach((sc,i)=>sc.url=imgUrl(sc.image_prompt,s.style,s.seed+i));return s}
 
-/* ---------- 3. GÖRSELLER (ücretsiz) ---------- */
+/* ================= 3. GÖRSELLER ================= */
+function imgUrl(prompt,style,seed){return`https://image.pollinations.ai/prompt/${encodeURIComponent(`${prompt}, ${style}, vertical 9:16 composition, no text, no watermark`)}?width=720&height=1280&nologo=true&model=${$('imgModel').value}&seed=${seed}`}
 function loadImg(src,ms=90000){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';const t=setTimeout(()=>rej(new Error('zaman aşımı')),ms);
   im.onload=()=>{clearTimeout(t);res(im)};im.onerror=()=>{clearTimeout(t);rej(new Error('yüklenemedi'))};im.src=src})}
-function fallbackArt(i,text){const c=document.createElement('canvas');c.width=720;c.height=1280;const g=c.getContext('2d');
-  const hues=[[350,40],[200,260],[30,330],[160,220],[270,20],[45,190]][i%6];
-  const gr=g.createLinearGradient(0,0,720,1280);gr.addColorStop(0,`hsl(${hues[0]} 80% 55%)`);gr.addColorStop(1,`hsl(${hues[1]} 70% 25%)`);g.fillStyle=gr;g.fillRect(0,0,720,1280);
-  for(let k=0;k<14;k++){g.globalAlpha=.12;g.fillStyle='#fff';g.beginPath();g.arc((k*197+i*91)%720,(k*311+i*53)%1280,40+(k*37)%140,0,7);g.fill()}
-  g.globalAlpha=1;return c}
-async function makeImage(sc,i,seed){
-  const style=$('style').value,model=$('imgModel').value;
-  const p=encodeURIComponent(`${sc.image_prompt}, ${style}, vertical 9:16 composition, no text, no watermark`);
-  const url=`https://image.pollinations.ai/prompt/${p}?width=720&height=1280&nologo=true&model=${model}&seed=${seed+i}`;
-  for(let a=0;a<2;a++){try{return await loadImg(url+(a?'&r='+Date.now():''))}catch(e){}}
-  sc.fallback=true;return fallbackArt(i,sc.narration);
+function fallbackArt(i){const c=document.createElement('canvas');c.width=720;c.height=1280;const g=c.getContext('2d');
+  const h=[[350,40],[200,260],[30,330],[160,220],[270,20],[45,190]][i%6];
+  const gr=g.createLinearGradient(0,0,720,1280);gr.addColorStop(0,`hsl(${h[0]} 80% 55%)`);gr.addColorStop(1,`hsl(${h[1]} 70% 25%)`);g.fillStyle=gr;g.fillRect(0,0,720,1280);
+  for(let k=0;k<14;k++){g.globalAlpha=.12;g.fillStyle='#fff';g.beginPath();g.arc((k*197+i*91)%720,(k*311+i*53)%1280,40+(k*37)%140,0,7);g.fill()}g.globalAlpha=1;return c}
+async function sceneImg(sc,i){
+  for(let a=0;a<3;a++){try{sc.img=await loadImg(sc.url+(a?'&r='+Date.now():''));sc.fallback=false;return}catch(e){await sleep(2500)}}
+  sc.fallback=true;sc.img=fallbackArt(i)}
+async function loadImages(s,onStep){let done=0;const q=s.scenes.map((sc,i)=>[sc,i]);
+  const worker=async()=>{while(q.length){const[sc,i]=q.shift();if(!sc.img||sc.fallback)await sceneImg(sc,i);onStep&&onStep(++done)}};
+  await Promise.all([worker(),worker()])}
+
+/* ================= 4. SES: seslendirme + müzik ================= */
+let AC=null,dest=null;
+function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
+const fullText=s=>[s.hook,...s.scenes.map(x=>x.narration),s.outro].join(' ... ');
+function pcmToBuffer(b64,rate=24000){const bin=atob(b64),n=bin.length>>1,buf=audio().createBuffer(1,n,rate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;d[i]=v/32768}return buf}
+async function makeVoice(s){
+  const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
+  if($('gmKey').value.trim()){try{
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: '+text}]}],
+      generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
+    const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
+    return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
+  const r=await fetch(`https://text.pollinations.ai/${encodeURIComponent('Bu metni aynen, Türkçe ve heyecanlı oku: '+text)}?model=openai-audio&voice=${pv}`);
+  if(!r.ok)throw new Error('ses HTTP '+r.status);
+  return await audio().decodeAudioData(await r.arrayBuffer());
+}
+// Telifsiz, cihazda üretilen müzik (her video için tona göre)
+async function renderMusic(dur,tone){
+  const sr=44100,oc=new OfflineAudioContext(2,Math.ceil(sr*dur),sr),m=oc.createGain();m.gain.value=.5;m.connect(oc.destination);
+  const dram=/dramatik/.test(tone),bpm=dram?84:(/bilgi/.test(tone)?96:112),beat=60/bpm;
+  const prog=dram?[[57,60,64],[53,57,60],[48,52,55],[55,59,62]]:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]];
+  const hz=n=>440*2**((n-69)/12);
+  const noise=oc.createBuffer(1,sr*.2,sr);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  for(let t=0,b=0;t<dur;t+=beat,b++){
+    const ch=prog[Math.floor(b/4)%4];
+    if(b%4===0){ch.forEach(n=>{const o=oc.createOscillator(),g=oc.createGain(),f=oc.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(n);f.type='lowpass';f.frequency.value=900;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.3);g.gain.linearRampToValueAtTime(0,t+beat*4);o.connect(f).connect(g).connect(m);o.start(t);o.stop(t+beat*4+.1)})}
+    if(!dram||b%2===0){const k=oc.createOscillator(),g=oc.createGain();k.frequency.setValueAtTime(140,t);k.frequency.exponentialRampToValueAtTime(40,t+.15);
+      g.gain.setValueAtTime(b%2?.25:.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);k.connect(g).connect(m);k.start(t);k.stop(t+.3)}
+    const hs=oc.createBufferSource(),hf=oc.createBiquadFilter(),hg=oc.createGain();hs.buffer=noise;hf.type='highpass';hf.frequency.value=7000;
+    hg.gain.setValueAtTime(.08,t+beat/2);hg.gain.exponentialRampToValueAtTime(.001,t+beat/2+.05);hs.connect(hf).connect(hg).connect(m);hs.start(t+beat/2);hs.stop(t+beat/2+.06);
+    for(let e=0;e<2;e++){const tt=t+e*beat/2,o=oc.createOscillator(),g=oc.createGain();o.type='triangle';o.frequency.value=hz(ch[(b*2+e)%3]+12);
+      g.gain.setValueAtTime(.07,tt);g.gain.exponentialRampToValueAtTime(.001,tt+beat/2);o.connect(g).connect(m);o.start(tt);o.stop(tt+beat/2+.02)}
+  }
+  const fo=oc.createGain();return await oc.startRendering();
 }
 
-/* ---------- 4. ANİMASYON MOTORU ---------- */
+/* ================= 5. ANİMASYON MOTORU ================= */
 const cv=$('cv'),cx=cv.getContext('2d'),W=720,H=1280;
-let story=null,timeline=[],total=0,playing=false,t0=0,raf=0,spoken=-1;
-const READ=2.4; // kelime/saniye
-function buildTimeline(){let t=2.2;timeline=story.scenes.map(s=>{const w=s.narration.split(/\s+/).length;const d=Math.max(3.5,w/READ+0.8);const e={start:t,dur:d};t+=d;return e});total=t+2.5}
-function wrap(text,maxW){const words=text.split(/\s+/),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(cx.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}
-function drawImg(img,k,dir){const s=1.06+0.16*k;const iw=img.width,ih=img.height;const base=Math.max(W/iw,H/ih)*s;const dw=iw*base,dh=ih*base;
-  const px=(dw-W)*(dir%2?k:1-k),py=(dh-H)*(dir%3?0.5:k);cx.drawImage(img,-px,-py,dw,dh)}
-function caption(text,p){cx.font='700 44px Inter,sans-serif';const lines=wrap(text,W-120);const lh=58,bh=lines.length*lh+40,y0=H-260-bh;
-  cx.fillStyle='rgba(0,0,0,.55)';rr(40,y0,W-80,bh,22);cx.fill();
-  const words=text.split(/\s+/).length,shown=Math.floor(p*words*1.08)+1;let idx=0;
-  lines.forEach((ln,li)=>{let x=(W-cx.measureText(ln).width)/2;ln.split(' ').forEach(w=>{cx.fillStyle=idx<shown?'#ffd23f':'rgba(255,255,255,.85)';cx.fillText(w,x,y0+52+li*lh);x+=cx.measureText(w+' ').width;idx++})})}
-function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
-function titleCard(a,txt,sub){cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H);cx.globalAlpha=a;cx.fillStyle='#ff3b47';rr(60,480,250,60,10);cx.fill();
-  cx.fillStyle='#fff';cx.font='700 32px Inter';cx.fillText('● GÜNDEM',84,521);cx.font='62px "Archivo Black",Inter';wrap(txt,W-120).forEach((l,i)=>cx.fillText(l,60,620+i*72));
-  if(sub){cx.font='600 34px Inter';cx.fillStyle='#ffd23f';wrap(sub,W-120).slice(0,3).forEach((l,i)=>cx.fillText(l,60,860+i*46))}cx.globalAlpha=1}
-function frame(t){
-  cx.clearRect(0,0,W,H);
-  if(t<2.2){titleCard(Math.min(1,t/0.4),story.title,story.hook);return}
-  if(t>=total-2.5){titleCard(Math.min(1,(t-total+2.5)/0.4),'Sen ne düşünüyorsun?',(story.hashtags||[]).join(' '));return}
-  const i=Math.max(0,timeline.findIndex(e=>t>=e.start&&t<e.start+e.dur));const e=timeline[i],k=(t-e.start)/e.dur;
-  drawImg(story.scenes[i].img,k,i);
-  if(i>0&&t-e.start<0.6){cx.globalAlpha=1-(t-e.start)/0.6;drawImg(story.scenes[i-1].img,1,i-1);cx.globalAlpha=1}
-  const v=cx.createLinearGradient(0,H*.45,0,H);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
-  cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,0,W,110);cx.fillStyle='#ff3b47';rr(30,32,175,46,8);cx.fill();cx.fillStyle='#fff';cx.font='700 26px Inter';cx.fillText('● GÜNDEM',44,64);
-  cx.font='600 28px Inter';cx.fillText(wrap(story.title,W-260)[0],222,64);
-  caption(story.scenes[i].narration,Math.min(1,k/0.85));
-  cx.fillStyle='#ffd23f';cx.fillRect(0,H-8,W*t/total,8);
-  if($('voice').checked&&!recording&&spoken!==i){spoken=i;say(story.scenes[i].narration)}
+let story=null,segs=[],total=0,playing=false,raf=0,srcs=[],startAt=0,recording=false;
+const weight=t=>t.length+12;
+function buildTimeline(){
+  const parts=[story.hook,...story.scenes.map(x=>x.narration),story.outro];
+  const lead=0.6;let voiceLen;
+  if(story.voice){voiceLen=story.voice.duration}else voiceLen=parts.join(' ').split(/\s+/).length/2.4+parts.length*0.5;
+  const tw=parts.reduce((a,p)=>a+weight(p),0);let t=lead;
+  segs=parts.map(p=>{const d=voiceLen*weight(p)/tw;const s={start:t,dur:d};t+=d;return s});
+  segs[0].start=0;segs[0].dur+=lead;total=t+1.6;
 }
-function say(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=1.05;const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith('tr'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-let recording=false;
-function play(onEnd){cancelAnimationFrame(raf);spoken=-1;playing=true;t0=performance.now();
-  const loop=now=>{const t=(now-t0)/1000;if(t>=total){frame(total-0.01);playing=false;try{speechSynthesis.cancel()}catch(e){};$('btnPlay').textContent='▶ Oynat';onEnd&&onEnd();return}frame(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
-$('btnPlay').onclick=()=>{if(playing){cancelAnimationFrame(raf);playing=false;try{speechSynthesis.cancel()}catch(e){};$('btnPlay').textContent='▶ Oynat';return}$('btnPlay').textContent='■ Durdur';play()};
+function wrap(text,maxW){const words=text.split(/\s+/),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(cx.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
+function drawImg(img,k,dir){const s=1.06+0.16*k,iw=img.width,ih=img.height,base=Math.max(W/iw,H/ih)*s,dw=iw*base,dh=ih*base;
+  cx.drawImage(img,-(dw-W)*(dir%2?k:1-k),-(dh-H)*(dir%3?0.5:k),dw,dh)}
+function caption(text,p){cx.font='700 44px Inter,sans-serif';const lines=wrap(text,W-120),lh=58,bh=lines.length*lh+40,y0=H-250-bh;
+  cx.fillStyle='rgba(0,0,0,.55)';rr(40,y0,W-80,bh,22);cx.fill();
+  const shown=Math.floor(p*text.split(/\s+/).length)+1;let idx=0;
+  lines.forEach((ln,li)=>{let x=(W-cx.measureText(ln).width)/2;ln.split(' ').forEach(w=>{cx.fillStyle=idx<shown?'#ffd23f':'rgba(255,255,255,.85)';cx.fillText(w,x,y0+52+li*lh);x+=cx.measureText(w+' ').width;idx++})})}
+function card(a,big,sub,bgImg,k){
+  if(bgImg){drawImg(bgImg,k,0);cx.fillStyle='rgba(13,16,32,.72)';cx.fillRect(0,0,W,H)}else{cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H)}
+  cx.globalAlpha=a;cx.fillStyle='#ff3b47';rr(60,440,250,60,10);cx.fill();cx.fillStyle='#fff';cx.font='700 32px Inter';cx.fillText('● GÜNDEM',84,481);
+  cx.font='60px "Archivo Black",Inter';wrap(big,W-120).forEach((l,i)=>cx.fillText(l,60,580+i*72));
+  if(sub){cx.font='700 36px Inter';cx.fillStyle='#ffd23f';wrap(sub,W-120).slice(0,4).forEach((l,i)=>cx.fillText(l,60,840+i*48))}cx.globalAlpha=1}
+function frame(t){
+  cx.clearRect(0,0,W,H);const n=story.scenes.length;
+  let i=segs.findIndex(e=>t>=e.start&&t<e.start+e.dur);if(i<0)i=t<1?0:n+1;
+  const e=segs[i],k=Math.min(1,Math.max(0,(t-e.start)/e.dur));
+  if(i===0){card(Math.min(1,t/0.4),story.title,story.hook,story.scenes[0].img,k*0.3)}
+  else if(i>n){card(Math.min(1,(t-e.start)/0.4),story.outro,(story.hashtags||[]).slice(0,4).join(' '),story.scenes[n-1].img,1)}
+  else{const si=i-1;drawImg(story.scenes[si].img,k,si);
+    if(si>0&&t-e.start<0.5){cx.globalAlpha=1-(t-e.start)/0.5;drawImg(story.scenes[si-1].img,1,si-1);cx.globalAlpha=1}
+    const v=cx.createLinearGradient(0,H*.45,0,H);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
+    cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,0,W,110);cx.fillStyle='#ff3b47';rr(30,32,175,46,8);cx.fill();cx.fillStyle='#fff';cx.font='700 26px Inter';cx.fillText('● GÜNDEM',44,64);
+    cx.font='600 28px Inter';cx.fillText(wrap(story.title,W-260)[0],222,64);
+    caption(story.scenes[si].narration,Math.min(1,k/0.9))}
+  cx.fillStyle='#ffd23f';cx.fillRect(0,H-8,W*Math.min(1,t/total),8);
+}
+function stopAll(){cancelAnimationFrame(raf);playing=false;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];$('btnPlay').textContent='▶ Oynat'}
+function play(onEnd){
+  stopAll();const ac=audio();ac.resume();playing=true;
+  const out=ac.createGain();out.connect(ac.destination);out.connect(dest);
+  startAt=ac.currentTime+0.15;
+  if(story.voice){const s=ac.createBufferSource();s.buffer=story.voice;s.connect(out);s.start(startAt+0.6);srcs.push(s)}
+  if($('music').checked&&story.music){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=story.music;
+    const v=story.voice?.22:.6;g.gain.setValueAtTime(.6,startAt);g.gain.linearRampToValueAtTime(v,startAt+.6);g.gain.setValueAtTime(v,startAt+total-1.6);g.gain.linearRampToValueAtTime(.6,startAt+total-1.2);g.gain.linearRampToValueAtTime(0,startAt+total);
+    s.connect(g).connect(out);s.start(startAt);srcs.push(s)}
+  const loop=()=>{const t=ac.currentTime-startAt;if(t>=total){frame(total-0.01);stopAll();onEnd&&onEnd();return}frame(Math.max(0,t));raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+}
+$('btnPlay').onclick=()=>{if(playing){stopAll();return}$('btnPlay').textContent='■ Durdur';play()};
 
-$('btnRec').onclick=()=>{
-  if(!cv.captureStream||!window.MediaRecorder){status('Bu tarayıcı video kaydını desteklemiyor (Chrome/Edge/Firefox dene).');return}
-  let stream;try{stream=cv.captureStream(30)}catch(e){status('Kayıt engellendi: görseller CORS izni vermedi.');return}
-  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
-  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6e6}),chunks=[];
+/* ================= 6. KAYIT / İNDİR / PAYLAŞ ================= */
+$('btnRec').onclick=async()=>{
+  if(!cv.captureStream||!window.MediaRecorder){status('Bu tarayıcı video kaydını desteklemiyor. Android\'de Chrome, iPhone\'da Safari kullan.');return}
+  let stream;try{stream=cv.captureStream(30);audio();dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){status('Kayıt başlatılamadı: '+e.message);return}
+  const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  const ext=mime.includes('mp4')?'mp4':'webm',rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5e6}:{}),chunks=[];
+  let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  rec.onstop=()=>{recording=false;const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));const name=(story.title||'animasyon').replace(/[^\wçğıöşüÇĞİÖŞÜ]+/g,'-')+'.webm';
-    $('out').innerHTML=`<video controls src="${url}"></video><p><a href="${url}" download="${esc(name)}">⬇ ${esc(name)} indir</a> · Sessiz video — sesi YouTube Studio / CapCut'ta ekleyebilirsin.</p><p><b>Açıklama için:</b> ${esc(story.hook)} ${esc((story.hashtags||[]).join(' '))}</p>`;
-    status('Video hazır!',100);$('btnRec').disabled=false;$('btnPlay').disabled=false};
-  recording=true;$('btnRec').disabled=true;$('btnPlay').disabled=true;status('Kaydediliyor… ('+Math.round(total)+' sn) sekmeyi açık tut.');
-  rec.start(500);play(()=>setTimeout(()=>rec.stop(),300));
+  rec.onstop=()=>{recording=false;try{lock&&lock.release()}catch(e){}
+    const type=mime.split(';')[0]||'video/webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob);
+    const name=(story.title||'animasyon').replace(/[^\wçğıöşüÇĞİÖŞÜ]+/g,'-').replace(/^-|-$/g,'')+'.'+ext;
+    const meta=`${story.yt_title||story.title}\n\n${story.yt_desc||story.hook}\n\n${(story.hashtags||[]).join(' ')}`;
+    const file=new File([blob],name,{type}),canShare=navigator.canShare&&navigator.canShare({files:[file]});
+    $('out').innerHTML=`<video controls playsinline src="${url}"></video>
+      <div class="row" style="margin-top:10px">${canShare?'<button class="go" id="btnShare">↗ YouTube\'a paylaş</button>':''}<a class="dl" href="${url}" download="${esc(name)}">⬇ İndir (${ext.toUpperCase()})</a></div>
+      <p><b>YouTube başlığı ve açıklaması:</b></p><div class="copy" id="meta">${esc(meta)}</div><button id="btnCopy" style="margin-top:8px;width:100%">Metni kopyala</button>`;
+    if(canShare)$('btnShare').onclick=()=>navigator.share({files:[file],title:story.yt_title||story.title,text:meta}).catch(()=>{});
+    $('btnCopy').onclick=()=>navigator.clipboard.writeText(meta).then(()=>$('btnCopy').textContent='Kopyalandı ✓').catch(()=>{});
+    status('Video hazır! Paylaş ya da indir.',100);$('btnRec').disabled=$('btnPlay').disabled=false;$('out').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  recording=true;$('btnRec').disabled=$('btnPlay').disabled=true;status(`Kaydediliyor… (${Math.round(total)} sn) Ekranı kapatma, sekmeden çıkma.`);
+  rec.start(500);play(()=>setTimeout(()=>rec.stop(),400));
 };
 
-/* ---------- SAHNE LİSTESİ ---------- */
+/* ================= 7. SAHNE LİSTESİ ================= */
 function renderScenes(){
   $('scenes').innerHTML=story.scenes.map((s,i)=>`<div class="sc"><canvas width="90" height="160" data-th="${i}"></canvas><div>
     <textarea data-n="${i}" aria-label="Sahne ${i+1} anlatımı">${esc(s.narration)}</textarea>
-    <div class="row" style="margin-top:6px"><button data-re="${i}">↻ Görseli yeniden çiz</button>${s.fallback?'<span class="small">⚠ görsel alınamadı, yedek arka plan</span>':''}</div></div></div>`).join('');
-  story.scenes.forEach((s,i)=>{const c=document.querySelector(`[data-th="${i}"]`).getContext('2d');const iw=s.img.width,ih=s.img.height,sc=Math.max(90/iw,160/ih);c.drawImage(s.img,(90-iw*sc)/2,(160-ih*sc)/2,iw*sc,ih*sc)})}
-$('scenes').addEventListener('input',e=>{const t=e.target.closest('[data-n]');if(t){story.scenes[+t.dataset.n].narration=t.value;buildTimeline()}});
+    <div class="row" style="margin-top:6px"><button data-re="${i}">↻ Görseli yeniden çiz</button>${s.fallback?'<span class="small">⚠ görsel alınamadı, yedek arka plan</span>':''}</div></div></div>`).join('')+
+    `<button id="btnRevoice">🔊 Metni değiştirdim, sesi yeniden oluştur</button>`;
+  story.scenes.forEach((s,i)=>{if(!s.img)return;const c=document.querySelector(`[data-th="${i}"]`).getContext('2d'),iw=s.img.width,ih=s.img.height,sc=Math.max(90/iw,160/ih);c.drawImage(s.img,(90-iw*sc)/2,(160-ih*sc)/2,iw*sc,ih*sc)});
+  $('btnRevoice').onclick=()=>prepareAudio(true);
+}
+$('scenes').addEventListener('input',e=>{const t=e.target.closest('[data-n]');if(t){story.scenes[+t.dataset.n].narration=t.value;savePackStory()}});
 $('scenes').addEventListener('click',async e=>{const b=e.target.closest('[data-re]');if(!b)return;const i=+b.dataset.re;b.disabled=true;b.textContent='Çiziliyor…';
-  const s=story.scenes[i];s.fallback=false;s.img=await makeImage(s,i,Math.floor(Math.random()*1e6));renderScenes();frame(timeline[i].start+0.7)});
+  const s=story.scenes[i];s.url=imgUrl(s.image_prompt,story.style,Math.floor(Math.random()*1e6));s.img=null;await sceneImg(s,i);savePackStory();renderScenes();frame(segs[i+1].start+0.7)});
 
-/* ---------- ÜRET ---------- */
+async function prepareAudio(force){
+  if(force)story.voice=null;
+  $('btnPlay').disabled=$('btnRec').disabled=true;
+  if(!story.voice){status('Yapay zekâ seslendiriyor…',85);try{story.voice=await makeVoice(story)}catch(e){story.voice=null;status('Seslendirme alınamadı ('+e.message+'). Video müzikli ama anlatımsız olacak.')}}
+  buildTimeline();
+  status('Müzik besteleniyor…',93);try{story.music=await renderMusic(total,story.tone||$('tone').value)}catch(e){story.music=null}
+  frame(0.8);$('btnPlay').disabled=$('btnRec').disabled=false;
+  status(`Hazır: “${story.title}” — ${Math.round(total)} sn${story.voice?', sesli':''}. Oynat ya da sesli videoyu oluştur.`,100);
+}
+async function openStory(s){
+  stopAll();story=s;$('out').innerHTML='';$('btnPlay').disabled=$('btnRec').disabled=true;
+  await document.fonts.ready;
+  status(`Sahneler çiziliyor (0/${s.scenes.length})…`,20);
+  await loadImages(s,d=>status(`Sahneler çiziliyor (${d}/${s.scenes.length})…`,20+60*d/s.scenes.length));
+  buildTimeline();renderScenes();frame(0.8);
+  await prepareAudio(false);
+}
+
+/* ================= 8. ÜRET ================= */
 $('btnMake').onclick=async()=>{
   const topic=$('topic').value.trim();if(!topic){status('Bir trend seç ya da konu yaz.');$('topic').focus();return}
-  $('btnMake').disabled=$('btnPlay').disabled=$('btnRec').disabled=true;$('out').innerHTML='';
-  try{
-    status('Yapay zekâ senaryoyu yazıyor…',8);
-    story=await writeScript(topic);
-    if(!story.scenes?.length)throw new Error('Senaryo boş döndü');
-    const seed=Math.floor(Math.random()*1e6);let done=0;
-    status(`Sahneler çiziliyor (0/${story.scenes.length})…`,15);
-    await Promise.all(story.scenes.map(async(s,i)=>{await new Promise(r=>setTimeout(r,i*1200));s.img=await makeImage(s,i,seed);done++;status(`Sahneler çiziliyor (${done}/${story.scenes.length})…`,15+80*done/story.scenes.length)}));
-    buildTimeline();renderScenes();frame(0.8);
-    status(`Hazır: “${story.title}” — ${Math.round(total)} sn. Oynat ya da video olarak indir.`,100);
-    $('btnPlay').disabled=$('btnRec').disabled=false;
-  }catch(e){status('Hata: '+e.message+' — tekrar dene.')}
+  audio();$('btnMake').disabled=true;
+  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=prepStory(await writeScript(topic));if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
+    selIdx=-1;renderPack();await openStory(s)}
+  catch(e){status('Hata: '+e.message+' — tekrar dene.')}
   $('btnMake').disabled=false;
 };
 
-// boş monitör
+/* ================= 9. GÜNLÜK PAKET ================= */
+let pack=null,selIdx=-1;
+try{pack=JSON.parse(store.get('pack')||'null')}catch(e){}
+const strip=s=>{const c={...s,scenes:s.scenes.map(({img,fallback,...r})=>r)};delete c.voice;delete c.music;return c};
+function savePack(){if(pack)store.set('pack',JSON.stringify({...pack,items:pack.items.map(it=>({...it,story:it.story?strip(it.story):null}))}))}
+function savePackStory(){if(selIdx>=0&&pack&&pack.items[selIdx])savePack()}
+function renderPack(){
+  if(!pack||!pack.items.length)return;
+  $('pack').innerHTML=pack.items.map((it,i)=>{const st=it.story?'<span class="badge r">Hazır · aç</span>':it.err?'<span class="badge">Hata · tekrar dene</span>':'<span class="badge w">Yazılıyor…</span>';
+    const th=it.story?`style="background-image:url('${esc(it.story.scenes[0].url)}')"`:'';
+    return`<button class="pk${i===selIdx?' sel':''}" data-p="${i}"><div class="th" ${th}></div><div><b>${esc(it.story?.title||it.v.title)}</b><span class="small">🔥 ${fmt(Math.round(it.v.speed))} izlenme/saat</span><br>${st}</div></button>`}).join('');
+}
+async function buildPack(force){
+  if(!$('ytKey').value.trim()){$('packStatus').textContent='Günlük paket için ⚙ ayarlardan YouTube anahtarını gir.';return}
+  if(!force&&pack&&pack.date===today()&&pack.region===$('region').value&&pack.items.every(it=>it.story)){renderPack();$('packStatus').textContent='Bugünün paketi hazır. Bir karta dokunarak aç.';return}
+  $('btnPack').disabled=true;$('packStatus').textContent='En viral magazin konuları aranıyor…';
+  try{
+    if(force||!pack||pack.date!==today()||pack.region!==$('region').value){
+      const list=await getTrends('mag');
+      pack={date:today(),region:$('region').value,items:list.slice(0,3).map(v=>({v:{title:v.title,desc:v.desc,tags:v.tags,speed:v.speed},story:null}))};savePack()}
+    renderPack();
+    for(const [i,it] of pack.items.entries()){if(it.story)continue;
+      $('packStatus').textContent=`Senaryo ${i+1}/3 yazılıyor…`;
+      try{it.story=prepStory(await writeScript(topicOf(it.v)));it.err=false}catch(e){it.err=true}
+      savePack();renderPack();await sleep(1500)}
+    $('packStatus').textContent=pack.items.some(it=>it.err)?'Bazı senaryolar yazılamadı, “Yeniden hazırla”ya bas.':'Bugünün 3 videosu hazır! Bir karta dokun → izle → “Sesli videoyu oluştur”.';
+  }catch(e){$('packStatus').textContent='Paket hazırlanamadı: '+e.message}
+  $('btnPack').disabled=false;
+}
+$('btnPack').onclick=()=>buildPack(true);
+$('pack').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;const it=pack.items[+b.dataset.p];
+  audio();
+  if(!it.story){if(it.err){it.err=false;renderPack();buildPack(false)}return}
+  selIdx=+b.dataset.p;renderPack();$('topic').value=topicOf(it.v);$('cv').scrollIntoView({behavior:'smooth',block:'center'});
+  try{await openStory(it.story)}catch(err){status('Hata: '+err.message)}});
+$('ytKey').addEventListener('change',()=>buildPack(false));
+
+// açılış
 cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H);cx.fillStyle='#262b4a';cx.font='700 40px Inter';cx.fillText('Monitör hazır',220,640);
+renderPack();buildPack(false);
 }
 </script>
 </body>
