@@ -305,7 +305,7 @@ const KITS3D={tas_set:'derenin önüne dizilen tek sıra taş (küçük set)',ta
   tarla:'ekili tarlalar',sulama:'dereden tarlaya sulama kanalı',yol:'vadiden köye inen yol',agac:'köye dikilen ağaçlar',sera:'sera',balik:'dere kenarında balık havuzları'};
 function prompt3D(theme){return `Sen Instagram ve YouTube Shorts'ta milyonlarca izlenen "adım adım mühendislik" 3D animasyonları yazan bir senaristsin.
 Tarz örneği: "Bir derenin önüne taşlar dizersen suyu durdurabilirsin. Ama su, taşların arasındaki boşluklardan sızar. Taşları üst üste koyarsan bir göl oluşur. Fakat duvarın üstüne fazla su binerse… Koca bir baraj yaparsan… Suyu bir boruyla aşağı indirip önüne bir çark koyarsan… Çarkı bir jeneratöre bağladığında köye elektrik gelir."
-Kurallar: izleyiciye "sen" diye seslen; her adım bir öncekinin SORUNUNU çözsün ("ama…", "fakat…" ile merak zinciri); sakin, merak uyandıran belgesel dili; gerçek fizik/mühendislik bilgisi ver; Türkçe.
+Kurallar: izleyiciye "sen" diye seslen; her adım bir öncekinin SORUNUNU çözsün ("ama…", "fakat…" ile merak zinciri); akıcı, merak uyandıran belgesel dili; gerçek fizik/mühendislik bilgisi ver; Türkçe.
 
 KONU: ${theme}
 
@@ -354,10 +354,24 @@ function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)
 const fullText=s=>[s.hook,...s.scenes.map(x=>x.narration),s.outro].join(s.kind==='3d'?' … ':' ... ');
 function pcmToBuffer(b64,rate=24000){const bin=atob(b64),n=bin.length>>1,buf=audio().createBuffer(1,n,rate),d=buf.getChannelData(0);
   for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;d[i]=v/32768}return buf}
-async function makeVoice(s){
+// Sesi hızlandır: uzun sessizlikleri kısalt + ton bozmadan (WSOLA) hızlandır
+function trimGaps(x,sr,maxGap){const w=Math.round(sr*.02),n=Math.floor(x.length/w);let pk=0;for(let i=0;i<x.length;i++)pk=Math.max(pk,Math.abs(x[i]));const th=pk*.04,keep=[];
+  for(let b=0;b<n;b++){let s=0;for(let i=b*w;i<(b+1)*w;i++)s+=x[i]*x[i];keep.push(Math.sqrt(s/w)>th)}
+  const out=[];let run=0,mx=Math.round(maxGap/.02);for(let b=0;b<n;b++){if(keep[b])run=0;else run++;if(run<=mx)out.push(b)}
+  const y=new Float32Array(out.length*w);out.forEach((b,j)=>y.set(x.subarray(b*w,(b+1)*w),j*w));return y}
+function wsola(x,sr,f){if(f<=1.001)return x;const N=Math.round(sr*.04)&~1,Hs=N>>1,tol=Math.round(sr*.012),w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  const y=new Float32Array(Math.ceil(x.length/f)+N);let prev=0,end=0;
+  for(let k=0;;k++){const op=k*Hs,nom=Math.round(op*f);if(nom+N+tol>=x.length)break;let best=nom;
+    if(k){const nat=prev+Hs;let bc=-Infinity;for(let d=-tol;d<=tol;d+=2){const c0=nom+d;if(c0<0)continue;let c=0;for(let i=0;i<N;i+=4)c+=x[nat+i]*x[c0+i];if(c>bc){bc=c;best=c0}}}
+    for(let i=0;i<N;i++)y[op+i]+=x[best+i]*w[i];prev=best;end=op+N}
+  return y.subarray(0,end)}
+function speedVoice(buf,kind){const sr=buf.sampleRate,f=kind==='3d'?1.22:1.1,x=wsola(trimGaps(buf.getChannelData(0),sr,kind==='3d'?.28:.22),sr,f);
+  const o=audio().createBuffer(1,x.length,sr);o.getChannelData(0).set(x);return o}
+async function makeVoice(s){return speedVoice(await makeVoice0(s),s.kind)}
+async function makeVoice0(s){
   const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Sakin, merak uyandıran, derin sesli bir belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla, Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Canlı ve akıcı tempoda, merak uyandıran, derin sesli bir belgesel anlatıcısı gibi, uzun duraklar yapmadan hızlıca Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
     const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
     return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
