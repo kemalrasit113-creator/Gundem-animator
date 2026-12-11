@@ -325,8 +325,42 @@ Alan kuralları:
 - "efekt": none | sizinti (setten su sızıyor) | basinc (su duvarı itiyor, kırmızı oklar) | uyari (kırmızı ! işareti, bir sorun var).
 - "zaman": gunduz | aksam | gece. Son sahnelerde "aksam" ya da "gece" ve "isik": true ile evlerin ışıklarını yakabilirsin.
 - "vurgu": anlatımdaki 1-2 önemli kelime (anlatımda geçtiği gibi).`}
-async function write3D(theme){
-  const p=prompt3D(theme||pick3DTheme());
+const THEMESGEN=['Bir gökdelen sıfırdan nasıl yükselir: temel, çekirdek, vinç ve cam cephe','Araba motoru benzini nasıl harekete çevirir: piston, dişli ve tekerlek','Roket havası olmayan uzayda nasıl ilerler','Denizin altından tünel nasıl yapılır','Dev bir asma köprü nasıl kurulur','Tonlarca ağırlıktaki uçak nasıl havada kalır','Demirden yapılan dev gemi neden batmaz','Rüzgâr türbini elektriği nasıl üretir'];
+const isVadi=t=>/dere|baraj|köy|vadi|değirmen|sulama|kuyu|balık havuz/i.test(t||'');
+function promptGen(theme,G){return `Sen YouTube Shorts ve Instagram'da milyonlarca izlenen "adım adım nasıl yapılır / nasıl çalışır" 3D animasyonları yazan bir senarist ve 3D sahne tasarımcısısın.
+Tarz: izleyiciye "sen" diye seslen; her adım bir öncekinin SORUNUNU çözsün ("ama…", "fakat…" ile merak zinciri); gerçek mühendislik/bilim bilgisi ver; akıcı, merak uyandıran belgesel dili; Türkçe.
+
+KONU: ${theme}
+
+3D SAHNEYİ DE SEN TASARLIYORSUN. Birim metre; y yukarı; zemin y=0; "poz" parçanın ALT ORTA noktasıdır. Parçalar gerçek oranlarda olsun (insan 1.8 m, araba 4.3 m, ev 8 m, gökdelen 60-200 m, motor ~1 m). Parçalar birbirine yakın ve mantıklı yerleşsin; üstüne oturacak parçanın y değeri alttakinin üst yüzeyi olsun (1 m yüksek bloğun üstü y=1).
+ORTAM (birini seç):
+${Object.entries(G.ORTAM).map(([k,v])=>k+': '+v).join('\n')}
+PARÇA TİPLERİ (tip: açıklama; boy = [en(x), yükseklik(y), derinlik(z)]):
+${Object.entries(G.PARTS).map(([k,v])=>k+': '+v).join('\n')}
+MALZEMELER: boya, plastik, metal, celik, altin, bakir, beton, tas, ahsap, tugla, toprak, kum, cam (şeffaf, içini göstermek için), su, isik (parlar), lastik, karbon, kar, bitki
+
+Yalnızca geçerli JSON döndür:
+{"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","..."],
+ "ortam":"studyo",
+ "parcalar":[{"id":"kisa_ad","tip":"kutu","poz":[0,0,0],"boy":[2,1,2],"malzeme":"metal","renk":"#rrggbb ya da boş","don":[0,0,0],"son":null,"hareket":null}],
+ "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["parça id, 1-4 tane"],"kaldir":[],"hareket":[],"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
+
+Kurallar:
+- 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). 10-25 parça. Her parça en fazla bir kez eklenir; hiçbir sahnede eklenmeyen parça baştan görünür (zemin gibi).
+- Görsel olarak ZENGİN olsun: ana yapıyı birkaç parçadan kur (gövde + detaylar), etrafına ölçek ve bağlam için insan, araç, ağaç vb. koy.
+- Sahne "hareket" listesi: {"id":"...","tip":"git","hedef":[x,y,z]} parçayı o sahnede hedefe taşır (araç gider, roket kalkar, asansör çıkar); {"id":"...","tip":"don","eksen":"z","hiz":1} döndürür (tekerlek/dişli/pervane z ekseninde); {"id":"...","tip":"calis"} piston gibi parçaları çalıştırır.
+- Parçadaki "hareket" (isteğe bağlı) baştan sürekli dönmesi için: {"tip":"don","eksen":"y","hiz":0.3}. "son" sadece kablo için bitiş noktası [x,y,z].
+- İçini göstermek gerekirse dış kabuğu "cam" yap ya da "kaldir" ile kaldır.
+- "kamera": yakin | genis | alcak | ust | yan | dron | ic. Arka arkaya aynısını kullanma. "odak": gösterilecek parça id (boşsa eklenen parça).
+- "efekt": none | uyari (kırmızı ! — bir sorun var) | basinc (kırmızı itme okları).
+- "zaman": gunduz | aksam | gece. Gece + "isik": true binaların, lambaların ışıklarını yakar.
+- "etiket": eklenen parçanın 1-2 kelimelik BÜYÜK HARF adı ya da ölçüsü ("120 M"); gerek yoksa "".
+- "vurgu": anlatımdaki 1-2 önemli kelime.
+- Gerçek marka, logo, kişi ya da kanal adı kullanma; başka videoların cümlelerini kopyalama.`}
+async function write3D(theme,dunya){
+  theme=theme||pick3DTheme();dunya=dunya||(isVadi(theme)?'vadi':'genel');
+  const o=await write3D0(dunya==='vadi'?prompt3D(theme):promptGen(theme,await import('./uc2.js')));o.dunya=dunya;return o}
+async function write3D0(p){
   if($('gmKey').value.trim()){try{
     const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.85}});
     return parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''))}catch(e){console.warn(e)}}
@@ -335,33 +369,53 @@ async function write3D(theme){
   if(!r.ok)throw new Error('Metin servisi yanıt vermedi (HTTP '+r.status+')');
   return parseJSON((await r.json()).choices[0].message.content);
 }
-const pick3DTheme=()=>THEMES3D[Math.floor(Math.random()*THEMES3D.length)];
+const pick3DTheme=()=>{const L=[...THEMES3D,...THEMESGEN];return L[Math.floor(Math.random()*L.length)]};
 /* YouTube'da şu an tutan "adım adım yapım / mühendislik" Shorts'larını bul, bizim 3D setle yapılabilecek ÖZGÜN bir konuya çevir */
-const Q3D=['building a dam','primitive technology','water wheel build','hydro power homemade','off grid build','how it works engineering','bridge construction','irrigation system','water well drilling','village build animation','3d animation engineering','satisfying construction','mini dam river','ancient engineering','baraj yapımı','su değirmeni','köy yapımı animasyon','mühendislik nasıl çalışır'];
+const Q3D=['how it works 3d animation','how it\'s made','engineering explained','what happens if','construction process animation','mega project construction','inside a machine animation','how is it built','satisfying construction','ancient engineering','how does it work','science explained animation','primitive technology','car engine animation','how ships float','rocket launch explained','building a skyscraper','tunnel boring machine','bridge construction','airplane how it flies','nasıl yapılır','nasıl çalışır','mühendislik','inşaat süreci'];
 async function trend3D(recent=[]){
-  const qs=[...Q3D].sort(()=>Math.random()-.5).slice(0,3),after=new Date(Date.now()-30*864e5).toISOString(),ids=new Set();
+  const qs=[...Q3D].sort(()=>Math.random()-.5).slice(0,4),after=new Date(Date.now()-30*864e5).toISOString(),ids=new Set();
   for(const q of qs){try{const sr=await ytApi('search',{part:'id',type:'video',videoDuration:'short',order:'viewCount',publishedAfter:after,maxResults:'25',q});sr.items.forEach(x=>x.id.videoId&&ids.add(x.id.videoId))}catch(e){console.warn(e)}}
   if(!ids.size)throw new Error('3D trend bulunamadı');
   const j=await ytApi('videos',{part:'snippet,statistics',id:[...ids].slice(0,50).join(',')}),now=Date.now();
   const list=j.items.map(v=>{const views=+v.statistics.viewCount||0,hrs=Math.max(1,(now-new Date(v.snippet.publishedAt))/36e5);return{id:v.id,title:v.snippet.title,views,speed:views/hrs}})
-    .filter(v=>!SENS.test(v.title)).sort((a,b)=>b.speed-a.speed).slice(0,25);
-  const p=`Aşağıda son 30 günde YouTube Shorts'ta en hızlı izlenen "adım adım yapım / mühendislik" videoları var:
+    .filter(v=>!SENS.test(v.title)).sort((a,b)=>b.speed-a.speed).slice(0,30);
+  const G=await import('./uc2.js');
+  const p=`Aşağıda son 30 günde YouTube Shorts'ta en hızlı izlenen "nasıl yapılır / nasıl çalışır / mühendislik / bilim" videoları var:
 ${list.map((v,i)=>`${i}. ${v.title} — ${Math.round(v.views/1000)}B izlenme, saatte ${Math.round(v.speed)}`).join('\n')}
 
-Bizim 3D animasyonumuz bir derenin aktığı vadide geçiyor ve SADECE şu yapıları kurabiliyor:
-${Object.entries(KITS3D).map(([k,d])=>k+': '+d).join('\n')}
+Biz bu tarzda, sesli anlatımlı, adım adım kurulan 3D animasyonlar yapıyoruz. 3D motorumuz şu ortamlarda şu parçalarla HER KONUYU kurabiliyor:
+ORTAMLAR: ${Object.keys(G.ORTAM).join(', ')}
+PARÇALAR: ${Object.keys(G.PARTS).join(', ')}
 
-Son kullandığımız konular (TEKRARLAMA, farklı bir yapı zinciri seç):
-${recent.slice(0,12).join('\n')||'-'}
+Son kullandığımız konular (TEKRARLAMA, bambaşka bir konu seç):
+${recent.slice(0,14).join('\n')||'-'}
 
-Görev: Bu trendlerde izleyiciyi tutan şeyi (merak, sorun→çözüm zinciri, dönüşüm) anla ve bizim setle kurulabilecek, ÖZGÜN, adım adım bir yapım hikâyesi konusu öner. Başlık, marka, kişi ya da kanal adı KOPYALAMA.
-Sadece JSON: {"theme":"tek Türkçe cümle: neyi hangi adımlarla kuruyoruz (ör. 'Bir dereden köye elektrik getirmek: taş setten baraja, türbine ve direklere')","why":"hangi trende neden benziyor, kısa","index":esinlenilen videonun numarası}`;
+Görev: Bu listede en çok tutan KONU ve MERAK türünü analiz et (ör. dev yapılar, makinelerin içi, "ne olur?", uzay, araçlar, eski mühendislik). Şu an viral olma ihtimali en yüksek, bizim parçalarla görsel olarak güzel kurulabilecek, ÖZGÜN bir konu öner. Başlık, marka, kişi ya da kanal adı KOPYALAMA. Kanlı, tehlikeli ya da korkutucu konu seçme.
+Sadece JSON: {"theme":"tek Türkçe cümle: ne anlatılıyor ve hangi adımlarla (ör. 'Bir gökdelen sıfırdan nasıl yükselir: temel, çekirdek, vinç ve cam cephe')","why":"hangi trende neden benziyor, kısa","index":esinlenilen videonun numarası}`;
   const g=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}});
   const r=parseJSON(g.candidates[0].content.parts.map(x=>x.text).join(''));if(!r.theme)throw new Error('Konu üretilemedi');
-  const src=list[+r.index]||list[0];return{theme:String(r.theme).slice(0,200),why:String(r.why||''),src:src?{id:src.id,title:src.title,views:src.views}:null};
+  const src=list[+r.index]||list[0];return{theme:String(r.theme).slice(0,200),why:String(r.why||''),dunya:isVadi(r.theme)?'vadi':'genel',src:src?{id:src.id,title:src.title,views:src.views}:null};
+}
+function prepGen(s){
+  const num=(a,lo=-3000,hi=3000)=>Array.isArray(a)&&a.length?[0,1,2].map(i=>clamp(+a[i]||0,lo,hi)):null,ids=new Set();
+  s.dunya='genel';s.ortam=String(s.ortam||'studyo');
+  s.parcalar=(Array.isArray(s.parcalar)?s.parcalar:[]).filter(p=>p&&p.id&&p.tip).slice(0,40).map(p=>{let id=String(p.id).slice(0,30);while(ids.has(id))id+='_';ids.add(id);
+    const hr=p.hareket&&typeof p.hareket==='object'&&p.hareket.tip?{tip:String(p.hareket.tip),eksen:String(p.hareket.eksen||'y'),hiz:+p.hareket.hiz||1}:null;
+    return{id,tip:String(p.tip),poz:num(p.poz)||[0,0,0],boy:num(p.boy,.02,2000)||[1,1,1],malzeme:p.malzeme?String(p.malzeme):'',renk:/^#[0-9a-f]{3,6}$/i.test(p.renk||'')?p.renk:'',don:num(p.don,-360,360),son:num(p.son),giris:p.giris?String(p.giris):'',hareket:hr}});
+  if(s.parcalar.length<2)throw new Error('3D sahnede parça yok');
+  const seen=new Set();
+  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,5);ekle.forEach(k=>seen.add(k));
+    const hareket=(Array.isArray(x.hareket)?x.hareket:[]).filter(m=>m&&ids.has(String(m.id))&&['git','don','calis','dur'].includes(m.tip)).slice(0,4).map(m=>({id:String(m.id),tip:m.tip,hedef:num(m.hedef),eksen:String(m.eksen||'y'),hiz:+m.hiz||1,sure:+m.sure||0}));
+    return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).map(String).filter(k=>ids.has(k)),hareket,
+      kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
+      efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
+  if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
+  return s;
 }
 function prep3D(s){
   s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
+  if(s.dunya!=='vadi'&&(s.dunya==='genel'||Array.isArray(s.parcalar)))return prepGen(s);
+  s.dunya='vadi';
   const seen=new Set();
   s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).filter(k=>KITS3D[k]),su:x.su==null||x.su===''?null:clamp(+x.su||0),
@@ -370,8 +424,8 @@ function prep3D(s){
   if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
   return s;
 }
-let E3=null;
-async function eng3(){if(!E3){const m=await import('./uc.js');E3=m.createEngine(cv.width,cv.height)}return E3}
+let E3=null;const ENG={};
+async function eng3(s){const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height)}return E3=ENG[k]}
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
@@ -786,7 +840,7 @@ async function renderSfx(){
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.12);g.gain.linearRampToValueAtTime(0,t+.35);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.4)};
   const tone=(t,f1,f2,d,type='sine',v=.25)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(m);o.start(t);o.stop(t+d+.02)};
-  if(story.kind==='3d'){const rs=oc.createBufferSource(),rf=oc.createBiquadFilter(),rg=oc.createGain();rs.buffer=noise;rs.loop=true;rf.type='lowpass';rf.frequency.value=900;rg.gain.value=.05;rs.connect(rf).connect(rg).connect(m);rs.start(0);rs.stop(dur);
+  if(story.kind==='3d'){const rs=oc.createBufferSource(),rf=oc.createBiquadFilter(),rg=oc.createGain();rs.buffer=noise;rs.loop=true;rf.type='lowpass';rf.frequency.value=story.dunya==='genel'?380:900;rg.gain.value=story.dunya==='genel'?.03:.05;rs.connect(rf).connect(rg).connect(m);rs.start(0);rs.stop(dur);
     story.scenes.forEach((sc,i)=>{const t=segs[i+1].start;whoosh(Math.max(0,t-.1));if(sc.efekt==='uyari')tone(t+.6,660,640,.6,'sine',.18);
       if((sc.ekle||[]).length)for(let q=0;q<3;q++)tone(t+.5+q*.18,120,60,.25,'sine',.22)});return await oc.startRendering()}
   tone(.05,880,1320,.25,'triangle',.2);
@@ -860,7 +914,7 @@ async function prepareAudio(force){
 async function openStory(s){
   stopAll();story=s;$('out').innerHTML='';$('btnPlay').disabled=$('btnRec').disabled=true;
   await document.fonts.ready;
-  if(s.kind==='3d'){status('3D sahne hazırlanıyor…',60);await eng3()}else if(!s.charMap)prepStory(s);
+  if(s.kind==='3d'){status('3D sahne hazırlanıyor…',60);await eng3(s)}else if(!s.charMap)prepStory(s);
   buildTimeline();renderScenes();frame(0.8);
   await prepareAudio(false);
 }
@@ -934,7 +988,7 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>
