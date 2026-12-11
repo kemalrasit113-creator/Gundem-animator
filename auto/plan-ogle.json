@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-11",
+ "style": "cizgi",
+ "source": {
+  "id": "DqYDUabTIr0",
+  "title": "Hala Madrid ft. Neymar, Bellingham, Haaland, Güler, Celine Dept, Ronaldo, Raphinha & Mbappé!",
+  "speed": 605719
+ },
+ "angle": "",
+ "lessons": [],
+ "story": {
+  "title": "Topun İçindeki Sır",
+  "hookType": "merak",
+  "hook": "Bu top neden kimseye pas vermiyordu?",
+  "characters": [
+   {
+    "id": "a",
+    "name": "Neyro",
+    "idx": 0,
+    "type": "human",
+    "hair": "short",
+    "acc": "none",
+    "color": "#24c98a",
+    "hairColor": "#222222",
+    "skin": "#f2c9a5",
+    "fur": "#b5835a"
+   },
+   {
+    "id": "b",
+    "name": "Judo",
+    "idx": 1,
+    "type": "human",
+    "hair": "short",
+    "acc": "none",
+    "color": "#f4c542",
+    "hairColor": "#6b432b",
+    "skin": "#e0a97e",
+    "fur": "#f0a25a"
+   },
+   {
+    "id": "c",
+    "name": "Ardıç",
+    "idx": 2,
+    "type": "human",
+    "hair": "short",
+    "acc": "cap",
+    "color": "#4a8cff",
+    "hairColor": "#3b2416",
+    "skin": "#c68863",
+    "fur": "#b5835a"
+   }
+  ],
+  "scenes": [
+   {
+    "narration": "Neyro topa öyle bir falso verdi ki, top kendi etrafında dönüp durdu.",
+    "bg": "stadium",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "talk",
+      "action2": "think",
+      "emotion": "surprised",
+      "prop": "ball"
+     },
+     {
+      "id": "b",
+      "pos": "right",
+      "action": "shock",
+      "action2": "point",
+      "emotion": "surprised",
+      "prop": null
+     }
+    ],
+    "speaker": "b",
+    "bubble": "Top başı mı döndü?",
+    "fx": "speed",
+    "prop": "ball",
+    "camera": "zoom_in"
+   },
+   {
+    "narration": "Judo hızlandı, ama top onu sollayıp kale direğinin dibinde bekledi.",
+    "bg": "street",
+    "cast": [
+     {
+      "id": "b",
+      "pos": "left",
+      "action": "run",
+      "action2": "shock",
+      "emotion": "surprised",
+      "prop": null
+     },
+     {
+      "id": "a",
+      "pos": "right",
+      "action": "laugh",
+      "action2": "point",
+      "emotion": "happy",
+      "prop": "ball"
+     }
+    ],
+    "speaker": "a",
+    "bubble": "Topun da planı var!",
+    "fx": "speed",
+    "prop": "ball",
+    "camera": "pan"
+   },
+   {
+    "narration": "Ardıç sihirli dokunuş yaptı; top, havada küçük bir yıldız çizdi.",
+    "bg": "park",
+    "cast": [
+     {
+      "id": "c",
+      "pos": "center",
+      "action": "jump",
+      "action2": "dance",
+      "emotion": "happy",
+      "prop": "ball"
+     },
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "cheer",
+      "action2": "wave",
+      "emotion": "happy",
+      "prop": null
+     }
+    ],
+    "speaker": "c",
+    "bubble": "Biraz parıltı gerek!",
+    "fx": "stars",
+    "prop": null,
+    "camera": "zoom_in"
+   },
+   {
+    "narration": "Neyro plajda çalım attı, fakat top kumda minik bir kale kurdu.",
+    "bg": "beach",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "dance",
+      "action2": "shock",
+      "emotion": "happy",
+      "prop": "ball"
+     },
+     {
+      "id": "c",
+      "pos": "right",
+      "action": "sit",
+      "action2": "laugh",
+      "emotion": "happy",
+      "prop": null
+     }
+    ],
+    "speaker": "c",
+    "bubble": "Kale hazırmış bile!",
+    "fx": "none",
+    "prop": "ball",
+    "camera": "static"
+   },
+   {
+    "narration": "Judo taktik tahtasına çizdi; top tahtadan yuvarlanıp masaya çıktı.",
+    "bg": "studio",
+    "cast": [
+     {
+      "id": "b",
+      "pos": "left",
+      "action": "point",
+      "action2": "think",
+      "emotion": "neutral",
+      "prop": "board"
+     },
+     {
+      "id": "a",
+      "pos": "right",
+      "action": "walk_in",
+      "action2": "shock",
+      "emotion": "surprised",
+      "prop": null
+     }
+    ],
+    "speaker": "b",
+    "bubble": "Oklar topu anlatıyor!",
+    "fx": "flash",
+    "prop": "board",
+    "camera": "pan"
+   },
+   {
+    "narration": "Üçü topu çevreledi; içinden hafif bir zil sesi geldi.",
+    "bg": "night",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "think",
+      "action2": "shock",
+      "emotion": "surprised",
+      "prop": "ball"
+     },
+     {
+      "id": "b",
+      "pos": "center",
+      "action": "sit",
+      "action2": null,
+      "emotion": "surprised",
+      "prop": null
+     },
+     {
+      "id": "c",
+      "pos": "right",
+      "action": "point",
+      "action2": "laugh",
+      "emotion": "happy",
+      "prop": null
+     }
+    ],
+    "speaker": "a",
+    "bubble": "İçinde ne var?",
+    "fx": "flash",
+    "prop": "ball",
+    "camera": "zoom_in"
+   },
+   {
+    "narration": "Top açıldı: içinden minicik bir hakem düdüğü çıktı, golü o vermiş!",
+    "bg": "stadium",
+    "cast": [
+     {
+      "id": "a",
+      "pos": "left",
+      "action": "shock",
+      "action2": "laugh",
+      "emotion": "surprised",
+      "prop": "ball"
+     },
+     {
+      "id": "b",
+      "pos": "center",
+      "action": "jump",
+      "action2": "cheer",
+      "emotion": "happy",
+      "prop": "trophy"
+     },
+     {
+      "id": "c",
+      "pos": "right",
+      "action": "dance",
+      "action2": "wave",
+      "emotion": "happy",
+      "prop": null
+     }
+    ],
+    "speaker": "c",
+    "bubble": "Meğer düdük bekliyormuş!",
+    "fx": "confetti",
+    "prop": "trophy",
+    "camera": "shake"
+   }
+  ],
+  "outro": "Sence topun sıradaki numarası ne?",
+  "yt_title": "Pas Vermeyen Topun Gizli Sırrı!",
+  "yt_desc": "Üç futbolcu, kendi bildiğini okuyan gizemli bir topun peşine düşüyor. Sonundaki sürprizi tahmin edebildin mi?",
+  "#hashtags": [
+   "#shorts",
+   "#çizgifilm",
+   "#futbol",
+   "#komedi"
+  ],
+  "tone": "komik ve esprili"
+ }
+}
