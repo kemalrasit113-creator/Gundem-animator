@@ -15,6 +15,9 @@ on:
       style:
         description: 'boş = sırayla, cizgi = çizgi film, 3d = 3D adım adım yapım'
         default: ''
+      yenile:
+        description: 'make için: yeniden yapılacak videonun linki (boş = yeni video)'
+        default: ''
 permissions:
   contents: write
   issues: write
@@ -48,6 +51,7 @@ jobs:
           INPUT_MODE: ${{ github.event.inputs.mode }}
           INPUT_SLOT: ${{ github.event.inputs.slot }}
           STYLE: ${{ github.event.inputs.style }}
+          REPLACE: ${{ github.event.inputs.yenile }}
         run: |
           MODE="$INPUT_MODE"; SLOT="${INPUT_SLOT:-ogle}"
           case "$EVENT_SCHEDULE" in

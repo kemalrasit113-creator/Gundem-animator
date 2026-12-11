@@ -197,9 +197,14 @@ async function upload(buf, type, s) {
 }
 
 async function make() {
-  if (readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
+  // REPLACE: yüklenmiş bir videoyu aynı senaryoyla, güncel sistemle yeniden yap (eskisini kullanıcı siler)
+  const REPL = (/(?:shorts\/|v=|^)([\w-]{11})/.exec((env.REPLACE || '').trim()) || [])[1];
+  const old = REPL ? readJSON(HIST, []).find(h => (h.youtube || '').includes(REPL)) : null;
+  if (REPL && !old) throw new Error('Yenilenecek video geçmişte bulunamadı: ' + REPL);
+  if (old) { const pp = readJSON(PLAN, null); if (!pp || pp.source.id !== old.sourceId) throw new Error('Bu videonun senaryosu artık kayıtlı değil, yenilenemiyor.'); log('Yenileniyor:', old.title, old.youtube); }
+  if (!old && readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
-  if (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id)) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
+  if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
   await page.evaluate(s => GA.openStory(s), p.story);
   const hasVoice = await page.evaluate(() => !!GA.story.voice);
@@ -232,7 +237,11 @@ async function make() {
     entry.check = vis; log('Görünürlük kontrolü:', vis);
     if (vis !== 'public') alert(`Bugünkü video "${p.story.title}" herkese açık DEĞİL (durum: ${vis}). Link: ${entry.youtube}`);
   } else log('YouTube izni (YT_REFRESH_TOKEN) eklenmemiş: video yüklenmedi, sadece kaydedildi.');
-  const hist = readJSON(HIST, []); hist.unshift(entry);
+  let hist = readJSON(HIST, []);
+  if (old && entry.youtube) { hist = hist.filter(h => h.youtube !== old.youtube); entry.replaces = old.youtube;
+    const sil = readJSON(path.join(ROOT, 'auto/silinen.json'), []); sil.unshift({ ...old, replacedBy: entry.youtube, at: today }); fs.writeFileSync(path.join(ROOT, 'auto/silinen.json'), JSON.stringify(sil, null, 1));
+    alert(`Yeni hızlı sürüm yüklendi: ${entry.youtube}\nŞimdi ESKİ videoyu YouTube Studio'dan sil: ${old.youtube}\n(İçerik → videonun üstüne gel → ⋮ → Kalıcı olarak sil)`); }
+  hist.unshift(entry);
   fs.writeFileSync(HIST, JSON.stringify(hist.slice(0, 400), null, 1));
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `video=${file}\n`);
 }
