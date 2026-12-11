@@ -1,0 +1,198 @@
+{
+ "date": "2026-12-11",
+ "style": "3d",
+ "source": {
+  "id": "3d-2026-12-11",
+  "title": "Bir dereden köye elektrik getirmek: taş setten baraja, türbine ve direklere"
+ },
+ "theme": "Bir dereden köye elektrik getirmek: taş setten baraja, türbine ve direklere",
+ "story": {
+  "title": "Dereden Elektriğe",
+  "hook": "Bir dere köyü nasıl aydınlatır?",
+  "outro": "Sence ilk elektriği hangi yapıya vermeliyiz?",
+  "yt_title": "Bir Dereden Köye Elektrik Nasıl Gider?",
+  "yt_desc": "Taş setten baraja, türbinden elektrik direklerine uzanan yolu adım adım izle. Suyun yüksekliği ve debisi, üretilen enerjiyi nasıl belirliyor?",
+  "#hashtags": [
+   "#shorts",
+   "#mühendislik",
+   "#enerji",
+   "#baraj",
+   "#animasyon"
+  ],
+  "scenes": [
+   {
+    "narration": "Önce derenin önüne taşlar dizersin; suyu yavaşlatırsın, ama aralarından sızar.",
+    "ekle": [
+     "tas_set"
+    ],
+    "kaldir": [],
+    "su": 0.6,
+    "kamera": "yakin",
+    "odak": "tas_set",
+    "etiket": "TAŞ SET",
+    "efekt": "sizinti",
+    "zaman": "gunduz",
+    "isik": false,
+    "vurgu": [
+     "taşlar",
+     "sızar"
+    ]
+   },
+   {
+    "narration": "Taşları üst üste, kavisli örersin; küçük bir göl oluşur, fakat basınç duvarı zorlar.",
+    "ekle": [
+     "tas_duvar"
+    ],
+    "kaldir": [
+     "tas_set"
+    ],
+    "su": 0.8,
+    "kamera": "genis",
+    "odak": "tas_duvar",
+    "etiket": "TAŞ DUVAR",
+    "efekt": "basinc",
+    "zaman": "gunduz",
+    "isik": false,
+    "vurgu": [
+     "göl",
+     "basınç"
+    ]
+   },
+   {
+    "narration": "Suyu yana taşıyan kanal açarsın; ama küçük setler büyük bir gölü güvenle tutamaz.",
+    "ekle": [
+     "tas_kanal"
+    ],
+    "kaldir": [
+     "tas_duvar"
+    ],
+    "su": null,
+    "kamera": "ust",
+    "odak": "tas_kanal",
+    "etiket": "TAŞ KANAL",
+    "efekt": "uyari",
+    "zaman": "gunduz",
+    "isik": false,
+    "vurgu": [
+     "kanal",
+     "güvenle"
+    ]
+   },
+   {
+    "narration": "Taş duvarın yerini beton baraj alır; göl büyür, fakat enerji için suyu aşağı indirmelisin.",
+    "ekle": [
+     "beton_baraj"
+    ],
+    "kaldir": [
+     "tas_kanal"
+    ],
+    "su": 0.9,
+    "kamera": "dron",
+    "odak": "beton_baraj",
+    "etiket": "BETON BARAJ",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "vurgu": [
+     "baraj",
+     "aşağı"
+    ]
+   },
+   {
+    "narration": "Barajdan çelik boru indirirsin; yükseklik suya basınç kazandırır, ama akışı kontrol etmek gerekir.",
+    "ekle": [
+     "boru",
+     "kapak"
+    ],
+    "kaldir": [],
+    "su": null,
+    "kamera": "alcak",
+    "odak": "boru",
+    "etiket": "ÇELİK BORU",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "vurgu": [
+     "yükseklik",
+     "basınç"
+    ]
+   },
+   {
+    "narration": "Kapağı açınca su hızla akar; türbinin kanatlarına çarpar, çark dönmeye başlar.",
+    "ekle": [
+     "cark",
+     "santral"
+    ],
+    "kaldir": [],
+    "su": null,
+    "kamera": "yan",
+    "odak": "cark",
+    "etiket": "TÜRBİN",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "vurgu": [
+     "su",
+     "dönmeye"
+    ]
+   },
+   {
+    "narration": "Dönen çark jeneratörü çevirir; mekanik enerji elektriğe dönüşür, fakat köye ulaştırılması gerekir.",
+    "ekle": [
+     "jenerator"
+    ],
+    "kaldir": [],
+    "su": null,
+    "kamera": "yakin",
+    "odak": "jenerator",
+    "etiket": "JENERATÖR",
+    "efekt": "none",
+    "zaman": "aksam",
+    "isik": false,
+    "vurgu": [
+     "jeneratörü",
+     "elektriğe"
+    ]
+   },
+   {
+    "narration": "Elektrik tellerden direklere taşınır; köydeki ilk evin lambası sonunda yanar.",
+    "ekle": [
+     "direk",
+     "ev"
+    ],
+    "kaldir": [],
+    "su": null,
+    "kamera": "genis",
+    "odak": "ev",
+    "etiket": "İLK IŞIK",
+    "efekt": "none",
+    "zaman": "gece",
+    "isik": true,
+    "vurgu": [
+     "direkler",
+     "yanar"
+    ]
+   },
+   {
+    "narration": "Aynı hat köyün evlerine uzanır; akan dere artık bütün köyü aydınlatır.",
+    "ekle": [
+     "koy"
+    ],
+    "kaldir": [],
+    "su": null,
+    "kamera": "dron",
+    "odak": "koy",
+    "etiket": "KÖY IŞIKLARI",
+    "efekt": "none",
+    "zaman": "gece",
+    "isik": true,
+    "vurgu": [
+     "dere",
+     "aydınlatır"
+    ]
+   }
+  ],
+  "kind": "3d",
+  "tone": "belgesel"
+ }
+}
