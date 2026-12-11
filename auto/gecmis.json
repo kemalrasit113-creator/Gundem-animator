@@ -12,7 +12,11 @@
   "youtube": "https://youtube.com/shorts/JdE-CxxUF38",
   "privacy": "public",
   "check": "public",
-  "replaces": "https://youtube.com/shorts/DepoMQDHick"
+  "replaces": "https://youtube.com/shorts/DepoMQDHick",
+  "views": 1,
+  "likes": 1,
+  "comments": 0,
+  "statsAt": "2026-12-12"
  },
  {
   "date": "2026-12-11",
@@ -25,7 +29,7 @@
   "hook": "Bu top neden kimseye pas vermiyordu?",
   "voice": true,
   "youtube": "https://youtube.com/shorts/080j7lDXy6k",
-  "privacy": "public",
+  "privacy": "gizli/erişilemez",
   "check": "public"
  },
  {
