@@ -27,6 +27,6 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 
 ## Büyüme düzeni (günde 2 video)
 - 07:07 (TR) **plan**: Viral radar (12 kategorinin trend listesi + son 48 saatin en çok izlenen Shorts'ları) taranır, trajedi/şiddet/siyaset gibi reklam dostu olmayan konular elenir, yapay zekâ en iyi konuyu ve bizim özgün açımızı seçer. Kanal raporu `auto/rapor.md` güncellenir.
-- 11:23 (TR) **öğlen videosu**: çizgi film (gündem). 17:41 (TR) **akşam videosu**: 3D adım adım yapım.
+- 11:23 ve 17:41 (TR): iki video da **3D adım adım yapım**. Konu her seferinde YouTube'da son 30 günde en hızlı izlenen yapım/mühendislik Shorts'larından esinlenerek, özgün olarak seçilir. (Çizgi film için Actions → Otomatik video → style: cizgi.)
 - Sistem izlenmelere bakarak öğrenir: kancaları sırayla dener, sonra en iyi 3 kancayı ağırlıklı kullanır; bir tarz açıkça daha iyiyse iki saatte de o tarzı yapar.
 - Telif: görüntü, müzik ve ses tamamen bizim tarafımızdan üretilir; senaryolarda gerçek kişi adı, marka, şarkı sözü ve başka videolardan cümle kullanılmaz.

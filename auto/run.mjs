@@ -33,9 +33,7 @@ const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != null && ageDays(h.date) <= days && ageDays(h.date) >= 1); }
 function styleFor(slot) {
   if (['cizgi', '3d'].includes(env.STYLE)) return env.STYLE;
-  const m = measured(), a = m.filter(h => (h.style || 'cizgi') === 'cizgi').map(h => h.views), b = m.filter(h => h.style === '3d').map(h => h.views);
-  if (a.length >= 6 && b.length >= 6) { if (avg(b) >= avg(a) * 2.5) return '3d'; if (avg(a) >= avg(b) * 2.5) return 'cizgi'; }
-  return slot === 'aksam' ? '3d' : 'cizgi';
+  return '3d'; // kullanıcı isteği: her iki video da 3D adım adım yapım tarzında
 }
 function hookFor() {
   if (env.HOOK && env.HOOK !== 'auto') return env.HOOK;
@@ -98,9 +96,18 @@ async function plan() {
 
 async function plan3D() {
   const hist = readJSON(HIST, []);
-  const themes = await page.evaluate(() => GA.THEMES3D);
-  const last = th => { const i = hist.findIndex(h => h.theme === th); return i < 0 ? 1e9 : i; };
-  const theme = [...themes].sort((a, b) => last(b) - last(a))[0];
+  const recent = hist.filter(h => h.theme).map(h => h.theme);
+  let theme, src = null;
+  try {
+    log('YouTube\'da tutan "adım adım yapım" Shorts\'ları taranıyor…');
+    const t = await page.evaluate(r => GA.trend3D(r), recent);
+    theme = t.theme; src = t.src; log('Trend:', src ? `${src.title} (${src.views} izlenme)` : '-', '→', t.why);
+  } catch (e) {
+    log('Trend taraması olmadı, hazır listeden seçiliyor:', e.message);
+    const themes = await page.evaluate(() => GA.THEMES3D);
+    const last = th => { const i = hist.findIndex(h => h.theme === th); return i < 0 ? 1e9 : i; };
+    theme = [...themes].sort((a, b) => last(b) - last(a))[0];
+  }
   log('3D konu:', theme);
   let story, err;
   for (let a = 0; a < 3 && !story; a++) {
@@ -108,7 +115,7 @@ async function plan3D() {
     catch (e) { err = e; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
   if (!story) throw err;
-  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: '3d', source: { id: '3d-' + today, title: theme }, theme, story }, null, 1));
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: '3d', source: { id: `3d-${today}-${SLOT}`, title: theme, trend: src }, theme, story }, null, 1));
   log('3D senaryo hazır:', story.title, '→', story.hook);
 }
 
