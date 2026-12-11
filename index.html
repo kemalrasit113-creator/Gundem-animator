@@ -314,10 +314,10 @@ ${Object.entries(KITS3D).map(([k,v])=>k+': '+v).join('\n')}
 
 Yalnızca geçerli JSON döndür:
 {"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","#mühendislik","..."],
- "scenes":[{"narration":"8-16 kelime, tek cümle","ekle":["yukarıdaki anahtarlardan 0-2 tane"],"kaldir":[],"su":null,"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
+ "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["yukarıdaki anahtarlardan 0-2 tane"],"kaldir":[],"su":null,"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
 
 Alan kuralları:
-- 8-10 sahne. Her yapı en fazla bir kez eklenir. Hikâye mantıklı sırayla kurulsun.
+- 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). Her yapı en fazla bir kez eklenir. Hikâye mantıklı sırayla kurulsun.
 - "su": suyun arkasında birikme oranı 0-1 (set/duvar/baraj eklenince 0.6-0.9 yaz), değişmiyorsa null.
 - "kamera": yakin | genis | alcak | ust | yan | dron. Arka arkaya aynı kamerayı kullanma.
 - "odak": ekranda gösterilecek yapının anahtarı (boşsa eklenen yapı).
@@ -339,7 +339,7 @@ const pick3DTheme=()=>THEMES3D[Math.floor(Math.random()*THEMES3D.length)];
 function prep3D(s){
   s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
   const seen=new Set();
-  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,12).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
+  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).filter(k=>KITS3D[k]),su:x.su==null||x.su===''?null:clamp(+x.su||0),
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron'],'yakin'),odak:KITS3D[x.odak]?x.odak:'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
       efekt:pick(x.efekt,['none','sizinti','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
