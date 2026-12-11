@@ -9,9 +9,10 @@
   "title": "Dereden Elektriğe",
   "hook": "Bir dere köyü nasıl aydınlatır?",
   "voice": true,
-  "youtube": "https://youtube.com/shorts/DepoMQDHick",
+  "youtube": "https://youtube.com/shorts/JdE-CxxUF38",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "replaces": "https://youtube.com/shorts/DepoMQDHick"
  },
  {
   "date": "2026-12-11",
