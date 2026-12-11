@@ -197,6 +197,7 @@ async function upload(buf, type, s) {
 }
 
 async function make() {
+  if (readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
   if (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id)) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
@@ -212,7 +213,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry = { date: today, style: p.style || 'cizgi', theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);

@@ -70,7 +70,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MSG: ${{ steps.run.outputs.uyari }}
         run: |
-          printf '%s\n\n---\n**Nasıl açılır:** YouTube Studio → İçerik → videonun yanındaki Görünürlük → **Herkese açık** → Kaydet.\nAçılmıyorsa ("kilitli" yazıyorsa) Claude'a yaz; Google denetim başvurusunu birlikte yaparız.\n' "$MSG" > body.md
+          {
+            echo "$MSG"; echo; echo "---"
+            echo "**Nasıl açılır:** YouTube Studio → İçerik → videonun yanındaki Görünürlük → **Herkese açık** → Kaydet."
+            echo "Açılmıyorsa (kilitli yazıyorsa) Claude'a yaz; Google denetim başvurusunu birlikte yaparız."
+          } > body.md
           gh issue create --title "⚠️ Video uyarısı: $(date +%d.%m.%Y)" --body-file body.md
       - name: Videoyu indirilebilir yap
         if: steps.run.outputs.video != ''
