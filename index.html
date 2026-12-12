@@ -86,7 +86,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
         <div class="small"><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Ücretsiz al</a> · günlük 10.000 birim</div></div>
       <div><label for="gmKey">Gemini API anahtarı (önerilir)</label><input id="gmKey" type="password" placeholder="AIza..." autocomplete="off">
         <div class="small"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz al</a> · daha iyi senaryo ve ses. Boşsa Pollinations kullanılır.</div></div>
-      <div><label for="gmModel">Gemini metin modeli</label><input id="gmModel" value="gemini-2.5-flash"></div>
+      <div><label for="gmModel">Gemini metin modeli</label><input id="gmModel" value="gemini-3.5-flash-lite"></div>
       <div><label for="gmTts">Gemini ses modeli</label><input id="gmTts" value="gemini-2.5-flash-preview-tts"></div>
       <div><label for="voiceName">Ses</label><select id="voiceName">
         <option value="Kore|nova">Kadın – net</option><option value="Puck|echo">Erkek – enerjik</option><option value="Aoede|shimmer">Kadın – sıcak</option><option value="Charon|onyx">Erkek – tok</option></select></div>
@@ -265,9 +265,22 @@ SADECE şu JSON'u döndür:
 {"title":"kısa çarpıcı başlık, en fazla 6 kelime","hookType":"merak","hook":"...","characters":[{"id":"a","name":"Karakter adı","type":"human","hair":"long","hairColor":"#3b2416","color":"#ff3b6b","acc":"sunglasses"}],"scenes":[{"bg":"studio","narration":"...","cast":[{"id":"a","pos":"left","action":"walk_in","action2":"shock","emotion":"happy","prop":"phone"}],"speaker":"a","bubble":"karakterin kısa sözü, en fazla 5 kelime","prop":"tv","fx":"flash","camera":"zoom_in"}],"outro":"izleyiciye yorum yaptıran kapanış sorusu, en fazla 8 kelime","yt_title":"merak uyandıran YouTube başlığı, en fazla 60 karakter","yt_desc":"2 cümlelik YouTube açıklaması","hashtags":["#shorts","#..."]}
 2 veya 3 karakter kullan; her sahnede 1-3 karakter olsun.`}
 function parseJSON(t){t=String(t).replace(/```json|```/g,'').trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}
-async function gemini(model,body){const gk=$('gmKey').value.trim();
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json();if(j.error)throw new Error('Gemini: '+j.error.message);return j}
+/* Google eski modelleri kapatınca sistem çalışan en yeni modeli kendisi bulur */
+const GM_SWAP={};
+async function gemModels(gk){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=${encodeURIComponent(gk)}`);const j=await r.json();if(j.error)throw new Error('Gemini: '+j.error.message);
+  return(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
+const gemVer=n=>{const m=/gemini-(\d+(?:\.\d+)?)/.exec(n);return m?+m[1]:0};
+async function pickModel(gk,old,msg){const tts=/tts/.test(old),hint=(/models\/([\w.-]+)/.exec(msg||'')||[])[1],list=await gemModels(gk);
+  if(!tts&&hint&&list.includes(hint))return hint;
+  const c=list.filter(n=>/^gemini-/.test(n)&&(tts?/tts/.test(n):!/tts|image|live|audio|embed|vision|robotics|computer/.test(n)&&/flash/.test(n)));
+  c.sort((a,b)=>gemVer(b)-gemVer(a)||(/preview|exp/.test(a)-/preview|exp/.test(b))||(/lite/.test(a)-/lite/.test(b))||a.length-b.length);
+  if(!c.length)throw new Error('Gemini: uygun model bulunamadı');return c[0]}
+async function gemini(model,body){const gk=$('gmKey').value.trim();model=GM_SWAP[model]||model;
+  const call=async m=>{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json()};
+  let j=await call(model);
+  if(j.error&&(/no longer available|not found|not supported|deprecated|retired|discontinued/i.test(j.error.message)||j.error.code===404)){
+    const nm=await pickModel(gk,model,j.error.message);console.warn('Gemini modeli değişti:',model,'→',nm);GM_SWAP[model]=nm;j=await call(nm)}
+  if(j.error)throw new Error('Gemini: '+j.error.message);return j}
 async function writeScript(topic,tone,hookType){
   const h=hookType??$('hook').value;
   const p=promptFor(topic,+$('nsc').value,tone||$('tone').value,h==='auto'?'':h);
