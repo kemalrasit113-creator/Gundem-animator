@@ -45,7 +45,7 @@ function hookFor() {
   return Math.random() < .7 ? best[Math.floor(Math.random() * 3)] : HOOK_ORDER[Math.floor(Math.random() * HOOK_ORDER.length)];
 }
 const STYLE = styleFor(SLOT);
-const VOICE = env.VOICE || (STYLE === '3d' ? 'Charon|onyx' : 'Kore|nova');
+const VOICE = env.VOICE || (STYLE === '3d' ? 'Aoede|shimmer' : 'Kore|nova'); // kadın sesi (yapay zekâ sesi, telifsiz)
 
 if (!env.YT_API_KEY) { console.log('Kurulum bekleniyor: YT_API_KEY gizli anahtarı henüz eklenmemiş.'); process.exit(0); }
 

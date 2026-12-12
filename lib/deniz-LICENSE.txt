@@ -1,0 +1,4 @@
+lib/deniz.glb — "Worker (woman)" from the Ultimate Animated Character Pack by Quaternius (https://quaternius.com).
+License: CC0 1.0 Universal (public domain). Free for personal and commercial use, no attribution required.
+
+lib/jsm/GLTFLoader.js, lib/jsm/BufferGeometryUtils.js — from three.js r170 (MIT License, see three-LICENSE.txt).

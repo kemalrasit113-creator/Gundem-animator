@@ -343,7 +343,7 @@ Yalnızca geçerli JSON döndür:
 {"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","..."],
  "ortam":"studyo",
  "parcalar":[{"id":"kisa_ad","tip":"kutu","poz":[0,0,0],"boy":[2,1,2],"malzeme":"metal","renk":"#rrggbb ya da boş","don":[0,0,0],"son":null,"hareket":null}],
- "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["parça id, 1-4 tane"],"kaldir":[],"hareket":[],"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
+ "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["parça id, 1-4 tane"],"kaldir":[],"hareket":[],"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"karakter":"goster","vurgu":["anahtar kelime"]}]}
 
 Kurallar:
 - 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). 10-25 parça. Her parça en fazla bir kez eklenir; hiçbir sahnede eklenmeyen parça baştan görünür (zemin gibi).
@@ -356,6 +356,7 @@ Kurallar:
 - "zaman": gunduz | aksam | gece. Gece + "isik": true binaların, lambaların ışıklarını yakar.
 - "etiket": eklenen parçanın 1-2 kelimelik BÜYÜK HARF adı ya da ölçüsü ("120 M"); gerek yoksa "".
 - "vurgu": anlatımdaki 1-2 önemli kelime.
+- "karakter": köşedeki sunucu mühendis Deniz'in o sahnedeki hareketi: bekle | el_salla | goster (yeni parçayı gösterir) | dusun (soru, "ama…") | sasir (sorun var) | basparmak (başardık, genelde son sahne) | alkis.
 - Gerçek marka, logo, kişi ya da kanal adı kullanma; başka videoların cümlelerini kopyalama.`}
 async function write3D(theme,dunya){
   theme=theme||pick3DTheme();dunya=dunya||(isVadi(theme)?'vadi':'genel');
@@ -408,7 +409,7 @@ function prepGen(s){
     const hareket=(Array.isArray(x.hareket)?x.hareket:[]).filter(m=>m&&ids.has(String(m.id))&&['git','don','calis','dur'].includes(m.tip)).slice(0,4).map(m=>({id:String(m.id),tip:m.tip,hedef:num(m.hedef),eksen:String(m.eksen||'y'),hiz:+m.hiz||1,sure:+m.sure||0}));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).map(String).filter(k=>ids.has(k)),hareket,
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
-      efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
+      efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
   if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
   return s;
 }
@@ -420,12 +421,13 @@ function prep3D(s){
   s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).filter(k=>KITS3D[k]),su:x.su==null||x.su===''?null:clamp(+x.su||0),
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron'],'yakin'),odak:KITS3D[x.odak]?x.odak:'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
-      efekt:pick(x.efekt,['none','sizinti','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
+      efekt:pick(x.efekt,['none','sizinti','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
   if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
   return s;
 }
 let E3=null;const ENG={};
-async function eng3(s){const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height)}return E3=ENG[k]}
+let PRES=null;
+async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(480,720)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height)}return E3=ENG[k]}
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
@@ -449,7 +451,7 @@ async function makeVoice(s){return speedVoice(await makeVoice0(s),s.kind)}
 async function makeVoice0(s){
   const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Doğal ve akıcı tempoda, merak uyandıran, derin sesli bir belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
     const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
     return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
@@ -497,7 +499,12 @@ function buildTimeline(){
   const tw=parts.reduce((a,p)=>a+weight(p),0);let t=lead;
   segs=parts.map(p=>{const d=voiceLen*weight(p)/tw;const s={start:t,dur:d};t+=d;return s});
   segs[0].start=0;segs[0].dur+=lead;total=t+1.4;
-  if(story.kind==='3d'&&E3){segs[segs.length-1].dur+=1.4;E3.build(story,segs)}
+  if(story.kind==='3d'&&E3){segs[segs.length-1].dur+=1.4;E3.build(story,segs);
+    if(PRES){const KA=['bekle','el_salla','goster','dusun','sasir','basparmak','alkis'],n=story.scenes.length,tl=[{start:0,act:'el_salla'}];
+      story.scenes.forEach((sc,i)=>{const sg=segs[i+1];let a=KA.includes(sc.karakter)?sc.karakter:sc.efekt==='uyari'||sc.efekt==='basinc'?'sasir':i===n-1?'basparmak':/\?|\bama\b|\bfakat\b|\bpeki\b/i.test(sc.narration)?'dusun':(sc.ekle||[]).length?'goster':'bekle';
+        tl.push({start:sg.start,act:a});if(sg.dur>4.2&&a!=='bekle')tl.push({start:sg.start+3.2,act:'bekle'})});
+      const lo=segs[segs.length-1];tl.push({start:lo.start,act:'alkis'},{start:lo.start+1.6,act:'el_salla'});
+      const end=lo.start+lo.dur;PRES.setTimeline(tl,.35,end-.15)}}
 }
 function wrap(text,maxW){const words=String(text).split(/\s+/),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(cx.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt}if(cur)lines.push(cur);return lines}
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
@@ -826,6 +833,7 @@ function frame3d(t){
   cx.setTransform(SC,0,0,SC,0,0);
   const g=cx.createLinearGradient(0,H*.58,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=g;cx.fillRect(0,H*.58,W,H*.42);
   const vg=cx.createRadialGradient(W/2,H*.45,H*.35,W/2,H*.45,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+  if(PRES){cx.setTransform(1,0,0,1,0,0);cx.drawImage(PRES.render(t),cv.width-430,cv.height-700);cx.setTransform(SC,0,0,SC,0,0)}
   if(i===0){cap3(story.hook,k,[],905,50);if(lt<.6){cx.fillStyle=`rgba(0,0,0,${1-lt/.6})`;cx.fillRect(0,0,W,H)}}
   else if(i>n){cap3(story.outro,k,[],905,44);if(t>total-.8){cx.fillStyle=`rgba(0,0,0,${clamp((t-total+.8)/.8)})`;cx.fillRect(0,0,W,H)}}
   else{const sc=story.scenes[i-1],fk=E3?E3.focusOf(i).k:'vadi',p=E3?E3.project(fk,W,H):{ok:false},a=clamp((lt-.9)/.4)*clamp((e.dur-lt)/.3);
