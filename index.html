@@ -270,16 +270,22 @@ const GM_SWAP={};
 async function gemModels(gk){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key=${encodeURIComponent(gk)}`);const j=await r.json();if(j.error)throw new Error('Gemini: '+j.error.message);
   return(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
 const gemVer=n=>{const m=/gemini-(\d+(?:\.\d+)?)/.exec(n);return m?+m[1]:0};
-async function pickModel(gk,old,msg){const tts=/tts/.test(old),hint=(/models\/([\w.-]+)/.exec(msg||'')||[])[1],list=await gemModels(gk);
-  if(!tts&&hint&&list.includes(hint))return hint;
-  const c=list.filter(n=>/^gemini-/.test(n)&&(tts?/tts/.test(n):!/tts|image|live|audio|embed|vision|robotics|computer/.test(n)&&/flash/.test(n)));
+async function pickModel(gk,old,msg,tried=new Set()){const tts=/tts/.test(old),hint=(/models\/([\w.-]+)/.exec(msg||'')||[])[1],list=await gemModels(gk);
+  if(!tts&&hint&&list.includes(hint)&&!tried.has(hint))return hint;
+  const c=list.filter(n=>!tried.has(n)&&/^gemini-/.test(n)&&(tts?/tts/.test(n):!/tts|image|live|audio|embed|vision|robotics|computer/.test(n)&&/flash/.test(n)));
   c.sort((a,b)=>gemVer(b)-gemVer(a)||(/preview|exp/.test(a)-/preview|exp/.test(b))||(/lite/.test(a)-/lite/.test(b))||a.length-b.length);
   if(!c.length)throw new Error('Gemini: uygun model bulunamadı');return c[0]}
 async function gemini(model,body){const gk=$('gmKey').value.trim();model=GM_SWAP[model]||model;
-  const call=async m=>{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json()};
-  let j=await call(model);
-  if(j.error&&(/no longer available|not found|not supported|deprecated|retired|discontinued/i.test(j.error.message)||j.error.code===404)){
-    const nm=await pickModel(gk,model,j.error.message);console.warn('Gemini modeli değişti:',model,'→',nm);GM_SWAP[model]=nm;j=await call(nm)}
+  const call=async m=>{try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return await r.json()}catch(e){return{error:{code:0,message:String(e.message||e)}}}};
+  const gone=e=>/no longer available|not found|not supported|deprecated|retired|discontinued/i.test(e.message)||e.code===404;
+  const busy=e=>/high demand|overload|unavailable|try again|exhausted|quota|rate limit|internal|failed to fetch/i.test(e.message)||[0,429,500,502,503,504].includes(e.code);
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),tried=new Set();let j,m=model;
+  for(let round=0;round<4;round++){tried.add(m);
+    for(let a=0;a<3;a++){j=await call(m);if(!j.error)return j;console.warn('Gemini',m,j.error.code,j.error.message.slice(0,120));
+      if(gone(j.error)){const nm=await pickModel(gk,m,j.error.message,tried);GM_SWAP[model]=nm;m=nm;tried.add(nm);a=-1;continue}
+      if(!busy(j.error))break;await wait([5000,12000,25000][a])}
+    if(!j.error||!busy(j.error))break;
+    try{const nm=await pickModel(gk,m,'',tried);console.warn('Gemini yoğun, başka modele geçiliyor:',m,'→',nm);GM_SWAP[model]=nm;m=nm}catch(e){break}}
   if(j.error)throw new Error('Gemini: '+j.error.message);return j}
 async function writeScript(topic,tone,hookType){
   const h=hookType??$('hook').value;

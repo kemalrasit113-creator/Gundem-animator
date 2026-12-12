@@ -60,6 +60,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 1400 } });
 page.on('pageerror', e => log('sayfa hatası:', e.message));
+page.on('console', m => { const t = m.text(); if (/Gemini|karakter|TTS/.test(t)) log('sayfa:', t.slice(0, 220)); });
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
 await page.waitForFunction(() => window.GA);
 await page.evaluate(k => {
