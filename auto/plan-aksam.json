@@ -1,197 +1,380 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "style": "3d",
  "source": {
-  "id": "3d-2026-12-11",
-  "title": "Bir dereden köye elektrik getirmek: taş setten baraja, türbine ve direklere"
+  "id": "3d-2026-12-12-aksam",
+  "title": "Okyanus ortasında dev bir rüzgar türbini nasıl kurulur: deniz tabanı kazığı, dev kule, devasa kanatlar ve kablo döşeme",
+  "trend": {
+   "id": "YUdMA8ClhYU",
+   "title": "Kolkata Underwater Metro कैसे बनी? असली Engineering",
+   "views": 14215504
+  }
  },
- "theme": "Bir dereden köye elektrik getirmek: taş setten baraja, türbine ve direklere",
+ "theme": "Okyanus ortasında dev bir rüzgar türbini nasıl kurulur: deniz tabanı kazığı, dev kule, devasa kanatlar ve kablo döşeme",
  "story": {
-  "title": "Dereden Elektriğe",
-  "hook": "Bir dere köyü nasıl aydınlatır?",
-  "outro": "Sence ilk elektriği hangi yapıya vermeliyiz?",
-  "yt_title": "Bir Dereden Köye Elektrik Nasıl Gider?",
-  "yt_desc": "Taş setten baraja, türbinden elektrik direklerine uzanan yolu adım adım izle. Suyun yüksekliği ve debisi, üretilen enerjiyi nasıl belirliyor?",
-  "#hashtags": [
+  "title": "Açık Denizde Rüzgar Türbini",
+  "hook": "Yüz metre derinliğe dev kule nasıl dikilir?",
+  "outro": "Sence bu devlerin maliyeti ne kadardır?",
+  "yt_title": "Açık Denizde Rüzgar Türbini Nasıl Kurulur?",
+  "yt_desc": "Kilometrelerce derinlikte dev rüzgar türbinlerinin kurulmasının mühendislik sırları.",
+  "hashtags": [
    "#shorts",
    "#mühendislik",
-   "#enerji",
-   "#baraj",
-   "#animasyon"
+   "#teknoloji",
+   "#rüzgartürbini",
+   "#nasılçalışır"
+  ],
+  "ortam": "deniz",
+  "parcalar": [
+   {
+    "id": "deniz_suyu",
+    "tip": "su",
+    "poz": [
+     0,
+     0,
+     0
+    ],
+    "boy": [
+     200,
+     15,
+     200
+    ],
+    "malzeme": "su",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "deniz_tabani",
+    "tip": "zemin",
+    "poz": [
+     0,
+     -15,
+     0
+    ],
+    "boy": [
+     200,
+     2,
+     200
+    ],
+    "malzeme": "toprak",
+    "renk": "#3d3836",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kazik",
+    "tip": "silindir",
+    "poz": [
+     0,
+     -25,
+     0
+    ],
+    "boy": [
+     6,
+     20,
+     6
+    ],
+    "malzeme": "celik",
+    "renk": "#555555",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "gecis_parcasi",
+    "tip": "silindir",
+    "poz": [
+     0,
+     -5,
+     0
+    ],
+    "boy": [
+     7,
+     5,
+     7
+    ],
+    "malzeme": "beton",
+    "renk": "#888888",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kule",
+    "tip": "silindir",
+    "poz": [
+     0,
+     0,
+     0
+    ],
+    "boy": [
+     5,
+     60,
+     5
+    ],
+    "malzeme": "celik",
+    "renk": "#eeeeee",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "jenerator",
+    "tip": "kapsul",
+    "poz": [
+     0,
+     60,
+     0
+    ],
+    "boy": [
+     8,
+     4,
+     4
+    ],
+    "malzeme": "metal",
+    "renk": "#222222",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "pervane_kanat",
+    "tip": "pervane",
+    "poz": [
+     0,
+     60,
+     -3
+    ],
+    "boy": [
+     40,
+     40,
+     2
+    ],
+    "malzeme": "karbon",
+    "renk": "#ffffff",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": {
+     "tip": "don",
+     "eksen": "z",
+     "hiz": 1.5
+    }
+   },
+   {
+    "id": "enerji_kablosu",
+    "tip": "kablo",
+    "poz": [
+     0,
+     -15,
+     0
+    ],
+    "boy": [
+     1,
+     1,
+     1
+    ],
+    "malzeme": "bakir",
+    "renk": "#ff8800",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     50,
+     -15,
+     0
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "referans_gemi",
+    "tip": "gemi",
+    "poz": [
+     30,
+     0,
+     30
+    ],
+    "boy": [
+     25,
+     10,
+     10
+    ],
+    "malzeme": "metal",
+    "renk": "#cc3333",
+    "don": [
+     0,
+     45,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   }
   ],
   "scenes": [
    {
-    "narration": "Önce derenin önüne taşlar dizersin; suyu yavaşlatırsın, ama aralarından sızar.",
+    "narration": "Önce deniz tabanına devasa çelik kazıklar çakılır.",
     "ekle": [
-     "tas_set"
+     "kazik"
     ],
     "kaldir": [],
-    "su": 0.6,
-    "kamera": "yakin",
-    "odak": "tas_set",
-    "etiket": "TAŞ SET",
-    "efekt": "sizinti",
-    "zaman": "gunduz",
-    "isik": false,
-    "vurgu": [
-     "taşlar",
-     "sızar"
-    ]
-   },
-   {
-    "narration": "Taşları üst üste, kavisli örersin; küçük bir göl oluşur, fakat basınç duvarı zorlar.",
-    "ekle": [
-     "tas_duvar"
+    "hareket": [
+     {
+      "id": "kazik",
+      "tip": "git",
+      "hedef": [
+       0,
+       -15,
+       0
+      ],
+      "eksen": "y",
+      "hiz": 1,
+      "sure": 0
+     }
     ],
-    "kaldir": [
-     "tas_set"
-    ],
-    "su": 0.8,
-    "kamera": "genis",
-    "odak": "tas_duvar",
-    "etiket": "TAŞ DUVAR",
+    "kamera": "dron",
+    "odak": "kazik",
+    "etiket": "20 METRE KAZIK",
     "efekt": "basinc",
     "zaman": "gunduz",
     "isik": false,
+    "karakter": "goster",
     "vurgu": [
-     "göl",
-     "basınç"
+     "deniz tabanına"
     ]
    },
    {
-    "narration": "Suyu yana taşıyan kanal açarsın; ama küçük setler büyük bir gölü güvenle tutamaz.",
+    "narration": "Ama dalgalara karşı sağlam durması için beton eklenir.",
     "ekle": [
-     "tas_kanal"
+     "gecis_parcasi"
     ],
-    "kaldir": [
-     "tas_duvar"
-    ],
-    "su": null,
-    "kamera": "ust",
-    "odak": "tas_kanal",
-    "etiket": "TAŞ KANAL",
-    "efekt": "uyari",
-    "zaman": "gunduz",
-    "isik": false,
-    "vurgu": [
-     "kanal",
-     "güvenle"
-    ]
-   },
-   {
-    "narration": "Taş duvarın yerini beton baraj alır; göl büyür, fakat enerji için suyu aşağı indirmelisin.",
-    "ekle": [
-     "beton_baraj"
-    ],
-    "kaldir": [
-     "tas_kanal"
-    ],
-    "su": 0.9,
-    "kamera": "dron",
-    "odak": "beton_baraj",
-    "etiket": "BETON BARAJ",
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "gecis_parcasi",
+    "etiket": "BETON TABAN",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
+    "karakter": "dusun",
     "vurgu": [
-     "baraj",
-     "aşağı"
+     "dalgalara karşı"
     ]
    },
    {
-    "narration": "Barajdan çelik boru indirirsin; yükseklik suya basınç kazandırır, ama akışı kontrol etmek gerekir.",
+    "narration": "Üzerine onlarca metre yüksekliğinde çelik kule yükselir.",
     "ekle": [
-     "boru",
-     "kapak"
+     "kule"
     ],
     "kaldir": [],
-    "su": null,
+    "hareket": [],
     "kamera": "alcak",
-    "odak": "boru",
-    "etiket": "ÇELİK BORU",
+    "odak": "kule",
+    "etiket": "60 M KULE",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
+    "karakter": "goster",
     "vurgu": [
-     "yükseklik",
-     "basınç"
+     "çelik kule"
     ]
    },
    {
-    "narration": "Kapağı açınca su hızla akar; türbinin kanatlarına çarpar, çark dönmeye başlar.",
-    "ekle": [
-     "cark",
-     "santral"
-    ],
-    "kaldir": [],
-    "su": null,
-    "kamera": "yan",
-    "odak": "cark",
-    "etiket": "TÜRBİN",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "vurgu": [
-     "su",
-     "dönmeye"
-    ]
-   },
-   {
-    "narration": "Dönen çark jeneratörü çevirir; mekanik enerji elektriğe dönüşür, fakat köye ulaştırılması gerekir.",
+    "narration": "Fakat ağır jeneratörü taşımak için özel vinçler gerekir.",
     "ekle": [
      "jenerator"
     ],
     "kaldir": [],
-    "su": null,
-    "kamera": "yakin",
+    "hareket": [],
+    "kamera": "ust",
     "odak": "jenerator",
     "etiket": "JENERATÖR",
-    "efekt": "none",
-    "zaman": "aksam",
+    "efekt": "uyari",
+    "zaman": "gunduz",
     "isik": false,
+    "karakter": "sasir",
     "vurgu": [
-     "jeneratörü",
-     "elektriğe"
+     "ağır jeneratörü"
     ]
    },
    {
-    "narration": "Elektrik tellerden direklere taşınır; köydeki ilk evin lambası sonunda yanar.",
+    "narration": "Devasa karbon fiber kanatlar rüzgarı yakalamaya başlar.",
     "ekle": [
-     "direk",
-     "ev"
+     "pervane_kanat"
     ],
     "kaldir": [],
-    "su": null,
+    "hareket": [],
+    "kamera": "yan",
+    "odak": "pervane_kanat",
+    "etiket": "40 METRE KANAT",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "karbon fiber"
+    ]
+   },
+   {
+    "narration": "Son olarak üretilen enerji deniz altından karaya taşınır.",
+    "ekle": [
+     "enerji_kablosu"
+    ],
+    "kaldir": [],
+    "hareket": [],
     "kamera": "genis",
-    "odak": "ev",
-    "etiket": "İLK IŞIK",
+    "odak": "enerji_kablosu",
+    "etiket": "ENERJİ KABLOSU",
     "efekt": "none",
-    "zaman": "gece",
-    "isik": true,
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "basparmak",
     "vurgu": [
-     "direkler",
-     "yanar"
-    ]
-   },
-   {
-    "narration": "Aynı hat köyün evlerine uzanır; akan dere artık bütün köyü aydınlatır.",
-    "ekle": [
-     "koy"
-    ],
-    "kaldir": [],
-    "su": null,
-    "kamera": "dron",
-    "odak": "koy",
-    "etiket": "KÖY IŞIKLARI",
-    "efekt": "none",
-    "zaman": "gece",
-    "isik": true,
-    "vurgu": [
-     "dere",
-     "aydınlatır"
+     "deniz altından"
     ]
    }
   ],
+  "dunya": "genel",
   "kind": "3d",
   "tone": "belgesel"
  }
