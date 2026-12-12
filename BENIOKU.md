@@ -33,7 +33,7 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 
 ## Sunucu karakterler
 - **Deniz** (`karakter.js`): mühendis; CC0 Quaternius modeli (`lib/deniz.glb`). Gökdelen, motor, roket gibi konularda köşede görünür.
-- **Yaprak** (`kampci.js`): doğada yaşayan, sığınak yapan kampçı kız. Hiçbir hazır model ya da çizim kullanılmadan tamamen kodla (three.js temel şekilleriyle) oluşturuldu, telif riski yok: geniş kenarlı şapka, omuzdan düşen örgü saç, ekose gömlek, fular, kargo pantolon, bot, rulo matlı sırt çantası ve halat.
+- **Yaprak** (`kampci.js`): doğada yaşayan, sığınak yapan kampçı kız. Hiçbir hazır model ya da çizim kullanılmadan tamamen kodla (three.js temel şekilleriyle) oluşturuldu, telif riski yok: uzun dalgalı kızıl saç, lacivert ceket, beyaz gömlek, turuncu kravat, turkuaz ekose etek ve koyu tayt, dize kadar bağcıklı siyah bot; belinde halat ve alet çantası. Rahat duruşu "eller belde".
 - Konu sığınak / kamp / çadır / kulübe / hayatta kalma içeriyorsa sunucu otomatik olarak Yaprak olur (`isKamp`); senaryo da ona göre orman ya da kar ortamı ve doğal malzemelerle yazılır.
 - İkisi de aynı 8 hareketi yapar: bekle, el_salla, goster, dusun, sasir, basparmak, alkis, yuru.
 - Önizleme: `kampci.html` (hareket düğmeleriyle).
