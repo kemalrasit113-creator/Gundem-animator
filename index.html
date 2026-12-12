@@ -344,8 +344,10 @@ Alan kuralları:
 - "efekt": none | sizinti (setten su sızıyor) | basinc (su duvarı itiyor, kırmızı oklar) | uyari (kırmızı ! işareti, bir sorun var).
 - "zaman": gunduz | aksam | gece. Son sahnelerde "aksam" ya da "gece" ve "isik": true ile evlerin ışıklarını yakabilirsin.
 - "vurgu": anlatımdaki 1-2 önemli kelime (anlatımda geçtiği gibi).`}
-const THEMESGEN=['Bir gökdelen sıfırdan nasıl yükselir: temel, çekirdek, vinç ve cam cephe','Araba motoru benzini nasıl harekete çevirir: piston, dişli ve tekerlek','Roket havası olmayan uzayda nasıl ilerler','Denizin altından tünel nasıl yapılır','Dev bir asma köprü nasıl kurulur','Tonlarca ağırlıktaki uçak nasıl havada kalır','Demirden yapılan dev gemi neden batmaz','Rüzgâr türbini elektriği nasıl üretir'];
+const THEMESGEN=['Bir gökdelen sıfırdan nasıl yükselir: temel, çekirdek, vinç ve cam cephe','Araba motoru benzini nasıl harekete çevirir: piston, dişli ve tekerlek','Roket havası olmayan uzayda nasıl ilerler','Denizin altından tünel nasıl yapılır','Dev bir asma köprü nasıl kurulur','Tonlarca ağırlıktaki uçak nasıl havada kalır','Demirden yapılan dev gemi neden batmaz','Rüzgâr türbini elektriği nasıl üretir','Ormanda dallardan yağmur geçirmez sığınak nasıl yapılır','Karda donmadan gece geçirmek: kar sığınağı nasıl kazılır','Hiç çivi kullanmadan ormanda kütük kulübe nasıl kurulur','Kayalığın altına rüzgâr kesen kamp sığınağı nasıl yapılır'];
 const isVadi=t=>/dere|baraj|köy|vadi|değirmen|sulama|kuyu|balık havuz/i.test(t||'');
+// doğada sığınak / kamp konularında sunucu kampçı Yaprak (kampci.js), diğerlerinde mühendis Deniz (karakter.js)
+const isKamp=t=>/sığınak|barınak|kamp|çadır|kulübe|hayatta kal|doğada|ormanda|bushcraft/i.test(t||'');
 function promptGen(theme,G){return `Sen YouTube Shorts ve Instagram'da milyonlarca izlenen "adım adım nasıl yapılır / nasıl çalışır" 3D animasyonları yazan bir senarist ve 3D sahne tasarımcısısın.
 Tarz: izleyiciye "sen" diye seslen; her adım bir öncekinin SORUNUNU çözsün ("ama…", "fakat…" ile merak zinciri); gerçek mühendislik/bilim bilgisi ver; akıcı, merak uyandıran belgesel dili; Türkçe.
 
@@ -375,11 +377,11 @@ Kurallar:
 - "zaman": gunduz | aksam | gece. Gece + "isik": true binaların, lambaların ışıklarını yakar.
 - "etiket": eklenen parçanın 1-2 kelimelik BÜYÜK HARF adı ya da ölçüsü ("120 M"); gerek yoksa "".
 - "vurgu": anlatımdaki 1-2 önemli kelime.
-- "karakter": köşedeki sunucu mühendis Deniz'in o sahnedeki hareketi: bekle | el_salla | goster (yeni parçayı gösterir) | dusun (soru, "ama…") | sasir (sorun var) | basparmak (başardık, genelde son sahne) | alkis.
+${isKamp(theme)?`- KAMP/SIĞINAK KONUSU: ortam olarak "kirsal" (orman) ya da kar konusuysa "kar" seç; malzemeler doğadan olsun (ahsap, bitki, tas, toprak, kar); dallar ve kütükler için silindir/çubuk parçaları kullan; ölçek için yakına kamp ateşi, sırt çantası, ağaçlar koy. Anlatım güvenli ve gerçekçi hayatta kalma bilgisi versin.\n`:''}- "karakter": köşedeki sunucu ${isKamp(theme)?'kampçı kız Yaprak':'mühendis Deniz'}'in o sahnedeki hareketi: bekle | el_salla | goster (yeni parçayı gösterir) | dusun (soru, "ama…") | sasir (sorun var) | basparmak (başardık, genelde son sahne) | alkis.
 - Gerçek marka, logo, kişi ya da kanal adı kullanma; başka videoların cümlelerini kopyalama.`}
 async function write3D(theme,dunya){
   theme=theme||pick3DTheme();dunya=dunya||(isVadi(theme)?'vadi':'genel');
-  const o=await write3D0(dunya==='vadi'?prompt3D(theme):promptGen(theme,await import('./uc2.js')));o.dunya=dunya;return o}
+  const o=await write3D0(dunya==='vadi'?prompt3D(theme):promptGen(theme,await import('./uc2.js')));o.dunya=dunya;o.sunucu=isKamp(theme)?'yaprak':'deniz';return o}
 async function write3D0(p){
   if($('gmKey').value.trim()){try{
     const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.85}});
@@ -433,7 +435,7 @@ function prepGen(s){
   return s;
 }
 function prep3D(s){
-  s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
+  s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.sunucu=s.sunucu==='yaprak'||(!s.sunucu&&isKamp(s.title))?'yaprak':'deniz';s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
   if(s.dunya!=='vadi'&&(s.dunya==='genel'||Array.isArray(s.parcalar)))return prepGen(s);
   s.dunya='vadi';
   const seen=new Set();
@@ -445,8 +447,8 @@ function prep3D(s){
   return s;
 }
 let E3=null;const ENG={};
-let PRES=null;
-async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(480,720)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height)}return E3=ENG[k]}
+let PRES=null;const PRESS={};
+async function eng3(s){const sn=(s||story)?.sunucu==='yaprak'?'yaprak':'deniz';if(!(sn in PRESS)){try{PRESS[sn]=await (await import(sn==='yaprak'?'./kampci.js':'./karakter.js')).createPresenter(480,720)}catch(e){console.warn('karakter',e);PRESS[sn]=false}}PRES=PRESS[sn];const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height)}return E3=ENG[k]}
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}

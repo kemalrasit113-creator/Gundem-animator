@@ -30,3 +30,11 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 - 11:23 ve 17:41 (TR): iki video da **3D adım adım** (nasıl yapılır / nasıl çalışır). Sistem her seferinde YouTube'da son 30 günde en hızlı izlenen bu tarz Shorts'ları tarar ve tutma ihtimali en yüksek konuyu özgün olarak seçer: gökdelen, motor, roket, gemi, tünel, uçak, köprü, uzay… Yapay zekâ 3D sahneyi de kendisi tasarlar (uc2.js: 9 ortam, 60'a yakın parça tipi). Dere/köy konularında vadi sahnesi (uc.js) kullanılır.
 - Sistem izlenmelere bakarak öğrenir: kancaları sırayla dener, sonra en iyi 3 kancayı ağırlıklı kullanır; bir tarz açıkça daha iyiyse iki saatte de o tarzı yapar.
 - Telif: görüntü, müzik ve ses tamamen bizim tarafımızdan üretilir; senaryolarda gerçek kişi adı, marka, şarkı sözü ve başka videolardan cümle kullanılmaz.
+
+## Sunucu karakterler
+- **Deniz** (`karakter.js`): mühendis; CC0 Quaternius modeli (`lib/deniz.glb`). Gökdelen, motor, roket gibi konularda köşede görünür.
+- **Yaprak** (`kampci.js`): doğada yaşayan, sığınak yapan kampçı kız. Hiçbir hazır model ya da çizim kullanılmadan tamamen kodla (three.js temel şekilleriyle) oluşturuldu, telif riski yok: geniş kenarlı şapka, omuzdan düşen örgü saç, ekose gömlek, fular, kargo pantolon, bot, rulo matlı sırt çantası ve halat.
+- Konu sığınak / kamp / çadır / kulübe / hayatta kalma içeriyorsa sunucu otomatik olarak Yaprak olur (`isKamp`); senaryo da ona göre orman ya da kar ortamı ve doğal malzemelerle yazılır.
+- İkisi de aynı 8 hareketi yapar: bekle, el_salla, goster, dusun, sasir, basparmak, alkis, yuru.
+- Önizleme: `kampci.html` (hareket düğmeleriyle).
+

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Yaprak — kampçı karakter önizleme</title>
+<style>body{margin:0;background:linear-gradient(#9fd3a8,#2f5a35);font:16px system-ui;color:#fff;display:flex;flex-direction:column;align-items:center}
+#bt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px}button{padding:8px 12px;border:0;border-radius:8px;background:#1d3b22;color:#fff;cursor:pointer}
+#grid{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
+<body><h2>Yaprak — doğada yaşayan, sığınak yapan kampçı</h2><div id="bt"></div><div id="grid"></div>
+<script type="module">
+import { createPresenter, ACTIONS } from './kampci.js';
+const P = await createPresenter(480, 720), cv = document.createElement('canvas'); cv.width = 480; cv.height = 720; document.getElementById('grid').append(cv);
+let act = new URLSearchParams(location.search).get('a') || 'bekle', t0 = performance.now();
+for (const [k, v] of Object.entries(ACTIONS)) { const b = document.createElement('button'); b.textContent = v; b.onclick = () => { act = k; t0 = performance.now(); }; document.getElementById('bt').append(b); }
+const g = cv.getContext('2d');
+window.snap = (a, t) => { P.setTimeline([{ start: 0, act: a }]); g.clearRect(0, 0, 480, 720); g.drawImage(P.render(t), 0, 0); };
+(function loop() { if (!window.STATIC) { P.setTimeline([{ start: 0, act }]); g.clearRect(0, 0, 480, 720); g.drawImage(P.render(.5 + (performance.now() - t0) / 1000), 0, 0); } requestAnimationFrame(loop); })();
+window.READY = true;
+</script></body></html>
