@@ -2,6 +2,9 @@
 // Yapay zekâ her konu için (araba, gökdelen, roket, gemi, motor, köprü, tünel, uzay…) bir ortam ve parça listesi yazar;
 // bu motor parçaları adım adım kurar, hareket ettirir ve kamerayı otomatik ayarlar.
 import * as THREE from './lib/three.module.min.js';
+import { Sky } from './lib/jsm/Sky.js';
+import { RoundedBoxGeometry } from './lib/jsm/RoundedBoxGeometry.js';
+import { RGBELoader } from './lib/jsm/RGBELoader.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = x => 1 - (1 - x) ** 3;
@@ -15,6 +18,16 @@ function tex(w, h, draw, rx = 1, ry = rx) { const c = document.createElement('ca
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 const noiseTex = (seed, lo = 205, amp = 50) => tex(256, 256, (g, w, h) => { const id = g.createImageData(w, h), r = rng(seed); for (let i = 0; i < w * h; i++) { const v = lo + r() * amp - (r() < .03 ? 40 : 0); id.data.set([v, v, v, 255], i * 4); } g.putImageData(id, 0, 0); });
 const TX = {};
+// yükseklikten normal haritası (gerçekçi yüzey pürüzü): rough = beton/taş/toprak, brushed = fırçalanmış metal, wave = su dalgası
+function normalTex(kind) { return T('n_' + kind, () => { const N = 256, r = rng(kind.length * 17 + 3), H = new Float32Array(N * N);
+  const oct = kind === 'wave' ? [[8, 1], [16, .5], [32, .2]] : kind === 'brushed' ? [[64, 1], [128, .6]] : [[16, 1], [32, .6], [64, .35], [128, .25]];
+  for (const [g, a] of oct) { const G = []; for (let i = 0; i < g * g; i++) G.push(r());
+    const gx = kind === 'brushed' ? 4 : g; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const fx = x / N * gx, fy = y / N * g, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = smooth(fx - x0), ty = smooth(fy - y0);
+      const v = (i, j) => G[((j % g) * g + (i % gx)) % (g * g)]; H[y * N + x] += a * lerp(lerp(v(x0, y0), v(x0 + 1, y0), tx), lerp(v(x0, y0 + 1), v(x0 + 1, y0 + 1), tx), ty); } }
+  const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), id = g.createImageData(N, N), k = kind === 'wave' ? 6 : kind === 'brushed' ? 3 : 4, h = (x, y) => H[((y + N) % N) * N + (x + N) % N];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let nx = (h(x - 1, y) - h(x + 1, y)) * k, ny = (h(x, y - 1) - h(x, y + 1)) * k; const l = Math.hypot(nx, ny, 1); id.data.set([(nx / l * .5 + .5) * 255, (ny / l * .5 + .5) * 255, (1 / l * .5 + .5) * 255, 255], (y * N + x) * 4); }
+  g.putImageData(id, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t; }); }
+const NORM = { beton: ['rough', .8], tas: ['rough', 1.2], toprak: ['rough', 1], kum: ['rough', .6], kar: ['rough', .4], metal: ['brushed', .25], celik: ['brushed', .3], ahsap: ['rough', .35], tugla: ['rough', .5], karbon: ['brushed', .4], lastik: ['rough', .3] };
 const T = (k, f) => TX[k] || (TX[k] = f());
 
 /* ---------- malzemeler ---------- */
@@ -48,7 +61,8 @@ function mat(name, renk, extra = {}) {
   if (p.transparent) { o.transparent = true; o.opacity = p.opacity; o.depthWrite = p.depthWrite !== false; }
   if (p.tx) { const t = texFor(p.tx); if (t) o.map = t; }
   if (name === 'cam' || name === 'su') o.side = THREE.DoubleSide;
-  return new THREE.MeshStandardMaterial({ ...o, ...extra });
+  const nm = NORM[name]; if (nm) { o.normalMap = normalTex(nm[0]); o.normalScale = new THREE.Vector2(nm[1], nm[1]); }
+  const M = new THREE.MeshStandardMaterial({ ...o, ...extra }); M.userData.tile = !!(nm || p.tx === 'noise'); return M;
 }
 
 /* ---------- geometri yardımcıları ---------- */
@@ -82,7 +96,7 @@ export const PARTS = {
   ekran: 'parlayan ekran/panel', cit: 'x boyunca çit', koni_trafik: 'trafik konisi', varil: 'varil', kasa: 'ahşap kasa', yildiz: 'parlayan yıldız/enerji küresi'
 };
 const B = {
-  kutu: (b, m) => mesh(new THREE.BoxGeometry(b[0], b[1], b[2]), m, 0, b[1] / 2, 0),
+  kutu: (b, m) => { const mn = Math.min(b[0], b[1], b[2]); return mesh(mn > .08 ? new RoundedBoxGeometry(b[0], b[1], b[2], 2, Math.min(.6, mn * .06)) : new THREE.BoxGeometry(b[0], b[1], b[2]), m, 0, b[1] / 2, 0); },
   silindir: (b, m) => mesh(new THREE.CylinderGeometry(b[0] / 2, b[0] / 2, b[1], 36), m, 0, b[1] / 2, 0),
   kure: (b, m) => mesh(new THREE.SphereGeometry(b[0] / 2, 36, 24), m, 0, b[0] / 2, 0),
   koni: (b, m) => mesh(new THREE.ConeGeometry(b[0] / 2, b[1], 36), m, 0, b[1] / 2, 0),
@@ -91,7 +105,8 @@ const B = {
   halka: (b, m) => mesh(new THREE.TorusGeometry(b[0] / 2 - (b[2] || b[0] * .1) / 2, (b[2] || b[0] * .1) / 2, 16, 56), m, 0, b[0] / 2, 0),
   boru: (b, m) => { const r = (b[1] || 1) / 2, g = new THREE.Group(), o = mesh(new THREE.CylinderGeometry(r, r, b[0], 28, 1, true), m.clone()); o.material.side = THREE.DoubleSide; o.rotation.z = Math.PI / 2; o.position.y = r; g.add(o);
     for (const s of [-1, 1]) { const f = mesh(new THREE.TorusGeometry(r, r * .08, 8, 28), m); f.rotation.y = Math.PI / 2; f.position.set(s * b[0] / 2, r, 0); g.add(f); } return g; },
-  kapsul: (b, m) => { const r = b[0] / 2; return mesh(new THREE.CapsuleGeometry(r, Math.max(.01, b[1] - 2 * r), 8, 24), m, 0, b[1] / 2, 0); },
+  kapsul: (b, m) => { if (b[0] > b[1] * 1.15) { const r = Math.min(b[1], b[2]) / 2, o = mesh(new THREE.CapsuleGeometry(r, Math.max(.01, b[0] - 2 * r), 8, 24), m, 0, r, 0); o.rotation.z = Math.PI / 2; return o; } // yatay kapsül (ör. jeneratör gövdesi)
+    const r = Math.min(b[0], b[2]) / 2; return mesh(new THREE.CapsuleGeometry(r, Math.max(.01, b[1] - 2 * r), 8, 24), m, 0, b[1] / 2, 0); },
   kemer: (b, m) => { const R = b[0] / 2, H = Math.max(b[1], R), th = Math.max(.1, Math.min(b[0] * .16, R * .5)), s = new THREE.Shape();
     s.moveTo(-R, 0); s.lineTo(-R, H - R); s.absarc(0, H - R, R, Math.PI, 0, true); s.lineTo(R, 0); s.lineTo(R - th, 0); s.lineTo(R - th, H - R); s.absarc(0, H - R, R - th, 0, Math.PI, false); s.lineTo(-R + th, 0); s.closePath();
     const g = new THREE.ExtrudeGeometry(s, { depth: b[2], bevelEnabled: false }); g.translate(0, 0, -b[2] / 2); return mesh(g, m); },
@@ -259,11 +274,25 @@ export function createEngine(width = 1080, height = 1920) {
     t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; s.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide })));
     for (const [x, y, z, w, hh, k] of panels) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); pl.position.set(x, y, z); pl.lookAt(0, 0, 0); s.add(pl); }
     return envCache[key] = pmrem.fromScene(s, .02).texture; }
-  let parts = {}, plan = null, ortam = 'studyo', S = 10, C0 = new THREE.Vector3(), allBox = new THREE.Box3(), waterT = null, stars = null;
+  // gerçek fotoğraf ortam ışığı (CC0 HDRI) — stüdyoda metal/cam yansımaları için
+  let hdrEnv = null; const ready = new RGBELoader().loadAsync(new URL('./lib/env/royal_esplanade_1k.hdr', import.meta.url).href)
+    .then(t => { t.mapping = THREE.EquirectangularReflectionMapping; hdrEnv = pmrem.fromEquirectangular(t).texture; t.dispose(); }).catch(e => console.warn('hdr', e));
+  // fiziksel gökyüzü (Rayleigh/Mie saçılımı) + ondan üretilen ortam yansıması
+  const skyGain = m => { m.uniforms.gain = { value: .5 }; m.fragmentShader = m.fragmentShader.replace('uniform vec3 up;', 'uniform vec3 up;\nuniform float gain;').replace('gl_FragColor = vec4( retColor, 1.0 );', 'gl_FragColor = vec4( retColor * gain, 1.0 );'); return m; };
+  const sky = new Sky(); skyGain(sky.material); sky.frustumCulled = false; Object.assign(sky.material.uniforms.turbidity, { value: 3.5 }); sky.material.uniforms.rayleigh.value = 1.4; sky.material.uniforms.mieCoefficient.value = .004; sky.material.uniforms.mieDirectionalG.value = .82;
+  const SUN_AZ = Math.atan2(-1.6, 1.2), sunDir = new THREE.Vector3(), lightDir = new THREE.Vector3(); let useSky = false;
+  const ELEV = { gunduz: 48, aksam: 4, gece: -9 };
+  function sunAt(el, out) { const e = THREE.MathUtils.degToRad(el); return out.set(Math.sin(SUN_AZ) * Math.cos(e), Math.sin(e), Math.cos(SUN_AZ) * Math.cos(e)); }
+  function skyEnv(key, groundCol) { if (envCache[key]) return envCache[key]; const s = new THREE.Scene(), k = new Sky(); skyGain(k.material); k.scale.setScalar(80); k.material.uniforms.turbidity.value = sky.material.uniforms.turbidity.value; k.material.uniforms.rayleigh.value = 1.4;
+    k.material.uniforms.mieCoefficient.value = .004; sunAt(ELEV.gunduz, k.material.uniforms.sunPosition.value); s.add(k);
+    const gd = new THREE.Mesh(new THREE.CircleGeometry(60, 32), new THREE.MeshBasicMaterial({ color: groundCol })); gd.rotation.x = -Math.PI / 2; gd.position.y = -2; s.add(gd);
+    return envCache[key] = pmrem.fromScene(s, .03, .1, 200).texture; }
+  let parts = {}, plan = null, ortam = 'studyo', S = 10, C0 = new THREE.Vector3(), allBox = new THREE.Box3(), waterT = null, stars = null, waterM = null;
   const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
 
-  function bg(top, mid, bot) { const g = skyG.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, top); g.addColorStop(.62, mid); g.addColorStop(1, bot); skyG.fillStyle = g; skyG.fillRect(0, 0, 4, 256); skyTex.needsUpdate = true; scene.background = skyTex; }
-  function ground(R, m) { const g = mesh(new THREE.CircleGeometry(R, 64), m); g.rotation.x = -Math.PI / 2; g.castShadow = false; return g; }
+  function bg(top, mid, bot) { if (useSky && envG.children.includes(sky)) { scene.background = null; return; } const g = skyG.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, top); g.addColorStop(.62, mid); g.addColorStop(1, bot); skyG.fillStyle = g; skyG.fillRect(0, 0, 4, 256); skyTex.needsUpdate = true; scene.background = skyTex; }
+  function tileM(m, R) { if (!m.userData?.tile) return m; const rp = clamp(R / 6, 1, 400); for (const k of ['map', 'normalMap']) if (m[k]) { m[k] = m[k].clone(); m[k].repeat.set(rp, rp); m[k].needsUpdate = true; } m.userData.tile = false; return m; }
+  function ground(R, m) { tileM(m, R * 2); const g = mesh(new THREE.CircleGeometry(R, 64), m); g.rotation.x = -Math.PI / 2; g.castShadow = false; return g; }
   function ring(n, r0, r1, f, seed = 1) { const r = rng(seed), out = []; for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, d = r0 + r() * (r1 - r0); out.push(f(Math.cos(a) * d + C0.x, Math.sin(a) * d + C0.z, r, i)); } return out; }
   function trees(n, r0, r1, pine, seed) { const cone = new THREE.InstancedMesh(pine ? new THREE.ConeGeometry(1.6, 5, 7) : new THREE.IcosahedronGeometry(2, 0), mat('bitki', pine ? '#2f5a35' : '#4a7d36'), n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color();
     ring(n, r0, r1, (x, z, r, i) => { const k = .8 + r() * 1.2; cone.setMatrixAt(i, m4.compose(v.set(x, (pine ? 2.5 : 3) * k, z), q, s.set(k, k, k))); cone.setColorAt(i, c.setHSL(.27 + r() * .07, .35, (pine ? .2 : .28) + r() * .1)); }, seed); cone.castShadow = true; return cone; }
@@ -271,11 +300,12 @@ export function createEngine(width = 1080, height = 1920) {
     m.map.repeat.set(2, 3); ring(n, r0, r1, (x, z, r, i) => { const w = 10 + r() * 16, h = 12 + r() ** 2 * 70; im.setMatrixAt(i, m4.compose(v.set(x, h / 2, z), q, s.set(w, h, w))); im.setColorAt(i, c.setHSL(.08 + r() * .5, .08, .55 + r() * .25)); }, seed); return im; }
   function dunes(R, flat, amp, color, seed) { const g = new THREE.PlaneGeometry(R * 2, R * 2, 140, 140); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z), f = smooth(clamp((d - flat) / (flat * 1.5))); p.setY(i, f * amp * (Math.sin(x * .035 + seed) * .6 + Math.cos(z * .028 + seed * 2) * .5 + Math.sin((x + z) * .09) * .2 + .4)); }
-    g.computeVertexNormals(); const o = mesh(g, mat('kum', color)); o.position.set(C0.x, 0, C0.z); o.castShadow = false; return o; }
+    g.computeVertexNormals(); const o = mesh(g, tileM(mat('kum', color), R * 2)); o.position.set(C0.x, 0, C0.z); o.castShadow = false; return o; }
 
   function setupEnv() {
-    scene.remove(envG); envG = new THREE.Group(); scene.add(envG); waterT = null; stars = null; scene.fog = null; rim.intensity = 0;
-    scene.environment = ortam === 'studyo' ? envMap('st', '#3a4252', '#1a1f28', '#0c0e12', [[0, 30, 20, 40, 14, 3], [-35, 15, -10, 14, 30, 1.6], [30, 10, -25, 10, 25, 1.2]])
+    scene.remove(envG); envG = new THREE.Group(); scene.add(envG); waterT = null; waterM = null; stars = null; scene.fog = null; rim.intensity = 0; scene.environmentIntensity = 1; scene.environmentRotation.set(0, 0, 0);
+    useSky = !['studyo', 'uzay', 'deniz_alti'].includes(ortam);
+    scene.environment = ortam === 'studyo' && hdrEnv ? hdrEnv : useSky ? skyEnv('sky_' + ortam, ortam === 'deniz' ? 0x0d3550 : ortam === 'col' ? 0x9c8460 : ortam === 'kar' ? 0xb8c0c8 : ortam === 'sehir' ? 0x4a4c50 : 0x4d5a36) : ortam === 'studyo' ? envMap('st', '#3a4252', '#1a1f28', '#0c0e12', [[0, 30, 20, 40, 14, 3], [-35, 15, -10, 14, 30, 1.6], [30, 10, -25, 10, 25, 1.2]])
       : ortam === 'uzay' ? envMap('uz', '#05060c', '#0a0c18', '#020308', [[-30, 25, 20, 10, 10, 6]])
       : ortam === 'deniz_alti' ? envMap('da', '#3d9cc9', '#145a85', '#06243a', [[0, 40, 0, 30, 30, 1.5]])
       : envMap('dis', '#5f93c4', '#e6eef2', '#6b6253', [[-25, 30, 20, 16, 16, 4]]);
@@ -283,7 +313,7 @@ export function createEngine(width = 1080, height = 1920) {
     hemi.color.set(0xdfefff); hemi.groundColor.set(0x4a4632); hemi.intensity = .75; sun.intensity = 2.6; sun.color.set(0xfff1dc); renderer.toneMappingExposure = 1.05;
     if (ortam === 'studyo') { bg('#2a3140', '#151a23', '#0b0e13'); scene.fog = new THREE.Fog(0x0b0e13, S * 4, S * 11); const fl = ground(S * 14, new THREE.MeshStandardMaterial({ color: 0x2a2f38, roughness: .45, metalness: .25 })); fl.position.set(C0.x, 0, C0.z); add(fl);
       const disc = ground(S * 1.4, new THREE.MeshStandardMaterial({ color: 0x353b46, roughness: .35, metalness: .3 })); disc.position.set(C0.x, .005, C0.z); add(disc);
-      hemi.color.set(0xbcd2ff); hemi.groundColor.set(0x1a1c22); hemi.intensity = .45; sun.intensity = 2.8; rim.intensity = 1.6; }
+      hemi.color.set(0xbcd2ff); hemi.groundColor.set(0x1a1c22); hemi.intensity = .45; sun.intensity = 2.8; rim.intensity = 1.6; if (hdrEnv) scene.environmentIntensity = .55; }
     else if (ortam === 'uzay') { scene.background = new THREE.Color(0x02030a); const n = 2500, pg = new THREE.BufferGeometry(), pa = new Float32Array(n * 3), r = rng(4);
       for (let i = 0; i < n; i++) { const u = r() * 2 - 1, a = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); pa.set([Math.cos(a) * s * 1800, u * 1800, Math.sin(a) * s * 1800], i * 3); }
       pg.setAttribute('position', new THREE.BufferAttribute(pa, 3)); stars = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false })); add(stars);
@@ -295,14 +325,21 @@ export function createEngine(width = 1080, height = 1920) {
       hemi.color.set(0x9fdcff); hemi.groundColor.set(0x0b2a40); sun.color.set(0xbfe6ff); sun.intensity = 1.8; }
     else {
       bg(...SKY.gunduz); scene.fog = new THREE.Fog(0xe2e9ea, R0 * 1.2, R0 * 6);
+      sky.material.uniforms.turbidity.value = ortam === 'col' ? 7 : ortam === 'sehir' ? 5 : 3.5; sky.scale.setScalar(camera.far * .5); sunAt(ELEV.gunduz, sky.material.uniforms.sunPosition.value); envG.add(sky);
       if (ortam === 'sehir') { const g = ground(R0 * 8, mat('beton', '#6f7377')); g.position.set(C0.x, 0, C0.z); add(g, city(170, R0, R0 * 3.2, 3), trees(40, R0 * .8, R0 * 1.6, false, 5)); }
       else if (ortam === 'santiye') { const g = ground(R0 * 8, mat('toprak', '#8a6a48')); g.position.set(C0.x, 0, C0.z); add(g, city(90, R0 * 1.6, R0 * 4, 4), trees(60, R0 * 1.1, R0 * 3, false, 7));
         add(...ring(14, S * .9, S * 1.4, (x, z) => { const c = B.koni_trafik([1]); c.position.set(x, 0, z); return c; }, 2)); }
       else if (ortam === 'col') { bg('#6aa3d6', '#d9d2b6', '#f0dfb8'); scene.fog = new THREE.Fog(0xf0dfb8, R0 * 1.2, R0 * 6); add(dunes(R0 * 7, S * 1.4, S * .9 + 6, '#dcbf86', 1)); sun.color.set(0xfff0d6); sun.intensity = 3; }
       else if (ortam === 'kar') { bg('#9db7cf', '#dfe8ef', '#f2f5f7'); scene.fog = new THREE.Fog(0xf2f5f7, R0, R0 * 5); add(dunes(R0 * 7, S * 1.4, S * .6 + 5, '#f4f7fa', 2), trees(260, R0 * .9, R0 * 3, true, 3)); }
-      else if (ortam === 'deniz') { const wt = texFor('water').clone(); wt.needsUpdate = true; wt.repeat.set(60, 60); waterT = wt; const w = ground(R0 * 12, new THREE.MeshStandardMaterial({ color: 0x1f5f86, map: wt, roughness: .12, metalness: .35 })); w.position.set(C0.x, 0, C0.z); add(w); }
-      else { const g = dunes(R0 * 7, S * 1.4, S * .7 + 6, '#6f8f45', 5); g.material = mat('boya', '#6f8a44', { roughness: 1, map: texFor('noise') }); add(g, trees(300, R0 * .8, R0 * 3.5, false, 4)); }
+      else if (ortam === 'deniz') { const wt = normalTex('wave').clone(); wt.needsUpdate = true; const rep = R0 * 12 / 9; wt.repeat.set(rep, rep); waterT = wt;
+        const w = waterM = ground(R0 * 12, new THREE.MeshStandardMaterial({ color: 0x0b4f72, normalMap: wt, normalScale: new THREE.Vector2(.55, .55), roughness: .05, metalness: .05, transparent: true, opacity: .8, depthWrite: false }));
+        w.position.set(C0.x, 0, C0.z); w.receiveShadow = true; w.renderOrder = 2; add(w);
+        // deniz tabanı: su yüzeyinin altında kalan kazıklar/temeller görünsün
+        const D = Math.max(12, -allBox.min.y + 3), sb = dunes(R0 * 6, S * 2, Math.min(S * .3, D * .5), '#5d6b5a', 6); sb.position.y = -D; add(sb);
+        scene.fog = new THREE.Fog(0xcfdde4, R0 * 1.4, R0 * 7); }
+      else { const g = dunes(R0 * 7, S * 1.4, S * .7 + 6, '#6f8f45', 5); g.material = (() => { const m = mat('boya', '#6f8a44', { roughness: 1, map: texFor('noise'), normalMap: normalTex('rough') }); m.userData.tile = true; return tileM(m, R0 * 14); })(); add(g, trees(300, R0 * .8, R0 * 3.5, false, 4)); }
     }
+    if (useSky) scene.background = null; sunAt(ELEV.gunduz, sunDir); lightDir.copy(sunDir);
   }
 
   /* ---------- kurulum ---------- */
@@ -315,13 +352,57 @@ export function createEngine(width = 1080, height = 1920) {
     const lb = new THREE.Box3().setFromObject(obj), lc = lb.getCenter(new THREE.Vector3()); pivot.position.copy(lc); inner.position.copy(lc).negate(); pivot.add(inner);
     const app = new THREE.Group(); app.add(pivot); holder.add(app); holder.position.copy(v3(p.poz)); const r = v3(p.don).multiplyScalar(Math.PI / 180); holder.rotation.set(r.x, r.y, r.z);
     world.add(holder); holder.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(holder);
+    // doku ölçeği parçanın gerçek boyutuna göre (büyük beton blokta doku gerilmesin)
+    const dim = box.getSize(new THREE.Vector3()), rp = clamp(Math.max(dim.x, dim.y, dim.z) / 3, 1, 40), done = new Set();
+    if (rp > 1.2) obj.traverse(o => { if (!o.isMesh) return; for (const M of [].concat(o.material)) if (M?.userData?.tile && !done.has(M)) { done.add(M);
+      for (const k of ['map', 'normalMap']) if (M[k]) { M[k] = M[k].clone(); M[k].repeat.set(rp, rp); M[k].needsUpdate = true; } } });
     let giris = p.giris; if (!['dus', 'buyu', 'yuksel', 'kay', 'ciz', 'belir'].includes(giris)) giris = p.tip === 'kablo' ? 'ciz' : ['bina', 'gokdelen', 'kule', 'su', 'duvar', 'tank', 'direk', 'turbin', 'vinc', 'dag'].includes(p.tip) ? 'yuksel' : ['araba', 'kamyon', 'otobus', 'tren', 'bisiklet', 'gemi', 'denizalti', 'ucak', 'helikopter'].includes(p.tip) ? 'kay' : ['zemin', 'yol', 'ray', 'cit', 'ates', 'duman', 'yildiz', 'gezegen'].includes(p.tip) ? 'buyu' : 'dus';
-    return { p, holder, app, pivot, obj, box, giris, size: Math.max(.5, box.getSize(new THREE.Vector3()).length() / 2), base: holder.position.clone(), t0: Infinity, dur: 1.2, gone: Infinity, moves: [], spins: [] };
+    return { p, holder, app, pivot, obj, box, giris, fix: V(0, 0, 0), size: Math.max(.5, box.getSize(new THREE.Vector3()).length() / 2), base: holder.position.clone(), t0: Infinity, dur: 1.2, gone: Infinity, moves: [], spins: [] };
+  }
+  /* ---------- fizik düzeltici: havada asılı parça, suya batmış gemi, milinden kopuk pervane kalmasın ---------- */
+  const FREE = new Set(['kablo', 'ucak', 'helikopter', 'uydu', 'gezegen', 'yildiz', 'duman', 'ates', 'denizalti']), ROT = new Set(['pervane', 'tekerlek', 'disli']);
+  function physics(story) {
+    if (ortam === 'uzay') return;
+    const order = [], seen = new Set(), added = new Set(), push = k => { if (parts[k] && !seen.has(k)) { seen.add(k); order.push(parts[k]); } };
+    (story.scenes || []).forEach(s => (s.ekle || []).forEach(k => added.add(k)));
+    for (const k in parts) if (!added.has(k)) push(k);
+    (story.scenes || []).forEach(s => (s.ekle || []).forEach(push));
+    const placed = [], log = [], all = Object.values(parts);
+    const shift = (q, d, why) => { if (d.lengthSq() < 1e-6) return; q.holder.position.add(d); q.base.add(d); q.box.translate(d); q.fix.add(d); q.holder.updateMatrixWorld(true); log.push(q.p.id + ':' + why); };
+    const touches = (q, tol) => all.some(o => o !== q && !FREE.has(o.p.tip) && o.box.clone().expandByScalar(tol).intersectsBox(q.box));
+    const xz = (a, b, m) => a.min.x < b.max.x - m && a.max.x > b.min.x + m && a.min.z < b.max.z - m && a.max.z > b.min.z + m;
+    const gravity = (q, tol) => { const b = q.box; let sup = 0;
+      if (ortam !== 'deniz' && b.max.y < tol && !['tunel', 'boru', 'zemin', 'yol', 'ray'].includes(q.p.tip)) { shift(q, V(0, -b.min.y, 0), 'gömülü'); return; }
+      for (const o of all) { if (o === q || FREE.has(o.p.tip) || !xz(o.box, b, Math.min(.05, (b.max.x - b.min.x) * .1))) continue;
+        if (o.box.min.y <= b.min.y + tol) { if (o.box.max.y >= b.min.y - tol) return; sup = Math.max(sup, o.box.max.y); } }
+      if (b.min.y > sup + tol) shift(q, V(0, sup - b.min.y, 0), 'havada'); };
+    for (const q of order) {
+      const tip = q.p.tip, b = q.box, sz = b.getSize(new THREE.Vector3()), tol = Math.max(.04, Math.max(sz.x, sz.y, sz.z) * .03);
+      if (FREE.has(tip)) { placed.push(q); continue; }
+      if (ortam === 'deniz' && tip === 'gemi') { shift(q, V(0, -sz.y * .28 - b.min.y, 0), 'yüzdür'); placed.push(q); continue; }
+      if (ROT.has(tip)) {
+        if (b.min.y > tol && !touches(q, tol)) {
+          // yapay zekâ çoğu zaman göbek merkezini verir: önce merkez yorumunu dene
+          const d = V(0, -sz.y / 2, 0); q.box.translate(d); const ok = touches(q, tol); q.box.translate(d.clone().negate());
+          if (ok) shift(q, d, 'göbek');
+          else { let best = null, bd = Infinity; const c = b.getCenter(new THREE.Vector3());
+            for (const o of all) if (o !== q && !FREE.has(o.p.tip)) { const dd = o.box.distanceToPoint(c); if (dd < bd) { bd = dd; best = o; } }
+            if (best && bd < Math.max(sz.x, sz.y, sz.z) * 3) { const cp = best.box.clampPoint(c, new THREE.Vector3()), dir = c.clone().sub(cp); if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1); dir.normalize();
+              const half = Math.abs(dir.x) * sz.x / 2 + Math.abs(dir.y) * sz.y / 2 + Math.abs(dir.z) * sz.z / 2; shift(q, cp.addScaledVector(dir, half * .55).sub(c), 'mile bağla'); }
+            else gravity(q, tol); } }
+        placed.push(q); continue; }
+      gravity(q, tol); placed.push(q);
+    }
+    if (log.length) console.log('fizik düzeltme:', log.join(', '));
   }
   function build(story, segs) {
     night.length = 0; scene.remove(world); world = new THREE.Group(); scene.add(world); parts = {};
     ortam = ORTAM[story.ortam] ? story.ortam : 'studyo';
-    for (const p of story.parcalar || []) if (p && p.id && !parts[p.id]) parts[p.id] = makePart(p);
+    for (const p of story.parcalar || []) if (p && p.id && !parts[p.id]) {
+      // açık denizde dev "su" kutusu her şeyi yutuyordu: deniz zaten var
+      if (ortam === 'deniz' && (p.tip === 'su' || (p.tip === 'zemin' && (p.malzeme === 'su' || (Array.isArray(p.poz) && +p.poz[1] < 0))))) { const b = Array.isArray(p.boy) ? p.boy : [1, 1, 1]; if ((+b[0] || 1) * (+b[2] || +b[0] || 1) > 60) continue; }
+      parts[p.id] = makePart(p); }
+    physics(story);
     allBox = new THREE.Box3(); for (const k in parts) allBox.union(parts[k].box); if (allBox.isEmpty()) allBox.set(V(-5, 0, -5), V(5, 5, 5));
     allBox.getCenter(C0); S = Math.max(4, allBox.getSize(new THREE.Vector3()).length() / 2);
     Object.assign(sun.shadow.camera, { left: -S * 1.4, right: S * 1.4, top: S * 1.4, bottom: -S * 1.4, near: .5, far: S * 8 }); sun.shadow.camera.updateProjectionMatrix();
@@ -333,7 +414,7 @@ export function createEngine(width = 1080, height = 1920) {
       (s.ekle || []).forEach((k, j) => { const q = parts[k]; if (q && q.t0 === Infinity) { q.t0 = t0 + j * Math.min(.45, seg.dur * .5 / Math.max(1, s.ekle.length)); q.dur = dur; } });
       (s.kaldir || []).forEach(k => { if (parts[k]) parts[k].gone = Math.min(parts[k].gone, seg.start + seg.dur * .4); });
       (s.hareket || []).forEach(h => { const q = parts[h?.id]; if (!q) return; const st = seg.start + .3;
-        if (h.tip === 'git' && Array.isArray(h.hedef)) q.moves.push({ st, d: Math.max(1, Math.min(+h.sure || seg.dur * .85, seg.dur * 1.5)), to: v3(h.hedef) });
+        if (h.tip === 'git' && Array.isArray(h.hedef)) q.moves.push({ st, d: Math.max(1, Math.min(+h.sure || seg.dur * .85, seg.dur * 1.5)), to: v3(h.hedef).add(q.fix) });
         else if (h.tip === 'don' || h.tip === 'calis') q.spins.push({ st, ax: ['x', 'y', 'z'].includes(h.eksen) ? h.eksen : 'y', sp: clamp(+h.hiz || 1, -6, 6) });
         else if (h.tip === 'dur') q.spins.push({ st, ax: 'y', sp: 0 }); });
       if (s.zaman && SKY[s.zaman] && s.zaman !== tod && !['studyo', 'uzay', 'deniz_alti'].includes(ortam)) { tods.push([seg.start + .2, tod, s.zaman, Math.min(3, seg.dur * .7)]); tod = s.zaman; }
@@ -380,7 +461,9 @@ export function createEngine(width = 1080, height = 1920) {
     const night2 = (b === 'gece' ? k : 0) + (a === 'gece' ? 1 - k : 0), dusk = (b === 'aksam' ? k : 0) + (a === 'aksam' ? 1 - k : 0);
     if (a !== 'gunduz' || b !== 'gunduz') { bg(mix(A[0], Bc[0]), mix(A[1], Bc[1]), mix(A[2], Bc[2])); scene.fog && scene.fog.color.set(mix(A[2], Bc[2])); }
     sun.intensity = 2.8 * (1 - night2 * .88) * (1 - dusk * .35); sun.color.set('#fff1dc').lerp(new THREE.Color('#ffae6b'), dusk); hemi.intensity = .75 * (1 - night2 * .7) * (1 - dusk * .3); scene.environmentIntensity = 1 - night2 * .75 - dusk * .3;
-    renderer.toneMappingExposure = 1.05 - night2 * .2; return night2;
+    renderer.toneMappingExposure = 1.05 - night2 * .2;
+    const el = lerp(ELEV[a], ELEV[b], k); sunAt(el, sunDir); sunAt(night2 > .5 ? 40 : Math.max(20, el), lightDir); if (useSky) sky.material.uniforms.sunPosition.value.copy(sunDir);
+    return night2;
   }
 
   function render(t) {
@@ -405,11 +488,15 @@ export function createEngine(width = 1080, height = 1920) {
     let a = 'gunduz', b = 'gunduz', k = 1; for (const [s, x, y, d] of plan.tods) if (t >= s) { a = x; b = y; k = smooth(clamp((t - s) / d)); }
     const nt = setSky(a, b, k);
     let li = 0; for (const [s, d] of plan.lit) li = clamp((t - s) / d); li = Math.max(li, nt * .7); for (const [m, kk] of night) m.emissiveIntensity = Math.max(m.userData.base0 ?? (m.userData.base0 = m.emissiveIntensity), li * kk);
-    if (waterT) waterT.offset.set(t * .01, t * .02); if (stars) stars.rotation.y = t * .004;
+    if (waterT) waterT.offset.set(t * .012, t * .02); if (stars) stars.rotation.y = t * .004;
     const cur = camPose(i, lt, e.dur, t);
     if (i > 0 && lt < 1.4) { const pe = segs[i - 1], prev = camPose(i - 1, pe.dur + lt, pe.dur, t), k2 = smooth(clamp(lt / 1.4)); cur.p.lerpVectors(prev.p, cur.p, k2); cur.tgt.lerpVectors(prev.tgt, cur.tgt, k2); }
     camera.position.copy(cur.p); camera.lookAt(cur.tgt);
-    sun.position.set(cur.tgt.x - S * 1.6, cur.tgt.y + S * 3, cur.tgt.z + S * 1.2); sun.target.position.copy(cur.tgt); sun.target.updateMatrixWorld();
+    // odak su altındaysa (kazık, temel, kablo) su yüzeyi saydamlaşır
+    if (waterM) { const op = j => { const bx = boxOf(focusOf(j).k, t); return bx.max.y < 1.5 ? .3 : bx.min.y < -1 && focusOf(j).k !== '*' ? .55 : .8; };
+      let o = op(i); if (i > 0 && lt < 1.4) o = lerp(op(i - 1), o, smooth(clamp(lt / 1.4))); waterM.material.opacity = o; }
+    if (useSky) sky.position.copy(camera.position);
+    sun.position.copy(cur.tgt).addScaledVector(useSky ? lightDir : V(-1.6, 3, 1.2).normalize(), S * 3.6); sun.target.position.copy(cur.tgt); sun.target.updateMatrixWorld();
     rim.position.set(cur.tgt.x + S * 2, cur.tgt.y + S, cur.tgt.z - S * 2);
     renderer.render(scene, camera);
     return canvas;
@@ -417,5 +504,5 @@ export function createEngine(width = 1080, height = 1920) {
   function project(k, w, h) { const t = plan ? (plan._t || 0) : 0, bx = boxOf(k, t), c = bx.getCenter(new THREE.Vector3()); c.y = lerp(c.y, bx.max.y, .5);
     const v = c.project(camera); return { x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, ok: v.z < 1 && Math.abs(v.x) < .95 && Math.abs(v.y) < .95 }; }
   const KEYS = () => Object.keys(parts);
-  return { canvas, build, render: t => { if (plan) plan._t = t; return render(t); }, project, KEYS, focusOf };
+  return { canvas, ready, build, render: t => { if (plan) plan._t = t; return render(t); }, project, KEYS, focusOf };
 }

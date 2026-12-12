@@ -352,6 +352,7 @@ Tarz: izleyiciye "sen" diye seslen; her adım bir öncekinin SORUNUNU çözsün 
 KONU: ${theme}
 
 3D SAHNEYİ DE SEN TASARLIYORSUN. Birim metre; y yukarı; zemin y=0; "poz" parçanın ALT ORTA noktasıdır. Parçalar gerçek oranlarda olsun (insan 1.8 m, araba 4.3 m, ev 8 m, gökdelen 60-200 m, motor ~1 m). Parçalar birbirine yakın ve mantıklı yerleşsin; üstüne oturacak parçanın y değeri alttakinin üst yüzeyi olsun (1 m yüksek bloğun üstü y=1).
+FİZİK KURALLARI (çok önemli, izleyici hatayı hemen fark eder): Hiçbir parça havada asılı kalmasın; her parça zemine ya da altındaki parçanın üstüne otursun (uçak, helikopter, uydu, kablo hariç). Pervane, tekerlek ve dişli bağlı olduğu gövdeye/mile değsin (rüzgâr türbini için hazır "turbin" parçasını kullan). Ağır şeyler suda batar, gemi yüzer. "deniz" ortamında deniz suyu zaten var: büyük "su" kutusu ya da deniz tabanı plakası EKLEME; su altındaki kazık/temel y<0 olabilir. Mümkünse hazır karmaşık parçaları seç (turbin, gemi, roket, vinc, kopru, araba, bina, motor) — basit kutu/silindirlerle taklit etme. Bir şey yer değiştiriyorsa ("git") hedefi de fiziksel olarak mantıklı olsun (araba yolda, roket yukarı).
 ORTAM (birini seç):
 ${Object.entries(G.ORTAM).map(([k,v])=>k+': '+v).join('\n')}
 PARÇA TİPLERİ (tip: açıklama; boy = [en(x), yükseklik(y), derinlik(z)]):
@@ -446,7 +447,7 @@ function prep3D(s){
 }
 let E3=null;const ENG={};
 let PRES=null;
-async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(480,720)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height)}return E3=ENG[k]}
+async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(480,720)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height);if(ENG[k].ready)await ENG[k].ready}return E3=ENG[k]}
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
