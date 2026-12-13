@@ -21,7 +21,7 @@ export const SABLON = {
       const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
       const kablo = (id, p, q) => k(id, 'kablo', p, [1, .9, 1], 'celik', { son: q.map(r1), renk: '#3a3f46' });
 
-      k('nehir', 'su', [0, -2.5, 0], [2 * (a + 34), 2.8, 900], 'su');
+      k('nehir', 'su', [0, -2.5, 0], [2 * (a + 34), 2.8, 2 * a + 160], 'su'); // uzak tepelerin içinden geçmesin
       const kazik = [], kesson = [], altAyak = [], ustAyak = [], kiris = [];
       for (const sx of [-1, 1]) {
         for (const sz of [-1, 1]) kazik.push(k(`kazik_${sx < 0 ? 'sol' : 'sag'}_${sz < 0 ? 'on' : 'arka'}`, 'silindir', [sx * a, -4, sz * zL], [7, 8, 7], 'beton', { renk: '#9c978d' }));
