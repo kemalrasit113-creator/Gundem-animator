@@ -5,3 +5,5 @@ lib/jsm/GLTFLoader.js, lib/jsm/BufferGeometryUtils.js — from three.js r170 (MI
 
 lib/jsm/Sky.js, Water.js, RoundedBoxGeometry.js, RGBELoader.js — from three.js r170 (MIT License).
 lib/env/royal_esplanade_1k.hdr — "Royal Esplanade" HDRI from Poly Haven (https://polyhaven.com), CC0 1.0.
+
+lib/gradio-client.min.js — @gradio/client 2.9.0 (https://github.com/gradio-app/gradio), ISC License. Hugging Face Spaces'e tarayıcıdan bağlanmak için.

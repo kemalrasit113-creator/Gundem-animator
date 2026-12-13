@@ -8,6 +8,22 @@ her sahneyi çizdirir ve 9:16 dikey (Shorts) animasyon videosu olarak indirmeni 
     python3 -m http.server 8000
 Sonra tarayıcıda http://localhost:8000 adresini aç (Chrome veya Edge önerilir).
 
+## 🎬 Stüdyo: kendi gerçekçi animasyonun (studio.html)
+Fikrini yaz → Gemini sahnelere böler (her sahnede aynı karakter tarifi) → her sahne gerçekçi çizilir → hareketlendirilir → Türkçe seslendirilir → müzik ve altyazıyla video olarak indirilir. Ana sayfadaki “🎬 Kendi gerçekçi animasyonunu yap” bağlantısından açılır.
+
+| İş | Servis | Ücret |
+|---|---|---|
+| Gerçekçi görsel | FLUX.1 [schnell], Hugging Face Space (`black-forest-labs/FLUX.1-schnell`) | Ücretsiz (token ile kota artar) |
+| Görsel yedek | Pollinations klasik (anahtarsız) / gen.pollinations.ai (anahtar) | Ücretsiz / günlük ücretsiz kredi |
+| Gerçek AI video | Wan 2.2 ve LTX-Video (açık modeller), Hugging Face ZeroGPU Space'leri | Ücretsiz günlük GPU kotası |
+| Sınırsız hareket | Sinema motoru: kamera hareketi, el kamerası, yağmur/kar/sis/ışık, film greni | Tarayıcıda, sınırsız |
+| Seslendirme | Gemini TTS ya da mikrofonla kendi sesin | Ücretsiz |
+| Müzik | Tarayıcıda üretilen telifsiz sinematik müzik | Ücretsiz |
+
+- Space adları ⚙ ayarlardan değiştirilebilir; uygulama Space'in API'sini okuyup doğru uç noktayı ve parametreleri kendisi bulur.
+- AI video kotası dolarsa sahne sinema motoruyla hareketlenir, video yine çıkar.
+- Üretilen görsel, video ve sesler tarayıcıda (IndexedDB) saklanır; sayfa yenilense de kaybolmaz.
+
 ## Ücretsiz API'ler
 | İş | Servis | Anahtar |
 |---|---|---|
