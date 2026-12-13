@@ -21,6 +21,9 @@ on:
       konu:
         description: 'öğlen 3D için elle konu (boş = trendlerden seç)'
         default: ''
+      tarih:
+        description: 'ileri tarihli video için gün (YYYY-AA-GG, boş = bugün)'
+        default: ''
 permissions:
   contents: write
   issues: write
@@ -59,6 +62,7 @@ jobs:
           STYLE: ${{ github.event.inputs.style }}
           REPLACE: ${{ github.event.inputs.yenile }}
           THEME: ${{ github.event.inputs.konu }}
+          TARIH: ${{ github.event.inputs.tarih }}
         run: |
           MODE="$INPUT_MODE"; SLOT="${INPUT_SLOT:-ogle}"
           case "$EVENT_SCHEDULE" in

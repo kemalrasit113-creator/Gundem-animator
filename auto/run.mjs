@@ -18,7 +18,7 @@ const env = process.env;
 const mode = process.argv[2] || 'all';
 const SLOT = process.argv[3] === 'aksam' ? 'aksam' : 'ogle';
 const PLAN = path.join(ROOT, `auto/plan-${SLOT}.json`);
-const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const today = /^\d{4}-\d\d-\d\d$/.test(env.TARIH || '') ? env.TARIH : new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date()); // TARIH: ileri tarihli video önceden hazırlanıp onaya gönderilebilir
 const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -269,7 +269,8 @@ async function make() {
   if (REPL && !old) throw new Error('Yenilenecek video geçmişte bulunamadı: ' + REPL);
   if (old) { const pp = readJSON(PLAN, null); if (!pp || pp.source.id !== old.sourceId) throw new Error('Bu videonun senaryosu artık kayıtlı değil, yenilenemiyor.'); log('Yenileniyor:', old.title, old.youtube); }
   if (!old && readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
-  if (!old && !env.YENIDEN && readJSON(BEK, []).some(b => b.date === today && b.slot === SLOT)) { log(`Bugünün ${SLOT} videosu zaten onay bekliyor, tekrar yapılmıyor.`); return; }
+  const pend = readJSON(BEK, []).find(b => b.date === today && b.slot === SLOT);
+  if (!old && pend && mode === 'make') { if (pend.onay) { log('Önceden hazırlanıp ONAYLANMIŞ video yükleniyor:', pend.plan.story.title); return yayinla(); } log(`Bugünün ${SLOT} videosu onay bekliyor, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
   if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
@@ -310,7 +311,7 @@ async function review(file, p, entry) {
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `video=${file}\n`);
 }
 async function yayinla() {
-  const bek = readJSON(BEK, []), b = bek.find(x => x.slot === SLOT && (!env.TARIH || x.date === env.TARIH));
+  const bek = readJSON(BEK, []), b = bek.find(x => x.slot === SLOT && x.date === today) || (env.TARIH ? null : bek.find(x => x.slot === SLOT));
   if (!b) throw new Error(`Onay bekleyen ${SLOT} videosu yok`);
   fs.mkdirSync(OUT, { recursive: true }); const file = path.join(OUT, `${b.date}-${b.slot}.mp4`);
   await sh('gh', ['release', 'download', b.tag, '-p', '*.mp4', '-O', file, '--clobber']);
