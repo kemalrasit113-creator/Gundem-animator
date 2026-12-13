@@ -471,7 +471,7 @@ export function createEngine(width = 1080, height = 1920) {
     const segs = plan.segs; let i = segs.findIndex(e => t >= e.start && t < e.start + e.dur); if (i < 0) i = t < 1 ? 0 : segs.length - 1;
     const e = segs[i], lt = t - e.start;
     const hook = i === 0;
-    for (const k in parts) { const q = parts[k], p = hook ? 1 : clamp((t - q.t0) / q.dur), ep = ease(p);
+    for (const k in parts) { const q = parts[k], p = hook ? (q.t0 <= 0 ? 1 : 0) : clamp((t - q.t0) / q.dur), ep = ease(p); // giriş: boş şantiye, yapı sonra adım adım büyür
       q.holder.visible = p > 0; q.app.position.set(0, 0, 0); q.app.scale.set(1, 1, 1);
       if (q.giris === 'yuksel') q.app.scale.set(1, Math.max(.001, ep), 1);
       else if (q.giris === 'buyu' || q.giris === 'belir') q.app.scale.setScalar(Math.max(.001, p < 1 ? backOut(p) : 1));

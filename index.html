@@ -372,11 +372,14 @@ MALZEMELER: boya, plastik, metal, celik, altin, bakir, beton, tas, ahsap, tugla,
 Yalnızca geçerli JSON döndür:
 {"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","..."],
  "ortam":"studyo",
- "parcalar":[{"id":"kisa_ad","tip":"kutu","poz":[0,0,0],"boy":[2,1,2],"malzeme":"metal","renk":"#rrggbb ya da boş","don":[0,0,0],"son":null,"hareket":null}],
+ "parcalar":[{"id":"kisa_ad","tip":"kutu","poz":[0,0,0],"boy":[2,1,2],"malzeme":"metal","renk":"#rrggbb ya da boş","don":[0,0,0],"son":null,"hareket":null,"giris":"yuksel | dus | kay | ciz | buyu (isteğe bağlı: dikey parça yükselir, vinçle inen parça düşer)"}],
  "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["parça id, 1-4 tane"],"kaldir":[],"hareket":[],"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"karakter":"goster","vurgu":["anahtar kelime"]}]}
 
 Kurallar:
 - 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). 10-25 parça. Her parça en fazla bir kez eklenir; hiçbir sahnede eklenmeyen parça baştan görünür (zemin gibi).
+- İNŞAAT MANTIĞI (en önemli kural, izleyici hatayı hemen görür): Konu bir yapının yapımıysa o yapıyı TEK hazır parça olarak KOYMA (köprü konusunda "kopru" parçası, gökdelen konusunda tek "gokdelen" parçası yok); gerçek bileşenlerinden, gerçek inşaat sırasıyla kur. Örnek köprü: zemin etüdü/kazı → temel ve kazıklar → kule ayakları (2-3 parça, aşağıdan yukarı yükselir) → kule kirişi → ana kablolar (kuleler bittikten sonra) → askı halatları → tabliye EN AZ 4 segment hâlinde (vinçle indirilir, köprü her sahnede uzar) → asfalt, korkuluk, lamba → test (kamyon geçer). Her sahnede yapı GÖZLE GÖRÜLÜR şekilde büyüsün. Bir parça, onu taşıyan parça eklenmeden eklenemez (halat kuleden, tabliye halattan önce gelmez). Parça tipi gerçek nesneye uysun (kule ayağı için kutu/silindir/kule; su deposu, direk gibi alakasız parça kullanma).
+- Anlatım sadece o sahnede GERÇEKTEN eklenen/görünen parçayı anlatsın; söylenen ölçü (ör. "300 metre") parçanın boyuyla uyumlu olsun; kancada sorulan soru videoda cevaplansın. İlk sahne boş şantiyede ilk adım (kazı, temel) ile başlasın; bitmiş yapı ancak son sahnelerde tamamlanır.
+- Gerçekçilik: şantiye ayrıntısı ekle (vinç, kamyon, iş makinesi, baretli işçi = insan) ve "git" ile çalıştır; malzemeler gerçek (beton temel, çelik kule/kablo, asfalt yol).
 - Görsel olarak ZENGİN olsun: ana yapıyı birkaç parçadan kur (gövde + detaylar), etrafına ölçek ve bağlam için insan, araç, ağaç vb. koy.
 - Sahne "hareket" listesi: {"id":"...","tip":"git","hedef":[x,y,z]} parçayı o sahnede hedefe taşır (araç gider, roket kalkar, asansör çıkar); {"id":"...","tip":"don","eksen":"z","hiz":1} döndürür (tekerlek/dişli/pervane z ekseninde); {"id":"...","tip":"calis"} piston gibi parçaları çalıştırır.
 - Parçadaki "hareket" (isteğe bağlı) baştan sürekli dönmesi için: {"tip":"don","eksen":"y","hiz":0.3}. "son" sadece kablo için bitiş noktası [x,y,z].
@@ -485,7 +488,29 @@ function prepGen(s){
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
       efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
   if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
+  buildOrder(s);
   return s;
+}
+/* İnşaat sırası düzeltici: hiçbir parça onu taşıyan parçadan önce görünmez; hiç eklenmeyen yapısal parça baştan değil, en yakın parçayla birlikte gelir */
+function buildOrder(s){
+  const P=s.parcalar,sc={},BASE=/^(zemin|dag|agac|kaya|cim|deniz|su|insan|bulut|ada)$/;
+  s.scenes.forEach((x,i)=>x.ekle.forEach(k=>sc[k]=i));
+  const bb=p=>{if(p.tip==='kablo'&&p.son){const a=p.poz,b=p.son;return{x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),y0:Math.min(a[1],b[1]),y1:Math.max(a[1],b[1]),z0:Math.min(a[2],b[2]),z1:Math.max(a[2],b[2])}}
+    const[w,h,d]=p.boy;return{x0:p.poz[0]-w/2,x1:p.poz[0]+w/2,y0:p.poz[1],y1:p.poz[1]+h,z0:p.poz[2]-d/2,z1:p.poz[2]+d/2}};
+  const B=Object.fromEntries(P.map(p=>[p.id,bb(p)])),cen=k=>{const b=B[k];return[(b.x0+b.x1)/2,(b.y0+b.y1)/2,(b.z0+b.z1)/2]};
+  const base=p=>BASE.test(p.tip)||B[p.id].y1<=.35;
+  const move=(k,i)=>{if(sc[k]!=null)s.scenes[sc[k]].ekle=s.scenes[sc[k]].ekle.filter(x=>x!==k);sc[k]=i;s.scenes[i].ekle.push(k)};
+  const added=Object.keys(sc);
+  if(added.length)for(const p of P)if(sc[p.id]==null&&!base(p)){const c=cen(p.id);let best=null,bd=1e18;for(const k of added){const d=cen(k).reduce((a,v,j)=>a+(v-c[j])**2,0);if(d<bd){bd=d;best=k}}move(p.id,sc[best])}
+  const near=(pt,b,m)=>pt[0]>b.x0-m&&pt[0]<b.x1+m&&pt[1]>b.y0-m&&pt[1]<b.y1+m&&pt[2]>b.z0-m&&pt[2]<b.z1+m;
+  for(let pass=0;pass<4;pass++)for(const p of P){if(sc[p.id]==null)continue;const a=B[p.id];let need=sc[p.id];
+    for(const q of P){if(q===p||sc[q.id]==null||sc[q.id]<=need)continue;const b=B[q.id];let sup=false;
+      if(p.tip==='kablo'&&p.son){const m=Math.max(1.5,(b.y1-b.y0)*.04),[hi,lo]=p.poz[1]>=p.son[1]?[p.poz,p.son]:[p.son,p.poz];sup=near(hi,b,m)||(lo[1]<5&&near(lo,b,m))} // kablo: üst bağlantısı (ve yerdeki ankrajı) önce
+      else{const tol=Math.max(.5,(b.y1-b.y0)*.08);sup=Math.abs(a.y0-b.y1)<tol&&a.x0<b.x1&&a.x1>b.x0&&a.z0<b.z1&&a.z1>b.z0&&a.y0>b.y0}
+      if(sup)need=sc[q.id]}
+    if(need!==sc[p.id])move(p.id,need)}
+  const P2=Object.fromEntries(P.map(p=>[p.id,p])),key=k=>{const p=P2[k];if(p.tip!=='kablo'||!p.son)return B[k].y0;const v=Math.abs(p.son[1]-p.poz[1]),hz=Math.hypot(p.son[0]-p.poz[0],p.son[2]-p.poz[2]);return 1e4+(v>hz*2?1:0)}; // askı halatları ana kablodan sonra
+  for(const x of s.scenes)x.ekle.sort((m,n)=>key(m)-key(n));
 }
 function prep3D(s){
   s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';

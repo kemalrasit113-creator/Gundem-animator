@@ -133,7 +133,7 @@ async function plan3D() {
   log('3D konu:', theme);
   let story, err;
   for (let a = 0; a < 3 && !story; a++) {
-    try { story = await page.evaluate(async ([th, d]) => GA.strip(GA.prep3D(await GA.write3D(th, d))), [theme, dunya]); }
+    try { story = await page.evaluate(async ([th, d]) => GA.strip(GA.prep3D(await GA.write3D(th, d))), [theme, 'genel']); }
     catch (e) { err = e; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
   if (!story) throw err;
