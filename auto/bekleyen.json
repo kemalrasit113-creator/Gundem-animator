@@ -1,5 +1,69 @@
 [
  {
+  "date": "2026-12-13",
+  "slot": "aksam",
+  "tag": "onay-2026-12-13-aksam",
+  "onizleme": "pv/onay/2026-12-13-aksam.mp4",
+  "entry": {
+   "date": "2026-12-13",
+   "slot": "aksam",
+   "spec": "makas:altigen:neon:3:auto:46",
+   "mek": "makas",
+   "tur": "psikolojik",
+   "style": "sim",
+   "format": "sim",
+   "theme": "Zeigarnik Etkisi",
+   "sourceId": "sim-2026-12-13-aksam",
+   "source": "Zeigarnik Etkisi",
+   "title": "Zeigarnik Etkisi",
+   "hook": "Bu top, yarım bıraktığın tüm o işlersin.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-13",
+   "style": "sim",
+   "format": "sim",
+   "spec": "makas:altigen:neon:3:auto:46",
+   "mek": "makas",
+   "tur": "psikolojik",
+   "source": {
+    "id": "sim-2026-12-13-aksam",
+    "title": "Zeigarnik Etkisi"
+   },
+   "theme": "Zeigarnik Etkisi",
+   "metin": {
+    "baslik": "Zeigarnik Etkisi",
+    "tur": "psikolojik",
+    "cumleler": [
+     "Bu top, yarım bıraktığın tüm o işlersin.",
+     "Zihnin tamamlanmayan görevleri asla unutmaz.",
+     "Her bitmeyen iş içten içe seni sıkıştırır.",
+     "Baskı arttıkça zihnindeki o tek mesele çoğalır.",
+     "Biri biterken diğeri başlar, yükün ağırlaşır.",
+     "Düşünceler arenayı doldurur, nefesin daralır.",
+     "Sonunda o yoğunluk taşıyamayacağın bir noktaya varır.",
+     "Bazen zihni rahatlatmanın tek yolu, sadece bitirmektir."
+    ]
+   },
+   "story": {
+    "kind": "sim",
+    "title": "Zeigarnik Etkisi",
+    "hook": "Bu top, yarım bıraktığın tüm o işlersin.",
+    "yt_title": "Yarım kalan işler zihnini nasıl ele geçirir?",
+    "yt_desc": "Tamamlanmayan görevler zihnimizde neden birikir ve bizi nasıl baskı altına alır? Zeigarnik etkisinin ezici gücünü keşfet.",
+    "hashtags": [
+     "#shorts",
+     "#psikoloji",
+     "#zeigarniketkisi",
+     "#kişiselgelişim",
+     "#zihin",
+     "#farkındalık",
+     "#motivasyon"
+    ]
+   }
+  }
+ },
+ {
   "date": "2026-12-14",
   "slot": "ogle",
   "tag": "onay-2026-12-14-ogle",
