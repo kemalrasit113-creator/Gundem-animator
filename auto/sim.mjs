@@ -1,10 +1,12 @@
-// "Sıkıştır, çoğalsın" fizik videolarını üretir: node auto/sim.mjs <çıktı-klasörü> [mekanizma:arena:palet:çarpan:tohum ...]
+// "Sıkıştır, çoğalsın" fizik videolarını üretir: node auto/sim.mjs <çıktı-klasörü> [--metin sim/metinler.json] [mekanizma:arena:palet:çarpan:tohum:süre ...]
+// --metin verilirse her videoya sırayla bir duygusal/psikolojik anlatım eklenir: Gemini kadın sesiyle okur (GEMINI_API_KEY), cümleler altyazı olur.
 import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out'));
-const SPECS = process.argv.slice(3).length ? process.argv.slice(3) : ['makas:altigen:neon:3:1:46', 'pres:daire:lav:2.3:2:46', 'disli:kare:zehir:2.5:17:46'];
-const FPS = 30, SR = 44100;
+const ARGS = process.argv.slice(3), mi = ARGS.indexOf('--metin'), METIN = mi >= 0 ? JSON.parse(fs.readFileSync(path.resolve(ARGS[mi + 1]), 'utf8')) : null; if (mi >= 0) ARGS.splice(mi, 2);
+const SPECS = ARGS.length ? ARGS : ['makas:altigen:neon:3:1:46', 'pres:daire:lav:2.3:2:46', 'disli:kare:zehir:2.5:17:46'];
+const FPS = 30, SR = 44100, OFF = .8, env = process.env;
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript' };
 const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
@@ -32,11 +34,49 @@ function synth(events, T) {
   return out;
 }
 
-async function make(page, spec) {
+// ---------- anlatım: Gemini TTS (tek çağrı), cümle sınırları sessizliklerden bulunur ----------
+const run = (cmd, args) => new Promise((ok, no) => { let e = ''; const p = spawn(cmd, args); p.stderr.on('data', d => e += d); p.on('close', c => c ? no(new Error(cmd + ' ' + c + ' ' + e.slice(-300))) : ok(e)); });
+async function tts(text, wav) {
+  const key = env.GEMINI_API_KEY; if (!key) return null;
+  const models = [env.GEMINI_TTS || 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'], voice = (env.VOICE || 'Aoede|').split('|')[0];
+  for (const m of models) for (let tr = 0; tr < 3; tr++) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Yumuşak, sıcak ve duygulu bir kadın sesiyle, içten bir iç ses gibi, sakin tempoda Türkçe oku. Her cümleden sonra kısa bir duraklama yap: \n\n' + text }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }) });
+      if (r.status === 429 || r.status >= 500) { log('TTS bekle', m, r.status); await new Promise(z => setTimeout(z, 25000)); continue; }
+      if (!r.ok) { log('TTS hata', m, r.status, (await r.text()).slice(0, 200)); break; }
+      const j = await r.json(), part = j.candidates[0].content.parts.find(p => p.inlineData), rate = +(/rate=(\d+)/.exec(part.inlineData.mimeType || '') || [0, 24000])[1];
+      const raw = wav + '.pcm'; fs.writeFileSync(raw, Buffer.from(part.inlineData.data, 'base64'));
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', String(SR), wav]);
+      fs.rmSync(raw); return wav;
+    } catch (e) { log('TTS', m, e.message); }
+  }
+  return null;
+}
+async function timing(sents, wav) { // her cümlenin [başlangıç, bitiş] saniyesi
+  const chars = sents.map(x => x.length + 8), tot = chars.reduce((a, b) => a + b, 0);
+  if (!wav) { let a = OFF; return sents.map((s, i) => { const d = chars[i] / 15; const r = { a, b: a + d, s }; a += d + .35; return r; }); }
+  const dur = +(/Duration: (\d+):(\d+):([\d.]+)/.exec(await run('ffmpeg', ['-i', wav, '-f', 'null', '-'])) || []).slice(1).reduce((a, x) => a * 60 + +x, 0);
+  const st = await run('ffmpeg', ['-i', wav, '-af', 'silencedetect=noise=-36dB:d=0.18', '-f', 'null', '-']), sil = [];
+  for (const m of st.matchAll(/silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)) sil.push({ e: +m[1], d: +m[2] });
+  // beklenen sınırlara (karakter oranı) en yakın uzun sessizlikleri seç
+  const bounds = []; let acc = 0;
+  for (let i = 0; i < sents.length - 1; i++) { acc += chars[i]; const exp = dur * acc / tot; let best = null, bs = 1e9;
+    for (const x of sil) { const mid = x.e - x.d / 2, sc = Math.abs(mid - exp) - x.d * 2; if (mid > (bounds.at(-1) || 0) + .4 && sc < bs) { bs = sc; best = mid; } }
+    bounds.push(best && Math.abs(best - exp) < 3 ? best : exp); }
+  const pts = [0, ...bounds, dur]; return { dur, caps: sents.map((s, i) => ({ a: OFF + pts[i], b: OFF + pts[i + 1] - (i < sents.length - 1 ? .05 : -.6), s })) };
+}
+
+async function make(page, spec, metin) {
   const [mekanizma, arena, palet, mult, seed, sure] = spec.split(':');
   const cfg = { mekanizma, arena, palet, mult: +mult || 3, seed: +seed || 7, sure: +sure || 48 };
-  const { T } = await page.evaluate(c => SIM.init(c), cfg);
   const name = `sim-${mekanizma}-${arena}-${palet}`, mp4 = path.join(OUT, name + '.mp4'), wav = path.join(OUT, name + '.wav');
+  let voice = null;
+  if (metin) { voice = await tts(metin.cumleler.join('\n\n'), path.join(OUT, name + '.ses.wav')); const tm = await timing(metin.cumleler, voice);
+    if (Array.isArray(tm)) cfg.altyazi = tm; else { cfg.altyazi = tm.caps; cfg.sure = Math.max(cfg.sure, Math.ceil(OFF + tm.dur + 5)); }
+    cfg.sure = Math.max(cfg.sure, Math.ceil(cfg.altyazi.at(-1).b + 4.5)); log(name, voice ? 'anlatım sesi hazır' : 'SES YOK (anahtar yok/hata): sadece altyazı', '· süre', cfg.sure); }
+  const { T } = await page.evaluate(c => SIM.init(c), cfg);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', path.join(OUT, name + '.v.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const frames = Math.round(T * FPS);
   for (let i = 0; i < frames; i++) {
@@ -47,17 +87,18 @@ async function make(page, spec) {
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
   const events = await page.evaluate(() => SIM.events());
   fs.writeFileSync(wav, synth(events, T));
-  await new Promise((ok, no) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(OUT, name + '.v.mp4'), '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', mp4], { stdio: 'inherit' }).on('close', c => c ? no(new Error('ffmpeg ' + c)) : ok()));
-  fs.rmSync(path.join(OUT, name + '.v.mp4')); fs.rmSync(wav);
+  const mix = voice ? ['-i', voice, '-filter_complex', `[1:a]volume=0.38[s];[2:a]adelay=${OFF * 1000}|${OFF * 1000},volume=1.5[v];[s][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`, '-map', '0:v', '-map', '[a]'] : [];
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(OUT, name + '.v.mp4'), '-i', wav, ...mix, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', mp4]);
+  fs.rmSync(path.join(OUT, name + '.v.mp4')); fs.rmSync(wav); if (voice) fs.rmSync(voice);
   const maxN = events.filter(e => e[1] === 'c').reduce((m, e) => Math.max(m, e[3]), 1);
   log('Hazır:', mp4, '· en çok top:', maxN);
-  return { mp4, maxN, cfg };
+  return { mp4, maxN, cfg, baslik: metin?.baslik, ses: !!voice };
 }
 
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ args: ['--disable-gpu'] }); const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
 page.on('pageerror', e => log('SAYFA HATASI', e.message));
 await page.goto(`http://127.0.0.1:${port}/sim/sim.html`); await page.waitForFunction(() => window.SIM);
-const res = []; for (const s of SPECS) res.push(await make(page, s));
+const res = []; for (const [i, s] of SPECS.entries()) res.push(await make(page, s, METIN?.[i % METIN.length]));
 fs.writeFileSync(path.join(OUT, 'sim-sonuc.json'), JSON.stringify(res, null, 1));
 await browser.close(); server.close();

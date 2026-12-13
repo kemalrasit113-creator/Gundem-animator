@@ -160,15 +160,12 @@ export function createSim(cfg = {}) {
     for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i], k = (t - f.t0) / .45; if (k > 1) { fx.splice(i, 1); continue; } g.globalAlpha = 1 - k; g.strokeStyle = f.col; g.lineWidth = 4 * (1 - k) + 1; g.beginPath(); g.arc(f.x, f.y, r0 + k * 46, 0, TAU); g.stroke();
       for (let j = 0; j < 6; j++) { const a = j * TAU / 6 + f.t0 * 7, d = r0 + k * 70; g.fillStyle = f.col; g.fillRect(f.x + Math.cos(a) * d - 2, f.y + Math.sin(a) * d - 2, 4, 4); } g.globalAlpha = 1; }
     g.setTransform(1, 0, 0, 1, 0, 0);
-    // yazılar
-    const n = balls.length; if (n !== lastN && !finale) { popT = t; lastN = n; }
-    txt(g, cfg.ust || 'SONUNA KADAR İZLE!', W / 2, 190, 86, P.yazi);
-    txt(g, cfg.alt || ('1 TOP KAÇ TOPA DÖNÜŞECEK?'), W / 2, 292, 50, P.vurgu);
-    txt(g, MEKANIZMA[mek].toUpperCase() + ' • SIKIŞTIR, ÇOĞALSIN', W / 2, 1720, 40, P.vurgu, .85);
-    const ps = 1 + .18 * Math.max(0, 1 - (t - popT) / .18);
-    if (!finale) txt(g, `${n} TOP`, W / 2, 1600, 118 * ps, P.yazi);
-    if (t - msT < 1.1 && !finale) { const k = (t - msT) / 1.1; txt(g, `${milestone[msN - 1]}!`, W / 2, C.y - 40 - k * 80, 190 * (1 + .3 * (1 - k)), P.vurgu, 1 - k * k); }
-    if (finale) { const k = Math.min(1, (t - (T - 4.2)) / .4); txt(g, `${lastN} TOP!`, W / 2, C.y, 170 * (.6 + .4 * k), P.vurgu, k); txt(g, 'PATLADI!', W / 2, C.y + 170, 90, P.yazi, k); }
+    // ekranda sayaç/başlık yok: sadece anlatımın altyazısı (cfg.altyazi = [{a, b, s}]), arenanın üstünde
+    const cap = (cfg.altyazi || []).find(c => t >= c.a && t < c.b);
+    if (cap) { const k = Math.min(1, (t - cap.a) / .25, (cap.b - t) / .2), size = 64; g.font = `900 ${size}px "Arial Black", "DejaVu Sans", sans-serif`;
+      const lines = []; let cur = ''; for (const w of cap.s.split(/\s+/)) { const tr = cur ? cur + ' ' + w : w; if (g.measureText(tr).width > 940 && cur) { lines.push(cur); cur = w; } else cur = tr; } if (cur) lines.push(cur);
+      const lh = size * 1.18, y0 = 360 - (lines.length - 1) * lh / 2 + (1 - k) * 18;
+      lines.forEach((l, i) => txt(g, l, W / 2, y0 + i * lh, size, i % 2 && lines.length > 2 ? P.vurgu : P.yazi, Math.max(0, k))); }
     const fo = Math.max(0, (t - (T - .6)) / .6); if (fo > 0) { g.fillStyle = `rgba(0,0,0,${Math.min(1, fo)})`; g.fillRect(0, 0, W, H); }
   }
   return { step, draw, events, get t() { return t; }, get n() { return balls.length; }, T, W, H };
