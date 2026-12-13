@@ -121,10 +121,11 @@ th{color:var(--mute);font-weight:600}
           <option value="hf">FLUX.1 · Hugging Face (ücretsiz)</option>
           <option value="pol">Pollinations (anahtar ile)</option></select></div>
         <div><label for="vidSrc">Hareket motoru</label><select id="vidSrc">
-          <option value="local">Sinema motoru (sınırsız, tarayıcıda)</option>
-          <option value="hf-wan">Wan 2.2 gerçek AI video · HF (ücretsiz kota)</option>
+          <option value="hf-wan" selected>Gerçek AI video · Wan 2.2 (karakter hareket eder)</option>
+          <option value="local">Sinema motoru (sadece kamera hareketi, sınırsız)</option>
           <option value="hf-ltx">LTX-Video gerçek AI video · HF (ücretsiz kota)</option>
           <option value="pol">Pollinations video (anahtar, kredi)</option></select></div>
+        <p class="small wide" style="flex-basis:100%;margin:0">Gerçek AI video her sahne için 1-3 dakika sürer ve ücretsiz günlük GPU kotası kullanır (yaklaşık 4-8 sahne/gün). Kota dolarsa o sahne sinema motoruyla oynar ve sarı uyarı çıkar.</p>
         <label class="chk"><input type="checkbox" id="autoVoice" checked> Seslendir (Gemini)</label>
       </div>
       <div class="row" style="margin-top:10px">
@@ -218,6 +219,7 @@ const STYLES={
   tarih:{ad:'Tarihî canlandırma',p:'realistic historical drama film still, period-accurate costumes and architecture, candle and daylight, cinematic, film grain'},
   bilim:{ad:'Bilim kurgu',p:'photorealistic science fiction film still, epic scale, practical lighting, detailed, cinematic composition'},
   fant:{ad:'Gerçekçi fantastik',p:'epic photorealistic fantasy film still, cinematic lighting, highly detailed, atmospheric depth'},
+  anime:{ad:'Anime / çizgi film',p:'anime feature film still, hand-drawn cel animation style, expressive characters, vibrant colors, detailed painted background, cinematic lighting'},
   anim3d:{ad:'3D animasyon filmi',p:'high quality 3D animated feature film still, soft global illumination, expressive characters, detailed textures, cinematic lighting'}
 };
 const NEG='blurry, distorted, deformed, disfigured, extra limbs, extra fingers, text, watermark, logo, signature, low quality, jpeg artifacts';
@@ -400,21 +402,23 @@ async function hfRun(space,want,v){if(!space)throw new Error('Space adı boş');
   const tok=$('hfKey').value.trim(),opt=/^hf_/.test(tok)?{token:tok}:{};
   const c=await GC.Client.connect(space,{...opt,status_callback:s=>{if(s?.message)status(`${space}: ${s.message}`)}});
   const api=await c.view_api(),eps=Object.entries(api.named_endpoints||{});if(!eps.length)throw new Error('Space API bulunamadı');
-  const isImg=p=>/image/i.test(p.component||'')||(/image|img|frame/i.test(p.parameter_name||p.label||'')&&!/strength|guid|cond|ratio|size|step|num/i.test(p.parameter_name||p.label||''));
+  const isImg=p=>/^image$/i.test(p.component||'')||(/image|img/i.test(p.parameter_name||p.label||'')&&!/slider|number|checkbox|dropdown|radio/i.test(p.component||'')&&!/strength|guid|cond|ratio|size|step|num|frames?_/i.test(p.parameter_name||p.label||''));
   const score=([name,ep])=>{const ps=ep.parameters||[],rt=(ep.returns||[]).map(r=>r.component||'').join(' ');let s=0;
     if(!ps.some(p=>/prompt/i.test(p.parameter_name||p.label||'')))s-=50;const img=ps.some(isImg);
-    if(want==='video'){if(/video/i.test(rt))s+=25;if(v.image&&img)s+=20;if(!v.image&&img)s-=10;if(/video|generate|i2v|animate/i.test(name))s+=8;if(/text_to|t2v/i.test(name)&&v.image)s-=15}
+    if(want==='video'){if(/video/i.test(rt))s+=25;if(v.image&&img)s+=20;if(!v.image&&img)s-=10;if(/video|generate|i2v|animate/i.test(name))s+=8;if(/text_to|t2v/i.test(name)&&v.image)s-=15;if(/video_to|v2v|extend/i.test(name))s-=20}
     else{if(/image|gallery/i.test(rt))s+=25;if(img)s-=15;if(/infer|generate|predict|run/i.test(name))s+=8}
     if(/example|random|update|change|enhance|upscale|clear|reset|refine|dims|resolution|preset|lora|cache|load/i.test(name))s-=30;return s};
   eps.sort((a,b)=>score(b)-score(a));const[name,ep]=eps[0];
+  const comps=(c.config?.components||[]).map(x=>x.props||{}),lim=(p,x)=>{const pr=comps.find(q=>q.label&&q.label===p.label&&q.maximum!=null);if(!pr)return x;let y=Math.min(Math.max(x,pr.minimum??x),pr.maximum);if(pr.step)y=Math.round(y/pr.step)*pr.step;return +y.toFixed(3)};
   const args=(ep.parameters||[]).map(p=>{const n=(p.parameter_name||p.label||'').toLowerCase();let val=p.parameter_has_default?p.parameter_default:null;
     if(/negative/.test(n))val=v.negative??val;
     else if(/prompt/.test(n))val=v.prompt;
     else if(isImg(p)){if(v.image)val=GC.handle_file(v.image)}
     else if(/randomi[sz]e/.test(n))val=false;
     else if(/seed/.test(n))val=v.seed;
-    else if(want==='image'&&/^width/.test(n))val=v.width;
-    else if(want==='image'&&/^height/.test(n))val=v.height;
+    else if(/^width/.test(n)&&v.width)val=lim(p,v.width);
+    else if(/^height/.test(n)&&v.height)val=lim(p,v.height);
+    else if(want==='video'&&/duration|seconds/.test(n)&&v.duration&&typeof val==='number')val=lim(p,v.duration);
     return val});
   status(`${space} çalışıyor (${name})… ücretsiz GPU sırası olabilir, bekle.`);
   const r=await c.predict(name,args),url=findUrl(r.data,want);if(!url)throw new Error('Space sonuç dosyası vermedi');
@@ -423,7 +427,7 @@ async function hfRun(space,want,v){if(!space)throw new Error('Space adı boş');
 function hfErr(e){const m=String(e?.message||e);if(/quota|exceeded|GPU|ZeroGPU/i.test(m))return 'ücretsiz GPU kotası doldu (Hugging Face token ekle ya da sonra dene)';if(/sleeping|paused|not found|404/i.test(m))return 'Space kapalı ya da uyuyor; ayarlardan başka Space yaz';return m}
 
 function fullPrompt(s){return `${s.prompt||s.text}, ${STYLES[$('style').value]?.p||STYLES.cine.p}`}
-function videoPrompt(s){return `${s.move||s.prompt||s.text}. ${CAM[s.motion]||''}, realistic natural motion, cinematic, smooth, high quality`}
+function videoPrompt(s){return `${s.move||s.prompt||s.text}. The character clearly performs this action with natural, continuous body movement. ${CAM[s.motion]||''}, realistic motion, cinematic, smooth, high quality`}
 const polKey=()=>$('polKey').value.trim();
 
 async function genImage(s){const[w,h]=GEN[$('aspect').value]||GEN['9:16'],prompt=fullPrompt(s),seed=s.seed??(s.seed=Math.floor(Math.random()*2e9));
@@ -441,7 +445,8 @@ async function genVideo(s){let m=M(s.id);if(!m.imgBlob)await genImage(s);m=M(s.i
   for(const src of order){try{status(`Sahne ${idxOf(s)+1}: gerçek AI video üretiliyor (${src==='hf-wan'?'Wan 2.2':src==='hf-ltx'?'LTX-Video':'Pollinations'})… 1-3 dakika sürebilir.`);let blob;
     if(src==='pol'){const q=new URLSearchParams({model:$('polVidModel').value.trim()||'alibaba/wan-2.2-fast',duration:5,aspectRatio:$('aspect').value});if(m.srcUrl&&/^https:/.test(m.srcUrl))q.set('image',m.srcUrl);
       const r=await fetch(`https://gen.pollinations.ai/video/${encodeURIComponent(videoPrompt(s)+', '+(s.prompt||''))}?${q}`,{headers:{Authorization:'Bearer '+polKey()}});if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,120));blob=await r.blob()}
-    else blob=(await hfRun($((src==='hf-wan'?'hfWan':'hfLtx')+'Space').value.trim(),'video',{image:m.imgBlob,prompt:videoPrompt(s),negative:NEGV,seed:Math.floor(Math.random()*2e9)})).blob;
+    else{const[vw,vh]={'9:16':[512,896],'16:9':[896,512],'1:1':[640,640]}[$('aspect').value]||[512,896];
+      blob=(await hfRun($((src==='hf-wan'?'hfWan':'hfLtx')+'Space').value.trim(),'video',{image:m.imgBlob,prompt:videoPrompt(s),negative:NEGV,seed:Math.floor(Math.random()*2e9),duration:Math.min(5,+s.dur||5),width:vw,height:vh})).blob}
     if(!/^video\//.test(blob.type)&&blob.size<20000)throw new Error('video gelmedi');
     await setVideo(s,blob.type.startsWith('video/')?blob:new Blob([blob],{type:'video/mp4'}));return src}catch(e){console.warn('video',src,e);errs.push(`${src}: ${/^hf/.test(src)?hfErr(e):e.message}`)}}
   throw new Error(errs.join(' · '))}
@@ -588,7 +593,7 @@ let fromLink=false;
     else{const bin=atob(h.replace(/-/g,'+').replace(/_/g,'/'));j=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}
     if(Array.isArray(j.scenes)&&j.scenes.length&&(!P.scenes.length||confirm('Linkteki hazır proje açılsın mı? (Şu anki sahnelerin yerine geçer)'))){for(const x of P.scenes)await dropMedia(x.id);
       P.scenes=j.scenes.slice(0,12).map(o=>newScene({...o,text:String(o.text||''),prompt:String(o.prompt||''),move:String(o.move||'')}));
-      $('story').value=j.story||'';$('title').value=j.title||'';if(STYLES[j.style])$('style').value=j.style;if(ASP[j.aspect])$('aspect').value=j.aspect;if(j.fx_mood&&[...$('mood').options].some(o=>o.value===j.fx_mood))$('mood').value=j.fx_mood;
+      $('story').value=j.story||'';$('title').value=j.title||'';if(STYLES[j.style])$('style').value=j.style;if(ASP[j.aspect])$('aspect').value=j.aspect;if(j.video&&[...$('vidSrc').options].some(o=>o.value===j.video)){$('vidSrc').value=j.video;store.set('vidSrc',j.video)}if(j.fx_mood&&[...$('mood').options].some(o=>o.value===j.fx_mood))$('mood').value=j.fx_mood;
       saveP();fromLink=true}}catch(e){console.warn('proje linki',e)}
     history.replaceState(null,'',location.pathname)}
   P.aspect=$('aspect').value;sizeCanvas();renderCards();redraw();
@@ -596,7 +601,7 @@ let fromLink=false;
     try{if(img){m.img=await loadImg(img);m.imgBlob=img}if(vid){m.vid=await loadVid(vid);m.vidBlob=vid}if(voice){m.voice=await ac().decodeAudioData(await voice.arrayBuffer());m.voiceBlob=voice}}catch(e){console.warn(e)}}
   if(P.scenes.length){renderCards();redraw();status(fromLink?'Hazır proje yüklendi! ⚡ Hepsini üret düğmesine bas.':'Önceki projen yüklendi.')}
   document.fonts?.ready.then(()=>redraw())})();
-window.__studio={P,media,setT,layout,genImage,setImage}; // test/hata ayıklama için
+window.__studio={P,media,setT,layout,genImage,genVideo,setImage}; // test/hata ayıklama için
 </script>
 </body>
 </html>
