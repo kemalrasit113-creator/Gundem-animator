@@ -14,7 +14,7 @@ Fikrini yaz → Gemini sahnelere böler (her sahnede aynı karakter tarifi) → 
 | İş | Servis | Ücret |
 |---|---|---|
 | Gerçekçi görsel | FLUX.1 [schnell], Hugging Face Space (`black-forest-labs/FLUX.1-schnell`) | Ücretsiz (token ile kota artar) |
-| Görsel yedek | Pollinations klasik (anahtarsız) / gen.pollinations.ai (anahtar) | Ücretsiz / günlük ücretsiz kredi |
+| Görsel yedek | gen.pollinations.ai (anahtar ile) | Günlük ücretsiz kredi |
 | Gerçek AI video | Wan 2.2 ve LTX-Video (açık modeller), Hugging Face ZeroGPU Space'leri | Ücretsiz günlük GPU kotası |
 | Sınırsız hareket | Sinema motoru: kamera hareketi, el kamerası, yağmur/kar/sis/ışık, film greni | Tarayıcıda, sınırsız |
 | Seslendirme | Gemini TTS ya da mikrofonla kendi sesin | Ücretsiz |
