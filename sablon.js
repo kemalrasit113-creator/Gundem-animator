@@ -67,7 +67,7 @@ export const SABLON = {
         { ekle: aski, kamera: 'alcak', odak: '*', etiket: 'ASKI HALATI', karakter: 'goster', icerik: 'ana kablodan aşağı askı halatları sarkıtılır, tabliyeyi bunlar taşıyacak', varsayilan: 'Fakat yolu ne tutacak? Ana kablodan askı halatları sarkıtılır.' },
         { ekle: [duba, ...ortaT], kamera: 'genis', odak: '*', etiket: 'TABLİYE', karakter: 'goster', icerik: 'tabliye parçaları dubayla getirilip vinçle tek tek kaldırılır ve askılara asılır, köprü ortadan uzar', varsayilan: 'Tabliye parçaları dubayla gelir, vinçle tek tek askılara asılır.' },
         { ekle: [...yanT, yol], kaldir: [vinc, duba], kamera: 'dron', odak: '*', etiket: `${uzun} M`, karakter: 'sasir', icerik: `yan açıklıklar da tamamlanır, köprü ${uzun} metreyle iki kıyıyı birleştirir, asfalt dökülür`, varsayilan: `Yan parçalar da takılınca ${uzun} metrelik köprü iki kıyıyı birleştirir.` },
-        { ekle: [...lamba, kamyon], hareket: [{ id: kamyon, tip: 'git', hedef: [A - 22, D + .3, -3] }], kamera: 'alcak', odak: kamyon, etiket: 'TEST', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'lambalar yanar, ilk ağır kamyon geçerek köprüyü test eder', varsayilan: 'Lambalar yanar ve ilk kamyon geçer: köprü yükü taşıyor.' }
+        { ekle: [...lamba, kamyon], hareket: [{ id: kamyon, tip: 'git', hedef: [A - 22, D + .3, -3] }], kamera: 'dron', odak: kamyon, etiket: 'TEST', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'lambalar yanar, ilk ağır kamyon geçerek köprüyü test eder', varsayilan: 'Lambalar yanar ve ilk kamyon geçer: köprü yükü taşıyor.' }
       ];
       return {
         ortam, parcalar: P, adim,

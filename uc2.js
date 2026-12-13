@@ -474,6 +474,10 @@ export function createEngine(width = 1080, height = 1920) {
     const a = az + spd * lt, dd = dist * (1 - .08 * clamp(lt / Math.max(dur, 1)));
     const tgt = c.clone(); tgt.y -= r * .22;
     const p = V(tgt.x + Math.sin(a) * Math.cos(el) * dd, tgt.y + Math.sin(el) * dd, tgt.z + Math.cos(a) * Math.cos(el) * dd);
+    if (vadi) { // kamera dağın içine girmesin: vadi boyunca bak, yamacın üstünde kal
+      const lim = vadi.bant * .8, h = Math.hypot(p.x - tgt.x, p.z - tgt.z), nx = clamp(p.x, -lim, lim) - tgt.x;
+      if (Math.abs(nx) < Math.abs(p.x - tgt.x)) { p.x = tgt.x + nx; p.z = tgt.z + Math.sign(p.z - tgt.z || 1) * Math.sqrt(Math.max(0, h * h - nx * nx)); }
+      p.y = Math.max(p.y, vadiH(p.x, p.z) + 6); }
     if (!['uzay', 'deniz_alti'].includes(ortam)) p.y = Math.max(p.y, ortam === 'deniz' ? .8 : Math.max(.35, r * .08));
     return { p, tgt };
   }
