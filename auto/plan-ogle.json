@@ -1,42 +1,45 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "style": "3d",
  "source": {
-  "id": "3d-2026-12-13-ogle",
-  "title": "Dev bir asma köprü sıfırdan nasıl inşa edilir: kazıklar, kuleler, ana kablolar, askı halatları ve tabliye",
-  "trend": null
+  "id": "3d-2026-12-14-ogle",
+  "title": "Okyanus tabanından kıtalararası internet kablosu nasıl döşenir: özel gemi, derin deniz zırhı, hendek kazıcı ve okyanus altı istasyonları",
+  "trend": {
+   "id": "LH4T5ngfVXw",
+   "title": "This Is What Happens When You Swim Too Far Into the Ocean in GTA 6... #gaming",
+   "views": 20614918
+  }
  },
- "theme": "Dev bir asma köprü sıfırdan nasıl inşa edilir: kazıklar, kuleler, ana kablolar, askı halatları ve tabliye",
+ "theme": "Okyanus tabanından kıtalararası internet kablosu nasıl döşenir: özel gemi, derin deniz zırhı, hendek kazıcı ve okyanus altı istasyonları",
  "story": {
-  "title": "Dev Asma Köprü Nasıl Yapılır?",
-  "hook": "Kilometrelerce uzunluktaki bu devasa köprü havada nasıl duruyor?",
-  "outro": "Sence bu köprüden ilk hangi araç geçmeli?",
-  "yt_title": "Dev Asma Köprü Sıfırdan Nasıl İnşa Edilir?",
-  "yt_desc": "Mühendislik harikası dev asma köprülerin kazıdan asfaltlamaya kadar adım adım yapım aşamaları.",
+  "title": "Okyanus Altı İnternet Kablosu",
+  "hook": "Binlerce kilometre kablo okyanus dibine nasıl iner?",
+  "outro": "Sizce sırada hangi devasa mühendislik harikası var?",
+  "yt_title": "Okyanuslararası İnternet Kablosu Nasıl Döşenir?",
+  "yt_desc": "Kıtaları birbirine bağlayan fiber optik kabloların okyanus tabanına serilişinin şaşırtıcı mühendislik sırları.",
   "hashtags": [
    "#shorts",
+   "#teknoloji",
    "#mühendislik",
-   "#nasılçalışır",
-   "#köprü",
-   "#3danimation"
+   "#bilim"
   ],
-  "ortam": "deniz",
+  "ortam": "deniz_alti",
   "parcalar": [
    {
-    "id": "zemin_etudu",
+    "id": "zemin",
     "tip": "zemin",
     "poz": [
-     -10,
+     0,
      0,
      0
     ],
     "boy": [
      100,
-     0.5,
-     30
+     1,
+     100
     ],
-    "malzeme": "toprak",
-    "renk": "#3d2817",
+    "malzeme": "kum",
+    "renk": "#2b4c6f",
     "don": [
      0,
      0,
@@ -47,271 +50,27 @@
     "hareket": null
    },
    {
-    "id": "kazik_sol",
-    "tip": "silindir",
-    "poz": [
-     -20,
-     -5,
-     0
-    ],
-    "boy": [
-     4,
-     15,
-     4
-    ],
-    "malzeme": "beton",
-    "renk": "#808080",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "kazik_sag",
-    "tip": "silindir",
-    "poz": [
-     20,
-     -5,
-     0
-    ],
-    "boy": [
-     4,
-     15,
-     4
-    ],
-    "malzeme": "beton",
-    "renk": "#808080",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "kule_sol",
-    "tip": "kule",
+    "id": "gemi",
+    "tip": "gemi",
     "poz": [
      -20,
      10,
      0
     ],
     "boy": [
-     6,
-     60,
-     6
-    ],
-    "malzeme": "celik",
-    "renk": "#b22222",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kule_sag",
-    "tip": "kule",
-    "poz": [
-     20,
-     10,
-     0
-    ],
-    "boy": [
-     6,
-     60,
-     6
-    ],
-    "malzeme": "celik",
-    "renk": "#b22222",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "ana_kablo",
-    "tip": "kablo",
-    "poz": [
-     -25,
-     70,
-     0
-    ],
-    "boy": [
-     1,
-     1,
-     1
-    ],
-    "malzeme": "celik",
-    "renk": "#111111",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": [
-     25,
-     70,
-     0
-    ],
-    "giris": "ciz",
-    "hareket": null
-   },
-   {
-    "id": "tabliye_1",
-    "tip": "kopru",
-    "poz": [
-     -30,
-     20,
-     0
-    ],
-    "boy": [
-     20,
-     2,
-     12
-    ],
-    "malzeme": "celik",
-    "renk": "#4682b4",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "tabliye_2",
-    "tip": "kopru",
-    "poz": [
-     -10,
-     20,
-     0
-    ],
-    "boy": [
-     20,
-     2,
-     12
-    ],
-    "malzeme": "celik",
-    "renk": "#4682b4",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "tabliye_3",
-    "tip": "kopru",
-    "poz": [
-     10,
-     20,
-     0
-    ],
-    "boy": [
-     20,
-     2,
-     12
-    ],
-    "malzeme": "celik",
-    "renk": "#4682b4",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "tabliye_4",
-    "tip": "kopru",
-    "poz": [
      30,
-     20,
-     0
-    ],
-    "boy": [
-     20,
-     2,
-     12
-    ],
-    "malzeme": "celik",
-    "renk": "#4682b4",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "asfalt_yol",
-    "tip": "yol",
-    "poz": [
-     -40,
-     21,
-     0
-    ],
-    "boy": [
-     80,
-     0.5,
+     8,
      10
     ],
-    "malzeme": "asfalt",
-    "renk": "#222222",
+    "malzeme": "celik",
+    "renk": "#ffffff",
     "don": [
      0,
      0,
      0
     ],
     "son": null,
-    "giris": "kay",
-    "hareket": null
-   },
-   {
-    "id": "test_araci",
-    "tip": "araba",
-    "poz": [
-     -35,
-     21.5,
-     2
-    ],
-    "boy": [
-     4.3,
-     1.5,
-     2
-    ],
-    "malzeme": "plastik",
-    "renk": "#ff4500",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "kay",
+    "giris": "yuksel",
     "hareket": {
      "tip": "git",
      "eksen": "y",
@@ -319,44 +78,76 @@
     }
    },
    {
-    "id": "insaat_vinc",
-    "tip": "vinc",
+    "id": "robot_kazici",
+    "tip": "denizalti",
     "poz": [
-     -25,
-     10,
-     -8
+     -10,
+     1,
+     0
     ],
     "boy": [
-     20,
-     45,
+     6,
+     3,
      4
     ],
-    "malzeme": "celiks",
-    "renk": "#ffcc00",
+    "malzeme": "metal",
+    "renk": "#f39c12",
     "don": [
      0,
      0,
      0
     ],
     "son": null,
-    "giris": "yuksel",
+    "giris": "dus",
+    "hareket": {
+     "tip": "git",
+     "eksen": "y",
+     "hiz": 1
+    }
+   },
+   {
+    "id": "zirhli_kablo",
+    "tip": "kablo",
+    "poz": [
+     -20,
+     10,
+     0
+    ],
+    "boy": [
+     40,
+     0.5,
+     0.02
+    ],
+    "malzeme": "bakir",
+    "renk": "#e74c3c",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     20,
+     0,
+     0
+    ],
+    "giris": "ciz",
     "hareket": null
    },
    {
-    "id": "insan_muhendis",
-    "tip": "insan",
+    "id": "tekrar_istasyon",
+    "tip": "tank",
     "poz": [
-     -35,
-     21.5,
-     -4
+     0,
+     0.5,
+     0
     ],
     "boy": [
-     0.5,
-     1.8,
-     0.5
+     3,
+     2,
+     3
     ],
-    "malzeme": "plastik",
-    "renk": "#0000ff",
+    "malzeme": "celik",
+    "renk": "#34495e",
     "don": [
      0,
      0,
@@ -369,135 +160,139 @@
   ],
   "scenes": [
    {
-    "narration": "Önce denizin tabanına devasa derin kazıklar çakılır.",
-    "ekle": [
-     "kazik_sol",
-     "kazik_sag",
-     "zemin_etudu"
-    ],
+    "narration": "Okyanus tabanına binlerce kilometre kablo nasıl döşenir?",
+    "ekle": [],
     "kaldir": [],
     "hareket": [],
-    "kamera": "dron",
-    "odak": "kazik_sol",
-    "etiket": "-15 METRE",
+    "kamera": "genis",
+    "odak": "gemi",
+    "etiket": "KABLO GEMİSİ",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "goster",
     "vurgu": [
-     "derin kazıklar"
+     "binlerce kilometre",
+     "kablo"
     ]
    },
    {
-    "narration": "Ama binlerce tonu taşıyacak ana kuleler nerede yükselecek?",
-    "ekle": [
-     "kule_sol",
-     "kule_sag",
-     "insaat_vinc"
-    ],
+    "narration": "Ama su basıncı fiber optik telleri anında ezebilir!",
+    "ekle": [],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "zirhli_kablo",
+    "etiket": "ÇELİK ZIRH",
+    "efekt": "basinc",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "dusun",
+    "vurgu": [
+     "su basıncı",
+     "ezebilir"
+    ]
+   },
+   {
+    "narration": "Bu yüzden kablo, çelik tel ve bakır katmanlarla zırhlanır.",
+    "ekle": [],
     "kaldir": [],
     "hareket": [],
     "kamera": "alcak",
-    "odak": "kule_sol",
-    "etiket": "60 METRE",
+    "odak": "robot_kazici",
+    "etiket": "ROBOT KAZICI",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "çelik tel",
+     "zırhlanır"
+    ]
+   },
+   {
+    "narration": "Fakat akıntılar ve köpekbalıkları kabloya zarar verebilir.",
+    "ekle": [
+     "zemin",
+     "robot_kazici",
+     "gemi",
+     "zirhli_kablo"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "dron",
+    "odak": "zemin",
+    "etiket": "OKYANUS DİBİ",
+    "efekt": "uyari",
+    "zaman": "gece",
+    "isik": true,
+    "karakter": "sasir",
+    "vurgu": [
+     "köpekbalıkları",
+     "zarar verebilir"
+    ]
+   },
+   {
+    "narration": "Özel denizaltı robotu okyanus tabanına hendek kazarak gömer.",
+    "ekle": [],
+    "kaldir": [],
+    "hareket": [
+     {
+      "id": "robot_kazici",
+      "tip": "git",
+      "hedef": [
+       15,
+       1,
+       0
+      ],
+      "eksen": "y",
+      "hiz": 1,
+      "sure": 0
+     }
+    ],
+    "kamera": "yan",
+    "odak": "robot_kazici",
+    "etiket": "HENDEK KAZIMI",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "hendek kazarak",
+     "gömer"
+    ]
+   },
+   {
+    "narration": "Ancak sinyal binlerce kilometrede zayıflar ve sönümlenir.",
+    "ekle": [
+     "tekrar_istasyon"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "tekrar_istasyon",
+    "etiket": "TEKRARLAYICI",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "dusun",
     "vurgu": [
-     "ana kuleler"
+     "sinyal",
+     "zayıflar"
     ]
    },
    {
-    "narration": "İşte bu dev çelik kuleler tonlarca ağırlığı omuzlar.",
+    "narration": "Her seksen kilometrede bir yerleştirilen tekrarlayıcılar sinyali güçlendirir.",
     "ekle": [],
     "kaldir": [],
-    "hareket": [],
-    "kamera": "yakin",
-    "odak": "insan_muhendis",
-    "etiket": "",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "goster",
-    "vurgu": [
-     "çelik kuleler"
-    ]
-   },
-   {
-    "narration": "Fakat köprüyü havada tutacak ana kablolar nasıl gerilir?",
-    "ekle": [
-     "ana_kablo"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "ust",
-    "odak": "ana_kablo",
-    "etiket": "ANA HALAT",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "sasir",
-    "vurgu": [
-     "ana kablolar"
-    ]
-   },
-   {
-    "narration": "Kulelerin tepesinden uzatılan bükümlü çelik halatlar yükü paylaşır.",
-    "ekle": [
-     "tabliye_1",
-     "tabliye_2"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "yan",
-    "odak": "tabliye_1",
-    "etiket": "SEGMENT",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "goster",
-    "vurgu": [
-     "çelik halatlar"
-    ]
-   },
-   {
-    "narration": "Tabliye blokları vinçlerle milimetrik olarak birbirine eklenir.",
-    "ekle": [
-     "tabliye_3",
-     "tabliye_4"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "dron",
-    "odak": "tabliye_3",
-    "etiket": "80 METRE",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "goster",
-    "vurgu": [
-     "Tabliye blokları"
-    ]
-   },
-   {
-    "narration": "Son olarak asfalt dökülür ve köprü trafiğe açılır.",
-    "ekle": [
-     "asfalt_yol",
-     "test_araci",
-     "insan_muhendis"
-    ],
-    "kaldir": [
-     "insaat_vinc"
-    ],
     "hareket": [
      {
-      "id": "test_araci",
+      "id": "gemi",
       "tip": "git",
       "hedef": [
-       35,
-       21.5,
-       2
+       20,
+       10,
+       0
       ],
       "eksen": "y",
       "hiz": 1,
@@ -505,15 +300,15 @@
      }
     ],
     "kamera": "genis",
-    "odak": "test_araci",
-    "etiket": "TEST",
+    "odak": "gemi",
+    "etiket": "80 KM",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "basparmak",
     "vurgu": [
-     "asfalt",
-     "trafiğe açılır"
+     "tekrarlayıcılar",
+     "güçlendirir"
     ]
    }
   ],

@@ -1,0 +1,339 @@
+[
+ {
+  "date": "2026-12-14",
+  "slot": "ogle",
+  "tag": "onay-2026-12-14-ogle",
+  "onizleme": "pv/onay/2026-12-14-ogle.mp4",
+  "entry": {
+   "date": "2026-12-14",
+   "slot": "ogle",
+   "style": "3d",
+   "format": "muhendislik",
+   "theme": "Okyanus tabanından kıtalararası internet kablosu nasıl döşenir: özel gemi, derin deniz zırhı, hendek kazıcı ve okyanus altı istasyonları",
+   "sourceId": "3d-2026-12-14-ogle",
+   "source": "Okyanus tabanından kıtalararası internet kablosu nasıl döşenir: özel gemi, derin deniz zırhı, hendek kazıcı ve okyanus altı istasyonları",
+   "title": "Okyanus Altı İnternet Kablosu",
+   "hook": "Binlerce kilometre kablo okyanus dibine nasıl iner?",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-14",
+   "style": "3d",
+   "source": {
+    "id": "3d-2026-12-14-ogle",
+    "title": "Okyanus tabanından kıtalararası internet kablosu nasıl döşenir: özel gemi, derin deniz zırhı, hendek kazıcı ve okyanus altı istasyonları",
+    "trend": {
+     "id": "LH4T5ngfVXw",
+     "title": "This Is What Happens When You Swim Too Far Into the Ocean in GTA 6... #gaming",
+     "views": 20614918
+    }
+   },
+   "theme": "Okyanus tabanından kıtalararası internet kablosu nasıl döşenir: özel gemi, derin deniz zırhı, hendek kazıcı ve okyanus altı istasyonları",
+   "story": {
+    "title": "Okyanus Altı İnternet Kablosu",
+    "hook": "Binlerce kilometre kablo okyanus dibine nasıl iner?",
+    "outro": "Sizce sırada hangi devasa mühendislik harikası var?",
+    "yt_title": "Okyanuslararası İnternet Kablosu Nasıl Döşenir?",
+    "yt_desc": "Kıtaları birbirine bağlayan fiber optik kabloların okyanus tabanına serilişinin şaşırtıcı mühendislik sırları.",
+    "hashtags": [
+     "#shorts",
+     "#teknoloji",
+     "#mühendislik",
+     "#bilim"
+    ],
+    "ortam": "deniz_alti",
+    "parcalar": [
+     {
+      "id": "zemin",
+      "tip": "zemin",
+      "poz": [
+       0,
+       0,
+       0
+      ],
+      "boy": [
+       100,
+       1,
+       100
+      ],
+      "malzeme": "kum",
+      "renk": "#2b4c6f",
+      "don": [
+       0,
+       0,
+       0
+      ],
+      "son": null,
+      "giris": "",
+      "hareket": null
+     },
+     {
+      "id": "gemi",
+      "tip": "gemi",
+      "poz": [
+       -20,
+       10,
+       0
+      ],
+      "boy": [
+       30,
+       8,
+       10
+      ],
+      "malzeme": "celik",
+      "renk": "#ffffff",
+      "don": [
+       0,
+       0,
+       0
+      ],
+      "son": null,
+      "giris": "yuksel",
+      "hareket": {
+       "tip": "git",
+       "eksen": "y",
+       "hiz": 1
+      }
+     },
+     {
+      "id": "robot_kazici",
+      "tip": "denizalti",
+      "poz": [
+       -10,
+       1,
+       0
+      ],
+      "boy": [
+       6,
+       3,
+       4
+      ],
+      "malzeme": "metal",
+      "renk": "#f39c12",
+      "don": [
+       0,
+       0,
+       0
+      ],
+      "son": null,
+      "giris": "dus",
+      "hareket": {
+       "tip": "git",
+       "eksen": "y",
+       "hiz": 1
+      }
+     },
+     {
+      "id": "zirhli_kablo",
+      "tip": "kablo",
+      "poz": [
+       -20,
+       10,
+       0
+      ],
+      "boy": [
+       40,
+       0.5,
+       0.02
+      ],
+      "malzeme": "bakir",
+      "renk": "#e74c3c",
+      "don": [
+       0,
+       0,
+       0
+      ],
+      "son": [
+       20,
+       0,
+       0
+      ],
+      "giris": "ciz",
+      "hareket": null
+     },
+     {
+      "id": "tekrar_istasyon",
+      "tip": "tank",
+      "poz": [
+       0,
+       0.5,
+       0
+      ],
+      "boy": [
+       3,
+       2,
+       3
+      ],
+      "malzeme": "celik",
+      "renk": "#34495e",
+      "don": [
+       0,
+       0,
+       0
+      ],
+      "son": null,
+      "giris": "dus",
+      "hareket": null
+     }
+    ],
+    "scenes": [
+     {
+      "narration": "Okyanus tabanına binlerce kilometre kablo nasıl döşenir?",
+      "ekle": [],
+      "kaldir": [],
+      "hareket": [],
+      "kamera": "genis",
+      "odak": "gemi",
+      "etiket": "KABLO GEMİSİ",
+      "efekt": "none",
+      "zaman": "gunduz",
+      "isik": false,
+      "karakter": "goster",
+      "vurgu": [
+       "binlerce kilometre",
+       "kablo"
+      ]
+     },
+     {
+      "narration": "Ama su basıncı fiber optik telleri anında ezebilir!",
+      "ekle": [],
+      "kaldir": [],
+      "hareket": [],
+      "kamera": "yakin",
+      "odak": "zirhli_kablo",
+      "etiket": "ÇELİK ZIRH",
+      "efekt": "basinc",
+      "zaman": "gunduz",
+      "isik": false,
+      "karakter": "dusun",
+      "vurgu": [
+       "su basıncı",
+       "ezebilir"
+      ]
+     },
+     {
+      "narration": "Bu yüzden kablo, çelik tel ve bakır katmanlarla zırhlanır.",
+      "ekle": [],
+      "kaldir": [],
+      "hareket": [],
+      "kamera": "alcak",
+      "odak": "robot_kazici",
+      "etiket": "ROBOT KAZICI",
+      "efekt": "none",
+      "zaman": "gunduz",
+      "isik": false,
+      "karakter": "goster",
+      "vurgu": [
+       "çelik tel",
+       "zırhlanır"
+      ]
+     },
+     {
+      "narration": "Fakat akıntılar ve köpekbalıkları kabloya zarar verebilir.",
+      "ekle": [
+       "zemin",
+       "robot_kazici",
+       "gemi",
+       "zirhli_kablo"
+      ],
+      "kaldir": [],
+      "hareket": [],
+      "kamera": "dron",
+      "odak": "zemin",
+      "etiket": "OKYANUS DİBİ",
+      "efekt": "uyari",
+      "zaman": "gece",
+      "isik": true,
+      "karakter": "sasir",
+      "vurgu": [
+       "köpekbalıkları",
+       "zarar verebilir"
+      ]
+     },
+     {
+      "narration": "Özel denizaltı robotu okyanus tabanına hendek kazarak gömer.",
+      "ekle": [],
+      "kaldir": [],
+      "hareket": [
+       {
+        "id": "robot_kazici",
+        "tip": "git",
+        "hedef": [
+         15,
+         1,
+         0
+        ],
+        "eksen": "y",
+        "hiz": 1,
+        "sure": 0
+       }
+      ],
+      "kamera": "yan",
+      "odak": "robot_kazici",
+      "etiket": "HENDEK KAZIMI",
+      "efekt": "none",
+      "zaman": "gunduz",
+      "isik": false,
+      "karakter": "goster",
+      "vurgu": [
+       "hendek kazarak",
+       "gömer"
+      ]
+     },
+     {
+      "narration": "Ancak sinyal binlerce kilometrede zayıflar ve sönümlenir.",
+      "ekle": [
+       "tekrar_istasyon"
+      ],
+      "kaldir": [],
+      "hareket": [],
+      "kamera": "yakin",
+      "odak": "tekrar_istasyon",
+      "etiket": "TEKRARLAYICI",
+      "efekt": "none",
+      "zaman": "gunduz",
+      "isik": false,
+      "karakter": "dusun",
+      "vurgu": [
+       "sinyal",
+       "zayıflar"
+      ]
+     },
+     {
+      "narration": "Her seksen kilometrede bir yerleştirilen tekrarlayıcılar sinyali güçlendirir.",
+      "ekle": [],
+      "kaldir": [],
+      "hareket": [
+       {
+        "id": "gemi",
+        "tip": "git",
+        "hedef": [
+         20,
+         10,
+         0
+        ],
+        "eksen": "y",
+        "hiz": 1,
+        "sure": 0
+       }
+      ],
+      "kamera": "genis",
+      "odak": "gemi",
+      "etiket": "80 KM",
+      "efekt": "none",
+      "zaman": "gunduz",
+      "isik": false,
+      "karakter": "basparmak",
+      "vurgu": [
+       "tekrarlayıcılar",
+       "güçlendirir"
+      ]
+     }
+    ],
+    "dunya": "genel",
+    "kind": "3d",
+    "tone": "belgesel"
+   }
+  }
+ }
+]
