@@ -348,6 +348,7 @@ export function createEngine(width = 1080, height = 1920) {
       else if (ortam === 'col') { bg('#6aa3d6', '#d9d2b6', '#f0dfb8'); scene.fog = new THREE.Fog(0xf0dfb8, R0 * 1.2, R0 * 6); add(dunes(R0 * 7, S * 1.4, S * .9 + 6, '#dcbf86', 1)); sun.color.set(0xfff0d6); sun.intensity = 3; }
       else if (vadi && (ortam === 'kar' || ortam === 'kirsal')) { const kar = ortam === 'kar';
         if (kar) { bg('#9db7cf', '#dfe8ef', '#f2f5f7'); scene.fog = new THREE.Fog(0xf2f5f7, R0 * 1.2, R0 * 6); } else scene.fog = new THREE.Fog(0xe2e9ea, R0 * 1.6, R0 * 8);
+        for (const k in parts) { const q = parts[k], bz = Array.isArray(q.p.boy) ? +q.p.boy[2] : 0; if (q.p.tip === 'su' && bz > 0) q.holder.scale.z = Math.max(1, R0 * 16 / bz); } // dere ufka kadar aksın, bir anda kesilmesin
         add(vadiZemin(R0 * 8, kar), vadiAgac(kar ? 700 : 900, kar, 4, R0 * 5)); }
       else if (ortam === 'kar') { bg('#9db7cf', '#dfe8ef', '#f2f5f7'); scene.fog = new THREE.Fog(0xf2f5f7, R0, R0 * 5); add(dunes(R0 * 7, S * 1.4, S * .6 + 5, '#f4f7fa', 2), trees(260, R0 * .9, R0 * 3, true, 3)); }
       else if (ortam === 'deniz') { const wt = normalTex('wave').clone(); wt.needsUpdate = true; const rep = R0 * 12 / 9; wt.repeat.set(rep, rep); waterT = wt;

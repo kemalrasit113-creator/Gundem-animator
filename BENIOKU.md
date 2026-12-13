@@ -53,3 +53,13 @@ Sitedeki **🎬 Videodan özgün animasyon** bölümüne bir video yükle. Gemin
 
 ## Akşam videosu: "Sıkıştır, çoğalsın" + iç ses anlatımı
 Öğlen videosu hep inşaat/mühendislik (3D adım adım yapım). Akşam videosu her gün bir **sıkıştırma fizik videosu**: arenada tek top var, makine (makas / hidrolik pres / dişli çark) topu gerçekten sıkıştırınca çoğalır, sonunda arena patlar. Ekranda sayaç ya da başlık yok; Gemini her gün sırayla **duygusal** ya da **psikolojik** yeni bir anlatım yazar, kadın sesiyle okur, cümleler altyazı olur. Makine, arena şekli ve renk her gün değişir. Kod: `sim/sikistirma.js`, `auto/sim.mjs`. Deneme videoları için "Sıkıştırma önizleme" iş akışı (YouTube'a yüklemez). Eski akşam türlerine dönmek için depo değişkeni `AKSAM_3D=1`.
+
+## İnşaat şablonları: kalite kuralları (yaşanan hatalardan)
+Yeni şablon (`sablon.js`) eklerken veya değiştirirken her madde kontrol edilir, video karelerine bakılmadan kullanıcıya gönderilmez:
+- **Mantıklı sıra:** Bir parça, onu taşıyan parçadan önce görünmez (kablolar kuleler bitmeden, tabliye askılar olmadan gelmez).
+- **Her sahnede bir şey değişir:** Boş sahne yok. Yapı gözle görülür şekilde büyür (kuleler `yuksel`, tabliye `dus`).
+- **Gerçekçi parçalar:** Kule su deposuna, vinç robota, kamyon başka bir şeye benzemez. Kablolar kalın ve görünür olur.
+- **İş bitince araçlar gider:** Vinç ve duba son sahnede (kamyon geçerken) ortada kalmaz (`kaldir`).
+- **Mekân mantıklı olur:** Köprü iki dağ arasındaki vadide, büyük derenin üstündedir (`vadi`). Dere ufka kadar uzanır, bir anda kesilmez. Su tepelerin içinden geçmez.
+- **Kamera:** Kamera dağın veya yapının içine girmez, görüntüyü kapatan bir şey olmaz. Ölçek doğru olur: dev tepeler, küçük köprü gibi bir hata olmaz.
+- **Önce önizleme:** Video kullanıcı onaylamadan YouTube'a yüklenmez (ONAY sistemi).
