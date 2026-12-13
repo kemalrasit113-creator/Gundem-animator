@@ -122,6 +122,14 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   </div>
 
   <div class="card" style="margin-top:16px">
+    <h2>🎬 Videodan özgün animasyon</h2>
+    <div class="small" style="margin-bottom:8px">Bir video yükle: yapay zekâ izler, konusunu ve bilgilerini çıkarır, sonra <b>kendi cümleleriyle, kendi 3D sahnesiyle</b> yepyeni bir animasyon yapar. Anlatıcı kanalın sunucusudur. Orijinal videonun görüntüsü, sesi, müziği ve metni kullanılmaz.</div>
+    <input id="vidFile" type="file" accept="video/*" style="width:100%">
+    <div class="row" style="margin-top:10px"><button class="go" id="btnVid">🎬 Videoyu analiz et ve animasyona çevir</button></div>
+    <div id="vidInfo" class="small" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
     <h2>2 · Animasyon ayarları</h2>
     <label for="style">Video tarzı</label>
     <select id="style" style="width:100%;margin-bottom:10px"><option value="cizgi">🎭 Çizgi film · gündem konusu</option><option value="3d">🏗 3D adım adım yapım · "dereye taş dizersen…"</option></select>
@@ -376,11 +384,11 @@ Kurallar:
 - "zaman": gunduz | aksam | gece. Gece + "isik": true binaların, lambaların ışıklarını yakar.
 - "etiket": eklenen parçanın 1-2 kelimelik BÜYÜK HARF adı ya da ölçüsü ("120 M"); gerek yoksa "".
 - "vurgu": anlatımdaki 1-2 önemli kelime.
-- "karakter": köşedeki sunucu mühendis Deniz'in o sahnedeki hareketi: bekle | el_salla | goster (yeni parçayı gösterir) | dusun (soru, "ama…") | sasir (sorun var) | basparmak (başardık, genelde son sahne) | alkis.
+- "karakter": köşedeki kadın sunucunun (beyaz elbiseli) o sahnedeki hareketi: bekle | el_salla | goster (yeni parçayı gösterir) | dusun (soru, "ama…") | sasir (sorun var) | basparmak (başardık, genelde son sahne) | alkis.
 - Gerçek marka, logo, kişi ya da kanal adı kullanma; başka videoların cümlelerini kopyalama.`}
-async function write3D(theme,dunya){
+async function write3D(theme,dunya,extra){
   theme=theme||pick3DTheme();dunya=dunya||(isVadi(theme)?'vadi':'genel');
-  const o=await write3D0(dunya==='vadi'?prompt3D(theme):promptGen(theme,await import('./uc2.js')));o.dunya=dunya;return o}
+  const o=await write3D0((dunya==='vadi'?prompt3D(theme):promptGen(theme,await import('./uc2.js')))+(extra?'\n\n'+extra:''));o.dunya=dunya;return o}
 async function write3D0(p){
   if($('gmKey').value.trim()){try{
     const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.85}});
@@ -447,7 +455,7 @@ function prep3D(s){
 }
 let E3=null;const ENG={};
 let PRES=null;
-async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(480,720)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height);if(ENG[k].ready)await ENG[k].ready}return E3=ENG[k]}
+async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(620,800)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height);if(ENG[k].ready)await ENG[k].ready}return E3=ENG[k]}
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
@@ -808,6 +816,8 @@ function drawHook(type,t,lt,dur){
   }
 }
 function badge(){box(28,40,170,48,10,'#ff3b47',4);cx.fillStyle='#fff';cx.font='800 26px Inter';cx.fillText('● GÜNDEM',44,73)}
+// sunucunun ağzı için anlık ses seviyesi (seslendirme yoksa karakter kendi konuşma ritmini kullanır)
+function voiceLv(t){if(!story||!story.voice)return undefined;const d=story.voice.getChannelData(0),sr=story.voice.sampleRate,i0=Math.floor((t-.6)*sr);let r=0,c=0;for(let i=Math.max(0,i0);i<Math.min(d.length,i0+1024);i++){r+=d[i]*d[i];c++}return c?clamp(Math.sqrt(r/c)*7):0}
 function frame(t){
   if(story.kind==='3d')return frame3d(t);
   cx.setTransform(SC,0,0,SC,0,0);cx.clearRect(0,0,W,H);const n=story.scenes.length;
@@ -825,7 +835,7 @@ function frame(t){
 }
 /* ---- 3D kare: sahne + kelime kelime alt yazı + etiket / uyarı / basınç okları ---- */
 const TEAL='#41d3c9',up=w=>w.toLocaleUpperCase('tr');
-function cap3(text,k,vurgu,y=905,size=44){
+function cap3(text,k,vurgu,y=780,size=44){
   const words=String(text).split(/\s+/).filter(Boolean);if(!words.length)return;
   const wt=words.map(w=>w.length+2),tot=wt.reduce((a,b)=>a+b,0);let acc=0,shown=0,frac=0;
   for(let i=0;i<words.length;i++){const a=acc/tot,b=(acc+wt[i])/tot;if(k*1.04>=a){shown=i+1;frac=clamp((k*1.04-a)/(b-a)/.5)}acc+=wt[i]}
@@ -853,9 +863,9 @@ function frame3d(t){
   cx.setTransform(SC,0,0,SC,0,0);
   const g=cx.createLinearGradient(0,H*.58,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=g;cx.fillRect(0,H*.58,W,H*.42);
   const vg=cx.createRadialGradient(W/2,H*.45,H*.35,W/2,H*.45,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
-  if(PRES){cx.setTransform(1,0,0,1,0,0);cx.drawImage(PRES.render(t),cv.width-430,cv.height-700);cx.setTransform(SC,0,0,SC,0,0)}
-  if(i===0){cap3(story.hook,k,[],905,50);if(lt<.6){cx.fillStyle=`rgba(0,0,0,${1-lt/.6})`;cx.fillRect(0,0,W,H)}}
-  else if(i>n){cap3(story.outro,k,[],905,44);if(t>total-.8){cx.fillStyle=`rgba(0,0,0,${clamp((t-total+.8)/.8)})`;cx.fillRect(0,0,W,H)}}
+  if(PRES){cx.setTransform(1,0,0,1,0,0);cx.drawImage(PRES.render(t,voiceLv(t)),cv.width-PRES.canvas.width,cv.height-PRES.canvas.height);cx.setTransform(SC,0,0,SC,0,0)}
+  if(i===0){cap3(story.hook,k,[],780,50);if(lt<.6){cx.fillStyle=`rgba(0,0,0,${1-lt/.6})`;cx.fillRect(0,0,W,H)}}
+  else if(i>n){cap3(story.outro,k,[],780,44);if(t>total-.8){cx.fillStyle=`rgba(0,0,0,${clamp((t-total+.8)/.8)})`;cx.fillRect(0,0,W,H)}}
   else{const sc=story.scenes[i-1],fk=E3?E3.focusOf(i).k:'vadi',p=E3?E3.project(fk,W,H):{ok:false},a=clamp((lt-.9)/.4)*clamp((e.dur-lt)/.3);
     if(sc.etiket)tag3(sc.etiket,p,a);if(sc.efekt==='uyari')warn3(p,t,clamp((lt-.5)/.3));if(sc.efekt==='basinc')press3(p,t,clamp((lt-.4)/.4));
     cap3(sc.narration,k,sc.vurgu)}
@@ -948,6 +958,51 @@ async function openStory(s){
 }
 
 /* ================= 8. ÜRET ================= */
+/* ---------- Videodan özgün animasyon: videoyu izle → konu ve bilgileri çıkar → baştan özgün 3D anlatım ---------- */
+const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+async function vidFrames(file,n=16){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(file);
+  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('Video açılamadı'))});const c=document.createElement('canvas'),k=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));
+  c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const g=c.getContext('2d'),out=[];
+  for(let i=0;i<n;i++){v.currentTime=Math.min(v.duration-.05,(i+.5)*v.duration/n);await new Promise(r=>v.onseeked=r);g.drawImage(v,0,0,c.width,c.height);out.push(c.toDataURL('image/jpeg',.72).split(',')[1])}
+  URL.revokeObjectURL(v.src);return {frames:out,dur:v.duration}}
+async function gemUpload(file){const gk=$('gmKey').value.trim(),base='https://generativelanguage.googleapis.com';
+  const r=await fetch(`${base}/upload/v1beta/files?key=${encodeURIComponent(gk)}`,{method:'POST',headers:{'X-Goog-Upload-Protocol':'resumable','X-Goog-Upload-Command':'start','X-Goog-Upload-Header-Content-Length':String(file.size),'X-Goog-Upload-Header-Content-Type':file.type||'video/mp4','Content-Type':'application/json'},body:JSON.stringify({file:{display_name:'kaynak'}})});
+  const url=r.headers.get('x-goog-upload-url');if(!url)throw new Error('yükleme adresi alınamadı');
+  const f=await (await fetch(url,{method:'POST',headers:{'X-Goog-Upload-Command':'upload, finalize','X-Goog-Upload-Offset':'0'},body:file})).json();let info=f.file;
+  for(let i=0;i<60&&info.state==='PROCESSING';i++){await new Promise(r=>setTimeout(r,3000));info=await (await fetch(`${base}/v1beta/${info.name}?key=${encodeURIComponent(gk)}`)).json()}
+  if(info.state!=='ACTIVE')throw new Error('video işlenemedi');return info}
+const VID_PROMPT=`Bu videoyu dikkatle izle (görüntü ve ses). Videonun ANA FİKRİNİ ve içindeki DOĞRU BİLGİLERİ çıkar. Sadece JSON döndür:
+{"konu":"videonun ana konusu/fikri, tek cümle, Türkçe","ozet":"videoda ne oluyor, 3-5 cümle","ana_karakter":"ana karakter kim/ne ve ne yapıyor (isim verme, genel tarif et)","olaylar":["sırayla önemli anlar"],"bilgiler":["videodaki gerçek bilgiler, sayılar, nasıl çalıştığı"],"neden_ilgi_cekici":"izleyiciyi neden tutuyor","ortam":"geçtiği yer","yeni_aci":"aynı konuyu tamamen farklı ve özgün anlatmak için önerdiğin yeni bakış açısı"}`;
+async function analyzeVideo(file){
+  const model=$('gmModel').value.trim()||'gemini-2.5-flash',mt=file.type||'video/mp4';let parts=null;
+  if(file.size<=18e6){status('Video yapay zekâya gönderiliyor…',4);parts=[{inline_data:{mime_type:mt,data:b64(await file.arrayBuffer())}}]}
+  else{try{status('Büyük video yükleniyor…',4);const f=await gemUpload(file);parts=[{file_data:{mime_type:f.mimeType||mt,file_uri:f.uri}}]}catch(e){console.warn('dosya yükleme',e)}}
+  const ask=async ps=>{const j=await gemini(model,{contents:[{parts:[...ps,{text:VID_PROMPT}]}],generationConfig:{responseMimeType:'application/json',temperature:.4}});return parseJSON(j.candidates[0].content.parts.map(x=>x.text||'').join(''))};
+  if(parts){try{status('Yapay zekâ videoyu izliyor…',8);return await ask(parts)}catch(e){console.warn('video analizi',e)}}
+  status('Videodan kareler alınıyor…',8);const {frames}=await vidFrames(file);
+  status('Yapay zekâ kareleri inceliyor…',10);return ask(frames.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})))}
+$('btnVid').onclick=async()=>{
+  const file=$('vidFile').files[0];if(!file){status('Önce bir video seç.');return}
+  if(!$('gmKey').value.trim()){status('Videoyu izleyebilmesi için ⚙ Ayarlar\'a ücretsiz Gemini API anahtarını eklemelisin.');return}
+  audio();$('btnVid').disabled=$('btnMake').disabled=true;
+  try{const a=await analyzeVideo(file);if(!a||!a.konu)throw new Error('Video anlaşılamadı');
+    $('vidInfo').innerHTML='<b>Videonun konusu:</b> '+esc(a.konu)+'<br><b>Yeni anlatım açısı:</b> '+esc(a.yeni_aci||'-');
+    const extra=`KAYNAK VİDEO ANALİZİ — bu bir başkasının videosu. Ondan SADECE fikri ve gerçek bilgileri al.
+KESİN KURALLAR: Cümlelerini, başlığını, sahne sırasını, esprilerini, kişilerini, isimlerini KOPYALAMA. Hikâyeyi kendi özgün akışınla, kendi kancanla, yeni bir bakış açısıyla baştan yaz ve tamamen kendi 3D sahnenle anlat. Videodaki ana karakterin yerini kanalımızın sunucusu (beyaz elbiseli kadın sunucu) alır: o anlatır, gösterir, tepki verir ("karakter" alanını her sahnede uygun seç). Bilgiler doğru olsun.
+Konu: ${a.konu}
+Özet: ${a.ozet||''}
+Ana karakterin yaptığı: ${a.ana_karakter||''}
+Önemli anlar: ${(a.olaylar||[]).join(' | ')}
+Gerçek bilgiler: ${(a.bilgiler||[]).join(' | ')}
+İlgi çeken şey: ${a.neden_ilgi_cekici||''}
+Ortam: ${a.ortam||''}
+Önerilen yeni açı: ${a.yeni_aci||''}`;
+    $('style').value='3d';$('style').dispatchEvent(new Event('change'));$('topic').value=a.konu;
+    status('Yapay zekâ özgün senaryoyu yazıyor…',14);const s=prep3D(await write3D(a.konu,'genel',extra));if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
+    s.source={title:'video: '+file.name};selIdx=-1;renderPack();await openStory(s)}
+  catch(e){status('Hata: '+e.message+' — tekrar dene.')}
+  $('btnVid').disabled=$('btnMake').disabled=false;
+};
 $('btnMake').onclick=async()=>{
   const is3d=$('style').value==='3d';let topic=$('topic').value.trim();
   if(!topic){if(is3d){topic=pick3DTheme();if($('ytKey').value.trim()&&$('gmKey').value.trim()){status('YouTube\'da tutan yapım videoları taranıyor…',5);try{topic=(await trend3D()).theme}catch(e){console.warn(e)}}$('topic').value=topic}else{status('Bir trend seç ya da konu yaz.');$('topic').focus();return}}

@@ -30,3 +30,7 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 - 11:23 ve 17:41 (TR): iki video da **3D adım adım** (nasıl yapılır / nasıl çalışır). Sistem her seferinde YouTube'da son 30 günde en hızlı izlenen bu tarz Shorts'ları tarar ve tutma ihtimali en yüksek konuyu özgün olarak seçer: gökdelen, motor, roket, gemi, tünel, uçak, köprü, uzay… Yapay zekâ 3D sahneyi de kendisi tasarlar (uc2.js: 9 ortam, 60'a yakın parça tipi). Dere/köy konularında vadi sahnesi (uc.js) kullanılır.
 - Sistem izlenmelere bakarak öğrenir: kancaları sırayla dener, sonra en iyi 3 kancayı ağırlıklı kullanır; bir tarz açıkça daha iyiyse iki saatte de o tarzı yapar.
 - Telif: görüntü, müzik ve ses tamamen bizim tarafımızdan üretilir; senaryolarda gerçek kişi adı, marka, şarkı sözü ve başka videolardan cümle kullanılmaz.
+
+## Videodan özgün animasyon
+Sitedeki **🎬 Videodan özgün animasyon** bölümüne bir video yükle. Gemini videoyu izler, konusunu ve gerçek bilgilerini çıkarır. Sonra kendi cümleleriyle, yeni bir bakış açısıyla ve kendi 3D sahnesiyle yepyeni bir animasyon yazar. Orijinal videonun görüntüsü, sesi, müziği ve metni kullanılmaz. Anlatıcı kanalın sunucusudur (lib/sunucu.webp, karakter.js). Gemini API anahtarı gerekir (ücretsiz).
+
