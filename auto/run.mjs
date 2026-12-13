@@ -100,19 +100,19 @@ async function plan3D() {
   const recent = hist.filter(h => h.theme).map(h => h.theme);
   let theme, src = null, dunya;
   try {
-    log('YouTube\'da tutan "adım adım yapım" Shorts\'ları taranıyor…');
-    const t = await page.evaluate(r => GA.trend3D(r), recent);
+    log('YouTube\'da hızla yayılan DUYGUSAL viral Shorts\'lar taranıyor…');
+    const t = await page.evaluate(r => GA.trendEmo(r), recent);
     theme = t.theme; src = t.src; dunya = t.dunya; log('Trend:', src ? `${src.title} (${src.views} izlenme)` : '-', '→', t.why);
   } catch (e) {
     log('Trend taraması olmadı, hazır listeden seçiliyor:', e.message);
-    const themes = await page.evaluate(() => [...GA.THEMESGEN, ...GA.THEMES3D]);
+    const themes = await page.evaluate(() => [...GA.THEMESEMO]);
     const last = th => { const i = hist.findIndex(h => h.theme === th); return i < 0 ? 1e9 : i; };
     theme = [...themes].sort((a, b) => last(b) - last(a))[0];
   }
   log('3D konu:', theme);
   let story, err;
   for (let a = 0; a < 3 && !story; a++) {
-    try { story = await page.evaluate(async ([th, d]) => GA.strip(GA.prep3D(await GA.write3D(th, d))), [theme, dunya]); }
+    try { story = await page.evaluate(async ([th]) => { const s = GA.strip(GA.prep3D(await GA.write3D(th, 'genel', GA.EMO_EXTRA))); s.duygu = true; return s; }, [theme]); }
     catch (e) { err = e; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
   if (!story) throw err;
