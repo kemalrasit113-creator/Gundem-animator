@@ -11,7 +11,8 @@
    "move": "she walks forward step by step through the forest, looking left and right, her fur cloak swaying, mist drifting",
    "motion": "zoomIn",
    "fx": "fog",
-   "dur": 5
+   "dur": 5,
+   "ai": false
   },
   {
    "text": "Önce rüzgârı kesen dev bir kaya seçiyor. Doğru yeri bulmak, hayatta kalmanın yarısı.",
@@ -19,7 +20,8 @@
    "move": "she kneels, sweeps dead leaves away with both hands, then pats the rock wall and nods",
    "motion": "panR",
    "fx": "dust",
-   "dur": 5
+   "dur": 5,
+   "ai": false
   },
   {
    "text": "Kırık dalları taşıyıp kayaya yaslıyor. Tek tek, sabırla, bir iskelet gibi.",
@@ -27,7 +29,8 @@
    "move": "she lifts a long branch, carries it and leans it against the boulder, then grabs another branch and places it next to the first",
    "motion": "orbit",
    "fx": "rays",
-   "dur": 5
+   "dur": 5,
+   "ai": true
   },
   {
    "text": "Üstünü eğreltiotu ve yosunla örtüyor. Her kat, gece soğuğuna karşı bir kalkan.",
@@ -35,7 +38,8 @@
    "move": "her hands pick up green ferns and press them one after another onto the branch frame, adding moss on top",
    "motion": "zoomIn",
    "fx": "dust",
-   "dur": 5
+   "dur": 5,
+   "ai": true
   },
   {
    "text": "Çakmaktaşından çıkan kıvılcım kuru otları tutuşturuyor. Ateş, karanlığın tek düşmanı.",
@@ -43,7 +47,8 @@
    "move": "she strikes the two flint stones together again and again, sparks fall, the dry grass catches fire and the flame grows, she blows gently on it",
    "motion": "still",
    "fx": "embers",
-   "dur": 5
+   "dur": 5,
+   "ai": true
   },
   {
    "text": "Gece çöküyor, uzakta kurtlar uluyor. Ama o, kendi elleriyle kurduğu evinde güvende.",
@@ -51,7 +56,8 @@
    "move": "she sits by the fire inside the shelter, pulls the fur blanket over her shoulders, the fire flickers and smoke rises into the night",
    "motion": "zoomOut",
    "fx": "embers",
-   "dur": 5
+   "dur": 5,
+   "ai": false
   }
  ],
  "video": "hf-wan"
