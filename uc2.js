@@ -155,7 +155,7 @@ const B = {
     ...[-.8, 0, .8].map(x => mesh(new THREE.CylinderGeometry(.06, .06, .22, 6), mat('boya', '#e8e8e8'), x, H - .32, 0))); },
   lamba: (b, m, p) => { const H = b[1] || 5, lm = new THREE.MeshStandardMaterial({ color: 0x555555, emissive: 0xfff0b0, emissiveIntensity: .2 }); night.push([lm, 3.5]);
     return grp(mesh(new THREE.CylinderGeometry(.07, .1, H, 8), mat('celik', '#4a4f55'), 0, H / 2, 0), mesh(new THREE.BoxGeometry(.9, .08, .1), mat('celik', '#4a4f55'), .4, H, 0), mesh(new THREE.BoxGeometry(.4, .14, .26), lm, .8, H - .08, 0)); },
-  kablo: (b, m, p, rel) => { const a = V(0, 0, 0), e = rel || V(b[0], 0, 0), d = e.clone(), L = Math.max(d.length(), .01), r = Math.max(.03, (b[1] && b[1] < 1 ? b[1] : .06) / 2);
+  kablo: (b, m, p, rel) => { const a = V(0, 0, 0), e = rel || V(b[0], 0, 0), d = e.clone(), L = Math.max(d.length(), .01), r = Math.max(.03, (b[1] && b[1] < 1 ? b[1] : .06) / 2, L * .006); // uzun kablo uzaktan da görünsün
     const o = mesh(new THREE.CylinderGeometry(r, r, L, 8), p.malzeme || p.renk ? m : mat('karbon')); o.geometry.translate(0, L / 2, 0); o.quaternion.setFromUnitVectors(UP, d.normalize()); const g = grp(o);
     g.userData.draw = k => { o.scale.set(1, Math.max(.001, k), 1); }; return g; },
   kopru: (b, m, p) => { const [L, H, W] = [b[0], b[1] || 6, b[2] || 8], g = new THREE.Group(), mm = p.malzeme ? m : mat('beton'), n = Math.max(2, Math.round(L / 25));

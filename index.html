@@ -378,6 +378,7 @@ Yalnızca geçerli JSON döndür:
 Kurallar:
 - 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). 10-25 parça. Her parça en fazla bir kez eklenir; hiçbir sahnede eklenmeyen parça baştan görünür (zemin gibi).
 - İNŞAAT MANTIĞI (en önemli kural, izleyici hatayı hemen görür): Konu bir yapının yapımıysa o yapıyı TEK hazır parça olarak KOYMA (köprü konusunda "kopru" parçası, gökdelen konusunda tek "gokdelen" parçası yok); gerçek bileşenlerinden, gerçek inşaat sırasıyla kur. Örnek köprü: zemin etüdü/kazı → temel ve kazıklar → kule ayakları (2-3 parça, aşağıdan yukarı yükselir) → kule kirişi → ana kablolar (kuleler bittikten sonra) → askı halatları → tabliye EN AZ 4 segment hâlinde (vinçle indirilir, köprü her sahnede uzar) → asfalt, korkuluk, lamba → test (kamyon geçer). Her sahnede yapı GÖZLE GÖRÜLÜR şekilde büyüsün. Bir parça, onu taşıyan parça eklenmeden eklenemez (halat kuleden, tabliye halattan önce gelmez). Parça tipi gerçek nesneye uysun (kule ayağı için kutu/silindir/kule; su deposu, direk gibi alakasız parça kullanma).
+- HER SAHNEDE ekranda bir şey değişsin: en az bir parça eklensin ya da bir parça hareket etsin. Anlatılan şey (kablo, zırh, robot…) o sahnede parça olarak GÖRÜNSÜN; görünmeyen şeyi anlatma. Gemi/tekne her zaman su yüzeyinde (y=0); deniz altı konularında da ortam "deniz" olsun (su yüzeyi + deniz tabanı otomatik). Kablo uzun ve görünür olsun (gemiden deniz tabanına inip tabanda uzasın; birkaç kablo parçasıyla).
 - Anlatım sadece o sahnede GERÇEKTEN eklenen/görünen parçayı anlatsın; söylenen ölçü (ör. "300 metre") parçanın boyuyla uyumlu olsun; kancada sorulan soru videoda cevaplansın. İlk sahne boş şantiyede ilk adım (kazı, temel) ile başlasın; bitmiş yapı ancak son sahnelerde tamamlanır.
 - Gerçekçilik: şantiye ayrıntısı ekle (vinç, kamyon, iş makinesi, baretli işçi = insan) ve "git" ile çalıştır; malzemeler gerçek (beton temel, çelik kule/kablo, asfalt yol).
 - Görsel olarak ZENGİN olsun: ana yapıyı birkaç parçadan kur (gövde + detaylar), etrafına ölçek ve bağlam için insan, araç, ağaç vb. koy.
@@ -396,7 +397,7 @@ async function write3D(theme,dunya,extra){
   const o=await write3D0((dunya==='vadi'?prompt3D(theme):promptGen(theme,await import('./uc2.js')))+(extra?'\n\n'+extra:''));o.dunya=dunya;return o}
 async function write3D0(p){
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.85}});
+    const j=await gemini(($('gmModel').value.trim()||'gemini-3.5-flash').replace(/-lite$/,''),{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.85}}); // 3D sahne tasarımı zor iş: lite değil, güçlü model
     return parseJSON(j.candidates[0].content.parts.map(x=>x.text).join(''))}catch(e){console.warn(e)}}
   const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}],response_format:{type:'json_object'},seed:Math.floor(Math.random()*1e6)})});
@@ -488,7 +489,13 @@ function prepGen(s){
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
       efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
   if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
+  if(/deniz|okyanus|sualti|su_alti/i.test(s.ortam)&&s.ortam!=='deniz')s.ortam='deniz';
   buildOrder(s);
+  // kalite kontrolü: zayıf senaryo videoya dönmesin, yeniden yazdırılsın
+  const empty=s.scenes.filter(x=>!x.ekle.length&&!x.hareket.length&&!x.kaldir.length).length;
+  if(s.parcalar.length<8)throw new Error(`senaryo zayıf: sadece ${s.parcalar.length} parça (en az 8)`);
+  if(empty>1)throw new Error(`senaryo zayıf: ${empty} sahnede ekranda hiçbir şey değişmiyor`);
+  if(s.scenes.length<6)throw new Error(`senaryo zayıf: sadece ${s.scenes.length} sahne`);
   return s;
 }
 /* İnşaat sırası düzeltici: hiçbir parça onu taşıyan parçadan önce görünmez; hiç eklenmeyen yapısal parça baştan değil, en yakın parçayla birlikte gelir */
