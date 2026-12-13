@@ -26,6 +26,7 @@ KITAPLAR = [  # kitabın kapağındaki sıra: (mevzuat kodu, ad)
     ("1.5.4566", "Harp Okulları Kanunu"),
     ("1.5.4752", "Astsubay Meslek Yüksekokulları Kanunu"),
     ("7.5.15000", "Sanık Asker Kişiler İçin Avukatlık Ücretinin Ödeme Usul ve Esasları Hakkında Yönetmelik"),
+    ("1.5.2577", "İdari Yargılama Usulü Kanunu"),
 ]
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 
