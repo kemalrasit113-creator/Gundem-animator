@@ -1113,7 +1113,7 @@ async function mixWav(){
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
 async function writePsiko(o){const P=await psikoMod();return write3D0(P.promptPsiko(o))}
 async function prepPsiko(s){const P=await psikoMod();return P.hazirla(s)}
-window.GA={writePsiko,prepPsiko,psikoMod,ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={get sim(){return SIM},writePsiko,prepPsiko,psikoMod,ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>
