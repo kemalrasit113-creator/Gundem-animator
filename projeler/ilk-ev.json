@@ -8,50 +8,51 @@
   {
    "text": "Buz çağının sonları. Kabilesinden ayrı düşen bir kadın, gece çökmeden bir sığınak bulmak zorunda.",
    "prompt": "a prehistoric woman in her thirties with long dark braided hair, tanned weathered skin, wearing rough brown fur and leather clothing, a simple bone necklace, walking alone through an ancient dense primeval forest with giant moss-covered trees, cold mist between the trunks, late afternoon light, wide shot from behind, 24mm",
-   "move": "she walks slowly forward, mist drifts between the trees",
+   "move": "she walks forward step by step through the forest, looking left and right, her fur cloak swaying, mist drifting",
    "motion": "zoomIn",
    "fx": "fog",
-   "dur": 6
+   "dur": 5
   },
   {
    "text": "Önce rüzgârı kesen dev bir kaya seçiyor. Doğru yeri bulmak, hayatta kalmanın yarısı.",
    "prompt": "a prehistoric woman in her thirties with long dark braided hair, tanned weathered skin, wearing rough brown fur and leather clothing, a simple bone necklace, kneeling beside a huge mossy boulder in the forest, clearing dead leaves from the ground with her hands, looking around carefully, medium shot, soft side light",
-   "move": "she sweeps leaves away with her hands and looks up",
+   "move": "she kneels, sweeps dead leaves away with both hands, then pats the rock wall and nods",
    "motion": "panR",
    "fx": "dust",
-   "dur": 6
+   "dur": 5
   },
   {
    "text": "Kırık dalları taşıyıp kayaya yaslıyor. Tek tek, sabırla, bir iskelet gibi.",
    "prompt": "a prehistoric woman in her thirties with long dark braided hair, tanned weathered skin, wearing rough brown fur and leather clothing, a simple bone necklace, dragging long dead tree branches and leaning them against the large boulder to build a lean-to shelter frame, forest clearing, sun rays through the canopy, medium wide shot",
-   "move": "she lifts a long branch and leans it against the rock",
+   "move": "she lifts a long branch, carries it and leans it against the boulder, then grabs another branch and places it next to the first",
    "motion": "orbit",
    "fx": "rays",
-   "dur": 6
+   "dur": 5
   },
   {
    "text": "Üstünü eğreltiotu ve yosunla örtüyor. Her kat, gece soğuğuna karşı bir kalkan.",
    "prompt": "close-up of the hands of a prehistoric woman in her thirties with long dark braided hair, tanned weathered skin, wearing rough brown fur and leather clothing, a simple bone necklace, layering green ferns and thick moss over a frame of branches, shallow depth of field, soft warm light",
-   "move": "her hands press ferns and moss onto the branches",
+   "move": "her hands pick up green ferns and press them one after another onto the branch frame, adding moss on top",
    "motion": "zoomIn",
    "fx": "dust",
-   "dur": 6
+   "dur": 5
   },
   {
    "text": "Çakmaktaşından çıkan kıvılcım kuru otları tutuşturuyor. Ateş, karanlığın tek düşmanı.",
    "prompt": "a prehistoric woman in her thirties with long dark braided hair, tanned weathered skin, wearing rough brown fur and leather clothing, a simple bone necklace, kneeling at the entrance of a finished branch and fern lean-to shelter, striking flint stones, bright sparks falling onto dry grass, a small fire igniting, dusk, low angle close shot",
-   "move": "sparks fly, a small flame grows and flickers",
+   "move": "she strikes the two flint stones together again and again, sparks fall, the dry grass catches fire and the flame grows, she blows gently on it",
    "motion": "still",
    "fx": "embers",
-   "dur": 6
+   "dur": 5
   },
   {
    "text": "Gece çöküyor, uzakta kurtlar uluyor. Ama o, kendi elleriyle kurduğu evinde güvende.",
    "prompt": "night in the primeval forest, warm firelight glowing from a small lean-to shelter made of branches and ferns against a boulder, a prehistoric woman in her thirties with long dark braided hair, tanned weathered skin, wearing rough brown fur and leather clothing, a simple bone necklace sitting inside wrapped in fur, looking at the fire, stars visible through the trees, wide shot",
-   "move": "the fire flickers, she pulls the fur closer, smoke rises",
+   "move": "she sits by the fire inside the shelter, pulls the fur blanket over her shoulders, the fire flickers and smoke rises into the night",
    "motion": "zoomOut",
    "fx": "embers",
-   "dur": 7
+   "dur": 5
   }
- ]
+ ],
+ "video": "hf-wan"
 }
