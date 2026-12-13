@@ -80,6 +80,13 @@ jobs:
             echo "Açılmıyorsa (kilitli yazıyorsa) Claude'a yaz; Google denetim başvurusunu birlikte yaparız."
           } > body.md
           gh issue create --title "⚠️ Video uyarısı: $(date +%d.%m.%Y)" --body-file body.md
+      - name: Önizleme videosunu Release olarak paylaş
+        if: steps.run.outputs.video != '' && github.event.inputs.mode == 'onizleme'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="onizleme-${{ github.run_id }}"
+          gh release create "$TAG" out/*.mp4 out/aciklama.txt --prerelease --target "${{ github.sha }}" --title "Önizleme ${{ github.run_id }}" --notes "Otomatik önizleme videosu (YouTube'a yüklenmedi)."
       - name: Videoyu indirilebilir yap
         if: steps.run.outputs.video != ''
         uses: actions/upload-artifact@v4
