@@ -1,6 +1,7 @@
 // Gündem Animatör — "SIKIŞTIR, ÇOĞALSIN" fizik simülasyonu (kanala özgü, ücretsiz, tarayıcıda)
-// Bir top arenada zıplar; ortadaki makine (makas / pres / dişli / silindir) topu iki yüzü arasında sıkıştırınca
-// top patlar ve yerine birkaç yeni top çıkar. Sayaç büyür, sonunda arena patlar.
+// Bir top arenada zıplar; ortadaki makine (makas / pres / dişli) topu GERÇEKTEN sıkıştırınca (iki yüz arasında
+// ya da yüz ile duvar/başka top arasında kalıp ezilince) top patlar ve yerine birkaç yeni top çıkar. Sadece
+// dokunmak/çarpmak top üretmez — ilk top dahil. Sayaç büyür, sonunda arena patlar.
 const TAU = Math.PI * 2;
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -11,15 +12,16 @@ export const PALET = {
   pembe: { bg: ['#2b0620', '#0a0108'], arena: '#ff4fa8', glow: '#ff1f8f', toplar: ['#ff9fd6', '#ffffff', '#ff4fa8', '#ffd1ec'], metal: ['#f0dce8', '#6b4a5c'], yazi: '#ffffff', vurgu: '#ff9fd6' },
   buz: { bg: ['#061a2b', '#01060c'], arena: '#7fd8ff', glow: '#2fb4ff', toplar: ['#e8fbff', '#7fd8ff', '#3f8fff', '#b9f0ff'], metal: ['#e4eef6', '#4f6576'], yazi: '#ffffff', vurgu: '#7fd8ff' }
 };
-export const MEKANIZMA = { makas: 'Makas', pres: 'Hidrolik pres', disli: 'Dişli çark', silindir: 'Silindir ezici' };
+export const MEKANIZMA = { makas: 'Makas', pres: 'Hidrolik pres', disli: 'Dişli çark' };
 export const ARENA = { daire: 'Daire', altigen: 'Altıgen', kare: 'Yuvarlak köşeli kare' };
 
 export function createSim(cfg = {}) {
   const W = 1080, H = 1920, C = { x: 540, y: 1010 }, R = 470;
   const rnd = rng(cfg.seed || 7), r0 = cfg.r || 15, mult = cfg.mult || 3, cap = cfg.cap || 999, T = cfg.sure || 48, P = PALET[cfg.palet] || PALET.neon;
   const mek = MEKANIZMA[cfg.mekanizma] ? cfg.mekanizma : 'makas', aren = ARENA[cfg.arena] ? cfg.arena : 'daire';
-  const VHIT = cfg.vhit || { makas: 170, pres: 140, disli: 150, silindir: 1e9 }[MEKANIZMA[cfg.mekanizma] ? cfg.mekanizma : 'makas'];
-  const EW = 2, lim = b => { const v = Math.hypot(b.vx, b.vy); if (v > 1500) { b.vx *= 1500 / v; b.vy *= 1500 / v; } }; // silindirde duvar topa enerji verir: toplar yine yukarı çıkar
+  // zemin yaylı: alttaki duvara çarpan top en az makinenin üstüne kadar geri sıçrar (toplar hiç durulmaz)
+  const spring = (b, nx, ny) => { if (ny > -.35) return; const need = Math.sqrt(2 * G * Math.max(0, b.y - (C.y - 140))) * (.92 + rnd() * .25), vn = b.vx * nx + b.vy * ny; if (vn < need) { b.vx += (need - vn) * nx; b.vy += (need - vn) * ny; } };
+  const EW = 2, lim = b => { const v = Math.hypot(b.vx, b.vy); if (v > 1500) { b.vx *= 1500 / v; b.vy *= 1500 / v; } };
   let G = cfg.g || 620, t = 0, finale = false, popT = -9, lastN = 1, milestone = [10, 25, 50, 100, 250, 500, 750, 999], msT = -9, msN = 0, shake = 0;
   const balls = [], fx = [], events = [];
 
@@ -33,30 +35,33 @@ export function createSim(cfg = {}) {
   const rot = (x, y, a) => [C.x + x * Math.cos(a) - y * Math.sin(a), C.y + x * Math.sin(a) + y * Math.cos(a)];
   function pose(tt) {
     const out = [];
-    if (mek === 'makas') {
-      const phi = .45 * tt, al = .07 + .5 * (.5 + .5 * Math.cos(TAU * tt / 3)), L = 370;
-      for (const s of [1, -1]) { const a = phi + s * al; out.push({ k: 'cap', ax: C.x - Math.cos(a) * L, ay: C.y - Math.sin(a) * L, bx: C.x + Math.cos(a) * L, by: C.y + Math.sin(a) * L, w: 12, g: s > 0 ? 'A' : 'B' }); }
-      out.push({ k: 'cir', cx: C.x, cy: C.y, R: 28, om: 0, g: 'H' });
-    } else if (mek === 'pres') {
-      const phi = .3 * tt, w = 16, g = (r0 + w - 4) + 190 * Math.pow(.5 + .5 * Math.cos(TAU * tt / 2.6), 1.4), hl = 230;
-      for (const s of [-1, 1]) { const [ax, ay] = rot(-hl, s * g, phi), [bx, by] = rot(hl, s * g, phi); out.push({ k: 'cap', ax, ay, bx, by, w, g: s < 0 ? 'A' : 'B' }); }
-    } else if (mek === 'disli') {
+    if (mek === 'makas') { // gerçek makas: alttaki menteşeden yukarı açılan V; ağız açılır, toplar içine düşer, hızla kapanıp ezer
+      const P = { x: C.x, y: C.y + 360 }, L = 560, ps = .32 * Math.sin(TAU * tt / 7), f = Math.pow(.5 + .5 * Math.cos(TAU * tt / 2.4), .6), al = .025 + .52 * f;
+      for (const s of [-1, 1]) { const a = -Math.PI / 2 + ps + s * al; out.push({ k: 'cap', ax: P.x, ay: P.y, bx: P.x + Math.cos(a) * L, by: P.y + Math.sin(a) * L, w: 12, g: s < 0 ? 'A' : 'B' }); }
+      out.push({ k: 'cir', cx: P.x, cy: P.y, R: 26, om: 0, g: 'H' });
+    } else if (mek === 'pres') { // alt tepsi sabit (ortası düz, kanatları toplari ortaya yuvarlar), üst tabla aşağı çarpar: altında kalan toplar ezilir
+      const w = 16, Y = C.y + 170, u = tt - 1.1, cyc = u < 0 ? .999 : (u % 2.2) / 2.2, down = u < 0 ? 0 : cyc < .12 ? Math.pow(cyc / .12, 2) : cyc < .28 ? 1 : 1 - (cyc - .28) / .72;
+      const gap = (2 * (w + r0) - 10) + (310 - 2 * (w + r0) + 10) * (1 - down), hb = 165, ht = 175;
+      out.push({ k: 'cap', ax: C.x - hb, ay: Y, bx: C.x + hb, by: Y, w, g: 'A' });
+      for (const s of [-1, 1]) out.push({ k: 'cap', ax: C.x + s * hb, ay: Y, bx: C.x + s * 330, by: Y - 95, w, g: 'A' });
+      out.push({ k: 'cap', ax: C.x - ht, ay: Y - gap, bx: C.x + ht, by: Y - gap, w, g: 'B' });
+      out.push({ k: 'cap', ax: C.x, ay: Y - gap - w, bx: C.x, by: Y - gap - 420, w: 22, g: 'H' }); // piston kolu
+      out.push({ k: 'cap', ax: C.x, ay: Y + w, bx: C.x, by: C.y + R, w: 18, g: 'H' }); // ayak
+    } else { // disli
       const om = 1.25, n = 9, Rr = 135, Rt = 172, D = Rr + Rt + 8;
       for (const [s, g] of [[-1, 'A'], [1, 'B']]) { const cx = C.x + s * D / 2, th = -s * om * tt; // sol dişli saat yönü: üstü merkeze çeker
         out.push({ k: 'cir', cx, cy: C.y, R: Rr, om: -s * om, g });
         for (let i = 0; i < n; i++) { const a = th + i * TAU / n; out.push({ k: 'cap', ax: cx + Math.cos(a) * (Rr - 6), ay: C.y + Math.sin(a) * (Rr - 6), bx: cx + Math.cos(a) * Rt, by: C.y + Math.sin(a) * Rt, w: 12, g }); } }
-    } else { // silindir
-      const om = 2.1, Rr = 140, gap = 12;
-      for (const [s, g] of [[-1, 'A'], [1, 'B']]) out.push({ k: 'cir', cx: C.x + s * (Rr + gap / 2), cy: C.y, R: Rr, om: -s * om, g, th: -s * om * tt });
-      // huni: düşen topları silindirlerin arasına yönlendirir (kenarda yukarı çıkış boşluğu var)
-      for (const s of [-1, 1]) out.push({ k: 'cap', ax: C.x + s * 255, ay: C.y - 290, bx: C.x + s * 110, by: C.y - 200, w: 10, g: 'H' });
     }
     return out;
   }
   let partsNow = pose(0), partsPrev = pose(-1 / 120);
 
-  function addBall(x, y, vx, vy, gen) { balls.push({ x, y, vx, vy, gen, born: t, cd: .9 }); }
-  addBall(C.x + 70, C.y - 330, 240, 0, 0);
+  function addBall(x, y, vx, vy, gen, cd = .45) { balls.push({ x, y, vx, vy, gen, born: t, cd, mem: [] }); }
+  // ilk top doğrudan sıkışma bölgesine düşer (makasın ağzı / pres tablası / dişlilerin arası) — yine de ancak sıkışınca çoğalır
+  if (mek === 'makas') addBall(C.x + 20, C.y - 300, 0, 0, 0, 0); else if (mek === 'pres') addBall(C.x + 60, C.y + 40, 0, 0, 0, 0); else addBall(C.x, C.y - 380, 0, 0, 0, 0);
+  // temas hafızası: her temasın normali (yüzeyden topa), türü ve yüzeyin topa doğru hızı; çok kısa süre (≈3 alt adım) tutulur
+  const MEM = .03, touch = (b, nx, ny, g, ap) => { if (b.mem.length < 10) b.mem.push([nx, ny, g, ap, t]); };
 
   /* ---------- fizik ---------- */
   const cs = r0 * 2, gc = Math.ceil(W / cs) + 2, gr = Math.ceil(H / cs) + 2;
@@ -64,11 +69,11 @@ export function createSim(cfg = {}) {
   const ev = (k, v, n) => events.push([+t.toFixed(4), k, Math.round(v), n || 0]);
   function step(dt) {
     t += dt; partsPrev = partsNow; partsNow = pose(t);
-    for (const b of balls) { b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.cd > 0) b.cd -= dt; b.cA = null; b.cB = null; b.hit = null; }
+    for (const b of balls) { b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.cd > 0) b.cd -= dt; if (b.mem.length) b.mem = b.mem.filter(m => t - m[4] < MEM); }
     // duvarlar
     if (!finale) for (const b of balls) {
-      if (!walls) { const dx = b.x - C.x, dy = b.y - C.y, d = Math.hypot(dx, dy); if (d > R - r0) { const nx = -dx / d, ny = -dy / d; b.x = C.x - nx * (R - r0); b.y = C.y - ny * (R - r0); const vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= EW * vn * nx; b.vy -= EW * vn * ny; lim(b); if (mek === 'silindir' && dy > R * .55) { const sd = dx < 0 ? -1 : 1; b.vx = sd * (650 + rnd() * 250); b.vy = -(1300 + rnd() * 200); ev('p', 900); } if (-vn > 160) ev('w', -vn); } } }
-      else for (const w of walls) { const d = (b.x - w.ax) * w.nx + (b.y - w.ay) * w.ny; if (d < r0) { b.x += w.nx * (r0 - d); b.y += w.ny * (r0 - d); const vn = b.vx * w.nx + b.vy * w.ny; if (vn < 0) { b.vx -= EW * vn * w.nx; b.vy -= EW * vn * w.ny; lim(b); if (-vn > 160) ev('w', -vn); } } }
+      if (!walls) { const dx = b.x - C.x, dy = b.y - C.y, d = Math.hypot(dx, dy); if (d > R - r0) { const nx = -dx / d, ny = -dy / d; b.x = C.x - nx * (R - r0); b.y = C.y - ny * (R - r0); const vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= EW * vn * nx; b.vy -= EW * vn * ny; spring(b, nx, ny); lim(b); if (-vn > 160) ev('w', -vn); } touch(b, nx, ny, 'W', 0); } }
+      else for (const w of walls) { const d = (b.x - w.ax) * w.nx + (b.y - w.ay) * w.ny; if (d < r0) { b.x += w.nx * (r0 - d); b.y += w.ny * (r0 - d); const vn = b.vx * w.nx + b.vy * w.ny; if (vn < 0) { b.vx -= EW * vn * w.nx; b.vy -= EW * vn * w.ny; spring(b, w.nx, w.ny); lim(b); if (-vn > 160) ev('w', -vn); } touch(b, w.nx, w.ny, 'W', 0); } }
     }
     // makine
     for (let pi = 0; pi < partsNow.length; pi++) { const p = partsNow[pi], q = partsPrev[pi];
@@ -85,10 +90,7 @@ export function createSim(cfg = {}) {
         const rvx = b.vx - vqx, rvy = b.vy - vqy, vn = rvx * dx + rvy * dy;
         if (vn < 0) { b.vx -= 1.7 * vn * dx; b.vy -= 1.7 * vn * dy; if (-vn > 180) ev('p', -vn); }
         const tx = -dy, ty = dx, vt = (b.vx - vqx) * tx + (b.vy - vqy) * ty; b.vx -= vt * tx * .22; b.vy -= vt * ty * .22; // sürtünme: makine topu sürükler
-        if (p.g === 'A') b.cA = [dx, dy]; else if (p.g === 'B') b.cB = [dx, dy];
-        // makinenin yüzü topa hızla çarparsa (kapanırken) top da ezilir
-        if ((p.g === 'A' || p.g === 'B') && -(vqx * dx + vqy * dy) < -VHIT) b.hit = [dx, dy];
-        if (mek === 'silindir' && Math.abs(b.x - C.x) < 95 && b.y > C.y - 160 && b.y < C.y + 8) b.hit = [dx, dy]; // iki silindirin arasına girdi
+        touch(b, dx, dy, p.g === 'H' ? 'W' : p.g, vqx * dx + vqy * dy);
       } }
     // top-top
     head.fill(-1); if (next.length < balls.length) next = new Int32Array(balls.length * 2);
@@ -98,13 +100,21 @@ export function createSim(cfg = {}) {
       for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) { const nx = cx + ox, ny = cy + oy; if (nx < 0 || ny < 0 || nx >= gc || ny >= gr) continue;
         for (let j = head[ny * gc + nx]; j >= 0; j = next[j]) { if (j <= i) continue; const b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy, m = 2 * r0; if (d2 >= m * m || d2 === 0) continue;
           const d = Math.sqrt(d2), ux = dx / d, uy = dy / d, o = (m - d) / 2; a.x -= ux * o; a.y -= uy * o; b.x += ux * o; b.y += uy * o;
-          const vn = (b.vx - a.vx) * ux + (b.vy - a.vy) * uy; if (vn < 0) { const k = -.96 * vn; a.vx -= ux * k; a.vy -= uy * k; b.vx += ux * k; b.vy += uy * k; if (-vn > 260 && bev++ < 3) ev('b', -vn); } } } }
-    // sıkışma → çoğalma
-    if (!finale) for (let i = balls.length - 1; i >= 0; i--) { const b = balls[i]; if (b.cd > 0) continue; const sq = b.cA && b.cB && b.cA[0] * b.cB[0] + b.cA[1] * b.cB[1] < -.3; if (!sq && !b.hit) continue; if (!b.cA) b.cA = b.cB || b.hit;
-      balls.splice(i, 1); const k = balls.length + mult > cap ? Math.max(1, cap - balls.length) : mult, tx = -b.cA[1], ty = b.cA[0];
+          const vn = (b.vx - a.vx) * ux + (b.vy - a.vy) * uy; if (vn < 0) { const k = -.96 * vn; a.vx -= ux * k; a.vy -= uy * k; b.vx += ux * k; b.vy += uy * k; if (-vn > 260 && bev++ < 3) ev('b', -vn); }
+          touch(a, -ux, -uy, 'O', 0); touch(b, ux, uy, 'O', 0); } } }
+    // sıkışma → çoğalma. Top ancak gerçekten ezilirse çoğalır: makinenin bir yüzü (A/B) topa değerken, topun tam karşı
+    // tarafında da bir dayanak olmalı (öbür çene, duvar ya da sıkışmış başka top) ve en az bir çene topa doğru kapanıyor olmalı.
+    // Sadece çarpma / dokunma (karşı tarafta dayanak yok) top üretmez.
+    const squeeze = b => { const M = b.mem; let best = null;
+      for (let i = 0; i < M.length; i++) { const m = M[i]; if (m[2] !== 'A' && m[2] !== 'B') continue;
+        for (let j = 0; j < M.length; j++) { if (j === i) continue; const o = M[j], dot = m[0] * o[0] + m[1] * o[1]; if (dot > -.55) continue;
+          const twoJaws = (o[2] === 'A' || o[2] === 'B') && o[2] !== m[2], press = Math.max(m[3], (o[2] === 'A' || o[2] === 'B') ? o[3] : 0);
+          if (press > 25 || (twoJaws && press > -5)) { if (!best || press > best[2]) best = [m[0], m[1], press]; } } }
+      return best; };
+    if (!finale) for (let i = balls.length - 1; i >= 0; i--) { const b = balls[i]; if (b.cd > 0) continue; const sq = squeeze(b); if (!sq) continue; b.cA = sq;
+      balls.splice(i, 1); const mk = Math.floor(mult) + (rnd() < mult % 1 ? 1 : 0), k = balls.length + mk > cap ? Math.max(1, cap - balls.length) : mk, tx = -b.cA[1], ty = b.cA[0];
       for (let j = 0; j < k; j++) {
-        if (mek === 'silindir') { const s = (j - (k - 1) / 2); addBall(C.x + s * r0 * 2.3, C.y + 150 + rnd() * 10, s * 160 + (rnd() - .5) * 60, 420 + rnd() * 200, b.gen + 1); }
-        else { const s = (j - (k - 1) / 2), sp = 380 + rnd() * 260, sg = s === 0 ? (rnd() < .5 ? -1 : 1) : Math.sign(s); addBall(b.x + tx * s * r0 * 2.2, b.y + ty * s * r0 * 2.2, tx * sg * sp + (rnd() - .5) * 120, ty * sg * sp + (rnd() - .5) * 120, b.gen + 1); }
+        { const s = (j - (k - 1) / 2), sp = 380 + rnd() * 260, sg = s === 0 ? (rnd() < .5 ? -1 : 1) : Math.sign(s); addBall(b.x + tx * s * r0 * 2.2, b.y + ty * s * r0 * 2.2, tx * sg * sp + (rnd() - .5) * 120, ty * sg * sp + (rnd() - .5) * 120, b.gen + 1); }
       }
       fx.push({ x: b.x, y: b.y, t0: t, col: P.toplar[b.gen % P.toplar.length] }); ev('c', 0, balls.length);
       if (milestone[msN] && balls.length >= milestone[msN]) { msT = t; ev('m', 0, milestone[msN]); msN++; while (milestone[msN] && balls.length >= milestone[msN]) msN++; shake = .25; }
@@ -134,7 +144,6 @@ export function createSim(cfg = {}) {
     for (const p of partsNow) {
       if (p.k === 'cir') { const gr = g.createRadialGradient(p.cx - p.R * .3, p.cy - p.R * .35, p.R * .1, p.cx, p.cy, p.R); gr.addColorStop(0, m1); gr.addColorStop(1, m2); g.fillStyle = gr; g.beginPath(); g.arc(p.cx, p.cy, p.R, 0, TAU); g.fill();
         g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 3; g.stroke();
-        if (mek === 'silindir') { g.save(); g.beginPath(); g.arc(p.cx, p.cy, p.R - 2, 0, TAU); g.clip(); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 7; for (let i = 0; i < 12; i++) { const a = p.th + i * TAU / 12; g.beginPath(); g.moveTo(p.cx + Math.cos(a) * p.R * .35, p.cy + Math.sin(a) * p.R * .35); g.lineTo(p.cx + Math.cos(a) * p.R, p.cy + Math.sin(a) * p.R); g.stroke(); } g.restore(); }
         g.fillStyle = m2; g.beginPath(); g.arc(p.cx, p.cy, Math.min(26, p.R * .22), 0, TAU); g.fill(); g.fillStyle = m1; g.beginPath(); g.arc(p.cx - 3, p.cy - 3, Math.min(9, p.R * .08), 0, TAU); g.fill(); }
       else { g.lineCap = 'round'; g.strokeStyle = m2; g.lineWidth = p.w * 2 + 4; g.beginPath(); g.moveTo(p.ax, p.ay); g.lineTo(p.bx, p.by); g.stroke(); g.strokeStyle = m1; g.lineWidth = p.w * 2 - 4; g.stroke();
         g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(p.ax, p.ay - p.w * .35); g.lineTo(p.bx, p.by - p.w * .35); g.stroke(); }

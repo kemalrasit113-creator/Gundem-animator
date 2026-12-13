@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out'));
-const SPECS = process.argv.slice(3).length ? process.argv.slice(3) : ['makas:altigen:neon:3:11', 'pres:daire:lav:2:5', 'disli:kare:zehir:3:9', 'silindir:daire:pembe:2:3'];
+const SPECS = process.argv.slice(3).length ? process.argv.slice(3) : ['makas:altigen:neon:3:1:46', 'pres:daire:lav:2.3:2:46', 'disli:kare:zehir:2.5:17:46'];
 const FPS = 30, SR = 44100;
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript' };
