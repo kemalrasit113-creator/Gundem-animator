@@ -35,5 +35,5 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 Sitedeki **🎬 Videodan özgün animasyon** bölümüne bir video yükle. Gemini videoyu izler, konusunu ve gerçek bilgilerini çıkarır. Sonra kendi cümleleriyle, yeni bir bakış açısıyla ve kendi 3D sahnesiyle yepyeni bir animasyon yazar. Orijinal videonun görüntüsü, sesi, müziği ve metni kullanılmaz. Anlatıcı kanalın sunucusudur (lib/sunucu.webp, karakter.js). Gemini API anahtarı gerekir (ücretsiz).
 
 
-## Akşam videosu: her gün farklı tür
-Öğlen videosu hep mühendislik (adım adım yapım). Akşam videosu sırayla değişir: ❓ Ya … olsaydı? · 📏 Boyut kıyaslama · 💗 Duygusal hikâye · 🐝 Doğanın mühendisliği · 🏛 Tarihin dahice icatları. Her türde YouTube'da tutan videolara bakılır, özgün konu ve o türe özel yapı (kanca, akış, final) kullanılır. Sitede "3D video türü" seçiminden aynı türler elle de seçilebilir.
+## Akşam videosu: "Sıkıştır, çoğalsın" + iç ses anlatımı
+Öğlen videosu hep inşaat/mühendislik (3D adım adım yapım). Akşam videosu her gün bir **sıkıştırma fizik videosu**: arenada tek top var, makine (makas / hidrolik pres / dişli çark) topu gerçekten sıkıştırınca çoğalır, sonunda arena patlar. Ekranda sayaç ya da başlık yok; Gemini her gün sırayla **duygusal** ya da **psikolojik** yeni bir anlatım yazar, kadın sesiyle okur, cümleler altyazı olur. Makine, arena şekli ve renk her gün değişir. Kod: `sim/sikistirma.js`, `auto/sim.mjs`. Deneme videoları için "Sıkıştırma önizleme" iş akışı (YouTube'a yüklemez). Eski akşam türlerine dönmek için depo değişkeni `AKSAM_3D=1`.

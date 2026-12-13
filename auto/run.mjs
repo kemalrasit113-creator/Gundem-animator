@@ -32,7 +32,8 @@ const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 /* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
 function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != null && ageDays(h.date) <= days && ageDays(h.date) >= 1); }
 function styleFor(slot) {
-  if (['cizgi', '3d'].includes(env.STYLE)) return env.STYLE;
+  if (['cizgi', '3d', 'sim'].includes(env.STYLE)) return env.STYLE;
+  if (slot === 'aksam' && !env.AKSAM_3D) return 'sim'; // kullanıcı isteği: akşamları "sıkıştır, çoğalsın" + duygusal/psikolojik anlatım
   return '3d'; // kullanıcı isteği: her iki video da 3D adım adım yapım tarzında
 }
 function hookFor() {
@@ -69,6 +70,7 @@ await page.evaluate(k => {
 }, { yt: env.YT_API_KEY, gm: env.GEMINI_API_KEY || '', region: env.REGION || 'TR', tone: env.TONE || 'komik ve esprili', voice: VOICE });
 
 async function plan() {
+  if (STYLE === 'sim') return planSim();
   if (STYLE === '3d') return plan3D();
   const hist = readJSON(HIST, []);
   const used = new Set(hist.map(h => h.sourceId));
@@ -139,6 +141,43 @@ async function plan3D() {
   log('3D senaryo hazır:', story.title, '→', story.hook, '· dünya:', story.dunya, story.ortam ? '· ortam: ' + story.ortam : '', story.parcalar ? '· parça: ' + story.parcalar.length : '');
 }
 
+/* ---- Akşam: "Sıkıştır, çoğalsın" fizik videosu + duygusal/psikolojik iç ses anlatımı ---- */
+const SIM_MEK = { makas: 'makas', pres: 'hidrolik pres', disli: 'iki dişli çark' }, SIM_AREN = ['altigen', 'daire', 'kare'], SIM_PAL = ['neon', 'lav', 'zehir', 'pembe', 'buz'], SIM_MULT = { makas: 3, pres: 2.3, disli: 2.5 };
+async function planSim() {
+  const hist = readJSON(HIST, []), sims = hist.filter(h => h.style === 'sim'), n = sims.length, keys = Object.keys(SIM_MEK);
+  const mek = keys[n % 3], arena = SIM_AREN[(n + Math.floor(n / 3)) % 3], palet = SIM_PAL[n % 5];
+  const tur = env.SIM_TUR || (sims[0]?.tur === 'psikolojik' ? 'duygusal' : 'psikolojik'), recent = sims.slice(0, 40).map(h => h.title).filter(Boolean);
+  log('Akşam sıkıştırma videosu:', mek, arena, palet, '· tür:', tur);
+  const prompt = `YouTube Shorts için Türkçe, yumuşak bir kadın sesinin okuyacağı bir "iç ses" anlatımı yaz.
+GÖRÜNTÜ: Karanlık, parlak çizgili bir arenada TEK bir top var. Ortadaki makine (${SIM_MEK[mek]}) topu sıkıştırdıkça top çoğalıyor; her sıkışmada daha çok top oluyor, sonunda yüzlerce top arenayı dolduruyor ve arena patlıyor. Görüntüde hiç yazı yok, sadece senin cümlelerin altyazı olarak görünecek.
+ANLATIM bu görüntüyü bir metafor olarak kullansın: ilk cümle izleyiciyi topla özdeşleştirsin ("Bu top, ..." gibi), ortada baskıyla/sıkışmayla çoğalma, son cümle izleyicinin içine dokunan bir ders ya da umut olsun.
+TÜR: ${tur}. ${tur === 'duygusal' ? 'Sevgi, özlem, iyilik, aile, dostluk, yalnızlık, umut, affetmek gibi kalbe dokunan bir konu.' : 'Zihnin iyi bilinen bir özelliği: örneğin beyaz ayı etkisi, felaketleştirme, sosyal kıyaslama, erteleme, Zeigarnik etkisi, olumsuzluk yanlılığı, sahtekârlık sendromu, öğrenilmiş çaresizlik gibi.'}
+KURALLAR: 8 ya da 9 kısa cümle, toplam 65-85 kelime. Her cümle en fazla 12 kelime. Bilgi verirsen sadece iyi bilinen ve doğru bilgiler. Tıbbi tavsiye, teşhis, ilaç, intihar ya da kendine zarar konusu YOK. Emoji yok, tırnak işareti yok.
+Son videoların başlıkları (bunlardan FARKLI bir konu seç): ${recent.length ? recent.join(' | ') : '-'}
+Sadece şu JSON'u döndür: {"baslik":"kısa konu başlığı","tur":"${tur}","cumleler":["...","..."],"yt_title":"merak uyandıran YouTube başlığı, en fazla 70 karakter","yt_desc":"2-3 cümlelik içten açıklama","hashtags":["#shorts","...","5-8 tane Türkçe etiket"]}`;
+  let m = null, err;
+  for (let a = 0; a < 3 && !m; a++) {
+    try { const t = await page.evaluate(p => GA.gem(p), prompt), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+      const c = (j.cumleler || []).map(x => String(x).trim()).filter(Boolean), w = c.join(' ').split(/\s+/).length;
+      if (c.length < 6 || c.length > 11 || w < 45 || w > 110) throw new Error(`metin uygun değil (${c.length} cümle, ${w} kelime)`);
+      m = { ...j, cumleler: c, tur }; }
+    catch (e) { err = e; log('Anlatım denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
+  }
+  if (!m) { log('Gemini anlatım yazamadı, hazır metinlerden:', err?.message);
+    const ready = readJSON(path.join(ROOT, 'sim/metinler.json'), []); m = ready.find(x => !recent.includes(x.baslik)) || ready[n % ready.length];
+    m = { ...m, yt_title: m.baslik, yt_desc: m.cumleler.slice(0, 2).join(' '), hashtags: ['#shorts', '#psikoloji', '#duygusal', '#motivasyon', '#simülasyon'] }; }
+  const story = { kind: 'sim', title: m.baslik, hook: m.cumleler[0], yt_title: m.yt_title || m.baslik, yt_desc: m.yt_desc, hashtags: m.hashtags || ['#shorts'] };
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'sim', format: 'sim', spec: `${mek}:${arena}:${palet}:${SIM_MULT[mek]}:auto:46`, mek, tur: m.tur || tur, source: { id: `sim-${today}-${SLOT}`, title: m.baslik }, theme: m.baslik, metin: { baslik: m.baslik, tur: m.tur || tur, cumleler: m.cumleler }, story }, null, 1));
+  log('Anlatım hazır:', m.baslik, '·', m.cumleler.length, 'cümle');
+}
+async function renderSim(p, file) {
+  const so = path.join(OUT, 'sim'), mj = path.join(OUT, 'metin.json'); fs.writeFileSync(mj, JSON.stringify([p.metin]));
+  await new Promise((ok, no) => spawn(process.execPath, [path.join(ROOT, 'auto/sim.mjs'), so, '--metin', mj, p.spec], { cwd: ROOT, stdio: 'inherit', env }).on('close', c => c ? no(new Error('sim.mjs hata kodu ' + c)) : ok()));
+  const r = readJSON(path.join(so, 'sim-sonuc.json'), [])[0]; if (!r) throw new Error('Sıkıştırma videosu üretilemedi');
+  fs.renameSync(r.mp4, file); fs.rmSync(so, { recursive: true, force: true }); fs.rmSync(mj);
+  log('Sıkıştırma videosu hazır · en çok top:', r.maxN, '· anlatım sesi:', r.ses ? 'var' : 'YOK'); return r.ses;
+}
+
 // Videoyu kare kare çizip ffmpeg ile MP4 yap (yavaş bilgisayarda da akıcı 30 fps)
 async function renderMp4(file) {
   const total = await page.evaluate(() => GA.total), fps = 30, n = Math.ceil(total * fps);
@@ -181,7 +220,7 @@ async function stats() {
     `- Yüklenen video: ${up.length} (son 90 gün: ${d90.length})${priv ? ` · ⚠️ ${priv} video herkese açık değil` : ''}`,
     `- Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.`, '',
     '## Hangi tarz daha çok tutuyor? (son 30 gün)', '| Tarz | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
-    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), '',
+    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Sıkıştırma (akşam)', m.filter(h => h.style === 'sim')), '',
     '## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)', '| Kanca | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
     ...HOOK_ORDER.map(k => row(k, measured(45).filter(h => h.hookType === k))), '',
     '## En çok izlenen 5 video', ...[...up].filter(h => h.views != null).sort((a, b) => b.views - a.views).slice(0, 5).map((h, i) => `${i + 1}. [${h.title}](${h.youtube}) — ${fmtN(h.views)} izlenme · ${h.style || 'cizgi'}${h.hookType ? ' · ' + h.hookType : ''}`), '',
@@ -204,10 +243,10 @@ async function upload(buf, type, s) {
   const tags = (s.hashtags || []).map(h => String(h).replace(/^#/, '')).filter(Boolean).slice(0, 15);
   let title = String(s.yt_title || s.title).trim();
   if (!/#shorts/i.test(title)) title = (title.slice(0, 90) + ' #shorts');
-  const is3d = s.kind === '3d';
-  const description = `${s.yt_desc || s.hook}\n\n${(s.hashtags || []).join(' ')}\n\n${is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
+  const is3d = s.kind === '3d', isSim = s.kind === 'sim';
+  const description = `${s.yt_desc || s.hook}\n\n${(s.hashtags || []).join(' ')}\n\n${isSim ? 'Bu fizik simülasyonu kanalımıza özeldir; anlatım ve ses yapay zekâ yardımıyla hazırlanmıştır.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
   const meta = {
-    snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
+    snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : isSim ? '22' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
     status: { privacyStatus: env.PRIVACY || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true }
   };
   const at = await token();
@@ -233,19 +272,23 @@ async function make() {
   let p = readJSON(PLAN, null);
   if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
-  await page.evaluate(s => GA.openStory(s), p.story);
-  const hasVoice = await page.evaluate(() => !!GA.story.voice);
-  log(hasVoice ? 'Seslendirme hazır.' : 'UYARI: seslendirme alınamadı, video müzikli ama anlatımsız.');
   fs.mkdirSync(OUT, { recursive: true });
   const file = path.join(OUT, `${today}-${SLOT}.mp4`);
-  log('Video kare kare çiziliyor…');
-  await renderMp4(file);
+  let hasVoice;
+  if (p.style === 'sim') { hasVoice = await renderSim(p, file); if (!hasVoice) alert(`Akşam videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama sessiz anlatımla yüklendi: "${p.story.title}"`); }
+  else {
+    await page.evaluate(s => GA.openStory(s), p.story);
+    hasVoice = await page.evaluate(() => !!GA.story.voice);
+    log(hasVoice ? 'Seslendirme hazır.' : 'UYARI: seslendirme alınamadı, video müzikli ama anlatımsız.');
+    log('Video kare kare çiziliyor…');
+    await renderMp4(file);
+  }
   const buf = fs.readFileSync(file), r = { type: 'video/mp4' };
   const s0 = p.story;
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry = { date: today, slot: SLOT, ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);

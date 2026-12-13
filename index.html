@@ -1118,7 +1118,7 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,FMT,FMTKEYS,trendFmt,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={gem:async p=>{const j=await gemini($('gmModel').value.trim()||'gemini-3.5-flash-lite',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:1}});return j.candidates[0].content.parts.map(x=>x.text||'').join('')},ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,FMT,FMTKEYS,trendFmt,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>

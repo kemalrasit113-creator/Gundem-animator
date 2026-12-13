@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '7 4 * * *'    # her sabah ~07:07 (TR): YouTube'daki en viral konuyu incele, senaryoyu yaz
     - cron: '23 8 * * *'   # her gün ~11:23 (TR): öğlen videosu (3D adım adım yapım, trend konu)
-    - cron: '41 14 * * *'  # her gün ~17:41 (TR): akşam videosu (3D adım adım yapım)
+    - cron: '41 14 * * *'  # her gün ~17:41 (TR): akşam videosu (sıkıştır-çoğalsın + duygusal/psikolojik anlatım)
   workflow_dispatch:
     inputs:
       mode:
@@ -47,6 +47,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           PRIVACY: ${{ vars.PRIVACY || 'public' }}
           REGION: ${{ vars.REGION || 'TR' }}
+          AKSAM_3D: ${{ vars.AKSAM_3D }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
           INPUT_SLOT: ${{ github.event.inputs.slot }}

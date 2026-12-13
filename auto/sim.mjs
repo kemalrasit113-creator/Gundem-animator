@@ -68,14 +68,25 @@ async function timing(sents, wav) { // her cümlenin [başlangıç, bitiş] sani
   const pts = [0, ...bounds, dur]; return { dur, caps: sents.map((s, i) => ({ a: OFF + pts[i], b: OFF + pts[i + 1] - (i < sents.length - 1 ? .05 : -.6), s })) };
 }
 
+// tohum seçimi: 999 topa videonun sonuna doğru (≈%70–85) ulaşan bir başlangıç bul (fizik tarayıcısız, hızlı)
+async function bestSeed(cfg) {
+  const { createSim } = await import('../sim/sikistirma.js'), T = cfg.sure; let best = 1, bd = 1e9;
+  for (let seed = 1; seed <= 40; seed++) { const S = createSim({ ...cfg, seed }); let hit = null;
+    for (let i = 0; i < 120 * (T - 4.3); i++) { S.step(1 / 120); if (S.n >= 999) { hit = S.t; break; } }
+    const d = hit == null ? 1e6 - S.n : hit < .68 * T ? .68 * T - hit : hit > T - 7 ? hit - (T - 7) : 0;
+    if (d < bd) { bd = d; best = seed; } if (d === 0) break; }
+  log('tohum seçildi:', best, bd ? '(yaklaşık)' : ''); return best;
+}
+
 async function make(page, spec, metin) {
   const [mekanizma, arena, palet, mult, seed, sure] = spec.split(':');
-  const cfg = { mekanizma, arena, palet, mult: +mult || 3, seed: +seed || 7, sure: +sure || 48 };
+  const cfg = { mekanizma, arena, palet, mult: +mult || 3, seed: seed === 'auto' || seed === '0' ? 0 : +seed || 7, sure: +sure || 48 };
   const name = `sim-${mekanizma}-${arena}-${palet}`, mp4 = path.join(OUT, name + '.mp4'), wav = path.join(OUT, name + '.wav');
   let voice = null;
   if (metin) { voice = await tts(metin.cumleler.join('\n'), path.join(OUT, name + '.ses.wav')); const tm = await timing(metin.cumleler, voice);
     if (Array.isArray(tm)) cfg.altyazi = tm; else { cfg.altyazi = tm.caps; cfg.sure = Math.max(cfg.sure, Math.ceil(OFF + tm.dur + 5)); }
     cfg.sure = Math.max(cfg.sure, Math.ceil(cfg.altyazi.at(-1).b + 4.5)); log(name, voice ? 'anlatım sesi hazır' : 'SES YOK (anahtar yok/hata): sadece altyazı', '· süre', cfg.sure); }
+  if (!cfg.seed) cfg.seed = await bestSeed(cfg);
   const { T } = await page.evaluate(c => SIM.init(c), cfg);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', path.join(OUT, name + '.v.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const frames = Math.round(T * FPS);
