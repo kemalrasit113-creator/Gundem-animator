@@ -1,6 +1,6 @@
 // Gündem Animatör — otomatik mod (GitHub Actions'ta çalışır)
 //   node auto/run.mjs plan         → sabah: YouTube'u tara, öğlen videosunun senaryosunu yaz + kanal raporunu güncelle
-//   node auto/run.mjs make ogle    → öğlen videosunu yap ve yükle (varsayılan: çizgi film, gündem)
+//   node auto/run.mjs make ogle    → öğlen videosunu yap ve yükle (varsayılan: psikoloji / Düşünce Evi tarzı)
 //   node auto/run.mjs make aksam   → akşam videosunu yap ve yükle (varsayılan: 3D adım adım yapım)
 //   node auto/run.mjs stats        → sadece istatistik + rapor (auto/rapor.md)
 //   node auto/run.mjs all          → plan + öğlen videosu (elle deneme için)
@@ -12,6 +12,7 @@ import { spawn } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const HIST = path.join(ROOT, 'auto/gecmis.json');
+const BANK = path.join(ROOT, 'auto/cumleler.json'); // kullanılan tüm cümleler (tekrar etmesin diye)
 const REPORT = path.join(ROOT, 'auto/rapor.md');
 const OUT = path.join(ROOT, 'out');
 const env = process.env;
@@ -32,8 +33,8 @@ const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 /* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
 function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != null && ageDays(h.date) <= days && ageDays(h.date) >= 1); }
 function styleFor(slot) {
-  if (['cizgi', '3d'].includes(env.STYLE)) return env.STYLE;
-  return '3d'; // kullanıcı isteği: her iki video da 3D adım adım yapım tarzında
+  if (['cizgi', '3d', 'psiko'].includes(env.STYLE)) return env.STYLE;
+  return slot === 'ogle' ? 'psiko' : '3d'; // öğlen: duygusal / psikolojik (Düşünce Evi), akşam: 3D adım adım yapım
 }
 function hookFor() {
   if (env.HOOK && env.HOOK !== 'auto') return env.HOOK;
@@ -45,7 +46,7 @@ function hookFor() {
   return Math.random() < .7 ? best[Math.floor(Math.random() * 3)] : HOOK_ORDER[Math.floor(Math.random() * HOOK_ORDER.length)];
 }
 const STYLE = styleFor(SLOT);
-const VOICE = env.VOICE || (STYLE === '3d' ? 'Aoede|shimmer' : 'Kore|nova'); // kadın sesi (yapay zekâ sesi, telifsiz)
+const VOICE = env.VOICE || (STYLE === 'psiko' ? 'Charon|onyx' : STYLE === '3d' ? 'Aoede|shimmer' : 'Kore|nova'); // kadın sesi (yapay zekâ sesi, telifsiz)
 
 if (!env.YT_API_KEY) { console.log('Kurulum bekleniyor: YT_API_KEY gizli anahtarı henüz eklenmemiş.'); process.exit(0); }
 
@@ -70,6 +71,7 @@ await page.evaluate(k => {
 
 async function plan() {
   if (STYLE === '3d') return plan3D();
+  if (STYLE === 'psiko') return planPsiko();
   const hist = readJSON(HIST, []);
   const used = new Set(hist.map(h => h.sourceId));
   log('Viral radar: YouTube trendleri ve son 48 saatin Shorts\'ları taranıyor…');
@@ -120,6 +122,30 @@ async function plan3D() {
   log('3D senaryo hazır:', story.title, '→', story.hook, '· dünya:', story.dunya, story.ortam ? '· ortam: ' + story.ortam : '', story.parcalar ? '· parça: ' + story.parcalar.length : '');
 }
 
+// Psikoloji videosu: yeni konu + daha önce hiç kullanılmamış cümleler + farklı bir arka plan çeşidi
+async function planPsiko() {
+  const P = await import(path.join(ROOT, 'psiko.js'));
+  const hist = readJSON(HIST, []), bank = readJSON(BANK, []).map(b => b.c);
+  const ps = hist.filter(h => h.style === 'psiko'), eskiKonular = [...new Set([...P.KANALDA_OLAN, ...ps.map(h => h.theme).filter(Boolean)])];
+  const oneriler = P.KONULAR.filter(k => !eskiKonular.some(e => P.ayniKonu(e, k))).sort(() => Math.random() - .5).slice(0, 12);
+  const yasak = bank.slice(0, 120); // en yeni cümleler isteğe eklenir; kontrol ise bankanın tamamıyla yapılır
+  let story, ek = '', last;
+  for (let a = 0; a < 5 && !story; a++) {
+    try {
+      const s = await page.evaluate(async o => GA.strip(await GA.prepPsiko(await GA.writePsiko(o))), { eskiKonular, yasak, oneriler, ek });
+      const sorun = P.denetle(s, eskiKonular, bank);
+      if (!sorun.length) { story = s; break; }
+      last = sorun; log(`Deneme ${a + 1}: tekrar bulundu →`, sorun.map(x => `[${x.tur}] ${x.metin}`).join(' | '));
+      const konu = sorun.find(x => x.tur === 'konu'), cs = sorun.filter(x => x.tur !== 'konu').map(x => x.metin);
+      ek = [konu ? `"${konu.metin}" konusu daha önce işlendi, BAŞKA bir konu seç.` : '', cs.length ? `Şu cümleler tekrar ya da çok benzer, hiçbirini ve benzerini kullanma:\n- ${cs.join('\n- ')}` : ''].filter(Boolean).join('\n');
+    } catch (e) { last = e.message; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
+  }
+  if (!story) throw new Error('Tekrarsız psikoloji senaryosu yazılamadı: ' + JSON.stringify(last).slice(0, 300));
+  story.sim = P.cesitSec(ps.slice(0, 8).map(h => h.sim), Date.now());
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'psiko', source: { id: `psiko-${today}-${SLOT}`, title: story.konu }, theme: story.konu, story }, null, 1));
+  log('Psikoloji senaryosu hazır:', story.konu, '→', story.hook, '· arka plan:', P.cesitAdi(story.sim));
+}
+
 // Videoyu kare kare çizip ffmpeg ile MP4 yap (yavaş bilgisayarda da akıcı 30 fps)
 async function renderMp4(file) {
   const total = await page.evaluate(() => GA.total), fps = 30, n = Math.ceil(total * fps);
@@ -162,7 +188,7 @@ async function stats() {
     `- Yüklenen video: ${up.length} (son 90 gün: ${d90.length})${priv ? ` · ⚠️ ${priv} video herkese açık değil` : ''}`,
     `- Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.`, '',
     '## Hangi tarz daha çok tutuyor? (son 30 gün)', '| Tarz | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
-    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), '',
+    row('Psikoloji (Düşünce Evi)', m.filter(h => h.style === 'psiko')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), '',
     '## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)', '| Kanca | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
     ...HOOK_ORDER.map(k => row(k, measured(45).filter(h => h.hookType === k))), '',
     '## En çok izlenen 5 video', ...[...up].filter(h => h.views != null).sort((a, b) => b.views - a.views).slice(0, 5).map((h, i) => `${i + 1}. [${h.title}](${h.youtube}) — ${fmtN(h.views)} izlenme · ${h.style || 'cizgi'}${h.hookType ? ' · ' + h.hookType : ''}`), '',
@@ -185,10 +211,10 @@ async function upload(buf, type, s) {
   const tags = (s.hashtags || []).map(h => String(h).replace(/^#/, '')).filter(Boolean).slice(0, 15);
   let title = String(s.yt_title || s.title).trim();
   if (!/#shorts/i.test(title)) title = (title.slice(0, 90) + ' #shorts');
-  const is3d = s.kind === '3d';
-  const description = `${s.yt_desc || s.hook}\n\n${(s.hashtags || []).join(' ')}\n\n${is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
+  const is3d = s.kind === '3d', isPs = s.kind === 'psiko';
+  const description = `${s.yt_desc || s.hook}\n\n${(s.hashtags || []).join(' ')}\n\n${isPs ? 'Bu video yapay zekâ yardımıyla hazırlanmıştır; seslendirme yapay zekâ sesidir, arka plandaki simülasyon kanalımıza aittir. Tıbbi ya da psikolojik tavsiye yerine geçmez.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
   const meta = {
-    snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
+    snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d || isPs ? '27' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
     status: { privacyStatus: env.PRIVACY || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true }
   };
   const at = await token();
@@ -226,7 +252,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice, ...(p.style === 'psiko' ? { sim: p.story.sim } : {}) };
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);
@@ -251,6 +277,11 @@ async function make() {
     alert(`Yeni hızlı sürüm yüklendi: ${entry.youtube}\nŞimdi ESKİ videoyu YouTube Studio'dan sil: ${old.youtube}\n(İçerik → videonun üstüne gel → ⋮ → Kalıcı olarak sil)`); }
   hist.unshift(entry);
   fs.writeFileSync(HIST, JSON.stringify(hist.slice(0, 400), null, 1));
+  if (p.style === 'psiko' && entry.youtube) { // kullanılan cümleleri bankaya ekle (bir daha asla aynısı ya da benzeri kullanılmaz)
+    const P = await import(path.join(ROOT, 'psiko.js'));
+    const yeni = P.metinler(p.story).flatMap(P.cumleler).map(c => ({ c, d: today, v: entry.youtube }));
+    fs.writeFileSync(BANK, JSON.stringify([...yeni, ...readJSON(BANK, [])].slice(0, 5000), null, 1));
+  }
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `video=${file}\n`);
 }
 

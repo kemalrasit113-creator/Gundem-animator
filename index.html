@@ -7,7 +7,7 @@
 <meta name="description" content="YouTube'da viral olan magazin ve eğlence konularını yakalayıp ücretsiz yapay zekâ ile sesli, müzikli dikey animasyon videolarına çeviren uygulama.">
 <meta name="theme-color" content="#0d1020">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hızlı, enerjik bir yayın odası — ama düzenli.
    IDEA: bir haber stüdyosunun kurgu masası: üstte günün paketi, solda gündem akışı, sağda 9:16 dikey monitör.
@@ -459,7 +459,7 @@ async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
-const fullText=s=>[s.hook,...s.scenes.map(x=>x.narration),s.outro].join(s.kind==='3d'?' … ':' ... ');
+const fullText=s=>[s.hook,...s.scenes.map(x=>x.narration),s.outro].join(s.kind==='3d'||s.kind==='psiko'?' … ':' ... ');
 function pcmToBuffer(b64,rate=24000){const bin=atob(b64),n=bin.length>>1,buf=audio().createBuffer(1,n,rate),d=buf.getChannelData(0);
   for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;d[i]=v/32768}return buf}
 // Sesi hızlandır: uzun sessizlikleri kısalt + ton bozmadan (WSOLA) hızlandır
@@ -473,13 +473,13 @@ function wsola(x,sr,f){if(f<=1.001)return x;const N=Math.round(sr*.04)&~1,Hs=N>>
     if(k){const nat=prev+Hs;let bc=-Infinity;for(let d=-tol;d<=tol;d+=2){const c0=nom+d;if(c0<0)continue;let c=0;for(let i=0;i<N;i+=4)c+=x[nat+i]*x[c0+i];if(c>bc){bc=c;best=c0}}}
     for(let i=0;i<N;i++)y[op+i]+=x[best+i]*w[i];prev=best;end=op+N}
   return y.subarray(0,end)}
-function speedVoice(buf,kind){const sr=buf.sampleRate,f=kind==='3d'?1.1:1.06,x=wsola(trimGaps(buf.getChannelData(0),sr,kind==='3d'?.4:.3),sr,f);
+function speedVoice(buf,kind){const sr=buf.sampleRate,f=kind==='3d'?1.1:kind==='psiko'?1.04:1.06,x=wsola(trimGaps(buf.getChannelData(0),sr,kind==='3d'?.4:kind==='psiko'?.45:.3),sr,f);
   const o=audio().createBuffer(1,x.length,sr);o.getChannelData(0).set(x);return o}
 async function makeVoice(s){return speedVoice(await makeVoice0(s),s.kind)}
 async function makeVoice0(s){
   const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='psiko'?'Sakin, derin ve içten bir erkek sesiyle, bir dostuna kalbinden geçenleri anlatır gibi; duygulu ama abartısız, sorulardan sonra ve cümleler arasında kısa duraklarla Türkçe oku: ':s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
     const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
     return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
@@ -527,6 +527,7 @@ function buildTimeline(){
   const tw=parts.reduce((a,p)=>a+weight(p),0);let t=lead;
   segs=parts.map(p=>{const d=voiceLen*weight(p)/tw;const s={start:t,dur:d};t+=d;return s});
   segs[0].start=0;segs[0].dur+=lead;total=t+1.4;
+  if(story.kind==='psiko'&&SIM)SIM.setDuration(total);
   if(story.kind==='3d'&&E3){segs[segs.length-1].dur+=1.4;E3.build(story,segs);
     if(PRES){const KA=['bekle','el_salla','goster','dusun','sasir','basparmak','alkis'],n=story.scenes.length,tl=[{start:0,act:'el_salla'}];
       story.scenes.forEach((sc,i)=>{const sg=segs[i+1];let a=KA.includes(sc.karakter)?sc.karakter:sc.efekt==='uyari'||sc.efekt==='basinc'?'sasir':i===n-1?'basparmak':/\?|\bama\b|\bfakat\b|\bpeki\b/i.test(sc.narration)?'dusun':(sc.ekle||[]).length?'goster':'bekle';
@@ -820,6 +821,7 @@ function badge(){box(28,40,170,48,10,'#ff3b47',4);cx.fillStyle='#fff';cx.font='8
 function voiceLv(t){if(!story||!story.voice)return undefined;const d=story.voice.getChannelData(0),sr=story.voice.sampleRate,i0=Math.floor((t-.6)*sr);let r=0,c=0;for(let i=Math.max(0,i0);i<Math.min(d.length,i0+1024);i++){r+=d[i]*d[i];c++}return c?clamp(Math.sqrt(r/c)*7):0}
 function frame(t){
   if(story.kind==='3d')return frame3d(t);
+  if(story.kind==='psiko')return framePsiko(t);
   cx.setTransform(SC,0,0,SC,0,0);cx.clearRect(0,0,W,H);const n=story.scenes.length;
   if(analyser&&playing&&story.voice){const a=frame.buf||(frame.buf=new Float32Array(analyser.fftSize));analyser.getFloatTimeDomainData(a);let r=0;for(let i=0;i<a.length;i++)r+=a[i]*a[i];
     const lv=clamp(Math.sqrt(r/a.length)*7);mouthLv+=(lv-mouthLv)*.5}else if(story.voice){const d=story.voice.getChannelData(0),sr=story.voice.sampleRate,i0=Math.floor((t-.6)*sr);let r=0,c=0;for(let i=Math.max(0,i0);i<Math.min(d.length,i0+1024);i++){r+=d[i]*d[i];c++}mouthLv=c?clamp(Math.sqrt(r/c)*7):0}else mouthLv=.25+.75*Math.abs(Math.sin(t*9))*Math.abs(Math.sin(t*3.7));
@@ -870,6 +872,43 @@ function frame3d(t){
     if(sc.etiket)tag3(sc.etiket,p,a);if(sc.efekt==='uyari')warn3(p,t,clamp((lt-.5)/.3));if(sc.efekt==='basinc')press3(p,t,clamp((lt-.4)/.4));
     cap3(sc.narration,k,sc.vurgu)}
 }
+/* ---- Psikoloji (Düşünce Evi) karesi: fizik simülasyonu + üst başlık + sarı vurgulu büyük altyazı ---- */
+let SIM=null,PSI=null;const SARI='#ffd23f';
+async function psikoMod(){return PSI||(PSI=await import('./psiko.js'))}
+async function psikoSim(s){const P=await psikoMod();if(!SIM||SIM.cesit!==s.sim){SIM=P.createSim(cv.width,cv.height,s.sim||P.cesitSec([],Date.now()));s.sim=SIM.cesit}return SIM}
+function capP(text,k,vurgu,y=1010,size=64){
+  const words=String(text).split(/\s+/).filter(Boolean);if(!words.length)return;
+  const wt=words.map(w=>w.length+2),tot=wt.reduce((a,b)=>a+b,0);let acc=0,shown=0,frac=0;
+  for(let i=0;i<words.length;i++){const a=acc/tot,b=(acc+wt[i])/tot;if(k*1.04>=a){shown=i+1;frac=clamp((k*1.04-a)/(b-a)/.35)}acc+=wt[i]}
+  const groups=[];for(let i=0;i<words.length;){let n=1,len=words[i].length;while(i+n<words.length&&n<3&&len+words[i+n].length<15){len+=words[i+n].length;n++}groups.push([i,i+n]);i+=n}
+  const g=groups.find(([a,b])=>shown-1>=a&&shown-1<b)||groups[0];const kk=w=>up(w).replace(/[^\wÇĞİÖŞÜ]/g,''),vs=(vurgu||[]).map(kk);
+  cx.font=`700 ${size}px Oswald, Inter`;cx.textAlign='left';cx.textBaseline='alphabetic';cx.lineJoin='round';
+  const ws=words.slice(g[0],g[1]).map(up),sp=size*.26,wd=ws.map(w=>cx.measureText(w).width),full=wd.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
+  const sc=Math.min(1,(W-60)/full);cx.save();cx.translate(W/2,y);cx.scale(sc,sc);let x=-full/2;
+  ws.forEach((w,j)=>{const idx=g[0]+j;if(idx<shown){const last=idx===shown-1,pop=last?1+.18*(1-clamp(frac)):1,key=vs.some(v=>v&&kk(w).startsWith(v.slice(0,Math.max(3,v.length-2))));
+    cx.save();cx.translate(x+wd[j]/2,0);cx.scale(pop,pop);cx.globalAlpha=last?clamp(.3+frac):1;
+    cx.lineWidth=size*.16;cx.strokeStyle='rgba(0,0,0,.9)';cx.strokeText(w,-wd[j]/2,0);cx.fillStyle=key?SARI:'#fff';cx.fillText(w,-wd[j]/2,0);cx.restore()}x+=wd[j]+sp});
+  cx.restore();cx.globalAlpha=1;
+}
+function topLabel(text,a,col='#fff',size=40,y=170){if(!text||a<=0)return;cx.globalAlpha=a;cx.font=`700 ${size}px Oswald, Inter`;cx.textAlign='center';cx.lineJoin='round';
+  const lines=wrap(up(text),W-90);lines.forEach((l,i)=>{cx.lineWidth=size*.18;cx.strokeStyle='rgba(0,0,0,.85)';cx.strokeText(l,W/2,y+i*size*1.12);cx.fillStyle=col;cx.fillText(l,W/2,y+i*size*1.12)});cx.textAlign='left';cx.globalAlpha=1}
+function framePsiko(t){
+  const n=story.scenes.length;let i=segs.findIndex(e=>t>=e.start&&t<e.start+e.dur);if(i<0)i=t<1?0:n+1;
+  const e=segs[i],lt=t-e.start,k=clamp(lt/(e.dur-.2));
+  cx.setTransform(1,0,0,1,0,0);
+  if(SIM){cx.drawImage(SIM.render(t),0,0)}else{cx.fillStyle='#111';cx.fillRect(0,0,cv.width,cv.height)}
+  cx.setTransform(SC,0,0,SC,0,0);
+  const g=cx.createLinearGradient(0,H*.66,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');cx.fillStyle=g;cx.fillRect(0,H*.66,W,H*.34);
+  // Top sayacı (simülasyonun altında)
+  if(SIM){cx.font='700 34px Oswald, Inter';cx.textAlign='center';cx.fillStyle='rgba(255,255,255,.92)';cx.fillText(`${SIM.count.toLocaleString('tr-TR')} TOP`,W/2,900);cx.textAlign='left'}
+  // Üst başlık: başta ve son saniyelerde (döngü hissi)
+  const hd=segs[1]?segs[1].start+segs[1].dur:3,aTop=clamp(1-(t-hd)/.4)+clamp((t-(total-1.8))/.3);
+  topLabel(story.ekran_baslik,Math.min(1,aTop));
+  if(i===0){capP(story.hook,k,story.hook_vurgu||[]);if(lt<.35){cx.fillStyle=`rgba(0,0,0,${1-lt/.35})`;cx.fillRect(0,0,W,H)}}
+  else if(i>n){capP(story.outro,k,[])}
+  else{const sc=story.scenes[i-1];capP(sc.narration,k,sc.vurgu)}
+  cx.fillStyle=SARI;cx.fillRect(0,H-5,W*clamp(t/total),5);
+}
 /* ses efektleri: geçiş "vuuş", balon "pop", zıplama "boing", şok "ding" */
 async function renderSfx(){
   const sr=44100,dur=total+1,oc=new OfflineAudioContext(1,Math.ceil(sr*dur),sr),m=oc.createGain();m.gain.value=.9;m.connect(oc.destination);
@@ -878,6 +917,7 @@ async function renderSfx(){
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.12);g.gain.linearRampToValueAtTime(0,t+.35);s.connect(f).connect(g).connect(m);s.start(t);s.stop(t+.4)};
   const tone=(t,f1,f2,d,type='sine',v=.25)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(m);o.start(t);o.stop(t+d+.02)};
+  if(story.kind==='psiko'){tone(.05,523,520,1.6,'sine',.09);tone(.05,784,780,1.4,'sine',.05);story.scenes.forEach((sc,i)=>{const t=segs[i+1].start;tone(Math.max(0,t-.02),1046,1040,.5,'sine',.035)});return await oc.startRendering()}
   if(story.kind==='3d'){const rs=oc.createBufferSource(),rf=oc.createBiquadFilter(),rg=oc.createGain();rs.buffer=noise;rs.loop=true;rf.type='lowpass';rf.frequency.value=story.dunya==='genel'?380:900;rg.gain.value=story.dunya==='genel'?.03:.05;rs.connect(rf).connect(rg).connect(m);rs.start(0);rs.stop(dur);
     story.scenes.forEach((sc,i)=>{const t=segs[i+1].start;whoosh(Math.max(0,t-.1));if(sc.efekt==='uyari')tone(t+.6,660,640,.6,'sine',.18);
       if((sc.ekle||[]).length)for(let q=0;q<3;q++)tone(t+.5+q*.18,120,60,.25,'sine',.22)});return await oc.startRendering()}
@@ -952,7 +992,7 @@ async function prepareAudio(force){
 async function openStory(s){
   stopAll();story=s;$('out').innerHTML='';$('btnPlay').disabled=$('btnRec').disabled=true;
   await document.fonts.ready;
-  if(s.kind==='3d'){status('3D sahne hazırlanıyor…',60);await eng3(s)}else if(!s.charMap)prepStory(s);
+  if(s.kind==='3d'){status('3D sahne hazırlanıyor…',60);await eng3(s)}else if(s.kind==='psiko'){status('Arka plan simülasyonu hazırlanıyor…',60);await psikoSim(s)}else if(!s.charMap)prepStory(s);
   buildTimeline();renderScenes();frame(0.8);
   await prepareAudio(false);
 }
@@ -1071,7 +1111,9 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+async function writePsiko(o){const P=await psikoMod();return write3D0(P.promptPsiko(o))}
+async function prepPsiko(s){const P=await psikoMod();return P.hazirla(s)}
+window.GA={writePsiko,prepPsiko,psikoMod,ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>

@@ -1,8 +1,8 @@
 name: Otomatik video
 on:
   schedule:
-    - cron: '7 4 * * *'    # her sabah ~07:07 (TR): YouTube'daki en viral konuyu incele, senaryoyu yaz
-    - cron: '23 8 * * *'   # her gün ~11:23 (TR): öğlen videosu (3D adım adım yapım, trend konu)
+    - cron: '7 4 * * *'    # her sabah ~07:07 (TR): rapor + öğlen videosunun senaryosu (yeni konu, tekrarsız cümleler)
+    - cron: '23 8 * * *'   # her gün ~11:23 (TR): öğlen videosu (duygusal / psikolojik, Düşünce Evi tarzı)
     - cron: '41 14 * * *'  # her gün ~17:41 (TR): akşam videosu (3D adım adım yapım)
   workflow_dispatch:
     inputs:
@@ -13,7 +13,7 @@ on:
         description: 'make için: ogle ya da aksam'
         default: ogle
       style:
-        description: 'boş = sırayla, cizgi = çizgi film, 3d = 3D adım adım yapım'
+        description: 'boş = öğlen psiko, akşam 3d · psiko = psikoloji, 3d = 3D adım adım yapım, cizgi = çizgi film'
         default: ''
       yenile:
         description: 'make için: yeniden yapılacak videonun linki (boş = yeni video)'
