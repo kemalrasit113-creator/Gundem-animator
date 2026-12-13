@@ -578,13 +578,23 @@ $('btnCheck').onclick=async()=>{const out=$('checkOut'),lines=[];const show=()=>
   lines.push(lines[0].startsWith('✅')&&!lines[1].startsWith('❌')?'\nHazırsın! Fikrini yaz → ✨ Sahnelere böl → ⚡ Hepsini üret.':'\n❌ / ⚠ olan anahtarı düzeltip tekrar dene.');show();$('btnCheck').disabled=false};
 
 /* ================= 9. AÇILIŞ ================= */
+let fromLink=false;
 (async()=>{try{const s=JSON.parse(store.get('studio')||'null');if(s&&Array.isArray(s.scenes)){P={...P,...s,scenes:s.scenes.map(x=>({...newScene(x),id:x.id||uid(),seed:x.seed}))};
     $('story').value=s.story||'';$('title').value=s.title||'';if(STYLES[s.style])$('style').value=s.style;if(ASP[s.aspect])$('aspect').value=s.aspect;
     const o=s.opts||{};['subs','grain','shake','bars'].forEach(k=>{if(k in o)$(k).checked=!!o[k]})}}catch(e){}
+  // Linkle gelen hazır proje: studio.html#proje=<ad> (projeler/<ad>.json) ya da #proje=<base64url JSON>
+  if(location.hash.startsWith('#proje=')){try{const h=decodeURIComponent(location.hash.slice(7));let j;
+    if(/^[\w-]{1,40}$/.test(h)&&!/^[A-Za-z0-9_-]{60,}$/.test(h))j=await (await fetch(`projeler/${h}.json`,{cache:'no-store'})).json();
+    else{const bin=atob(h.replace(/-/g,'+').replace(/_/g,'/'));j=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}
+    if(Array.isArray(j.scenes)&&j.scenes.length&&(!P.scenes.length||confirm('Linkteki hazır proje açılsın mı? (Şu anki sahnelerin yerine geçer)'))){for(const x of P.scenes)await dropMedia(x.id);
+      P.scenes=j.scenes.slice(0,12).map(o=>newScene({...o,text:String(o.text||''),prompt:String(o.prompt||''),move:String(o.move||'')}));
+      $('story').value=j.story||'';$('title').value=j.title||'';if(STYLES[j.style])$('style').value=j.style;if(ASP[j.aspect])$('aspect').value=j.aspect;if(j.fx_mood&&[...$('mood').options].some(o=>o.value===j.fx_mood))$('mood').value=j.fx_mood;
+      saveP();fromLink=true}}catch(e){console.warn('proje linki',e)}
+    history.replaceState(null,'',location.pathname)}
   P.aspect=$('aspect').value;sizeCanvas();renderCards();redraw();
   for(const s of P.scenes){const[img,vid,voice]=await Promise.all(['img','vid','voice'].map(k=>idb.get(s.id+'_'+k)));const m=M(s.id);
     try{if(img){m.img=await loadImg(img);m.imgBlob=img}if(vid){m.vid=await loadVid(vid);m.vidBlob=vid}if(voice){m.voice=await ac().decodeAudioData(await voice.arrayBuffer());m.voiceBlob=voice}}catch(e){console.warn(e)}}
-  if(P.scenes.length){renderCards();redraw();status('Önceki projen yüklendi.')}
+  if(P.scenes.length){renderCards();redraw();status(fromLink?'Hazır proje yüklendi! ⚡ Hepsini üret düğmesine bas.':'Önceki projen yüklendi.')}
   document.fonts?.ready.then(()=>redraw())})();
 window.__studio={P,media,setT,layout,genImage,setImage}; // test/hata ayıklama için
 </script>
