@@ -42,13 +42,13 @@ async function tts(text, wav) {
   for (const m of models) for (let tr = 0; tr < 3; tr++) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'Yumuşak, sıcak ve duygulu bir kadın sesiyle, içten bir iç ses gibi, sakin tempoda Türkçe oku. Her cümleden sonra kısa bir duraklama yap: \n\n' + text }] }],
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Yumuşak, sıcak ve duygulu bir kadın sesiyle, içten bir iç ses gibi, akıcı ve doğal tempoda Türkçe oku. Cümleler arasında uzun duraklama yapma, cümleleri birbirine bağla: \n\n' + text }] }],
           generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }) });
       if (r.status === 429 || r.status >= 500) { log('TTS bekle', m, r.status); await new Promise(z => setTimeout(z, 25000)); continue; }
       if (!r.ok) { log('TTS hata', m, r.status, (await r.text()).slice(0, 200)); break; }
       const j = await r.json(), part = j.candidates[0].content.parts.find(p => p.inlineData), rate = +(/rate=(\d+)/.exec(part.inlineData.mimeType || '') || [0, 24000])[1];
       const raw = wav + '.pcm'; fs.writeFileSync(raw, Buffer.from(part.inlineData.data, 'base64'));
-      await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', String(SR), wav]);
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-40dB:stop_silence=0.1', '-ar', String(SR), wav]);
       fs.rmSync(raw); return wav;
     } catch (e) { log('TTS', m, e.message); }
   }
@@ -58,7 +58,7 @@ async function timing(sents, wav) { // her cümlenin [başlangıç, bitiş] sani
   const chars = sents.map(x => x.length + 8), tot = chars.reduce((a, b) => a + b, 0);
   if (!wav) { let a = OFF; return sents.map((s, i) => { const d = chars[i] / 15; const r = { a, b: a + d, s }; a += d + .35; return r; }); }
   const dur = +(/Duration: (\d+):(\d+):([\d.]+)/.exec(await run('ffmpeg', ['-i', wav, '-f', 'null', '-'])) || []).slice(1).reduce((a, x) => a * 60 + +x, 0);
-  const st = await run('ffmpeg', ['-i', wav, '-af', 'silencedetect=noise=-36dB:d=0.18', '-f', 'null', '-']), sil = [];
+  const st = await run('ffmpeg', ['-i', wav, '-af', 'silencedetect=noise=-36dB:d=0.1', '-f', 'null', '-']), sil = [];
   for (const m of st.matchAll(/silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)) sil.push({ e: +m[1], d: +m[2] });
   // beklenen sınırlara (karakter oranı) en yakın uzun sessizlikleri seç
   const bounds = []; let acc = 0;
@@ -73,7 +73,7 @@ async function make(page, spec, metin) {
   const cfg = { mekanizma, arena, palet, mult: +mult || 3, seed: +seed || 7, sure: +sure || 48 };
   const name = `sim-${mekanizma}-${arena}-${palet}`, mp4 = path.join(OUT, name + '.mp4'), wav = path.join(OUT, name + '.wav');
   let voice = null;
-  if (metin) { voice = await tts(metin.cumleler.join('\n\n'), path.join(OUT, name + '.ses.wav')); const tm = await timing(metin.cumleler, voice);
+  if (metin) { voice = await tts(metin.cumleler.join('\n'), path.join(OUT, name + '.ses.wav')); const tm = await timing(metin.cumleler, voice);
     if (Array.isArray(tm)) cfg.altyazi = tm; else { cfg.altyazi = tm.caps; cfg.sure = Math.max(cfg.sure, Math.ceil(OFF + tm.dur + 5)); }
     cfg.sure = Math.max(cfg.sure, Math.ceil(cfg.altyazi.at(-1).b + 4.5)); log(name, voice ? 'anlatım sesi hazır' : 'SES YOK (anahtar yok/hata): sadece altyazı', '· süre', cfg.sure); }
   const { T } = await page.evaluate(c => SIM.init(c), cfg);
