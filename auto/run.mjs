@@ -4,6 +4,7 @@
 //   node auto/run.mjs make aksam   → akşam videosunu yap ve yükle (varsayılan: 3D adım adım yapım)
 //   node auto/run.mjs stats        → sadece istatistik + rapor (auto/rapor.md)
 //   node auto/run.mjs all          → plan + öğlen videosu (elle deneme için)
+//   node auto/run.mjs onizleme ogle → yeni senaryo + video yap, YouTube'a YÜKLEME, geçmişe yazma (indirilebilir dosya olarak kalır)
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -17,8 +18,9 @@ const REPORT = path.join(ROOT, 'auto/rapor.md');
 const OUT = path.join(ROOT, 'out');
 const env = process.env;
 const mode = process.argv[2] || 'all';
+const PREVIEW = mode === 'onizleme';
 const SLOT = process.argv[3] === 'aksam' ? 'aksam' : 'ogle';
-const PLAN = path.join(ROOT, `auto/plan-${SLOT}.json`);
+const PLAN = path.join(ROOT, PREVIEW ? `out/plan-onizleme.json` : `auto/plan-${SLOT}.json`);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
 const log = (...a) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
@@ -236,7 +238,7 @@ async function make() {
   const old = REPL ? readJSON(HIST, []).find(h => (h.youtube || '').includes(REPL)) : null;
   if (REPL && !old) throw new Error('Yenilenecek video geçmişte bulunamadı: ' + REPL);
   if (old) { const pp = readJSON(PLAN, null); if (!pp || pp.source.id !== old.sourceId) throw new Error('Bu videonun senaryosu artık kayıtlı değil, yenilenemiyor.'); log('Yenileniyor:', old.title, old.youtube); }
-  if (!old && readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
+  if (!old && !PREVIEW && readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
   if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
@@ -253,6 +255,7 @@ async function make() {
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
   const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice, ...(p.style === 'psiko' ? { sim: p.story.sim } : {}) };
+  if (PREVIEW) { log('Önizleme: YouTube\'a yüklenmedi, geçmişe yazılmadı. Video Actions sayfasında "video" dosyası olarak indirilebilir.'); if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `video=${file}\n`); return; }
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);
@@ -290,6 +293,7 @@ try {
   if (mode === 'plan') { try { await stats(); } catch (e) { log('İstatistik alınamadı:', e.message); } await plan(); }
   else if (mode === 'make') await make();
   else if (mode === 'stats') await stats();
+  else if (PREVIEW) { fs.mkdirSync(OUT, { recursive: true }); await plan(); await make(); }
   else { await plan(); await make(); }
 } catch (e) { console.error('HATA:', e.message); process.exitCode = 1; alert(`Otomasyon hata verdi (${mode} ${SLOT}): ${e.message}`); }
 finally { flushAlerts(); await browser.close(); server.close(); }

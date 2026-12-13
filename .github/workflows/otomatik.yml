@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan = incele + rapor, make = video yap ve yükle, stats = sadece rapor, all = hepsi'
+        description: 'plan = incele + rapor, make = video yap ve yükle, onizleme = video yap ama YÜKLEME, stats = sadece rapor, all = hepsi'
         default: all
       slot:
         description: 'make için: ogle ya da aksam'
