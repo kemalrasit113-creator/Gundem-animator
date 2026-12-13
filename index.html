@@ -115,7 +115,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <h2>1 · Gündemi yakala</h2>
     <div class="row">
       <div><label for="region">Ülke</label><select id="region"><option value="TR">Türkiye</option><option value="US">ABD</option><option value="GB">İngiltere</option><option value="DE">Almanya</option><option value="FR">Fransa</option><option value="JP">Japonya</option><option value="BR">Brezilya</option><option value="IN">Hindistan</option></select></div>
-      <div><label for="cat">Kategori</label><select id="cat"><option value="duygu" selected>💗 Duygusal viral (sadece)</option></select></div>
+      <div><label for="cat">Kategori</label><select id="cat"><option value="radar">🔥 Viral radar (tüm kategoriler + Shorts)</option><option value="mag">Magazin & Eğlence (karma)</option><option value="">Tümü</option><option value="24">Eğlence</option><option value="22">İnsanlar & Bloglar</option><option value="23">Komedi</option><option value="10">Müzik</option><option value="25">Haber & Politika</option><option value="17">Spor</option><option value="20">Oyun</option><option value="28">Bilim & Teknoloji</option></select></div>
       <div><label>&nbsp;</label><button class="go" id="btnTrend">Trendleri getir</button></div>
     </div>
     <div id="trends"><div class="empty">“Trendleri getir”e bas. Anahtarın yoksa aşağıya kendi konunu yazabilirsin.</div></div>
@@ -224,41 +224,7 @@ SADECE JSON: {"index":0,"angle":"bizim özgün komik açımız, 1 cümle","why":
   catch(e){console.warn(e);return{v:c[0],...fb}}
 }
 const topicPlus=(v,ch)=>topicOf(v)+(ch?.angle?`\n\nBİZİM ÖZGÜN AÇIMIZ: ${ch.angle}`:'')+(ch?.lessons?.length?`\nBugün tutan Shorts'lardan dersler (sadece tarz; içerik ve cümle KOPYALAMA): ${ch.lessons.join(' · ')}`:'');
-/* ---------- DUYGUSAL VİRAL: son 2 haftada hızla yayılan duygusal / içten Shorts'lar ---------- */
-const QEMO=['duygusal hikaye','duygusal an','iyilik','gözyaşlarına boğan','emotional story','heartwarming','touching moment','kindness','faith in humanity restored','animal rescue','dog loyalty','reunion emotional','father love','mother sacrifice','grandpa grandma','sad but beautiful','emotional animation','short emotional film','helping stranger','soldier coming home','baba sevgisi','anne fedakarlığı','sokak hayvanı kurtarma','yaşlı adam hikaye'];
-const EMO_RX=/(duygu|ağla|gözyaş|iyilik|yardım|sevgi|fedakar|anne|baba|dede|nine|kurtar|sadık|kavuş|emotion|heart|touch|kind|rescue|loyal|reunion|love|sacrifice|cry|tears|wholesome|humanity|help|stray|grandpa|grandma|father|mother|dad|mom)/i;
-async function emoTrends(){
-  const qs=[...QEMO].sort(()=>Math.random()-.5).slice(0,5),after=new Date(Date.now()-14*864e5).toISOString(),ids=new Set();
-  for(const q of qs){try{const sr=await ytApi('search',{part:'id',type:'video',videoDuration:'short',order:'viewCount',publishedAfter:after,maxResults:'25',q});sr.items.forEach(x=>x.id.videoId&&ids.add(x.id.videoId))}catch(e){console.warn(e)}}
-  if(!ids.size)throw new Error('Duygusal viral video bulunamadı');
-  const all=[...ids],items=[];for(let i=0;i<all.length;i+=50){const j=await ytApi('videos',{part:'snippet,statistics',id:all.slice(i,i+50).join(',')});items.push(...j.items)}
-  const now=Date.now();
-  return items.map(v=>{const views=+v.statistics.viewCount||0,hrs=Math.max(1,(now-new Date(v.snippet.publishedAt))/36e5);
-    return{id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,desc:(v.snippet.description||'').slice(0,300),tags:(v.snippet.tags||[]).slice(0,8).join(', '),thumb:v.snippet.thumbnails?.medium?.url||'',lang:v.snippet.defaultAudioLanguage||v.snippet.defaultLanguage||'',views,hrs,speed:views/hrs,emo:EMO_RX.test(v.snippet.title+' '+(v.snippet.tags||[]).join(' '))}})
-    .filter(v=>!SENS.test(v.title)&&v.views>5000).sort((a,b)=>(b.emo-a.emo)||(b.speed-a.speed)).slice(0,40);
-}
-const EMO_EXTRA=`DUYGUSAL HİKÂYE MODU (çok önemli): Bu bir "nasıl yapılır" videosu DEĞİL; izleyiciyi duygulandıran kısa, içten bir hikâye.
-- Yapı: 1) kanca: merak + duygu (ör. "Herkes onu görmezden geldi… ta ki"), 2) kahraman ve zorluğu, 3) dönüm noktası / iyilik / fedakârlık, 4) sıcak, umutlu, gözleri dolduran final ve izleyiciye duygusal bir soru.
-- Anlatım yumuşak, samimi, kısa cümlelerle; abartı yok, kimseyi aşağılama yok; ölüm, kan, şiddet, hastalık detayı YOK. Gerçek kişi adı ve kaynak videonun cümleleri YOK, hikâye özgün.
-- 3D sahne: hikâyenin geçtiği yeri insan, ev, ağaç, lamba, araba, otobüs, yol, bank yerine kutu, yağmur için su/duman vb. parçalarla kur; "insan" figürlerini hikâyedeki kişiler olarak kullan ve "git" ile birbirine yaklaştır. Duyguya uygun zaman seç (akşam/gece sıcak ışık, final aydınlık). "isik" ile pencereleri yak.
-- Köşedeki kadın sunucu hikâyeyi anlatır; "karakter" alanında duyguya uygun hareket seç (dusun, sasir, goster, alkis, el_salla).`;
-async function trendEmo(recent=[]){
-  const list=(await emoTrends()).slice(0,30);
-  const p=`Aşağıda son 14 günde YouTube Shorts'ta hızla yayılan DUYGUSAL / içten videolar var:
-${list.map((v,i)=>`${i}. ${v.title} — ${Math.round(v.views/1000)}B izlenme, saatte ${Math.round(v.speed)}`).join('\n')}
-
-Son kullandığımız konular (TEKRARLAMA):
-${recent.slice(0,14).join('\n')||'-'}
-
-Görev: Hangi duygu türünün (iyilik, sadakat, aile fedakârlığı, kavuşma, hayvan kurtarma, yalnızlık → umut…) şu an en çok tuttuğunu analiz et ve o duyguyu taşıyan, insan figürleri, ev, ağaç, araba, sokak lambası gibi 3D parçalarla anlatılabilecek ÖZGÜN bir kısa hikâye konusu öner. Başlık, kişi, kanal adı ve olay ayrıntısı KOPYALAMA; ölüm, hastalık, kan, şiddet yok; reklam dostu ve umutlu bitsin.
-Sadece JSON: {"theme":"tek Türkçe cümle: hikâyenin özeti (ör. 'Her gün aynı durakta bekleyen yaşlı adama bir çocuğun yaptığı küçük iyilik')","why":"hangi trende neden benziyor, kısa","index":esinlenilen videonun numarası}`;
-  const g=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.95}});
-  const r=parseJSON(g.candidates[0].content.parts.map(x=>x.text).join(''));if(!r.theme)throw new Error('Konu üretilemedi');
-  const src=list[+r.index]||list[0];return{theme:String(r.theme).slice(0,220),why:String(r.why||''),dunya:'genel',duygu:true,src:src?{id:src.id,title:src.title,views:src.views}:null};
-}
-const THEMESEMO=['Her gün aynı durakta bekleyen yaşlı adama bir çocuğun yaptığı küçük iyilik','Yağmurda kapıda kalan sokak köpeğine kapısını açan yalnız kadın ve değişen hayatı','Gece vardiyasından dönen babanın kızına sakladığı sürpriz','Yıllar sonra köyüne dönen gencin dedesiyle yeniden kavuşması','Mahallenin unutulan kör ağacını herkesin birlikte kurtarması','Okul yolunda her sabah ayakkabısı eskiyen arkadaşına sınıfın yaptığı jest','Kar fırtınasında yolda kalan otobüsteki yabancıların birbirine sarılması','Fırıncının her akşam kapının önüne bıraktığı sıcak ekmeklerin sırrı'];
 async function getTrends(cat){
-  if(cat==='duygu')return emoTrends();
   if(cat==='radar')return radar();
   const cats=cat==='mag'?['24','22','23']:[cat];let items=[],err;
   for(const c of cats){try{items=items.concat(await ytFetch(c))}catch(e){err=e}}
@@ -513,7 +479,7 @@ async function makeVoice(s){return speedVoice(await makeVoice0(s),s.kind)}
 async function makeVoice0(s){
   const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'&&s.duygu?'Yumuşak, sıcak ve duygulu bir kadın sesiyle, içten bir hikâye anlatır gibi, duygusal anlarda hafifçe yavaşlayıp kısa duraklarla Türkçe oku: ':s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
     const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
     return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
@@ -1039,9 +1005,9 @@ Ortam: ${a.ortam||''}
 };
 $('btnMake').onclick=async()=>{
   const is3d=$('style').value==='3d';let topic=$('topic').value.trim();
-  if(!topic){if(is3d){topic=THEMESEMO[Math.floor(Math.random()*THEMESEMO.length)];if($('ytKey').value.trim()&&$('gmKey').value.trim()){status('Duygusal viral videolar taranıyor…',5);try{topic=(await trendEmo()).theme}catch(e){console.warn(e);topic=THEMESEMO[Math.floor(Math.random()*THEMESEMO.length)]}}$('topic').value=topic}else{status('Bir trend seç ya da konu yaz.');$('topic').focus();return}}
+  if(!topic){if(is3d){topic=pick3DTheme();if($('ytKey').value.trim()&&$('gmKey').value.trim()){status('YouTube\'da tutan yapım videoları taranıyor…',5);try{topic=(await trend3D()).theme}catch(e){console.warn(e)}}$('topic').value=topic}else{status('Bir trend seç ya da konu yaz.');$('topic').focus();return}}
   audio();$('btnMake').disabled=true;
-  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=is3d?prep3D(await write3D(topic,'genel',EMO_EXTRA)):prepStory(await writeScript(topic));if(is3d)s.duygu=true;if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
+  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=is3d?prep3D(await write3D(topic)):prepStory(await writeScript(topic));if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
     selIdx=-1;renderPack();await openStory(s)}
   catch(e){status('Hata: '+e.message+' — tekrar dene.')}
   $('btnMake').disabled=false;
@@ -1105,7 +1071,7 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,trendEmo,emoTrends,THEMESEMO,EMO_EXTRA,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>

@@ -34,6 +34,3 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 ## Videodan özgün animasyon
 Sitedeki **🎬 Videodan özgün animasyon** bölümüne bir video yükle. Gemini videoyu izler, konusunu ve gerçek bilgilerini çıkarır. Sonra kendi cümleleriyle, yeni bir bakış açısıyla ve kendi 3D sahnesiyle yepyeni bir animasyon yazar. Orijinal videonun görüntüsü, sesi, müziği ve metni kullanılmaz. Anlatıcı kanalın sunucusudur (lib/sunucu.webp, karakter.js). Gemini API anahtarı gerekir (ücretsiz).
 
-
-## Konu seçimi: sadece duygusal viral
-Otomatik videolar ve sitedeki "Trendleri getir" artık yalnızca son 2 haftada hızla yayılan duygusal/içten Shorts'lara bakar (iyilik, sadakat, aile, kavuşma, hayvan kurtarma). Yapay zekâ bunlardan esinlenip özgün, umutlu biten kısa bir hikâye yazar; ölüm, hastalık, şiddet konuları seçilmez. Ses yumuşak ve duygulu okunur.
