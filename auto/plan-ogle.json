@@ -3,158 +3,521 @@
  "style": "3d",
  "source": {
   "id": "3d-2026-12-13-ogle",
-  "title": "Dünyanın en yüksek köprüsü nasıl inşa edilir: derin vadi temelleri, dev çelik kuleler, askı halatları ve yol tabliyesi",
-  "trend": {
-   "id": "OgalRoZxo-4",
-   "title": "How Average Speed Cameras Catch Over Speeding | 3D Animation",
-   "views": 1462719
-  }
+  "title": "Dev bir asma köprü sıfırdan nasıl inşa edilir: kazıklar, kuleler, ana kablolar, askı halatları ve tabliye",
+  "trend": null
  },
- "theme": "Dünyanın en yüksek köprüsü nasıl inşa edilir: derin vadi temelleri, dev çelik kuleler, askı halatları ve yol tabliyesi",
+ "theme": "Dev bir asma köprü sıfırdan nasıl inşa edilir: kazıklar, kuleler, ana kablolar, askı halatları ve tabliye",
  "story": {
-  "title": "Dev Köprü Nasıl İnşa Edilir?",
-  "hook": "İki dağı birbirine nasıl bağlarsın?",
-  "outro": "Sence bu köprü depreme dayanır mı?",
-  "yt_title": "Dünyanın En Yüksek Köprüsü Nasıl İnşa Edilir?",
-  "yt_desc": "Derin vadilerden dev kulelere uzanan mühendislik harikasının sırrı. Kilometrelerce uzunluktaki bu dev yapı nasıl ayakta duruyor?",
+  "title": "Dev Asma Köprü Nasıl Yapılır?",
+  "hook": "Kilometrelerce uzunluktaki bu devasa köprü havada nasıl duruyor?",
+  "outro": "Sence bu köprüden ilk hangi araç geçmeli?",
+  "yt_title": "Dev Asma Köprü Sıfırdan Nasıl İnşa Edilir?",
+  "yt_desc": "Mühendislik harikası dev asma köprülerin kazıdan asfaltlamaya kadar adım adım yapım aşamaları.",
   "hashtags": [
    "#shorts",
    "#mühendislik",
-   "#mimarlik",
-   "#tasarim",
-   "#belgesel"
+   "#nasılçalışır",
+   "#köprü",
+   "#3danimation"
+  ],
+  "ortam": "deniz",
+  "parcalar": [
+   {
+    "id": "zemin_etudu",
+    "tip": "zemin",
+    "poz": [
+     -10,
+     0,
+     0
+    ],
+    "boy": [
+     100,
+     0.5,
+     30
+    ],
+    "malzeme": "toprak",
+    "renk": "#3d2817",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kazik_sol",
+    "tip": "silindir",
+    "poz": [
+     -20,
+     -5,
+     0
+    ],
+    "boy": [
+     4,
+     15,
+     4
+    ],
+    "malzeme": "beton",
+    "renk": "#808080",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kazik_sag",
+    "tip": "silindir",
+    "poz": [
+     20,
+     -5,
+     0
+    ],
+    "boy": [
+     4,
+     15,
+     4
+    ],
+    "malzeme": "beton",
+    "renk": "#808080",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kule_sol",
+    "tip": "kule",
+    "poz": [
+     -20,
+     10,
+     0
+    ],
+    "boy": [
+     6,
+     60,
+     6
+    ],
+    "malzeme": "celik",
+    "renk": "#b22222",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "kule_sag",
+    "tip": "kule",
+    "poz": [
+     20,
+     10,
+     0
+    ],
+    "boy": [
+     6,
+     60,
+     6
+    ],
+    "malzeme": "celik",
+    "renk": "#b22222",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "ana_kablo",
+    "tip": "kablo",
+    "poz": [
+     -25,
+     70,
+     0
+    ],
+    "boy": [
+     1,
+     1,
+     1
+    ],
+    "malzeme": "celik",
+    "renk": "#111111",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     25,
+     70,
+     0
+    ],
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "tabliye_1",
+    "tip": "kopru",
+    "poz": [
+     -30,
+     20,
+     0
+    ],
+    "boy": [
+     20,
+     2,
+     12
+    ],
+    "malzeme": "celik",
+    "renk": "#4682b4",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "tabliye_2",
+    "tip": "kopru",
+    "poz": [
+     -10,
+     20,
+     0
+    ],
+    "boy": [
+     20,
+     2,
+     12
+    ],
+    "malzeme": "celik",
+    "renk": "#4682b4",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "tabliye_3",
+    "tip": "kopru",
+    "poz": [
+     10,
+     20,
+     0
+    ],
+    "boy": [
+     20,
+     2,
+     12
+    ],
+    "malzeme": "celik",
+    "renk": "#4682b4",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "tabliye_4",
+    "tip": "kopru",
+    "poz": [
+     30,
+     20,
+     0
+    ],
+    "boy": [
+     20,
+     2,
+     12
+    ],
+    "malzeme": "celik",
+    "renk": "#4682b4",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "asfalt_yol",
+    "tip": "yol",
+    "poz": [
+     -40,
+     21,
+     0
+    ],
+    "boy": [
+     80,
+     0.5,
+     10
+    ],
+    "malzeme": "asfalt",
+    "renk": "#222222",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   },
+   {
+    "id": "test_araci",
+    "tip": "araba",
+    "poz": [
+     -35,
+     21.5,
+     2
+    ],
+    "boy": [
+     4.3,
+     1.5,
+     2
+    ],
+    "malzeme": "plastik",
+    "renk": "#ff4500",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": {
+     "tip": "git",
+     "eksen": "y",
+     "hiz": 1
+    }
+   },
+   {
+    "id": "insaat_vinc",
+    "tip": "vinc",
+    "poz": [
+     -25,
+     10,
+     -8
+    ],
+    "boy": [
+     20,
+     45,
+     4
+    ],
+    "malzeme": "celiks",
+    "renk": "#ffcc00",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "insan_muhendis",
+    "tip": "insan",
+    "poz": [
+     -35,
+     21.5,
+     -4
+    ],
+    "boy": [
+     0.5,
+     1.8,
+     0.5
+    ],
+    "malzeme": "plastik",
+    "renk": "#0000ff",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   }
   ],
   "scenes": [
    {
-    "narration": "Karşı tepelere ulaşmak istersen vadinin ortasından başlarsın.",
+    "narration": "Önce denizin tabanına devasa derin kazıklar çakılır.",
     "ekle": [
-     "kopru"
+     "kazik_sol",
+     "kazik_sag",
+     "zemin_etudu"
     ],
     "kaldir": [],
-    "su": null,
+    "hareket": [],
     "kamera": "dron",
-    "odak": "kopru",
-    "etiket": "KÖPRÜ",
+    "odak": "kazik_sol",
+    "etiket": "-15 METRE",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
-    "karakter": "",
+    "karakter": "goster",
     "vurgu": [
-     "vadinin ortasından"
+     "derin kazıklar"
     ]
    },
    {
-    "narration": "Ama suyun akışını kesersen temeller hızla aşınır.",
+    "narration": "Ama binlerce tonu taşıyacak ana kuleler nerede yükselecek?",
     "ekle": [
-     "tas_set"
+     "kule_sol",
+     "kule_sag",
+     "insaat_vinc"
     ],
     "kaldir": [],
-    "su": 0.3,
+    "hareket": [],
     "kamera": "alcak",
-    "odak": "tas_set",
-    "etiket": "TAŞ SET",
-    "efekt": "sizinti",
+    "odak": "kule_sol",
+    "etiket": "60 METRE",
+    "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
-    "karakter": "",
+    "karakter": "dusun",
     "vurgu": [
-     "temeller hızla aşınır"
+     "ana kuleler"
     ]
    },
    {
-    "narration": "Deriye güçlü bir duvar örüp suyu güvenle yönlendirirsin.",
+    "narration": "İşte bu dev çelik kuleler tonlarca ağırlığı omuzlar.",
+    "ekle": [],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "insan_muhendis",
+    "etiket": "",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "çelik kuleler"
+    ]
+   },
+   {
+    "narration": "Fakat köprüyü havada tutacak ana kablolar nasıl gerilir?",
     "ekle": [
-     "tas_kanal"
+     "ana_kablo"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "ust",
+    "odak": "ana_kablo",
+    "etiket": "ANA HALAT",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "ana kablolar"
+    ]
+   },
+   {
+    "narration": "Kulelerin tepesinden uzatılan bükümlü çelik halatlar yükü paylaşır.",
+    "ekle": [
+     "tabliye_1",
+     "tabliye_2"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yan",
+    "odak": "tabliye_1",
+    "etiket": "SEGMENT",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "çelik halatlar"
+    ]
+   },
+   {
+    "narration": "Tabliye blokları vinçlerle milimetrik olarak birbirine eklenir.",
+    "ekle": [
+     "tabliye_3",
+     "tabliye_4"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "dron",
+    "odak": "tabliye_3",
+    "etiket": "80 METRE",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "Tabliye blokları"
+    ]
+   },
+   {
+    "narration": "Son olarak asfalt dökülür ve köprü trafiğe açılır.",
+    "ekle": [
+     "asfalt_yol",
+     "test_araci",
+     "insan_muhendis"
     ],
     "kaldir": [
-     "tas_set"
+     "insaat_vinc"
     ],
-    "su": 0.5,
-    "kamera": "yan",
-    "odak": "tas_kanal",
-    "etiket": "TAŞ KANAL",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "",
-    "vurgu": [
-     "güvenle yönlendirirsin"
-    ]
-   },
-   {
-    "narration": "Fakat devasa ağırlığı taşımak için dev çelik kuleler dikmelisin.",
-    "ekle": [
-     "su_kulesi"
+    "hareket": [
+     {
+      "id": "test_araci",
+      "tip": "git",
+      "hedef": [
+       35,
+       21.5,
+       2
+      ],
+      "eksen": "y",
+      "hiz": 1,
+      "sure": 0
+     }
     ],
-    "kaldir": [],
-    "su": null,
-    "kamera": "ust",
-    "odak": "su_kulesi",
-    "etiket": "ÇELİK KULE",
-    "efekt": "basinc",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "",
-    "vurgu": [
-     "dev çelik kuleler"
-    ]
-   },
-   {
-    "narration": "Kuleleri koca halatlarla birbirine bağlayıp yükü dağıtırsın.",
-    "ekle": [
-     "direk"
-    ],
-    "kaldir": [],
-    "su": null,
-    "kamera": "yakin",
-    "odak": "direk",
-    "etiket": "ASKI HALATI",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "",
-    "vurgu": [
-     "koca halatlarla"
-    ]
-   },
-   {
-    "narration": "Halatların ucuna asma yol tabliyesini kusursuzca yerleştirirsin.",
-    "ekle": [
-     "yol"
-    ],
-    "kaldir": [],
-    "su": null,
     "kamera": "genis",
-    "odak": "yol",
-    "etiket": "YOL TABLİYESİ",
+    "odak": "test_araci",
+    "etiket": "TEST",
     "efekt": "none",
-    "zaman": "aksam",
-    "isik": true,
-    "karakter": "",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "basparmak",
     "vurgu": [
-     "yol tabliyesini"
-    ]
-   },
-   {
-    "narration": "Rüzgar kuleleri salladığında aerodinamik deckler sayesinde köprü ayakta kalır.",
-    "ekle": [
-     "ruzgar"
-    ],
-    "kaldir": [],
-    "su": null,
-    "kamera": "dron",
-    "odak": "ruzgar",
-    "etiket": "AERODİNAMİK",
-    "efekt": "none",
-    "zaman": "gece",
-    "isik": true,
-    "karakter": "",
-    "vurgu": [
-     "köprü ayakta kalır"
+     "asfalt",
+     "trafiğe açılır"
     ]
    }
   ],
-  "dunya": "vadi",
+  "dunya": "genel",
   "kind": "3d",
   "tone": "belgesel"
  }
