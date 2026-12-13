@@ -282,7 +282,9 @@ async function make() {
   if (old) { const pp = readJSON(PLAN, null); if (!pp || pp.source.id !== old.sourceId) throw new Error('Bu videonun senaryosu artık kayıtlı değil, yenilenemiyor.'); log('Yenileniyor:', old.title, old.youtube); }
   if (!old && readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
   const pend = readJSON(BEK, []).find(b => b.date === today && b.slot === SLOT);
-  if (!old && pend && mode === 'make') { if (pend.onay) { log('Önceden hazırlanıp ONAYLANMIŞ video yükleniyor:', pend.plan.story.title); return yayinla(); } log(`Bugünün ${SLOT} videosu onay bekliyor, tekrar yapılmıyor.`); return; }
+  const duzelt = !old && pend && pend.duzelt; // kullanıcı düzeltme istedi: plan dosyasındaki düzeltilmiş senaryoyla yeniden çiz (onay:true ise doğrudan yükle)
+  if (duzelt) log('Düzeltilmiş senaryo yeniden çiziliyor:', pend.plan.story.title);
+  else if (!old && pend && mode === 'make') { if (pend.onay) { log('Önceden hazırlanıp ONAYLANMIŞ video yükleniyor:', pend.plan.story.title); return yayinla(); } log(`Bugünün ${SLOT} videosu onay bekliyor, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
   if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
@@ -303,8 +305,10 @@ async function make() {
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
   const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
-  if (ONAY && !old) return review(file, p, entry0);
+  if (ONAY && !old && !(duzelt && pend.onay)) return review(file, p, entry0);
   await publish(file, p, entry0, old);
+  if (duzelt) { fs.writeFileSync(BEK, JSON.stringify(readJSON(BEK, []).filter(x => !(x.date === pend.date && x.slot === pend.slot)), null, 1)); fs.rmSync(path.join(ROOT, pend.onizleme), { force: true });
+    await sh('gh', ['release', 'delete', pend.tag, '-y', '--cleanup-tag']).catch(e => log('release silinemedi:', e.message)); }
 }
 
 /* ---- Onay: video YouTube'a gitmeden önce kullanıcıya gösterilir (pv/onay önizleme + tam video GitHub Release'te bekler) ---- */

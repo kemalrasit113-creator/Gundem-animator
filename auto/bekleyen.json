@@ -16,7 +16,7 @@
    "sourceId": "sim-2026-12-13-aksam",
    "source": "Zeigarnik Etkisi",
    "title": "Zeigarnik Etkisi",
-   "hook": "Bu top, yarım bıraktığın tüm o işlersin.",
+   "hook": "Bu top, yarım bıraktığın o işlerden biri.",
    "voice": true
   },
   "plan": {
@@ -35,7 +35,7 @@
     "baslik": "Zeigarnik Etkisi",
     "tur": "psikolojik",
     "cumleler": [
-     "Bu top, yarım bıraktığın tüm o işlersin.",
+     "Bu top, yarım bıraktığın o işlerden biri.",
      "Zihnin tamamlanmayan görevleri asla unutmaz.",
      "Her bitmeyen iş içten içe seni sıkıştırır.",
      "Baskı arttıkça zihnindeki o tek mesele çoğalır.",
@@ -48,7 +48,7 @@
    "story": {
     "kind": "sim",
     "title": "Zeigarnik Etkisi",
-    "hook": "Bu top, yarım bıraktığın tüm o işlersin.",
+    "hook": "Bu top, yarım bıraktığın o işlerden biri.",
     "yt_title": "Yarım kalan işler zihnini nasıl ele geçirir?",
     "yt_desc": "Tamamlanmayan görevler zihnimizde neden birikir ve bizi nasıl baskı altına alır? Zeigarnik etkisinin ezici gücünü keşfet.",
     "hashtags": [
@@ -61,7 +61,9 @@
      "#motivasyon"
     ]
    }
-  }
+  },
+  "duzelt": true,
+  "onay": true
  },
  {
   "date": "2026-12-14",
