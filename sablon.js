@@ -59,15 +59,15 @@ export const SABLON = {
       const kamyon = k('kamyon', 'kamyon', [-A + 22, D + .3, -3], [10, 4, 3.2], 'boya', { renk: '#d8d4cc' });
 
       const uzun = 2 * A - 34, adim = [
-        { ekle: [...kazik, ...kesson], kamera: 'alcak', odak: '*', etiket: 'TEMEL', karakter: 'goster', icerik: 'nehrin iki yanına dev beton kazıklar çakılır, üstlerine temel (kesson) dökülür', varsayilan: 'Önce nehrin iki yanına dev kazıklar çakar, üstüne temel dökersin.' },
+        { ekle: [...kazik, ...kesson], kamera: 'alcak', odak: 'temel_sol', etiket: 'TEMEL', karakter: 'goster', icerik: 'nehrin iki yanına dev beton kazıklar çakılır, üstlerine temel (kesson) dökülür', varsayilan: 'Önce nehrin iki yanına dev kazıklar çakar, üstüne temel dökersin.' },
         { ekle: [...altAyak, vinc], kamera: 'yan', odak: '*', etiket: `${Hm} M`, karakter: 'goster', icerik: `temelin üstünde dört kule ayağı kalıpla ${Hm} metreye yükselir, yanında kule vinci çalışır`, varsayilan: `Temelin üstünde kule ayakları ${Hm} metreye yükselir.` },
         { ekle: [...ustAyak, ...kiris], kamera: 'genis', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `kuleler ${H} metreye ulaşır, ayaklar enine kirişlerle birbirine bağlanır`, varsayilan: `Ama kuleler tek başına sallanır, kirişlerle birbirine bağlanır.` },
-        { ekle: [...ankraj, ...isci], kamera: 'dron', odak: '*', etiket: 'ANKRAJ', karakter: 'dusun', icerik: 'iki kıyıya kabloları tutacak devasa beton ankraj blokları dökülür', varsayilan: 'Kabloları tutmak için kıyılara dev beton bloklar dökersin.' },
+        { ekle: [...ankraj, ...isci], kamera: 'alcak', odak: 'ankraj_sol', etiket: 'ANKRAJ', karakter: 'dusun', icerik: 'iki kıyıya kabloları tutacak devasa beton ankraj blokları dökülür', varsayilan: 'Kabloları tutmak için kıyılara dev beton bloklar dökersin.' },
         { ekle: kab, kamera: 'genis', odak: '*', etiket: 'ANA KABLO', karakter: 'goster', icerik: 'ana kablolar ankrajdan kule tepelerine ve karşı kıyıya çekilir, binlerce çelik telden örülür', varsayilan: 'Binlerce çelik telden ana kablolar kulelerin tepesinden geçirilir.' },
         { ekle: aski, kamera: 'alcak', odak: '*', etiket: 'ASKI HALATI', karakter: 'goster', icerik: 'ana kablodan aşağı askı halatları sarkıtılır, tabliyeyi bunlar taşıyacak', varsayilan: 'Fakat yolu ne tutacak? Ana kablodan askı halatları sarkıtılır.' },
         { ekle: [duba, ...ortaT], kamera: 'genis', odak: '*', etiket: 'TABLİYE', karakter: 'goster', icerik: 'tabliye parçaları dubayla getirilip vinçle tek tek kaldırılır ve askılara asılır, köprü ortadan uzar', varsayilan: 'Tabliye parçaları dubayla gelir, vinçle tek tek askılara asılır.' },
         { ekle: [...yanT, yol], kamera: 'dron', odak: '*', etiket: `${uzun} M`, karakter: 'sasir', icerik: `yan açıklıklar da tamamlanır, köprü ${uzun} metreyle iki kıyıyı birleştirir, asfalt dökülür`, varsayilan: `Yan parçalar da takılınca ${uzun} metrelik köprü iki kıyıyı birleştirir.` },
-        { ekle: [...lamba, kamyon], hareket: [{ id: kamyon, tip: 'git', hedef: [A - 22, D + .3, -3] }], kamera: 'dron', odak: '*', etiket: 'TEST', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'lambalar yanar, ilk ağır kamyon geçerek köprüyü test eder', varsayilan: 'Lambalar yanar ve ilk kamyon geçer: köprü yükü taşıyor.' }
+        { ekle: [...lamba, kamyon], hareket: [{ id: kamyon, tip: 'git', hedef: [A - 22, D + .3, -3] }], kamera: 'alcak', odak: kamyon, etiket: 'TEST', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'lambalar yanar, ilk ağır kamyon geçerek köprüyü test eder', varsayilan: 'Lambalar yanar ve ilk kamyon geçer: köprü yükü taşıyor.' }
       ];
       return {
         ortam, parcalar: P, adim,

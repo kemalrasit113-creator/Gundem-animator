@@ -337,7 +337,7 @@ export function createEngine(width = 1080, height = 1920) {
         // deniz tabanı: su yüzeyinin altında kalan kazıklar/temeller görünsün
         const D = Math.max(12, -allBox.min.y + 3), sb = dunes(R0 * 6, S * 2, Math.min(S * .3, D * .5), '#5d6b5a', 6); sb.position.y = -D; add(sb);
         scene.fog = new THREE.Fog(0xcfdde4, R0 * 1.4, R0 * 7); }
-      else { const g = dunes(R0 * 7, S * 1.4, S * .7 + 6, '#6f8f45', 5); g.material = (() => { const m = mat('boya', '#6f8a44', { roughness: 1, map: texFor('noise'), normalMap: normalTex('rough') }); m.userData.tile = true; return tileM(m, R0 * 14); })(); add(g, trees(300, R0 * .8, R0 * 3.5, false, 4)); }
+      else { const g = dunes(R0 * 7, S * 1.4, S * .45 + 6, '#6f8f45', 5); g.material = (() => { const m = mat('boya', '#6f8a44', { roughness: 1, map: texFor('noise'), normalMap: normalTex('rough') }); m.userData.tile = true; return tileM(m, R0 * 14); })(); add(g, trees(300, R0 * .8, R0 * 3.5, false, 4)); }
     }
     if (useSky) scene.background = null; sunAt(ELEV.gunduz, sunDir); lightDir.copy(sunDir);
   }
@@ -360,6 +360,7 @@ export function createEngine(width = 1080, height = 1920) {
     return { p, holder, app, pivot, obj, box, giris, fix: V(0, 0, 0), size: Math.max(.5, box.getSize(new THREE.Vector3()).length() / 2), base: holder.position.clone(), t0: Infinity, dur: 1.2, gone: Infinity, moves: [], spins: [] };
   }
   /* ---------- fizik düzeltici: havada asılı parça, suya batmış gemi, milinden kopuk pervane kalmasın ---------- */
+  const ENVT = new Set(['su', 'zemin']); // nehir/zemin gibi çevre parçaları kadrajı ve sahne ölçeğini büyütmesin
   const FREE = new Set(['kablo', 'ucak', 'helikopter', 'uydu', 'gezegen', 'yildiz', 'duman', 'ates', 'denizalti']), ROT = new Set(['pervane', 'tekerlek', 'disli']);
   function physics(story) {
     if (ortam === 'uzay') return;
@@ -403,7 +404,7 @@ export function createEngine(width = 1080, height = 1920) {
       if (ortam === 'deniz' && (p.tip === 'su' || (p.tip === 'zemin' && (p.malzeme === 'su' || (Array.isArray(p.poz) && +p.poz[1] < 0))))) { const b = Array.isArray(p.boy) ? p.boy : [1, 1, 1]; if ((+b[0] || 1) * (+b[2] || +b[0] || 1) > 60) continue; }
       parts[p.id] = makePart(p); }
     if (!story.sablon) physics(story); // şablonlar elle doğru tasarlandı (asılı tabliye gibi) — düzeltici dokunmasın
-    allBox = new THREE.Box3(); for (const k in parts) allBox.union(parts[k].box); if (allBox.isEmpty()) allBox.set(V(-5, 0, -5), V(5, 5, 5));
+    allBox = new THREE.Box3(); for (const k in parts) if (!ENVT.has(parts[k].p.tip)) allBox.union(parts[k].box); if (allBox.isEmpty()) for (const k in parts) allBox.union(parts[k].box); if (allBox.isEmpty()) allBox.set(V(-5, 0, -5), V(5, 5, 5));
     allBox.getCenter(C0); S = Math.max(4, allBox.getSize(new THREE.Vector3()).length() / 2);
     Object.assign(sun.shadow.camera, { left: -S * 1.4, right: S * 1.4, top: S * 1.4, bottom: -S * 1.4, near: .5, far: S * 8 }); sun.shadow.camera.updateProjectionMatrix();
     camera.near = Math.max(.05, S * .01); camera.far = Math.max(4000, S * 60); camera.updateProjectionMatrix();
@@ -438,7 +439,7 @@ export function createEngine(width = 1080, height = 1920) {
   const posAt = (q, t) => { let p = q.base.clone(); for (const m of q.moves) if (t > m.st) { const k = smooth(clamp((t - m.st) / m.d)); p.lerp(m.to, k); } return p; };
   function boxOf(k, t) { if (k === '*' || !parts[k]) { if (!t || t < plan.segs[1].start) return allBox.clone(); const b = new THREE.Box3();
       const sg = plan.segs.find(e => t >= e.start && t < e.start + e.dur), te = sg ? sg.start + sg.dur : t; // sahne sonunda görünecek her şey (kamera sahne boyunca sabit kadraj)
-      for (const kk in parts) { const q = parts[kk]; if (te > q.t0 && t < q.gone + .5) b.union(boxOf(kk, t)); } return b.isEmpty() ? allBox.clone() : b; } const q = parts[k], b = q.box.clone(); return b.translate(posAt(q, t).sub(q.base)); }
+      for (const kk in parts) { const q = parts[kk]; if (te > q.t0 && t < q.gone + .5 && !ENVT.has(q.p.tip)) b.union(boxOf(kk, t)); } return b.isEmpty() ? allBox.clone() : b; } const q = parts[k], b = q.box.clone(); return b.translate(posAt(q, t).sub(q.base)); }
   function camPose(i, lt, dur, t) {
     const { k, cam } = focusOf(i), bx = boxOf(k, t), c = bx.getCenter(new THREE.Vector3()), sz = bx.getSize(new THREE.Vector3()), r0 = Math.max(.6, sz.length() / 2), r = k === '*' ? r0 : Math.max(r0, Math.min(S * .3, r0 * 3)), sd = ((i * 37) % 5 - 2);
     const fit = r / Math.sin(hf / 2) * .92; let dist = fit, el = .32, az = .55 + sd * .22, spd = .06;
