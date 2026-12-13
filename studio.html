@@ -80,8 +80,8 @@ th{color:var(--mute);font-weight:600}
         <div class="small"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ücretsiz al</a> · sahne planı ve Türkçe seslendirme</div></div>
       <div><label for="hfKey">Hugging Face token (önerilir)</label><input id="hfKey" type="password" placeholder="hf_..." autocomplete="off">
         <div class="small"><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Ücretsiz al</a> (“Read” yeterli) · ücretsiz GPU kotan artar</div></div>
-      <div><label for="polKey">Pollinations anahtarı (isteğe bağlı)</label><input id="polKey" type="password" placeholder="sk_..." autocomplete="off">
-        <div class="small"><a href="https://enter.pollinations.ai" target="_blank" rel="noopener">Al</a> · günlük ücretsiz kredi; video kredi harcar</div></div>
+      <div><label for="polKey">Pollinations anahtarı (önerilir)</label><input id="polKey" type="password" placeholder="sk_..." autocomplete="off">
+        <div class="small"><a href="https://enter.pollinations.ai" target="_blank" rel="noopener">Al</a> · ücretsiz hesap, günlük ücretsiz kredi. Görseller buradan çizilir, Hugging Face kotası videolara kalır</div></div>
       <div><label for="gmModel">Gemini metin modeli</label><input id="gmModel" value="gemini-2.5-flash"></div>
       <div><label for="gmTts">Gemini ses modeli</label><input id="gmTts" value="gemini-2.5-flash-preview-tts"></div>
       <div><label for="voiceName">Ses</label><select id="voiceName">
@@ -118,14 +118,15 @@ th{color:var(--mute);font-weight:600}
       <h2>2 · Sahneler</h2>
       <div class="row">
         <div><label for="imgSrc">Görsel motoru</label><select id="imgSrc">
-          <option value="hf">FLUX.1 · Hugging Face (ücretsiz)</option>
+          <option value="auto" selected>Otomatik (Pollinations anahtarı varsa onu, yoksa FLUX)</option>
+          <option value="hf">FLUX.1 · Hugging Face (GPU kotası harcar)</option>
           <option value="pol">Pollinations (anahtar ile)</option></select></div>
         <div><label for="vidSrc">Hareket motoru</label><select id="vidSrc">
           <option value="hf-wan" selected>Gerçek AI video · Wan 2.2 (karakter hareket eder)</option>
           <option value="local">Sinema motoru (sadece kamera hareketi, sınırsız)</option>
           <option value="hf-ltx">LTX-Video gerçek AI video · HF (ücretsiz kota)</option>
           <option value="pol">Pollinations video (anahtar, kredi)</option></select></div>
-        <p class="small wide" style="flex-basis:100%;margin:0">Gerçek AI video her sahne için 1-3 dakika sürer ve ücretsiz günlük GPU kotası kullanır (yaklaşık 4-8 sahne/gün). Kota dolarsa o sahne sinema motoruyla oynar ve sarı uyarı çıkar.</p>
+        <p class="small wide" style="flex-basis:100%;margin:0">Hugging Face ücretsiz GPU kotası günde yaklaşık 5 dakika: bu, günde 2-3 AI video sahnesi demek. Bu yüzden sadece “AI video yap” işaretli sahneler videoya çevrilir; diğerleri sinema motoruyla oynar. Ücretsiz Pollinations anahtarı eklersen görseller oradan çizilir ve GPU kotası tamamen videolara kalır.</p>
         <label class="chk"><input type="checkbox" id="autoVoice" checked> Seslendir (Gemini)</label>
       </div>
       <div class="row" style="margin-top:10px">
@@ -244,7 +245,7 @@ let saveT;function saveP(){clearTimeout(saveT);saveT=setTimeout(()=>{P.story=$('
 ['style','subs','grain','shake','bars'].forEach(k=>$(k).addEventListener('change',()=>{saveP();redraw()}));
 $('aspect').addEventListener('change',()=>{P.aspect=$('aspect').value;sizeCanvas();saveP();redraw()});
 $('mood').addEventListener('change',()=>{musicBuf=null});
-function newScene(o={}){return{id:uid(),text:o.text||'',prompt:o.prompt||'',move:o.move||'',motion:MOTIONS[o.motion]?o.motion:['zoomIn','panR','orbit','zoomOut','panL','up'][P.scenes.length%6],fx:FXS[o.fx]?o.fx:'none',dur:clamp(+o.dur||5,2,20)}}
+function newScene(o={}){return{id:uid(),text:o.text||'',prompt:o.prompt||'',move:o.move||'',motion:MOTIONS[o.motion]?o.motion:['zoomIn','panR','orbit','zoomOut','panL','up'][P.scenes.length%6],fx:FXS[o.fx]?o.fx:'none',dur:clamp(+o.dur||5,2,20),ai:o.ai!==false}}
 
 /* ================= 3. TUVAL ================= */
 const cv=$('cv'),cx=cv.getContext('2d');
@@ -424,14 +425,17 @@ async function hfRun(space,want,v){if(!space)throw new Error('Space adı boş');
   const r=await c.predict(name,args),url=findUrl(r.data,want);if(!url)throw new Error('Space sonuç dosyası vermedi');
   const fr=await fetch(url,/^hf_/.test(tok)?{headers:{Authorization:'Bearer '+tok}}:{});if(!fr.ok)throw new Error('dosya indirilemedi '+fr.status);
   return{blob:await fr.blob(),url}}
-function hfErr(e){const m=String(e?.message||e);if(/quota|exceeded|GPU|ZeroGPU/i.test(m))return 'ücretsiz GPU kotası doldu (Hugging Face token ekle ya da sonra dene)';if(/sleeping|paused|not found|404/i.test(m))return 'Space kapalı ya da uyuyor; ayarlardan başka Space yaz';return m}
+let quotaMsg='';
+function isQuota(e){return /quota|exceeded|runs limit|ZeroGPU/i.test(String(e?.message||e))}
+function hfErr(e){const m=String(e?.message||e);if(isQuota(m)){const w=/try again in\s*([\d:]+)/i.exec(m),left=/vs\.?\s*(\d+)s left/i.exec(m);
+    quotaMsg='Hugging Face ücretsiz GPU kotası doldu'+(w?` (yaklaşık ${w[1]} sonra yenilenir)`:' (24 saat içinde yenilenir)')+(left?`, kalan: ${left[1]} sn`:'');return quotaMsg}if(/sleeping|paused|not found|404/i.test(m))return 'Space kapalı ya da uyuyor; ayarlardan başka Space yaz';return m}
 
 function fullPrompt(s){return `${s.prompt||s.text}, ${STYLES[$('style').value]?.p||STYLES.cine.p}`}
 function videoPrompt(s){return `${s.move||s.prompt||s.text}. The character clearly performs this action with natural, continuous body movement. ${CAM[s.motion]||''}, realistic motion, cinematic, smooth, high quality`}
 const polKey=()=>$('polKey').value.trim();
 
 async function genImage(s){const[w,h]=GEN[$('aspect').value]||GEN['9:16'],prompt=fullPrompt(s),seed=s.seed??(s.seed=Math.floor(Math.random()*2e9));
-  const order=[$('imgSrc').value,'hf','pol'].filter((x,i,a)=>a.indexOf(x)===i&&(x!=='pol'||polKey())),errs=[];
+  const pick=$('imgSrc').value,order=(pick==='auto'?['pol','hf']:[pick,'hf','pol']).filter((x,i,a)=>a.indexOf(x)===i&&(x!=='pol'||polKey())),errs=[];
   for(const src of order){try{let blob,url=null;status(`Sahne ${idxOf(s)+1}: görsel çiziliyor (${src==='hf'?'FLUX · Hugging Face':'Pollinations'})…`);
     if(src==='hf'){const r=await hfRun($('hfImgSpace').value.trim(),'image',{prompt,negative:NEG,width:w,height:h,seed});blob=r.blob;url=r.url}
     else if(src==='pol'){const q=new URLSearchParams({width:w,height:h,seed});const md=$('polImgModel').value.trim();if(md)q.set('model',md);
@@ -441,14 +445,14 @@ async function genImage(s){const[w,h]=GEN[$('aspect').value]||GEN['9:16'],prompt
   throw new Error('Görsel üretilemedi → '+errs.join(' · '))}
 
 async function genVideo(s){let m=M(s.id);if(!m.imgBlob)await genImage(s);m=M(s.id);const want=$('vidSrc').value,errs=[];
-  const order=[want,'hf-wan','hf-ltx','pol'].filter((x,i,a)=>a.indexOf(x)===i&&x!=='local'&&(x!=='pol'||polKey()));
+  const order=[want,'hf-wan','hf-ltx','pol'].filter((x,i,a)=>a.indexOf(x)===i&&x!=='local'&&(x!=='pol'||polKey())&&!(quotaMsg&&/^hf/.test(x)));if(!order.length)throw new Error(quotaMsg||'video servisi yok');
   for(const src of order){try{status(`Sahne ${idxOf(s)+1}: gerçek AI video üretiliyor (${src==='hf-wan'?'Wan 2.2':src==='hf-ltx'?'LTX-Video':'Pollinations'})… 1-3 dakika sürebilir.`);let blob;
     if(src==='pol'){const q=new URLSearchParams({model:$('polVidModel').value.trim()||'alibaba/wan-2.2-fast',duration:5,aspectRatio:$('aspect').value});if(m.srcUrl&&/^https:/.test(m.srcUrl))q.set('image',m.srcUrl);
       const r=await fetch(`https://gen.pollinations.ai/video/${encodeURIComponent(videoPrompt(s)+', '+(s.prompt||''))}?${q}`,{headers:{Authorization:'Bearer '+polKey()}});if(!r.ok)throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,120));blob=await r.blob()}
     else{const[vw,vh]={'9:16':[512,896],'16:9':[896,512],'1:1':[640,640]}[$('aspect').value]||[512,896];
-      blob=(await hfRun($((src==='hf-wan'?'hfWan':'hfLtx')+'Space').value.trim(),'video',{image:m.imgBlob,prompt:videoPrompt(s),negative:NEGV,seed:Math.floor(Math.random()*2e9),duration:Math.min(5,+s.dur||5),width:vw,height:vh})).blob}
+      blob=(await hfRun($((src==='hf-wan'?'hfWan':'hfLtx')+'Space').value.trim(),'video',{image:m.imgBlob,prompt:videoPrompt(s),negative:NEGV,seed:Math.floor(Math.random()*2e9),duration:Math.min(3.5,+s.dur||5),width:vw,height:vh})).blob}
     if(!/^video\//.test(blob.type)&&blob.size<20000)throw new Error('video gelmedi');
-    await setVideo(s,blob.type.startsWith('video/')?blob:new Blob([blob],{type:'video/mp4'}));return src}catch(e){console.warn('video',src,e);errs.push(`${src}: ${/^hf/.test(src)?hfErr(e):e.message}`)}}
+    await setVideo(s,blob.type.startsWith('video/')?blob:new Blob([blob],{type:'video/mp4'}));return src}catch(e){console.warn('video',src,e);errs.push(`${src}: ${/^hf/.test(src)?hfErr(e):e.message}`);if(/^hf/.test(src)&&isQuota(e))break}}
   throw new Error(errs.join(' · '))}
 
 async function genVoice(s){if(!s.text.trim())return;const voice=($('voiceName').value.split('|')[0])||'Charon';
@@ -481,6 +485,7 @@ function renderCards(){const box=$('scenes');if(!P.scenes.length){box.innerHTML=
         <div class="row" style="margin-top:6px">
           <div><label for="mo_${s.id}">Kamera</label><select id="mo_${s.id}" data-k="motion">${Object.entries(MOTIONS).map(([k,v])=>`<option value="${k}"${k===s.motion?' selected':''}>${v}</option>`).join('')}</select></div>
           <div><label for="fx_${s.id}">Atmosfer</label><select id="fx_${s.id}" data-k="fx">${Object.entries(FXS).map(([k,v])=>`<option value="${k}"${k===s.fx?' selected':''}>${v}</option>`).join('')}</select></div>
+          <label class="chk" style="flex:0 1 150px"><input type="checkbox" data-k="ai"${s.ai!==false?' checked':''}> AI video yap</label>
           <div style="flex:0 1 90px"><label for="d_${s.id}">Süre (sn)</label><input id="d_${s.id}" data-k="dur" type="number" min="2" max="20" step="0.5" value="${s.dur}"></div>
         </div>
         <div class="meta"><span class="pill${m.img?' y':''}">${m.img?'✓':'·'} görsel</span><span class="pill${m.vid?' y':''}">${m.vid?'✓ AI video':'sinema motoru'}</span><span class="pill${m.voice?' y':''}">${m.voice?`✓ ses ${m.voice.duration.toFixed(1)} sn`:'ses yok'}</span></div>
@@ -498,13 +503,13 @@ function renderCards(){const box=$('scenes');if(!P.scenes.length){box.innerHTML=
       </div></div>`}).join('')}
 
 $('scenes').addEventListener('input',e=>{const k=e.target.dataset.k,card=e.target.closest('.sc');if(!k||!card)return;const s=P.scenes.find(x=>x.id===card.dataset.id);if(!s)return;
-  s[k]=k==='dur'?clamp(+e.target.value||5,2,20):e.target.value;if(k==='prompt')s.seed=undefined;saveP();redraw()});
+  s[k]=k==='dur'?clamp(+e.target.value||5,2,20):k==='ai'?e.target.checked:e.target.value;if(k==='prompt')s.seed=undefined;saveP();redraw()});
 let fileFor=null,micRec=null;
 $('scenes').addEventListener('click',async e=>{const b=e.target.closest('[data-act]'),card=e.target.closest('.sc');if(!b||!card)return;const s=P.scenes.find(x=>x.id===card.dataset.id),i=idxOf(s),act=b.dataset.act;
   const run=async(f,msg)=>{b.disabled=true;try{await f();status(msg)}catch(err){status('⚠ '+err.message)}finally{b.disabled=false}};
   if(act==='seek'){stopAll();layout();setT(s._s+.01)}
   else if(act==='img')await run(()=>{s.seed=undefined;return genImage(s)},`Sahne ${i+1} görseli hazır.`);
-  else if(act==='vid'){if($('vidSrc').value==='local')$('vidSrc').value='hf-wan';await run(()=>genVideo(s),`Sahne ${i+1} gerçek AI videosu hazır.`)}
+  else if(act==='vid'){if($('vidSrc').value==='local')$('vidSrc').value='hf-wan';quotaMsg='';await run(()=>genVideo(s),`Sahne ${i+1} gerçek AI videosu hazır.`)}
   else if(act==='voice'){if(!$('gmKey').value.trim()){status('Seslendirme için ⚙ ayarlara ücretsiz Gemini anahtarı ekle ya da 🎤 ile kendin kaydet.');$('setbox').open=true;return}await run(()=>genVoice(s),`Sahne ${i+1} seslendirildi.`)}
   else if(act==='mic')await recMic(s,b);
   else if(act==='file'){fileFor=s;$('file').click()}
@@ -523,13 +528,17 @@ async function recMic(s,b){if(micRec){micRec.stop();return}
 $('btnAdd').onclick=()=>{P.scenes.push(newScene({text:'',prompt:''}));renderCards();saveP();redraw();document.querySelector('.sc:last-child textarea')?.focus()};
 
 $('btnAll').onclick=async()=>{if(!P.scenes.length){status('Önce sahneleri oluştur.');return}
-  const btn=$('btnAll');btn.disabled=true;const useVid=$('vidSrc').value!=='local',useVoice=$('autoVoice').checked&&$('gmKey').value.trim(),notes=[];let k=0;const steps=P.scenes.length*(1+(useVid?1:0)+(useVoice?1:0));
-  const tick=()=>status(null,++k/steps*100);
+  const btn=$('btnAll');btn.disabled=true;quotaMsg='';const useVid=$('vidSrc').value!=='local',useVoice=$('autoVoice').checked&&$('gmKey').value.trim(),notes=[];let k=0;
+  const vidScenes=useVid?P.scenes.filter(s=>s.ai!==false):[],steps=P.scenes.length*(1+(useVoice?1:0))+vidScenes.length;const tick=()=>status(null,++k/steps*100);
   for(const s of P.scenes){const i=idxOf(s)+1,m=M(s.id);
     if(!m.img){try{await genImage(s)}catch(e){notes.push(`Sahne ${i} görsel: ${e.message}`)}}tick();
-    if(useVoice&&!m.voice&&s.text.trim()){try{status(`Sahne ${i}: seslendiriliyor…`);await genVoice(s)}catch(e){notes.push(`Sahne ${i} ses: ${e.message}`)}}if(useVoice)tick();
-    if(useVid&&!m.vid&&M(s.id).img){try{await genVideo(s)}catch(e){notes.push(`Sahne ${i} AI video olmadı, sinema motoru kullanılacak (${e.message})`)}}if(useVid)tick()}
-  btn.disabled=false;status(notes.length?'Bitti, bazı uyarılar var: '+notes.join(' | '):'Hepsi hazır! ▶ Oynat ile izle, ⏺ ile videoyu indir.',100);
+    if(useVoice&&!m.voice&&s.text.trim()){try{status(`Sahne ${i}: seslendiriliyor…`);await genVoice(s)}catch(e){notes.push(`Sahne ${i} ses: ${e.message}`)}}if(useVoice)tick()}
+  let skipped=0;
+  for(const s of vidScenes){const i=idxOf(s)+1;if(M(s.id).vid||!M(s.id).img){tick();continue}
+    if(quotaMsg&&!polKey()){skipped++;tick();continue}
+    try{await genVideo(s)}catch(e){if(!quotaMsg)notes.push(`Sahne ${i} AI video olmadı (${e.message})`);else skipped++}tick()}
+  if(quotaMsg)notes.unshift(`${quotaMsg}. ${skipped} sahne şimdilik sinema motoruyla oynayacak; kota yenilenince o sahnelerde 🎞 AI video'ya bas.`);
+  btn.disabled=false;status(notes.length?'Bitti. '+notes.join(' | '):'Hepsi hazır! ▶ Oynat ile izle, ⏺ ile videoyu indir.',100);
   if(!useVoice&&$('autoVoice').checked&&!$('gmKey').value.trim())status($('status').textContent+' (Seslendirme için ücretsiz Gemini anahtarı ekle.)')};
 
 /* ================= 8. OYNATMA VE KAYIT ================= */
