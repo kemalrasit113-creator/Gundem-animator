@@ -22,8 +22,8 @@ function synth(events, T) {
   for (const [t, k, v, n] of events) {
     if (k === 'w' || k === 'p' || k === 'b') { const b = Math.floor(t * 50), c = bins.get(b) || 0; if (c >= 3) continue; bins.set(b, c + 1);
       const s = Math.min(1, v / 1100); tone(t, (k === 'w' ? 700 : k === 'p' ? 420 : 1300) + s * 700 + rnd() * 120, .05 + s * .13, .05, 'sin', .3); }
-    else if (k === 'c') { const f = 260 * Math.pow(2, Math.min(n, 900) / 260); tone(t, Math.min(f, 2200), .26, .12, 'tri', .45); tone(t, 0, .07, .05, 'noise'); }
-    else if (k === 'm') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + i * .07, f, .22, .35, 'sin')); }
+    else if (k === 'c') { const f = 260 * Math.pow(2, Math.min(n, 900) / 260); tone(t, Math.min(f, 2200), .17, .12, 'tri', .45); tone(t, 0, .045, .05, 'noise'); }
+    else if (k === 'm') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + i * .07, f, .14, .35, 'sin')); }
     else if (k === 'x') { tone(t, 80, .7, 1.4, 'sin', .6); tone(t, 0, .45, .9, 'noise'); [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + .25 + i * .09, f, .2, .6, 'tri')); }
   }
   // hafif ritim yatağı: 120 bpm yumuşak tık + bas
@@ -87,7 +87,7 @@ async function make(page, spec, metin) {
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
   const events = await page.evaluate(() => SIM.events());
   fs.writeFileSync(wav, synth(events, T));
-  const mix = voice ? ['-i', voice, '-filter_complex', `[1:a]volume=0.38[s];[2:a]adelay=${OFF * 1000}|${OFF * 1000},volume=1.5[v];[s][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`, '-map', '0:v', '-map', '[a]'] : [];
+  const mix = voice ? ['-i', voice, '-filter_complex', `[1:a]volume=0.3[s];[2:a]adelay=${OFF * 1000}|${OFF * 1000},volume=1.6,asplit[v][k];[s][k]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350:makeup=1[sd];[sd][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`, '-map', '0:v', '-map', '[a]'] : [];
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(OUT, name + '.v.mp4'), '-i', wav, ...mix, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', mp4]);
   fs.rmSync(path.join(OUT, name + '.v.mp4')); fs.rmSync(wav); if (voice) fs.rmSync(voice);
   const maxN = events.filter(e => e[1] === 'c').reduce((m, e) => Math.max(m, e[3]), 1);
