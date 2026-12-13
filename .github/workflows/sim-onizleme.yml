@@ -1,0 +1,40 @@
+name: Sıkıştırma önizleme (YouTube'a yüklemez)
+on:
+  workflow_dispatch:
+    inputs:
+      videolar:
+        description: 'mekanizma:arena:palet:çarpan:tohum:süre (boşlukla ayır)'
+        default: 'makas:altigen:neon:3:1:46 pres:daire:lav:2.3:2:46 disli:kare:zehir:2.5:17:46'
+permissions:
+  contents: write
+concurrency:
+  group: sim-onizleme
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tarayıcıyı kur
+        run: |
+          npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Videoları üret (anlatım sesli)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VIDEOLAR: ${{ github.event.inputs.videolar }}
+        run: |
+          node auto/sim.mjs out --metin sim/metinler.json $VIDEOLAR
+          mkdir -p pv/sim && rm -f pv/sim/*.mp4
+          i=1; for f in out/sim-*.mp4; do ffmpeg -v error -y -i "$f" -vf scale=720:-2 -c:v libx264 -crf 25 -preset veryfast -c:a aac -b:a 128k "pv/sim/ornek$i-$(basename "$f" .mp4 | sed 's/^sim-//').mp4"; i=$((i+1)); done
+          cp out/sim-sonuc.json pv/sim/
+      - name: Önizlemeleri kaydet
+        run: |
+          git config user.name "gundem-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pv/sim
+          git diff --cached --quiet || (git commit -m "Önizleme: sesli sıkıştırma videoları" && (git push || (git pull --rebase && git push)))
