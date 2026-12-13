@@ -92,6 +92,8 @@ th{color:var(--mute);font-weight:600}
       <div><label for="polImgModel">Pollinations görsel modeli</label><input id="polImgModel" value="tongyi-mai/z-image-turbo"></div>
       <div><label for="polVidModel">Pollinations video modeli</label><input id="polVidModel" value="alibaba/wan-2.2-fast"></div>
     </div>
+    <div class="row" style="margin-top:12px"><button class="ok" id="btnCheck" type="button">✅ Anahtarları kontrol et</button></div>
+    <div id="checkOut" class="small" style="margin-top:8px;white-space:pre-line" role="status" aria-live="polite"></div>
     <p class="small">Anahtarlar yalnızca bu tarayıcıda saklanır ve sadece ilgili servise gönderilir. Bir Space kapanırsa Hugging Face'te aynı modelin başka bir Space'inin adını yazman yeterli.</p>
   </details>
 </header>
@@ -561,6 +563,21 @@ $('btnRec').onclick=async()=>{if(!P.scenes.length){status('Önce sahne ekle.');r
   if(canShare)$('btnShare').onclick=()=>navigator.share({files:[file],title:$('title').value||'Animasyon'}).catch(()=>{});
   status('Video hazır! İndir ya da paylaş.',100);$('btnRec').disabled=$('btnPlay').disabled=false;$('out').scrollIntoView({behavior:'smooth',block:'nearest'})};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)status('⚠ Sekmeden çıkınca tarayıcı çizimi yavaşlatır; kayıt sırasında bu sekmede kal.')});
+
+/* ---- Anahtar kontrolü ---- */
+$('btnCheck').onclick=async()=>{const out=$('checkOut'),lines=[];const show=()=>out.textContent=lines.join('\n');$('btnCheck').disabled=true;
+  ['gmKey','hfKey','polKey'].forEach(k=>{const el=$(k);el.value=el.value.trim();store.set(k,el.value)});
+  const gk=$('gmKey').value;lines.push('Gemini: kontrol ediliyor…');show();
+  if(!gk)lines[0]='❌ Gemini: anahtar boş. aistudio.google.com/apikey adresinden alıp yapıştır.';
+  else if(!/^AIza/.test(gk))lines[0]='⚠ Gemini: anahtar “AIza” ile başlamalı. Doğru yazıyı kopyaladığından emin ol.';
+  else try{const r=await fetch(`${GB}/models?pageSize=5&key=${encodeURIComponent(gk)}`),j=await r.json();lines[0]=j.error?'❌ Gemini: '+j.error.message:'✅ Gemini anahtarı çalışıyor (sahne planı ve ses hazır).'}catch(e){lines[0]='❌ Gemini: bağlanılamadı ('+e.message+')'}
+  show();const hk=$('hfKey').value;lines.push('Hugging Face: kontrol ediliyor…');show();
+  if(!hk)lines[1]='⚠ Hugging Face: token boş. Yine de çalışır ama ücretsiz kota çok az olur.';
+  else if(!/^hf_/.test(hk))lines[1]='⚠ Hugging Face: token “hf_” ile başlamalı. Doğru yazıyı kopyaladığından emin ol.';
+  else try{const r=await fetch('https://huggingface.co/api/whoami-v2',{headers:{Authorization:'Bearer '+hk}}),j=await r.json().catch(()=>({}));
+    lines[1]=r.ok?`✅ Hugging Face token'ı çalışıyor (hesap: ${j.name||'tamam'}).`:'❌ Hugging Face: token geçersiz ('+(j.error||r.status)+'). Yeni bir “Oku” token oluştur.'}catch(e){lines[1]='⚠ Hugging Face: buradan doğrulanamadı ('+e.message+'). Görsel üretirken denenecek.'}
+  if($('polKey').value)lines.push('ℹ Pollinations anahtarı girildi (isteğe bağlı).');
+  lines.push(lines[0].startsWith('✅')&&!lines[1].startsWith('❌')?'\nHazırsın! Fikrini yaz → ✨ Sahnelere böl → ⚡ Hepsini üret.':'\n❌ / ⚠ olan anahtarı düzeltip tekrar dene.');show();$('btnCheck').disabled=false};
 
 /* ================= 9. AÇILIŞ ================= */
 (async()=>{try{const s=JSON.parse(store.get('studio')||'null');if(s&&Array.isArray(s.scenes)){P={...P,...s,scenes:s.scenes.map(x=>({...newScene(x),id:x.id||uid(),seed:x.seed}))};
