@@ -269,13 +269,14 @@ async function make() {
   if (REPL && !old) throw new Error('Yenilenecek video geçmişte bulunamadı: ' + REPL);
   if (old) { const pp = readJSON(PLAN, null); if (!pp || pp.source.id !== old.sourceId) throw new Error('Bu videonun senaryosu artık kayıtlı değil, yenilenemiyor.'); log('Yenileniyor:', old.title, old.youtube); }
   if (!old && readJSON(HIST, []).some(h => h.date === today && h.slot === SLOT && h.youtube)) { log(`Bugünün ${SLOT} videosu zaten yüklendi, tekrar yapılmıyor.`); return; }
+  if (!old && !env.YENIDEN && readJSON(BEK, []).some(b => b.date === today && b.slot === SLOT)) { log(`Bugünün ${SLOT} videosu zaten onay bekliyor, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
   if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
   log('Video hazırlanıyor:', p.story.title, '· tarz:', p.style || 'cizgi');
   fs.mkdirSync(OUT, { recursive: true });
   const file = path.join(OUT, `${today}-${SLOT}.mp4`);
   let hasVoice;
-  if (p.style === 'sim') { hasVoice = await renderSim(p, file); if (!hasVoice) alert(`Akşam videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama sessiz anlatımla yüklendi: "${p.story.title}"`); }
+  if (p.style === 'sim') { hasVoice = await renderSim(p, file); if (!hasVoice) alert(`Akşam videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama anlatımsız hazırlandı: "${p.story.title}"`); }
   else {
     await page.evaluate(s => GA.openStory(s), p.story);
     hasVoice = await page.evaluate(() => !!GA.story.voice);
@@ -288,7 +289,40 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry = { date: today, slot: SLOT, ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry0 = { date: today, slot: SLOT, ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  if (ONAY && !old) return review(file, p, entry0);
+  await publish(file, p, entry0, old);
+}
+
+/* ---- Onay: video YouTube'a gitmeden önce kullanıcıya gösterilir (pv/onay önizleme + tam video GitHub Release'te bekler) ---- */
+const ONAY = env.ONAY !== '0', BEK = path.join(ROOT, 'auto/bekleyen.json'), ONAYDIR = path.join(ROOT, 'pv/onay');
+const sh = (cmd, args) => new Promise((ok, no) => { let e = ''; const p = spawn(cmd, args, { cwd: ROOT, env }); p.stderr.on('data', d => e += d); p.stdout.on('data', d => e += d); p.on('close', c => c ? no(new Error(cmd + ' ' + c + ': ' + e.slice(-400))) : ok(e)); });
+async function review(file, p, entry) {
+  const tag = `onay-${today}-${SLOT}`, prev = path.join(ONAYDIR, `${today}-${SLOT}.mp4`);
+  fs.mkdirSync(ONAYDIR, { recursive: true });
+  await sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '26', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', prev]);
+  await sh('gh', ['release', 'delete', tag, '-y', '--cleanup-tag']).catch(() => {});
+  await sh('gh', ['release', 'create', tag, file, '--title', `Onay bekliyor: ${p.story.title}`, '--notes', 'YouTube\'a yüklenmeden önce onay bekleyen video (otomatik).', '--prerelease']);
+  const bek = readJSON(BEK, []).filter(b => !(b.date === today && b.slot === SLOT));
+  bek.unshift({ date: today, slot: SLOT, tag, onizleme: `pv/onay/${today}-${SLOT}.mp4`, entry, plan: p });
+  fs.writeFileSync(BEK, JSON.stringify(bek, null, 1));
+  log(`ONAY BEKLİYOR: ${p.story.title} · önizleme ${prev} · tam video release ${tag}. Yüklemek için: mode=yayinla slot=${SLOT}`);
+  if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `video=${file}\n`);
+}
+async function yayinla() {
+  const bek = readJSON(BEK, []), b = bek.find(x => x.slot === SLOT && (!env.TARIH || x.date === env.TARIH));
+  if (!b) throw new Error(`Onay bekleyen ${SLOT} videosu yok`);
+  fs.mkdirSync(OUT, { recursive: true }); const file = path.join(OUT, `${b.date}-${b.slot}.mp4`);
+  await sh('gh', ['release', 'download', b.tag, '-p', '*.mp4', '-O', file, '--clobber']);
+  log('Onaylandı, yükleniyor:', b.plan.story.title);
+  await publish(file, b.plan, b.entry, null);
+  fs.writeFileSync(BEK, JSON.stringify(bek.filter(x => x !== b && !(x.date === b.date && x.slot === b.slot)), null, 1));
+  fs.rmSync(path.join(ROOT, b.onizleme), { force: true });
+  await sh('gh', ['release', 'delete', b.tag, '-y', '--cleanup-tag']).catch(e => log('release silinemedi:', e.message));
+}
+
+async function publish(file, p, entry, old) {
+  const buf = fs.readFileSync(file), r = { type: 'video/mp4' };
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);
@@ -321,6 +355,7 @@ try {
   if (mode === 'plan') { try { await stats(); } catch (e) { log('İstatistik alınamadı:', e.message); } await plan(); }
   else if (mode === 'make') await make();
   else if (mode === 'stats') await stats();
+  else if (mode === 'yayinla') await yayinla();
   else { await plan(); await make(); }
 } catch (e) { console.error('HATA:', e.message); process.exitCode = 1; alert(`Otomasyon hata verdi (${mode} ${SLOT}): ${e.message}`); }
 finally { flushAlerts(); await browser.close(); server.close(); }

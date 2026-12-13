@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan = incele + rapor, make = video yap ve yükle, stats = sadece rapor, all = hepsi'
+        description: 'plan = incele + rapor, make = video yap (onaya gönder), yayinla = onaylanan videoyu YouTube a yükle, stats = sadece rapor, all = hepsi'
         default: all
       slot:
         description: 'make için: ogle ya da aksam'
@@ -51,6 +51,8 @@ jobs:
           PRIVACY: ${{ vars.PRIVACY || 'public' }}
           REGION: ${{ vars.REGION || 'TR' }}
           AKSAM_3D: ${{ vars.AKSAM_3D }}
+          ONAY: ${{ vars.ONAY }}
+          GH_TOKEN: ${{ github.token }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
           INPUT_SLOT: ${{ github.event.inputs.slot }}
@@ -72,6 +74,7 @@ jobs:
           git config user.name "gundem-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A auto/ 2>/dev/null || true
+          git add -A pv/onay/ 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Otomatik: günlük video ve rapor" && (git push || (git pull --rebase && git push)))
       - name: Sorun varsa haber ver (GitHub bildirimi + e-posta)
         if: always() && steps.run.outputs.uyari != ''
