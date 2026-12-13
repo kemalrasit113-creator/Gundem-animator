@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-13",
+  "slot": "aksam",
+  "spec": "makas:altigen:neon:3:auto:46",
+  "mek": "makas",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Zeigarnik Etkisi",
+  "sourceId": "sim-2026-12-13-aksam",
+  "source": "Zeigarnik Etkisi",
+  "title": "Zeigarnik Etkisi",
+  "hook": "Bu top, yarım bıraktığın o işlerden biri.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/5ERMky-Yql4",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-13",
   "slot": "ogle",
   "style": "3d",
   "format": "muhendislik",
