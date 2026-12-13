@@ -1,0 +1,185 @@
+[
+ {
+  "mp4": "/home/runner/work/Gundem-animator/Gundem-animator/out/sim-makas-altigen-neon.mp4",
+  "maxN": 999,
+  "cfg": {
+   "mekanizma": "makas",
+   "arena": "altigen",
+   "palet": "neon",
+   "mult": 3,
+   "seed": 1,
+   "sure": 53,
+   "altyazi": [
+    {
+     "a": 0.8,
+     "b": 4.133481000000001,
+     "s": "Bu top, aklındaki tek bir düşünce."
+    },
+    {
+     "a": 4.1834810000000004,
+     "b": 9.6328915,
+     "s": "Küçük, zararsız, neredeyse görünmez."
+    },
+    {
+     "a": 9.6828915,
+     "b": 15.2529365,
+     "s": "Ama onu bastırmaya çalıştığın an, sıkışmaya başlar."
+    },
+    {
+     "a": 15.302936500000001,
+     "b": 20.6446945,
+     "s": "Ve bir düşünce ikiye, ikisi dörde dönüşür."
+    },
+    {
+     "a": 20.6946945,
+     "b": 25.096565,
+     "s": "Psikologlar buna beyaz ayı etkisi der."
+    },
+    {
+     "a": 25.146565,
+     "b": 30.8708615,
+     "s": "Bir şeyi düşünmemeye çalıştıkça, aklına daha sık gelir."
+    },
+    {
+     "a": 30.9208615,
+     "b": 36.347653,
+     "s": "Gece yatağa uzandığında, bin düşünceyle baş başa kalırsın."
+    },
+    {
+     "a": 36.397653,
+     "b": 41.2845235,
+     "s": "Oysa hepsi, tek bir küçük toptan başladı."
+    },
+    {
+     "a": 41.334523499999996,
+     "b": 48.11,
+     "s": "Bir dahaki sefere onu sıkıştırma. Sadece fark et, ve bırak."
+    }
+   ]
+  },
+  "baslik": "Bastırdığın düşünce neden çoğalır?",
+  "ses": true
+ },
+ {
+  "mp4": "/home/runner/work/Gundem-animator/Gundem-animator/out/sim-pres-daire-lav.mp4",
+  "maxN": 999,
+  "cfg": {
+   "mekanizma": "pres",
+   "arena": "daire",
+   "palet": "lav",
+   "mult": 2.3,
+   "seed": 2,
+   "sure": 46,
+   "altyazi": [
+    {
+     "a": 0.8,
+     "b": 3.9943425,
+     "s": "Bir gün birine küçük bir iyilik yaparsın."
+    },
+    {
+     "a": 4.0443425,
+     "b": 8.038015999999999,
+     "s": "Bir gülümseme, belki sadece bir nasılsın."
+    },
+    {
+     "a": 8.088016,
+     "b": 11.658504,
+     "s": "Sana göre önemsiz, tek bir top kadar."
+    },
+    {
+     "a": 11.708504000000001,
+     "b": 15.634568999999999,
+     "s": "Ama o kişi, zor bir günün altında eziliyordu."
+    },
+    {
+     "a": 15.684569,
+     "b": 20.532052,
+     "s": "O iyilik onun içinde çoğalır, o da bir başkasına uzanır."
+    },
+    {
+     "a": 20.582052,
+     "b": 25.341597999999998,
+     "s": "Araştırmalar, iyiliğin insandan insana bulaştığını gösteriyor."
+    },
+    {
+     "a": 25.391598,
+     "b": 27.44983,
+     "s": "Sen bunu hiç göremezsin."
+    },
+    {
+     "a": 27.49983,
+     "b": 32.3936275,
+     "s": "Ama bugün yaptığın tek bir iyilik, belki yüzlerce kalbe dokunur."
+    },
+    {
+     "a": 32.4436275,
+     "b": 37.059999999999995,
+     "s": "O yüzden küçük deme. Hiçbir iyilik küçük değildir."
+    }
+   ]
+  },
+  "baslik": "Küçük bir iyilik kaç kalbe dokunur?",
+  "ses": true
+ },
+ {
+  "mp4": "/home/runner/work/Gundem-animator/Gundem-animator/out/sim-disli-kare-zehir.mp4",
+  "maxN": 999,
+  "cfg": {
+   "mekanizma": "disli",
+   "arena": "kare",
+   "palet": "zehir",
+   "mult": 2.5,
+   "seed": 17,
+   "sure": 46,
+   "altyazi": [
+    {
+     "a": 0.8,
+     "b": 3.8338660000000004,
+     "s": "Endişe hep küçük başlar."
+    },
+    {
+     "a": 3.8838660000000003,
+     "b": 8.283197499999998,
+     "s": "Ya yetişemezsem, diye tek bir soru."
+    },
+    {
+     "a": 8.333197499999999,
+     "b": 14.572494,
+     "s": "Sonra hayatın çarkları döner, o soruyu sıkıştırır."
+    },
+    {
+     "a": 14.622494000000001,
+     "b": 18.3706465,
+     "s": "Ve bir soru, yüz soruya dönüşür."
+    },
+    {
+     "a": 18.4206465,
+     "b": 23.0363375,
+     "s": "Ama şunu bil: endişelendiğin şeylerin çoğu hiç gerçekleşmez."
+    },
+    {
+     "a": 23.0863375,
+     "b": 29.9011,
+     "s": "Zihnin, olmayan bir felaketin provasını yapar."
+    },
+    {
+     "a": 29.9511,
+     "b": 32.4881295,
+     "s": "Çarkı belki durduramazsın."
+    },
+    {
+     "a": 32.5381295,
+     "b": 36.508322,
+     "s": "Ama nefes alabilirsin. Yavaşça, derin."
+    },
+    {
+     "a": 36.558322,
+     "b": 41.01,
+     "s": "Ve tek bir topa geri dönebilirsin."
+    }
+   ]
+  },
+  "baslik": "Endişe neden büyür?",
+  "ses": true
+ }
+]
