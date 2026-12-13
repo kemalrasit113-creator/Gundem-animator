@@ -87,6 +87,9 @@ def main():
     metin = [f"{gun}. gün. {ad}. Sayfa {bas + 1} ile {son} arası."]
     for i in range(bas, son):
         metin += [duzelt(p) for p in sayfa_metni(doc[i], govde)]
+    maddeler = [int(m) for m in re.findall(r"Madde (\d+)\.", " ".join(metin[1:]))]
+    if maddeler:  # kitapla karşılaştırmak için madde aralığı
+        metin[0] += f" Madde {maddeler[0]} ile madde {maddeler[-1]} arası."
     not_yolu = WORK / "not.txt"  # uzman erbaş için kısa not (isteğe bağlı)
     if not_yolu.exists() and not_yolu.read_text().strip():
         metin.append("Uzman erbaş olarak sizin için not. " + not_yolu.read_text().strip())
