@@ -120,7 +120,7 @@ async function plan3D() {
     log('Senaryo hazır:', story.title, '→', story.hook, '· ortam:', story.ortam, '· parça:', (story.parcalar || []).length);
     return;
   }
-  try {
+  if (env.THEME) { theme = env.THEME; log('Konu elle verildi:', theme); } else try {
     log('YouTube\'da tutan "adım adım yapım" Shorts\'ları taranıyor…');
     const t = await page.evaluate(r => GA.trend3D(r), recent);
     theme = t.theme; src = t.src; dunya = t.dunya; log('Trend:', src ? `${src.title} (${src.views} izlenme)` : '-', '→', t.why);
