@@ -478,19 +478,19 @@ Sadece JSON: {"theme":"tek Türkçe cümle: ne anlatılıyor ve hangi adımlarla
 function prepGen(s){
   const num=(a,lo=-3000,hi=3000)=>Array.isArray(a)&&a.length?[0,1,2].map(i=>clamp(+a[i]||0,lo,hi)):null,ids=new Set();
   s.dunya='genel';s.ortam=String(s.ortam||'studyo');
-  s.parcalar=(Array.isArray(s.parcalar)?s.parcalar:[]).filter(p=>p&&p.id&&p.tip).slice(0,40).map(p=>{let id=String(p.id).slice(0,30);while(ids.has(id))id+='_';ids.add(id);
+  s.parcalar=(Array.isArray(s.parcalar)?s.parcalar:[]).filter(p=>p&&p.id&&p.tip).slice(0,s.sablon?90:40).map(p=>{let id=String(p.id).slice(0,30);while(ids.has(id))id+='_';ids.add(id);
     const hr=p.hareket&&typeof p.hareket==='object'&&p.hareket.tip?{tip:String(p.hareket.tip),eksen:String(p.hareket.eksen||'y'),hiz:+p.hareket.hiz||1}:null;
     return{id,tip:String(p.tip),poz:num(p.poz)||[0,0,0],boy:num(p.boy,.02,2000)||[1,1,1],malzeme:p.malzeme?String(p.malzeme):'',renk:/^#[0-9a-f]{3,6}$/i.test(p.renk||'')?p.renk:'',don:num(p.don,-360,360),son:num(p.son),giris:p.giris?String(p.giris):'',hareket:hr}});
   if(s.parcalar.length<2)throw new Error('3D sahnede parça yok');
   const seen=new Set();
-  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,5);ekle.forEach(k=>seen.add(k));
+  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,s.sablon?12:9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,s.sablon?40:5);ekle.forEach(k=>seen.add(k));
     const hareket=(Array.isArray(x.hareket)?x.hareket:[]).filter(m=>m&&ids.has(String(m.id))&&['git','don','calis','dur'].includes(m.tip)).slice(0,4).map(m=>({id:String(m.id),tip:m.tip,hedef:num(m.hedef),eksen:String(m.eksen||'y'),hiz:+m.hiz||1,sure:+m.sure||0}));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).map(String).filter(k=>ids.has(k)),hareket,
-      kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
+      kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))||x.odak==='*'?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
       efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
   if(!s.scenes.length)throw new Error('3D senaryo boş döndü');
   if(/deniz|okyanus|sualti|su_alti/i.test(s.ortam)&&s.ortam!=='deniz')s.ortam='deniz';
-  buildOrder(s);
+  if(!s.sablon)buildOrder(s); // şablon sırası zaten elle doğru
   // kalite kontrolü: zayıf senaryo videoya dönmesin, yeniden yazdırılsın
   const empty=s.scenes.filter(x=>!x.ekle.length&&!x.hareket.length&&!x.kaldir.length).length;
   if(s.parcalar.length<8)throw new Error(`senaryo zayıf: sadece ${s.parcalar.length} parça (en az 8)`);
@@ -512,19 +512,36 @@ function buildOrder(s){
   const near=(pt,b,m)=>pt[0]>b.x0-m&&pt[0]<b.x1+m&&pt[1]>b.y0-m&&pt[1]<b.y1+m&&pt[2]>b.z0-m&&pt[2]<b.z1+m;
   for(let pass=0;pass<4;pass++)for(const p of P){if(sc[p.id]==null)continue;const a=B[p.id];let need=sc[p.id];
     for(const q of P){if(q===p||sc[q.id]==null||sc[q.id]<=need)continue;const b=B[q.id];let sup=false;
-      if(p.tip==='kablo'&&p.son){const m=Math.max(1.5,(b.y1-b.y0)*.04),[hi,lo]=p.poz[1]>=p.son[1]?[p.poz,p.son]:[p.son,p.poz];sup=near(hi,b,m)||(lo[1]<5&&near(lo,b,m))} // kablo: üst bağlantısı (ve yerdeki ankrajı) önce
-      else{const tol=Math.max(.5,(b.y1-b.y0)*.08);sup=Math.abs(a.y0-b.y1)<tol&&a.x0<b.x1&&a.x1>b.x0&&a.z0<b.z1&&a.z1>b.z0&&a.y0>b.y0}
+      if(p.tip==='kablo'&&p.son){const m=Math.max(1.5,(b.y1-b.y0)*.04),[hi,lo]=p.poz[1]>=p.son[1]?[p.poz,p.son]:[p.son,p.poz];sup=(q.tip!=='kablo'||b.y1>=hi[1]-.5)&&(near(hi,b,m)||(lo[1]<5&&near(lo,b,m)))} // kablo: üst bağlantısı (ve yerdeki ankrajı) önce
+      else if(q.tip!=='kablo'){const tol=Math.max(.5,(b.y1-b.y0)*.08);sup=Math.abs(a.y0-b.y1)<tol&&a.x0<b.x1&&a.x1>b.x0&&a.z0<b.z1&&a.z1>b.z0&&a.y0>b.y0}
       if(sup)need=sc[q.id]}
     if(need!==sc[p.id])move(p.id,need)}
   const P2=Object.fromEntries(P.map(p=>[p.id,p])),key=k=>{const p=P2[k];if(p.tip!=='kablo'||!p.son)return B[k].y0;const v=Math.abs(p.son[1]-p.poz[1]),hz=Math.hypot(p.son[0]-p.poz[0],p.son[2]-p.poz[2]);return 1e4+(v>hz*2?1:0)}; // askı halatları ana kablodan sonra
   for(const x of s.scenes)x.ekle.sort((m,n)=>key(m)-key(n));
 }
+/* Şablonlu 3D: sahne elle tasarlı (sablon.js), yapay zekâ sadece her adımın anlatımını yazar */
+async function sablon3D(key,seed){
+  const T=(await import('./sablon.js')).SABLON[key];if(!T)throw new Error('şablon yok: '+key);
+  const o=T.yap(seed),n=o.adim.length,V=o.varsayilan;let t=null;
+  if($('gmKey').value.trim()){
+    const p=`Sen YouTube Shorts'ta milyonlarca izlenen "adım adım nasıl yapılır" 3D animasyonlarının Türkçe anlatım yazarısın.
+Konu: ${T.konu}. Önemli ölçüler: ${Object.entries(o.olcu).map(([k,v])=>k+' '+v+' m').join(', ')}.
+Video ${n} adımdan oluşuyor ve ekranda TAM OLARAK şunlar sırayla oluyor (sıra ve içerik değişmez):
+${o.adim.map((a,i)=>`${i+1}. ${a.icerik}`).join('\n')}
+Görev: her adım için TEK kısa cümle yaz (7-12 kelime). Cümle sadece o adımda ekranda olanı anlatsın, sonraki adımları önceden söyleme. İzleyiciye "sen" diye seslen, bazı cümleler bir sorunu ortaya koysun ("ama…", "fakat…") ve sonraki adım onu çözsün. Gerçek mühendislik bilgisi ver, sayılar yukarıdaki ölçülerle uyumlu olsun. Abartma, uydurma yok.
+Ayrıca: "hook" ilk saniyede durduran, EN FAZLA 8 kelimelik soru; "outro" yorum yaptıran kısa soru; "title" en fazla 5 kelime; "yt_title" en fazla 60 karakter; "yt_desc" 2 cümle; "hashtags" 5-8 Türkçe etiket (#shorts dahil).
+Sadece JSON: {"title":"","hook":"","outro":"","yt_title":"","yt_desc":"","hashtags":[],"anlatim":["${n} cümle"]}`;
+    for(let a=0;a<2&&!t;a++){try{const j=await gemini(($('gmModel').value.trim()||'gemini-3.5-flash').replace(/-lite$/,''),{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.8}});
+      const x=parseJSON(j.candidates[0].content.parts.map(q=>q.text||'').join(''));if(!Array.isArray(x.anlatim)||x.anlatim.length!==n||x.anlatim.some(c=>!String(c).trim()))throw new Error('anlatım sayısı tutmadı');t=x}catch(e){console.warn('Şablon anlatımı',e)}}}
+  const s={...V,...(t||{}),ortam:o.ortam,parcalar:o.parcalar,sablon:key,dunya:'genel',
+    scenes:o.adim.map((a,i)=>({narration:String(t?t.anlatim[i]:a.varsayilan),ekle:a.ekle,kaldir:[],hareket:a.hareket||[],kamera:a.kamera,odak:a.odak||'',etiket:a.etiket||'',efekt:'none',zaman:a.zaman||'gunduz',isik:!!a.isik,karakter:a.karakter||'goster',vurgu:[]}))};
+  delete s.anlatim;return prep3D(s)}
 function prep3D(s){
   s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
   if(s.dunya!=='vadi'&&(s.dunya==='genel'||Array.isArray(s.parcalar)))return prepGen(s);
   s.dunya='vadi';
   const seen=new Set();
-  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
+  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,s.sablon?12:9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).filter(k=>KITS3D[k]&&!seen.has(k)).slice(0,2);ekle.forEach(k=>seen.add(k));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).filter(k=>KITS3D[k]),su:x.su==null||x.su===''?null:clamp(+x.su||0),
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron'],'yakin'),odak:KITS3D[x.odak]?x.odak:'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
       efekt:pick(x.efekt,['none','sizinti','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
@@ -1150,7 +1167,7 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={gem:async p=>{const j=await gemini($('gmModel').value.trim()||'gemini-3.5-flash-lite',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:1}});return j.candidates[0].content.parts.map(x=>x.text||'').join('')},ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,FMT,FMTKEYS,trendFmt,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={sablon3D,SABLONLAR:()=>import('./sablon.js').then(m=>Object.keys(m.SABLON)),gem:async p=>{const j=await gemini($('gmModel').value.trim()||'gemini-3.5-flash-lite',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:1}});return j.candidates[0].content.parts.map(x=>x.text||'').join('')},ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,FMT,FMTKEYS,trendFmt,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>

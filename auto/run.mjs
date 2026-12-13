@@ -120,6 +120,18 @@ async function plan3D() {
     log('Senaryo hazır:', story.title, '→', story.hook, '· ortam:', story.ortam, '· parça:', (story.parcalar || []).length);
     return;
   }
+  // öğlen: elle tasarlanmış inşaat şablonu (yapay zekâ sadece anlatımı yazar) — en uzun süredir kullanılmayan şablon
+  if (!env.THEME && !env.SABLON_OFF) {
+    const keys = await page.evaluate(() => GA.SABLONLAR()), lastS = k => { const i = hist.findIndex(h => h.sablon === k); return i < 0 ? 1e9 : i; };
+    const key = env.SABLON && keys.includes(env.SABLON) ? env.SABLON : [...keys].sort((a, b) => lastS(b) - lastS(a))[0], seed = Math.floor(Date.parse(today) / 864e5) + (SLOT === 'aksam' ? 7 : 0);
+    log('İnşaat şablonu:', key, '· varyasyon', seed);
+    let story, err;
+    for (let a = 0; a < 3 && !story; a++) { try { story = await page.evaluate(([k, sd]) => GA.sablon3D(k, sd).then(x => GA.strip(x)), [key, seed]); } catch (e) { err = e; log('Şablon denemesi başarısız:', e.message); await page.waitForTimeout(5000); } }
+    if (!story) throw err;
+    fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: '3d', format: 'muhendislik', sablon: key, source: { id: `3d-${today}-${SLOT}`, title: story.title }, theme: story.title, story }, null, 1));
+    log('Şablonlu senaryo hazır:', story.title, '→', story.hook, '· sahne:', story.scenes.length, '· parça:', story.parcalar.length);
+    return;
+  }
   if (env.THEME) { theme = env.THEME; log('Konu elle verildi:', theme); } else try {
     log('YouTube\'da tutan "adım adım yapım" Shorts\'ları taranıyor…');
     const t = await page.evaluate(r => GA.trend3D(r), recent);
@@ -290,7 +302,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry0 = { date: today, slot: SLOT, ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if (ONAY && !old) return review(file, p, entry0);
   await publish(file, p, entry0, old);
 }

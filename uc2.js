@@ -402,7 +402,7 @@ export function createEngine(width = 1080, height = 1920) {
       // açık denizde dev "su" kutusu her şeyi yutuyordu: deniz zaten var
       if (ortam === 'deniz' && (p.tip === 'su' || (p.tip === 'zemin' && (p.malzeme === 'su' || (Array.isArray(p.poz) && +p.poz[1] < 0))))) { const b = Array.isArray(p.boy) ? p.boy : [1, 1, 1]; if ((+b[0] || 1) * (+b[2] || +b[0] || 1) > 60) continue; }
       parts[p.id] = makePart(p); }
-    physics(story);
+    if (!story.sablon) physics(story); // şablonlar elle doğru tasarlandı (asılı tabliye gibi) — düzeltici dokunmasın
     allBox = new THREE.Box3(); for (const k in parts) allBox.union(parts[k].box); if (allBox.isEmpty()) allBox.set(V(-5, 0, -5), V(5, 5, 5));
     allBox.getCenter(C0); S = Math.max(4, allBox.getSize(new THREE.Vector3()).length() / 2);
     Object.assign(sun.shadow.camera, { left: -S * 1.4, right: S * 1.4, top: S * 1.4, bottom: -S * 1.4, near: .5, far: S * 8 }); sun.shadow.camera.updateProjectionMatrix();
@@ -431,13 +431,14 @@ export function createEngine(width = 1080, height = 1920) {
     const st = plan.story.scenes, n = st.length;
     if (i <= 0) return { k: '*', cam: 'giris' };
     if (i > n) return { k: '*', cam: 'kapanis' };
-    const s = st[i - 1]; let k = s.odak && parts[s.odak] ? s.odak : (s.ekle || []).find(x => parts[x]) || (s.hareket || []).map(h => h?.id).find(x => parts[x]);
+    const s = st[i - 1]; if (s.odak === '*') return { k: '*', cam: s.kamera || 'genis' }; let k = s.odak && parts[s.odak] ? s.odak : (s.ekle || []).find(x => parts[x]) || (s.hareket || []).map(h => h?.id).find(x => parts[x]);
     for (let j = i - 1; j >= 1 && !k; j--) { const q = st[j - 1]; k = q.odak && parts[q.odak] ? q.odak : (q.ekle || []).find(x => parts[x]); }
     return { k: k || '*', cam: s.kamera || 'yakin' };
   }
   const posAt = (q, t) => { let p = q.base.clone(); for (const m of q.moves) if (t > m.st) { const k = smooth(clamp((t - m.st) / m.d)); p.lerp(m.to, k); } return p; };
   function boxOf(k, t) { if (k === '*' || !parts[k]) { if (!t || t < plan.segs[1].start) return allBox.clone(); const b = new THREE.Box3();
-      for (const kk in parts) { const q = parts[kk]; if (t >= q.t0 && t < q.gone + .5) b.union(boxOf(kk, t)); } return b.isEmpty() ? allBox.clone() : b; } const q = parts[k], b = q.box.clone(); return b.translate(posAt(q, t).sub(q.base)); }
+      const sg = plan.segs.find(e => t >= e.start && t < e.start + e.dur), te = sg ? sg.start + sg.dur : t; // sahne sonunda görünecek her şey (kamera sahne boyunca sabit kadraj)
+      for (const kk in parts) { const q = parts[kk]; if (te > q.t0 && t < q.gone + .5) b.union(boxOf(kk, t)); } return b.isEmpty() ? allBox.clone() : b; } const q = parts[k], b = q.box.clone(); return b.translate(posAt(q, t).sub(q.base)); }
   function camPose(i, lt, dur, t) {
     const { k, cam } = focusOf(i), bx = boxOf(k, t), c = bx.getCenter(new THREE.Vector3()), sz = bx.getSize(new THREE.Vector3()), r0 = Math.max(.6, sz.length() / 2), r = k === '*' ? r0 : Math.max(r0, Math.min(S * .3, r0 * 3)), sd = ((i * 37) % 5 - 2);
     const fit = r / Math.sin(hf / 2) * .92; let dist = fit, el = .32, az = .55 + sd * .22, spd = .06;
