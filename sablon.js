@@ -21,7 +21,7 @@ export const SABLON = {
       const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
       const kablo = (id, p, q) => k(id, 'kablo', p, [1, .9, 1], 'celik', { son: q.map(r1), renk: '#3a3f46' });
 
-      k('nehir', 'su', [0, -2.5, 0], [2 * (a + 34), 2.8, 2 * a + 160], 'su'); // uzak tepelerin içinden geçmesin
+      k('nehir', 'su', [0, -2.5, 0], [2 * (a + 34), 2.8, 2000], 'su'); // iki dağ arasındaki vadiden ufka kadar akan büyük dere
       const kazik = [], kesson = [], altAyak = [], ustAyak = [], kiris = [];
       for (const sx of [-1, 1]) {
         for (const sz of [-1, 1]) kazik.push(k(`kazik_${sx < 0 ? 'sol' : 'sag'}_${sz < 0 ? 'on' : 'arka'}`, 'silindir', [sx * a, -4, sz * zL], [7, 8, 7], 'beton', { renk: '#9c978d' }));
@@ -66,11 +66,12 @@ export const SABLON = {
         { ekle: kab, kamera: 'genis', odak: '*', etiket: 'ANA KABLO', karakter: 'goster', icerik: 'ana kablolar ankrajdan kule tepelerine ve karşı kıyıya çekilir, binlerce çelik telden örülür', varsayilan: 'Binlerce çelik telden ana kablolar kulelerin tepesinden geçirilir.' },
         { ekle: aski, kamera: 'alcak', odak: '*', etiket: 'ASKI HALATI', karakter: 'goster', icerik: 'ana kablodan aşağı askı halatları sarkıtılır, tabliyeyi bunlar taşıyacak', varsayilan: 'Fakat yolu ne tutacak? Ana kablodan askı halatları sarkıtılır.' },
         { ekle: [duba, ...ortaT], kamera: 'genis', odak: '*', etiket: 'TABLİYE', karakter: 'goster', icerik: 'tabliye parçaları dubayla getirilip vinçle tek tek kaldırılır ve askılara asılır, köprü ortadan uzar', varsayilan: 'Tabliye parçaları dubayla gelir, vinçle tek tek askılara asılır.' },
-        { ekle: [...yanT, yol], kamera: 'dron', odak: '*', etiket: `${uzun} M`, karakter: 'sasir', icerik: `yan açıklıklar da tamamlanır, köprü ${uzun} metreyle iki kıyıyı birleştirir, asfalt dökülür`, varsayilan: `Yan parçalar da takılınca ${uzun} metrelik köprü iki kıyıyı birleştirir.` },
+        { ekle: [...yanT, yol], kaldir: [vinc, duba], kamera: 'dron', odak: '*', etiket: `${uzun} M`, karakter: 'sasir', icerik: `yan açıklıklar da tamamlanır, köprü ${uzun} metreyle iki kıyıyı birleştirir, asfalt dökülür`, varsayilan: `Yan parçalar da takılınca ${uzun} metrelik köprü iki kıyıyı birleştirir.` },
         { ekle: [...lamba, kamyon], hareket: [{ id: kamyon, tip: 'git', hedef: [A - 22, D + .3, -3] }], kamera: 'alcak', odak: kamyon, etiket: 'TEST', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'lambalar yanar, ilk ağır kamyon geçerek köprüyü test eder', varsayilan: 'Lambalar yanar ve ilk kamyon geçer: köprü yükü taşıyor.' }
       ];
       return {
         ortam, parcalar: P, adim,
+        vadi: { bant: A + 30, yuk: Math.round(H * 1.8), nehir: a + 34 },          // köprü iki dağın arasındaki vadide
         olcu: { acik: 2 * a, kule: H, uzun, tabliye: D },
         varsayilan: { title: 'Dev Asma Köprü', hook: `${uzun} metrelik boşluğu nasıl geçersin?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dev Asma Köprü Adım Adım Nasıl Yapılır?', yt_desc: `Kazıklardan kablolara, ${uzun} metrelik bir asma köprünün yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#köprü', '#mühendislik', '#inşaat', '#asmaköprü', '#nasılyapılır'] }
       };

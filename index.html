@@ -533,8 +533,8 @@ Ayrıca: "hook" ilk saniyede durduran, EN FAZLA 8 kelimelik soru; "outro" yorum 
 Sadece JSON: {"title":"","hook":"","outro":"","yt_title":"","yt_desc":"","hashtags":[],"anlatim":["${n} cümle"]}`;
     for(let a=0;a<2&&!t;a++){try{const j=await gemini(($('gmModel').value.trim()||'gemini-3.5-flash').replace(/-lite$/,''),{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.8}});
       const x=parseJSON(j.candidates[0].content.parts.map(q=>q.text||'').join(''));if(!Array.isArray(x.anlatim)||x.anlatim.length!==n||x.anlatim.some(c=>!String(c).trim()))throw new Error('anlatım sayısı tutmadı');t=x}catch(e){console.warn('Şablon anlatımı',e)}}}
-  const s={...V,...(t||{}),ortam:o.ortam,parcalar:o.parcalar,sablon:key,dunya:'genel',
-    scenes:o.adim.map((a,i)=>({narration:String(t?t.anlatim[i]:a.varsayilan),ekle:a.ekle,kaldir:[],hareket:a.hareket||[],kamera:a.kamera,odak:a.odak||'',etiket:a.etiket||'',efekt:'none',zaman:a.zaman||'gunduz',isik:!!a.isik,karakter:a.karakter||'goster',vurgu:[]}))};
+  const s={...V,...(t||{}),ortam:o.ortam,parcalar:o.parcalar,vadi:o.vadi||null,sablon:key,dunya:'genel',
+    scenes:o.adim.map((a,i)=>({narration:String(t?t.anlatim[i]:a.varsayilan),ekle:a.ekle,kaldir:a.kaldir||[],hareket:a.hareket||[],kamera:a.kamera,odak:a.odak||'',etiket:a.etiket||'',efekt:'none',zaman:a.zaman||'gunduz',isik:!!a.isik,karakter:a.karakter||'goster',vurgu:[]}))};
   delete s.anlatim;return prep3D(s)}
 function prep3D(s){
   s.kind='3d';s.tone='belgesel';s.hook=s.hook||s.title;s.outro=s.outro||'Sence sırada ne var? Yorumlara yaz.';
