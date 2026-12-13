@@ -1,271 +1,161 @@
 {
- "date": "2026-12-11",
- "style": "cizgi",
+ "date": "2026-12-13",
+ "style": "3d",
  "source": {
-  "id": "DqYDUabTIr0",
-  "title": "Hala Madrid ft. Neymar, Bellingham, Haaland, Güler, Celine Dept, Ronaldo, Raphinha & Mbappé!",
-  "speed": 605719
+  "id": "3d-2026-12-13-ogle",
+  "title": "Dünyanın en yüksek köprüsü nasıl inşa edilir: derin vadi temelleri, dev çelik kuleler, askı halatları ve yol tabliyesi",
+  "trend": {
+   "id": "OgalRoZxo-4",
+   "title": "How Average Speed Cameras Catch Over Speeding | 3D Animation",
+   "views": 1462719
+  }
  },
- "angle": "",
- "lessons": [],
+ "theme": "Dünyanın en yüksek köprüsü nasıl inşa edilir: derin vadi temelleri, dev çelik kuleler, askı halatları ve yol tabliyesi",
  "story": {
-  "title": "Topun İçindeki Sır",
-  "hookType": "merak",
-  "hook": "Bu top neden kimseye pas vermiyordu?",
-  "characters": [
-   {
-    "id": "a",
-    "name": "Neyro",
-    "idx": 0,
-    "type": "human",
-    "hair": "short",
-    "acc": "none",
-    "color": "#24c98a",
-    "hairColor": "#222222",
-    "skin": "#f2c9a5",
-    "fur": "#b5835a"
-   },
-   {
-    "id": "b",
-    "name": "Judo",
-    "idx": 1,
-    "type": "human",
-    "hair": "short",
-    "acc": "none",
-    "color": "#f4c542",
-    "hairColor": "#6b432b",
-    "skin": "#e0a97e",
-    "fur": "#f0a25a"
-   },
-   {
-    "id": "c",
-    "name": "Ardıç",
-    "idx": 2,
-    "type": "human",
-    "hair": "short",
-    "acc": "cap",
-    "color": "#4a8cff",
-    "hairColor": "#3b2416",
-    "skin": "#c68863",
-    "fur": "#b5835a"
-   }
+  "title": "Dev Köprü Nasıl İnşa Edilir?",
+  "hook": "İki dağı birbirine nasıl bağlarsın?",
+  "outro": "Sence bu köprü depreme dayanır mı?",
+  "yt_title": "Dünyanın En Yüksek Köprüsü Nasıl İnşa Edilir?",
+  "yt_desc": "Derin vadilerden dev kulelere uzanan mühendislik harikasının sırrı. Kilometrelerce uzunluktaki bu dev yapı nasıl ayakta duruyor?",
+  "hashtags": [
+   "#shorts",
+   "#mühendislik",
+   "#mimarlik",
+   "#tasarim",
+   "#belgesel"
   ],
   "scenes": [
    {
-    "narration": "Neyro topa öyle bir falso verdi ki, top kendi etrafında dönüp durdu.",
-    "bg": "stadium",
-    "cast": [
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "talk",
-      "action2": "think",
-      "emotion": "surprised",
-      "prop": "ball"
-     },
-     {
-      "id": "b",
-      "pos": "right",
-      "action": "shock",
-      "action2": "point",
-      "emotion": "surprised",
-      "prop": null
-     }
+    "narration": "Karşı tepelere ulaşmak istersen vadinin ortasından başlarsın.",
+    "ekle": [
+     "kopru"
     ],
-    "speaker": "b",
-    "bubble": "Top başı mı döndü?",
-    "fx": "speed",
-    "prop": "ball",
-    "camera": "zoom_in"
+    "kaldir": [],
+    "su": null,
+    "kamera": "dron",
+    "odak": "kopru",
+    "etiket": "KÖPRÜ",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "",
+    "vurgu": [
+     "vadinin ortasından"
+    ]
    },
    {
-    "narration": "Judo hızlandı, ama top onu sollayıp kale direğinin dibinde bekledi.",
-    "bg": "street",
-    "cast": [
-     {
-      "id": "b",
-      "pos": "left",
-      "action": "run",
-      "action2": "shock",
-      "emotion": "surprised",
-      "prop": null
-     },
-     {
-      "id": "a",
-      "pos": "right",
-      "action": "laugh",
-      "action2": "point",
-      "emotion": "happy",
-      "prop": "ball"
-     }
+    "narration": "Ama suyun akışını kesersen temeller hızla aşınır.",
+    "ekle": [
+     "tas_set"
     ],
-    "speaker": "a",
-    "bubble": "Topun da planı var!",
-    "fx": "speed",
-    "prop": "ball",
-    "camera": "pan"
+    "kaldir": [],
+    "su": 0.3,
+    "kamera": "alcak",
+    "odak": "tas_set",
+    "etiket": "TAŞ SET",
+    "efekt": "sizinti",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "",
+    "vurgu": [
+     "temeller hızla aşınır"
+    ]
    },
    {
-    "narration": "Ardıç sihirli dokunuş yaptı; top, havada küçük bir yıldız çizdi.",
-    "bg": "park",
-    "cast": [
-     {
-      "id": "c",
-      "pos": "center",
-      "action": "jump",
-      "action2": "dance",
-      "emotion": "happy",
-      "prop": "ball"
-     },
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "cheer",
-      "action2": "wave",
-      "emotion": "happy",
-      "prop": null
-     }
+    "narration": "Deriye güçlü bir duvar örüp suyu güvenle yönlendirirsin.",
+    "ekle": [
+     "tas_kanal"
     ],
-    "speaker": "c",
-    "bubble": "Biraz parıltı gerek!",
-    "fx": "stars",
-    "prop": null,
-    "camera": "zoom_in"
+    "kaldir": [
+     "tas_set"
+    ],
+    "su": 0.5,
+    "kamera": "yan",
+    "odak": "tas_kanal",
+    "etiket": "TAŞ KANAL",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "",
+    "vurgu": [
+     "güvenle yönlendirirsin"
+    ]
    },
    {
-    "narration": "Neyro plajda çalım attı, fakat top kumda minik bir kale kurdu.",
-    "bg": "beach",
-    "cast": [
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "dance",
-      "action2": "shock",
-      "emotion": "happy",
-      "prop": "ball"
-     },
-     {
-      "id": "c",
-      "pos": "right",
-      "action": "sit",
-      "action2": "laugh",
-      "emotion": "happy",
-      "prop": null
-     }
+    "narration": "Fakat devasa ağırlığı taşımak için dev çelik kuleler dikmelisin.",
+    "ekle": [
+     "su_kulesi"
     ],
-    "speaker": "c",
-    "bubble": "Kale hazırmış bile!",
-    "fx": "none",
-    "prop": "ball",
-    "camera": "static"
+    "kaldir": [],
+    "su": null,
+    "kamera": "ust",
+    "odak": "su_kulesi",
+    "etiket": "ÇELİK KULE",
+    "efekt": "basinc",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "",
+    "vurgu": [
+     "dev çelik kuleler"
+    ]
    },
    {
-    "narration": "Judo taktik tahtasına çizdi; top tahtadan yuvarlanıp masaya çıktı.",
-    "bg": "studio",
-    "cast": [
-     {
-      "id": "b",
-      "pos": "left",
-      "action": "point",
-      "action2": "think",
-      "emotion": "neutral",
-      "prop": "board"
-     },
-     {
-      "id": "a",
-      "pos": "right",
-      "action": "walk_in",
-      "action2": "shock",
-      "emotion": "surprised",
-      "prop": null
-     }
+    "narration": "Kuleleri koca halatlarla birbirine bağlayıp yükü dağıtırsın.",
+    "ekle": [
+     "direk"
     ],
-    "speaker": "b",
-    "bubble": "Oklar topu anlatıyor!",
-    "fx": "flash",
-    "prop": "board",
-    "camera": "pan"
+    "kaldir": [],
+    "su": null,
+    "kamera": "yakin",
+    "odak": "direk",
+    "etiket": "ASKI HALATI",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "",
+    "vurgu": [
+     "koca halatlarla"
+    ]
    },
    {
-    "narration": "Üçü topu çevreledi; içinden hafif bir zil sesi geldi.",
-    "bg": "night",
-    "cast": [
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "think",
-      "action2": "shock",
-      "emotion": "surprised",
-      "prop": "ball"
-     },
-     {
-      "id": "b",
-      "pos": "center",
-      "action": "sit",
-      "action2": null,
-      "emotion": "surprised",
-      "prop": null
-     },
-     {
-      "id": "c",
-      "pos": "right",
-      "action": "point",
-      "action2": "laugh",
-      "emotion": "happy",
-      "prop": null
-     }
+    "narration": "Halatların ucuna asma yol tabliyesini kusursuzca yerleştirirsin.",
+    "ekle": [
+     "yol"
     ],
-    "speaker": "a",
-    "bubble": "İçinde ne var?",
-    "fx": "flash",
-    "prop": "ball",
-    "camera": "zoom_in"
+    "kaldir": [],
+    "su": null,
+    "kamera": "genis",
+    "odak": "yol",
+    "etiket": "YOL TABLİYESİ",
+    "efekt": "none",
+    "zaman": "aksam",
+    "isik": true,
+    "karakter": "",
+    "vurgu": [
+     "yol tabliyesini"
+    ]
    },
    {
-    "narration": "Top açıldı: içinden minicik bir hakem düdüğü çıktı, golü o vermiş!",
-    "bg": "stadium",
-    "cast": [
-     {
-      "id": "a",
-      "pos": "left",
-      "action": "shock",
-      "action2": "laugh",
-      "emotion": "surprised",
-      "prop": "ball"
-     },
-     {
-      "id": "b",
-      "pos": "center",
-      "action": "jump",
-      "action2": "cheer",
-      "emotion": "happy",
-      "prop": "trophy"
-     },
-     {
-      "id": "c",
-      "pos": "right",
-      "action": "dance",
-      "action2": "wave",
-      "emotion": "happy",
-      "prop": null
-     }
+    "narration": "Rüzgar kuleleri salladığında aerodinamik deckler sayesinde köprü ayakta kalır.",
+    "ekle": [
+     "ruzgar"
     ],
-    "speaker": "c",
-    "bubble": "Meğer düdük bekliyormuş!",
-    "fx": "confetti",
-    "prop": "trophy",
-    "camera": "shake"
+    "kaldir": [],
+    "su": null,
+    "kamera": "dron",
+    "odak": "ruzgar",
+    "etiket": "AERODİNAMİK",
+    "efekt": "none",
+    "zaman": "gece",
+    "isik": true,
+    "karakter": "",
+    "vurgu": [
+     "köprü ayakta kalır"
+    ]
    }
   ],
-  "outro": "Sence topun sıradaki numarası ne?",
-  "yt_title": "Pas Vermeyen Topun Gizli Sırrı!",
-  "yt_desc": "Üç futbolcu, kendi bildiğini okuyan gizemli bir topun peşine düşüyor. Sonundaki sürprizi tahmin edebildin mi?",
-  "#hashtags": [
-   "#shorts",
-   "#çizgifilm",
-   "#futbol",
-   "#komedi"
-  ],
-  "tone": "komik ve esprili"
+  "dunya": "vadi",
+  "kind": "3d",
+  "tone": "belgesel"
  }
 }

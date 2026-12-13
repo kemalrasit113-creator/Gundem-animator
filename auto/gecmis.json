@@ -11,7 +11,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/qh9QHkiK3k4",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 460,
+  "likes": 1,
+  "comments": 0,
+  "statsAt": "2026-12-13"
  },
  {
   "date": "2026-12-11",
@@ -27,10 +31,10 @@
   "privacy": "public",
   "check": "public",
   "replaces": "https://youtube.com/shorts/DepoMQDHick",
-  "views": 4,
+  "views": 8,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-12"
+  "statsAt": "2026-12-13"
  },
  {
   "date": "2026-12-10",
