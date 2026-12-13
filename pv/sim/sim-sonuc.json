@@ -8,51 +8,51 @@
    "palet": "neon",
    "mult": 3,
    "seed": 1,
-   "sure": 53,
+   "sure": 46,
    "altyazi": [
     {
      "a": 0.8,
-     "b": 4.133481000000001,
+     "b": 3.2245690000000007,
      "s": "Bu top, aklındaki tek bir düşünce."
     },
     {
-     "a": 4.1834810000000004,
-     "b": 9.6328915,
+     "a": 3.2745690000000005,
+     "b": 6.513730499999999,
      "s": "Küçük, zararsız, neredeyse görünmez."
     },
     {
-     "a": 9.6828915,
-     "b": 15.2529365,
+     "a": 6.563730499999999,
+     "b": 10.1285825,
      "s": "Ama onu bastırmaya çalıştığın an, sıkışmaya başlar."
     },
     {
-     "a": 15.302936500000001,
-     "b": 20.6446945,
+     "a": 10.178582500000001,
+     "b": 13.4276535,
      "s": "Ve bir düşünce ikiye, ikisi dörde dönüşür."
     },
     {
-     "a": 20.6946945,
-     "b": 25.096565,
+     "a": 13.4776535,
+     "b": 16.002868,
      "s": "Psikologlar buna beyaz ayı etkisi der."
     },
     {
-     "a": 25.146565,
-     "b": 30.8708615,
+     "a": 16.052868,
+     "b": 21.3852155,
      "s": "Bir şeyi düşünmemeye çalıştıkça, aklına daha sık gelir."
     },
     {
-     "a": 30.9208615,
-     "b": 36.347653,
+     "a": 21.4352155,
+     "b": 24.684558000000003,
      "s": "Gece yatağa uzandığında, bin düşünceyle baş başa kalırsın."
     },
     {
-     "a": 36.397653,
-     "b": 41.2845235,
+     "a": 24.734558000000003,
+     "b": 27.1706915,
      "s": "Oysa hepsi, tek bir küçük toptan başladı."
     },
     {
-     "a": 41.334523499999996,
-     "b": 48.11,
+     "a": 27.2206915,
+     "b": 33.22,
      "s": "Bir dahaki sefere onu sıkıştırma. Sadece fark et, ve bırak."
     }
    ]
@@ -73,47 +73,47 @@
    "altyazi": [
     {
      "a": 0.8,
-     "b": 3.9943425,
+     "b": 3.388821,
      "s": "Bir gün birine küçük bir iyilik yaparsın."
     },
     {
-     "a": 4.0443425,
-     "b": 8.038015999999999,
+     "a": 3.438821,
+     "b": 6.443662499999999,
      "s": "Bir gülümseme, belki sadece bir nasılsın."
     },
     {
-     "a": 8.088016,
-     "b": 11.658504,
+     "a": 6.493662499999999,
+     "b": 9.0989915,
      "s": "Sana göre önemsiz, tek bir top kadar."
     },
     {
-     "a": 11.708504000000001,
-     "b": 15.634568999999999,
+     "a": 9.148991500000001,
+     "b": 12.107676,
      "s": "Ama o kişi, zor bir günün altında eziliyordu."
     },
     {
-     "a": 15.684569,
-     "b": 20.532052,
+     "a": 12.157676,
+     "b": 15.869728,
      "s": "O iyilik onun içinde çoğalır, o da bir başkasına uzanır."
     },
     {
-     "a": 20.582052,
-     "b": 25.341597999999998,
+     "a": 15.919728000000001,
+     "b": 21.235941,
      "s": "Araştırmalar, iyiliğin insandan insana bulaştığını gösteriyor."
     },
     {
-     "a": 25.391598,
-     "b": 27.44983,
+     "a": 21.285941,
+     "b": 23.365997500000002,
      "s": "Sen bunu hiç göremezsin."
     },
     {
-     "a": 27.49983,
-     "b": 32.3936275,
+     "a": 23.415997500000003,
+     "b": 26.767153999999998,
      "s": "Ama bugün yaptığın tek bir iyilik, belki yüzlerce kalbe dokunur."
     },
     {
-     "a": 32.4436275,
-     "b": 37.059999999999995,
+     "a": 26.817154,
+     "b": 29.23,
      "s": "O yüzden küçük deme. Hiçbir iyilik küçük değildir."
     }
    ]
@@ -134,47 +134,47 @@
    "altyazi": [
     {
      "a": 0.8,
-     "b": 3.8338660000000004,
+     "b": 2.8265645,
      "s": "Endişe hep küçük başlar."
     },
     {
-     "a": 3.8838660000000003,
-     "b": 8.283197499999998,
+     "a": 2.8765644999999997,
+     "b": 5.6528345,
      "s": "Ya yetişemezsem, diye tek bir soru."
     },
     {
-     "a": 8.333197499999999,
-     "b": 14.572494,
+     "a": 5.7028345,
+     "b": 10.127074499999999,
      "s": "Sonra hayatın çarkları döner, o soruyu sıkıştırır."
     },
     {
-     "a": 14.622494000000001,
-     "b": 18.3706465,
+     "a": 10.1770745,
+     "b": 12.5854085,
      "s": "Ve bir soru, yüz soruya dönüşür."
     },
     {
-     "a": 18.4206465,
-     "b": 23.0363375,
+     "a": 12.6354085,
+     "b": 17.061905,
      "s": "Ama şunu bil: endişelendiğin şeylerin çoğu hiç gerçekleşmez."
     },
     {
-     "a": 23.0863375,
-     "b": 29.9011,
+     "a": 17.111905,
+     "b": 20.66161,
      "s": "Zihnin, olmayan bir felaketin provasını yapar."
     },
     {
-     "a": 29.9511,
-     "b": 32.4881295,
+     "a": 20.71161,
+     "b": 22.546474,
      "s": "Çarkı belki durduramazsın."
     },
     {
-     "a": 32.5381295,
-     "b": 36.508322,
+     "a": 22.596474,
+     "b": 25.331326999999998,
      "s": "Ama nefes alabilirsin. Yavaşça, derin."
     },
     {
-     "a": 36.558322,
-     "b": 41.01,
+     "a": 25.381327,
+     "b": 28.76,
      "s": "Ve tek bir topa geri dönebilirsin."
     }
    ]
