@@ -133,6 +133,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     <h2>2 · Animasyon ayarları</h2>
     <label for="style">Video tarzı</label>
     <select id="style" style="width:100%;margin-bottom:10px"><option value="cizgi">🎭 Çizgi film · gündem konusu</option><option value="3d">🏗 3D adım adım yapım · "dereye taş dizersen…"</option></select>
+    <label for="fmt">3D video türü</label>
+    <select id="fmt" style="width:100%;margin-bottom:10px"><option value="muhendislik">🏗 Mühendislik / nasıl yapılır</option><option value="duygu">💗 Duygusal hikâye</option><option value="neolur">❓ Ya … olsaydı?</option><option value="kiyas">📏 Boyut kıyaslama (dünyanın en büyüğü)</option><option value="doga">🐝 Doğanın mühendisliği</option><option value="tarih">🏛 Tarihin dahice icatları</option></select>
     <label for="topic">Konu / olay</label>
     <textarea id="topic" rows="3" style="width:100%" placeholder="Bir trend seç ya da konuyu kendin yaz…"></textarea>
     <div id="themes3d" class="small" style="display:none;margin-top:6px"></div>
@@ -400,6 +402,50 @@ async function write3D0(p){
 }
 const pick3DTheme=()=>{const L=[...THEMES3D,...THEMESGEN];return L[Math.floor(Math.random()*L.length)]};
 /* YouTube'da şu an tutan "adım adım yapım / mühendislik" Shorts'larını bul, bizim 3D setle yapılabilecek ÖZGÜN bir konuya çevir */
+/* ---------- AKŞAM VİDEOSU TÜRLERİ: her gün farklı yapı ve konu (öğlen = mühendislik) ---------- */
+const FMT={
+  duygu:{ad:'Duygusal hikâye',q:['emotional story animation','heartwarming','kindness story','animal rescue','faith in humanity','reunion emotional','father love story','duygusal hikaye','iyilik hikayesi','sokak hayvanı kurtarma'],
+    tarif:'duygusal, içten, umutlu biten kısa hikâyeler (iyilik, sadakat, aile, kavuşma, hayvan kurtarma)',
+    ornek:'Her gün aynı durakta bekleyen yaşlı adama bir çocuğun yaptığı küçük iyilik',
+    ek:`DUYGUSAL HİKÂYE MODU: Bu bir "nasıl yapılır" videosu DEĞİL; izleyiciyi duygulandıran kısa, içten bir hikâye. Yapı: merak + duygu kancası ("Herkes onu görmezden geldi… ta ki"), kahraman ve zorluğu, dönüm noktası (iyilik/fedakârlık), sıcak ve umutlu final, izleyiciye duygusal bir soru. Yumuşak, samimi, kısa cümleler. Ölüm, kan, şiddet, hastalık detayı YOK. 3D sahneyi insan, ev, ağaç, lamba, araba, yol gibi parçalarla kur; "insan" figürleri hikâyedeki kişilerdir, "git" ile birbirine yaklaştır; akşam/gece sıcak ışık, final aydınlık.`,
+    hazir:['Her gün aynı durakta bekleyen yaşlı adama bir çocuğun yaptığı küçük iyilik','Yağmurda kapıda kalan sokak köpeğine kapısını açan yalnız kadın','Gece vardiyasından dönen babanın kızına sakladığı sürpriz','Yıllar sonra köyüne dönen gencin dedesiyle kavuşması','Kar fırtınasında yolda kalan otobüsteki yabancıların dayanışması']},
+  neolur:{ad:'Ya … olsaydı?',q:['what if earth stopped spinning','what would happen if','what if scenario animation','what if science','ne olurdu','olsaydı ne olurdu','hypothetical science'],
+    tarif:'"Ya … olsaydı?" bilimsel varsayım videoları',ornek:'Ya Dünya bir anda dönmeyi bıraksaydı?',
+    ek:`NE OLURDU MODU: Kanca bir "Ya … olsaydı?" sorusu. Sonra varsayımın sonuçlarını bilimsel olarak DOĞRU sırayla, her sahnede bir adım göster (ilk saniye, ilk saat, ilk gün…). Sürprizli bir son ve izleyiciye "sen ne yapardın?" sorusu. Korku ve felaket abartısı yok, merak öne çıksın. 3D: gezegen, şehir, deniz, uzay gibi uygun ortam; değişimi "git", "kaldir", zaman/ışık değişimiyle göster.`,
+    hazir:['Ya Dünya bir anda dönmeyi bıraksaydı?','Ya Ay iki kat yakın olsaydı?','Ya Dünya’nın içinden öbür tarafa bir tünel kazsaydık?','Ya bütün buzullar bir gecede erirse şehirlere ne olur?','Ya yerçekimi 5 saniyeliğine kaybolsaydı?']},
+  kiyas:{ad:'Boyut kıyaslama',q:['size comparison animation','scale comparison 3d','biggest in the world','tallest building comparison','largest ship comparison','dünyanın en büyük','boyut karşılaştırma'],
+    tarif:'"Dünyanın en büyük/yüksek/derin…" boyut kıyaslamaları',ornek:'Dünyanın en büyük gemisi bir futbol sahası ve gökdelenin yanında ne kadar büyük?',
+    ek:`KIYASLAMA MODU: Konu bir rekor (en büyük, en yüksek, en derin, en hızlı). Her sahnede devasa nesneyi tanıdık bir şeyle yan yana koy (insan 1.8 m, otobüs, ev, futbol sahası, gökdelen) ve büyüklüğü adım adım göster. Sayılar doğru ve gerçek oranlı olsun. Kanca şaşırtıcı bir kıyas cümlesi, final en çarpıcı karşılaştırma.`,
+    hazir:['Dünyanın en büyük gemisi bir gökdelenin yanında ne kadar büyük?','Dünyanın en yüksek binası insan, otobüs ve Eyfel boyunda kıyaslanırsa','Dünyanın en derin çukuru ne kadar derin?','En büyük uçak bir futbol sahasına sığar mı?','Dünyanın en büyük kazı makinesi bir evin yanında']},
+  doga:{ad:'Doğanın mühendisliği',q:['animal engineering','how bees build honeycomb','beaver dam building','ant colony structure','nature is amazing animation','hayvanlar nasıl yapar','doğanın mucizesi'],
+    tarif:'doğadaki ve hayvanlardaki şaşırtıcı "mühendislik" (kunduz barajı, arı peteği, karınca yuvası, termit kulesi)',ornek:'Kunduzlar dereyi nasıl baraja çevirir?',
+    ek:`DOĞA MODU: Bir hayvanın ya da doğal olayın şaşırtıcı yapısını adım adım kur. Hayvanları basit şekillerle (küre/kapsül gövde) temsil etmek serbest ama asıl yapıyı (baraj, petek, yuva, kule) gerçekçi parçalarla göster. Ortam kirsal, col, deniz_alti ya da kar olabilir. Kanca "insanlar bunu yeni öğrendi" türünde merak, final doğaya hayranlık.`,
+    hazir:['Kunduzlar dereyi nasıl baraja çevirir?','Arılar neden peteği altıgen yapar?','Termitler çölde klimalı kuleyi nasıl kurar?','Karıncalar yeraltında nasıl şehir kurar?','Penguenler buzda nasıl ısınır?']},
+  tarih:{ad:'Tarihin dahice icatları',q:['ancient engineering mystery','how were pyramids built','ancient inventions','roman aqueduct','ancient technology','tarihi icatlar','antik mühendislik'],
+    tarif:'tarihteki dahice icatlar ve antik yapıların sırları',ornek:'Romalılar suyu kilometrelerce elektriksiz nasıl taşıdı?',
+    ek:`TARİH MODU: Bir antik yapının ya da tarihi icadın sırrını, o çağın aletleriyle (rampa, kaldıraç, makara, insan gücü) adım adım kur. Hikâye gibi anlat: "2000 yıl önce, elektrik yokken…". Kanıtlanmamış iddiaları gerçek gibi sunma. Ortam col, kirsal ya da santiye. Final: bugün hâlâ kullanılan fikir.`,
+    hazir:['Romalılar suyu kilometrelerce elektriksiz nasıl taşıdı?','Mısırlılar dev taşları piramidin tepesine nasıl çıkardı?','Arşimet bir gemiyi tek başına nasıl kaldırdı?','Osmanlı gemileri karadan nasıl yürüttü?','Antik çağda ilk asansör nasıl çalışıyordu?']}
+};
+const FMTKEYS=['neolur','kiyas','duygu','doga','tarih'];
+async function trendFmt(fk,recent=[]){
+  const F=FMT[fk];if(!F)throw new Error('tür yok');
+  const qs=[...F.q].sort(()=>Math.random()-.5).slice(0,4),after=new Date(Date.now()-30*864e5).toISOString(),ids=new Set();
+  for(const q of qs){try{const sr=await ytApi('search',{part:'id',type:'video',videoDuration:'short',order:'viewCount',publishedAfter:after,maxResults:'25',q});sr.items.forEach(x=>x.id.videoId&&ids.add(x.id.videoId))}catch(e){console.warn(e)}}
+  if(!ids.size)throw new Error('trend bulunamadı');
+  const j=await ytApi('videos',{part:'snippet,statistics',id:[...ids].slice(0,50).join(',')}),now=Date.now();
+  const list=j.items.map(v=>{const views=+v.statistics.viewCount||0,hrs=Math.max(1,(now-new Date(v.snippet.publishedAt))/36e5);return{id:v.id,title:v.snippet.title,views,speed:views/hrs}}).filter(v=>!SENS.test(v.title)).sort((a,b)=>b.speed-a.speed).slice(0,30);
+  const p=`Aşağıda son 30 günde YouTube Shorts'ta hızla yayılan ${F.tarif} var:
+${list.map((v,i)=>`${i}. ${v.title} — ${Math.round(v.views/1000)}B izlenme, saatte ${Math.round(v.speed)}`).join('\n')}
+
+Biz sesli anlatımlı 3D animasyonlar yapıyoruz (köşede kadın sunucu anlatır). Son kullandığımız konular (TEKRARLAMA):
+${recent.slice(0,14).join('\n')||'-'}
+
+Görev: Bu türde şu an en çok tutan merak/duygu kalıbını analiz et ve 3D parçalarla (bina, ev, insan, araç, gemi, gezegen, ağaç, su, kaya…) güzel anlatılabilecek ÖZGÜN bir konu öner. Başlık, kişi, kanal adı KOPYALAMA. Kanlı, korkutucu, siyasi konu yok.
+Sadece JSON: {"theme":"tek Türkçe cümle (ör. '${F.ornek}')","why":"hangi trende neden benziyor, kısa","index":esinlenilen videonun numarası}`;
+  const g=await gemini($('gmModel').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.95}});
+  const r=parseJSON(g.candidates[0].content.parts.map(x=>x.text).join(''));if(!r.theme)throw new Error('Konu üretilemedi');
+  const src=list[+r.index]||list[0];return{theme:String(r.theme).slice(0,220),why:String(r.why||''),fmt:fk,src:src?{id:src.id,title:src.title,views:src.views}:null};
+}
 const Q3D=['how it works 3d animation','how it\'s made','engineering explained','what happens if','construction process animation','mega project construction','inside a machine animation','how is it built','satisfying construction','ancient engineering','how does it work','science explained animation','primitive technology','car engine animation','how ships float','rocket launch explained','building a skyscraper','tunnel boring machine','bridge construction','airplane how it flies','nasıl yapılır','nasıl çalışır','mühendislik','inşaat süreci'];
 async function trend3D(recent=[]){
   const qs=[...Q3D].sort(()=>Math.random()-.5).slice(0,4),after=new Date(Date.now()-30*864e5).toISOString(),ids=new Set();
@@ -479,7 +525,7 @@ async function makeVoice(s){return speedVoice(await makeVoice0(s),s.kind)}
 async function makeVoice0(s){
   const text=fullText(s),[gv,pv]=$('voiceName').value.split('|');
   if($('gmKey').value.trim()){try{
-    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
+    const j=await gemini($('gmTts').value.trim()||'gemini-2.5-flash-preview-tts',{contents:[{parts:[{text:(s.kind==='3d'&&s.fmt==='duygu'?'Yumuşak, sıcak ve duygulu bir kadın sesiyle, içten bir hikâye anlatır gibi, duygusal anlarda hafifçe yavaşlayıp kısa duraklarla Türkçe oku: ':s.kind==='3d'?'Doğal ve akıcı tempoda, sıcak ve net sesli, merak uyandıran bir kadın belgesel anlatıcısı gibi, cümleler arasında kısa duraklarla Türkçe oku: ':'Enerjik bir YouTube Shorts anlatıcısı gibi, Türkçe ve akıcı oku: ')+text}]}],
       generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gv}}}}});
     const part=j.candidates[0].content.parts.find(p=>p.inlineData);const rate=+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1];
     return pcmToBuffer(part.inlineData.data,rate)}catch(e){console.warn('Gemini TTS',e)}}
@@ -1004,10 +1050,11 @@ Ortam: ${a.ortam||''}
   $('btnVid').disabled=$('btnMake').disabled=false;
 };
 $('btnMake').onclick=async()=>{
-  const is3d=$('style').value==='3d';let topic=$('topic').value.trim();
+  const is3d=$('style').value==='3d',fk=$('fmt').value,isF=is3d&&FMT[fk];let topic=$('topic').value.trim();
+  if(!topic&&isF){topic=FMT[fk].hazir[Math.floor(Math.random()*FMT[fk].hazir.length)];if($('ytKey').value.trim()&&$('gmKey').value.trim()){status(FMT[fk].ad+' trendleri taranıyor…',5);try{topic=(await trendFmt(fk)).theme}catch(e){console.warn(e)}}$('topic').value=topic}
   if(!topic){if(is3d){topic=pick3DTheme();if($('ytKey').value.trim()&&$('gmKey').value.trim()){status('YouTube\'da tutan yapım videoları taranıyor…',5);try{topic=(await trend3D()).theme}catch(e){console.warn(e)}}$('topic').value=topic}else{status('Bir trend seç ya da konu yaz.');$('topic').focus();return}}
   audio();$('btnMake').disabled=true;
-  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=is3d?prep3D(await write3D(topic)):prepStory(await writeScript(topic));if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
+  try{status('Yapay zekâ senaryoyu yazıyor…',8);const s=is3d?prep3D(await write3D(topic,isF?'genel':undefined,isF?FMT[fk].ek:undefined)):prepStory(await writeScript(topic));if(isF)s.fmt=fk;if(!s.scenes?.length)throw new Error('Senaryo boş döndü');
     selIdx=-1;renderPack();await openStory(s)}
   catch(e){status('Hata: '+e.message+' — tekrar dene.')}
   $('btnMake').disabled=false;
@@ -1071,7 +1118,7 @@ async function mixWav(){
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin);
 }
 const shot=(t,q=.92)=>{recording=true;frame(t);return cv.toDataURL('image/jpeg',q)};
-window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
+window.GA={ytApi,radar,chooseTopic,topicPlus,getTrends,writeScript,write3D,prep3D,THEMES3D,THEMESGEN,trend3D,FMT,FMTKEYS,trendFmt,mixWav,shot,endShots:()=>{recording=false},prepStory,openStory,recordVideo,topicOf,strip,set:(k,v)=>{$(k).value=v},get story(){return story},frame:t=>frame(t),get segs(){return segs},get total(){return total}};
 }
 </script>
 </body>

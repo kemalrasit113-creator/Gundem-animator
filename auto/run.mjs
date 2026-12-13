@@ -99,6 +99,25 @@ async function plan3D() {
   const hist = readJSON(HIST, []);
   const recent = hist.filter(h => h.theme).map(h => h.theme);
   let theme, src = null, dunya;
+  // akşam videosu her gün farklı türde (en uzun süredir kullanılmayan tür); öğlen her zaman mühendislik
+  if (SLOT === 'aksam' && !env.FORMAT_OFF) {
+    const keys = await page.evaluate(() => GA.FMTKEYS), lastF = k => { const i = hist.findIndex(h => h.format === k); return i < 0 ? 1e9 : i; };
+    const fk = env.FORMAT && keys.includes(env.FORMAT) ? env.FORMAT : [...keys].sort((a, b) => lastF(b) - lastF(a))[0];
+    const F = await page.evaluate(k => ({ ad: GA.FMT[k].ad, hazir: GA.FMT[k].hazir }), fk);
+    log('Akşam türü:', F.ad);
+    try { const t = await page.evaluate(([k, r]) => GA.trendFmt(k, r), [fk, recent]); theme = t.theme; src = t.src; log('Trend:', src ? `${src.title} (${src.views} izlenme)` : '-', '→', t.why); }
+    catch (e) { log('Trend taraması olmadı, hazır listeden:', e.message); theme = F.hazir.find(x => !recent.includes(x)) || F.hazir[0]; }
+    log('Konu:', theme);
+    let story, err;
+    for (let a = 0; a < 3 && !story; a++) {
+      try { story = await page.evaluate(async ([th, k]) => { const s = GA.strip(GA.prep3D(await GA.write3D(th, 'genel', GA.FMT[k].ek))); s.fmt = k; return s; }, [theme, fk]); }
+      catch (e) { err = e; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
+    }
+    if (!story) throw err;
+    fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: '3d', format: fk, source: { id: `3d-${today}-${SLOT}`, title: theme, trend: src }, theme, story }, null, 1));
+    log('Senaryo hazır:', story.title, '→', story.hook, '· ortam:', story.ortam, '· parça:', (story.parcalar || []).length);
+    return;
+  }
   try {
     log('YouTube\'da tutan "adım adım yapım" Shorts\'ları taranıyor…');
     const t = await page.evaluate(r => GA.trend3D(r), recent);
@@ -226,7 +245,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry = { date: today, slot: SLOT, style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if (env.YT_REFRESH_TOKEN && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
     log('YouTube\'a yükleniyor…');
     const j = await upload(buf, r.type, p.story);

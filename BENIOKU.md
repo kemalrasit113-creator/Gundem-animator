@@ -34,3 +34,6 @@ Anahtarlar sadece senin tarayıcında (localStorage) saklanır.
 ## Videodan özgün animasyon
 Sitedeki **🎬 Videodan özgün animasyon** bölümüne bir video yükle. Gemini videoyu izler, konusunu ve gerçek bilgilerini çıkarır. Sonra kendi cümleleriyle, yeni bir bakış açısıyla ve kendi 3D sahnesiyle yepyeni bir animasyon yazar. Orijinal videonun görüntüsü, sesi, müziği ve metni kullanılmaz. Anlatıcı kanalın sunucusudur (lib/sunucu.webp, karakter.js). Gemini API anahtarı gerekir (ücretsiz).
 
+
+## Akşam videosu: her gün farklı tür
+Öğlen videosu hep mühendislik (adım adım yapım). Akşam videosu sırayla değişir: ❓ Ya … olsaydı? · 📏 Boyut kıyaslama · 💗 Duygusal hikâye · 🐝 Doğanın mühendisliği · 🏛 Tarihin dahice icatları. Her türde YouTube'da tutan videolara bakılır, özgün konu ve o türe özel yapı (kanca, akış, final) kullanılır. Sitede "3D video türü" seçiminden aynı türler elle de seçilebilir.
