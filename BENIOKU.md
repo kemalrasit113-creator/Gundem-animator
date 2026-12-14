@@ -65,4 +65,4 @@ Yeni şablon (`sablon.js`) eklerken veya değiştirirken her madde kontrol edili
 - **İş bitince araçlar gider:** Vinç ve duba son sahnede (kamyon geçerken) ortada kalmaz (`kaldir`).
 - **Mekân mantıklı olur:** Köprü iki dağ arasındaki vadide, büyük derenin üstündedir (`vadi`). Dere ufka kadar uzanır, bir anda kesilmez. Su tepelerin içinden geçmez.
 - **Kamera:** Kamera dağın veya yapının içine girmez, görüntüyü kapatan bir şey olmaz. Ölçek doğru olur: dev tepeler, küçük köprü gibi bir hata olmaz.
-- **Önce önizleme:** Video kullanıcı onaylamadan YouTube'a yüklenmez (ONAY sistemi).
+- **Yükleme:** Kullanıcı onayı kaldırdı (14 Aralık): videolar doğrudan yüklenir. Önizleme isteğe bağlıdır, repo değişkeni ONAY=1 yapılırsa açılır. Bu yüzden kalite kontrolü şablonda yapılır.

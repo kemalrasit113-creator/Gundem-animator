@@ -54,7 +54,7 @@ jobs:
           PRIVACY: ${{ vars.PRIVACY || 'public' }}
           REGION: ${{ vars.REGION || 'TR' }}
           AKSAM_3D: ${{ vars.AKSAM_3D }}
-          ONAY: ${{ vars.ONAY }}
+          ONAY: ${{ vars.ONAY || '0' }}  # kullanıcı onayı kaldırdı: videolar doğrudan yüklenir (onay için repo değişkeni ONAY=1)
           GH_TOKEN: ${{ github.token }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
