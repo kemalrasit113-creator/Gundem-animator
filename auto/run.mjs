@@ -195,13 +195,25 @@ async function renderSim(p, file) {
 }
 
 /* ---- Sabah: "Evinin altını kazarsan" 3D kesit videosu (kazi.html) ---- */
+// En çok izlenmesi beklenenden aza (ilk tahmin). Hepsi denendikten sonra gerçek izlenmelere göre seçilir.
+const KAZI_ONCELIK = ['havuz', 'maden', 'kiler', 'sehir', 'siginak'];
+function kaziSec(SEN, kh, pend) {
+  const ids = [...KAZI_ONCELIK.filter(id => SEN.some(x => x.id === id)), ...SEN.map(x => x.id).filter(id => !KAZI_ONCELIK.includes(id))];
+  const dun = kh[0]?.sen, cand = ids.filter(id => id !== dun && !pend.includes(id)); if (!cand.length) return [ids[0], 'varsayılan'];
+  const untried = cand.filter(id => !kh.some(h => h.sen === id)); if (untried.length) return [untried[0], 'henüz denenmedi'];
+  const m = measured(30).filter(h => h.style === 'kazi'), sc = id => avg(m.filter(h => h.sen === id).map(h => h.views));
+  const best = [...cand].sort((a, b) => sc(b) - sc(a));
+  if (Math.random() < .75 || !m.length) return [best[0], `en çok izlenen (ortalama ${Math.round(sc(best[0]))})`];
+  const last = id => (kh.find(h => h.sen === id) || { date: '0000' }).date;
+  return [[...cand].sort((a, b) => last(a).localeCompare(last(b)))[0], 'çeşitlilik (en uzun süredir yapılmayan)'];
+}
 const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik' };
 async function planKazi() {
   const kp = await browser.newPage(); await kp.goto(`http://127.0.0.1:${server.address().port}/kazi.html?oto=1`); await kp.waitForFunction(() => window.__kazi);
   const SEN = await kp.evaluate(() => window.__kazi.SENARYOLAR); await kp.close();
-  const hist = readJSON(HIST, []), kh = hist.filter(h => h.style === 'kazi'), last = id => { const h = kh.find(x => x.sen === id); return h ? h.date : '0000'; };
+  const hist = readJSON(HIST, []), kh = hist.filter(h => h.style === 'kazi');
   const pend = readJSON(BEK, []).filter(b => b.entry?.style === 'kazi').map(b => b.entry.sen);
-  const sen = env.KAZI_SEN && SEN.find(x => x.id === env.KAZI_SEN) || [...SEN].filter(x => !pend.includes(x.id)).sort((a, b) => last(a.id).localeCompare(last(b.id)))[0] || SEN[0];
+  const [secId, neden] = env.KAZI_SEN ? [env.KAZI_SEN, 'elle seçildi'] : kaziSec(SEN, kh, pend), sen = SEN.find(x => x.id === secId) || SEN[0]; log('Senaryo seçimi:', sen.ad, '·', neden);
   const N = sen.adim.length, recent = kh.slice(0, 20).map(h => h.title).filter(Boolean), tohum = 1 + Math.floor(Math.random() * 9999);
   log('Sabah 3D kesit videosu:', sen.ad, '· tohum', tohum);
   const prompt = `Sen YouTube Shorts'ta milyonlarca izlenen "evinin altını kazarsan ne olur" tarzı 3D kesit animasyonlarının Türkçe anlatım yazarısın.
@@ -282,6 +294,8 @@ async function stats() {
     row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Sıkıştırma (akşam)', m.filter(h => h.style === 'sim')), row('3D kesit (sabah)', m.filter(h => h.style === 'kazi')), '',
     '## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)', '| Kanca | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
     ...HOOK_ORDER.map(k => row(k, measured(45).filter(h => h.hookType === k))), '',
+    '## Hangi 3D kesit senaryosu daha çok tutuyor? (sabah, son 30 gün)', '| Senaryo | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
+    ...KAZI_ONCELIK.map(k => row(k, m.filter(h => h.style === 'kazi' && h.sen === k))), '',
     '## En çok izlenen 5 video', ...[...up].filter(h => h.views != null).sort((a, b) => b.views - a.views).slice(0, 5).map((h, i) => `${i + 1}. [${h.title}](${h.youtube}) — ${fmtN(h.views)} izlenme · ${h.style || 'cizgi'}${h.hookType ? ' · ' + h.hookType : ''}`), '',
     '## Sistemin yarınki kararı', `- Sabah: **kazi (3D kesit)** · Öğlen: **${styleFor('ogle')}** · Akşam: **${styleFor('aksam')}** · Sıradaki kanca: **${hookFor()}**`,
     '- Kural: bir tarz 6+ videoda diğerinin 2,5 katı izlenirse iki saatte de o tarz yapılır. Kancalar önce hepsi denenir, sonra en iyi 3 kanca ağırlıklı kullanılır.'];
