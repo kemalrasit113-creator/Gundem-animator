@@ -24,8 +24,10 @@ Fikrini yaz → Gemini sahnelere böler (her sahnede aynı karakter tarifi) → 
 - AI video kotası dolarsa sahne sinema motoruyla hareketlenir, video yine çıkar.
 - Üretilen görsel, video ve sesler tarayıcıda (IndexedDB) saklanır; sayfa yenilense de kaybolmaz.
 
-## ⛏ Evinin altını kazarsan: 3D kesit videosu (kazi.html)
-Bahçeli bir evin altı önden kesilmiş toprak olarak görünür ve adım adım bir yeraltı şehri kazılır: kuyu ve merdiven, çöken kare oda, kemerli odalar ve taşıyıcı duvar, kandiller, hava bacası (duman ve oklar), kiler, taban suyuna inen kuyu, yuvarlak taş kapı, üç kat ve gece finali. Tamamen tarayıcıda three.js ile çizilir; yapay zekâ kotası harcamaz. Ekranda kelime kelime büyük altyazı çıkar, Gemini TTS ile seslendirilir (anahtar yoksa müzik ve altyazıyla), MP4/WebM olarak indirilir. Sahne `kazi.js` içindeki `OYUK` (oyuklar) ve `SENARYO.adim` (adımlar) ile tanımlıdır.
+## ⛏ Evinin altını kazarsan: 3D kesit videoları (kazi.html)
+Bahçeli bir evin altı önden kesilmiş toprak olarak görünür ve adım adım kazılır. Beş senaryo var: **yeraltı şehri** (kemerli odalar, kandiller, hava bacası, taş kapı), **gizli sığınak** (beton, çelik kapak, havalandırma, depo, jeneratör), **gizli havuz** (beton, fayans, su dolması, mavi ışıklar), **gizli kiler** (taş tonoz, raflar, kitaplığın arkasında gizli oda) ve **altın madeni** (kule, galeriler, çöküş, ahşap destekler, raylı vagon, kanarya, altın damarı). Tamamen tarayıcıda three.js ile çizilir; yapay zekâ kotası harcamaz. Ekranda kelime kelime büyük altyazı çıkar, ses efektleri ve müzik tarayıcıda üretilir, anlatım Gemini TTS ile **tek istekte** seslendirilip cümlelere bölünür. Senaryolar `kazi.js` içindeki `SENARYOLAR` listesinde tanımlıdır (oyuklar, eşyalar, adımlar, doğru bilgiler); yeni senaryo eklemek için bir nesne eklemek yeterli.
+
+**Her sabah otomatik:** `otomatik.yml` her akşam ~21:17'de (TR) ertesi sabahın videosunu hazırlar (`node auto/run.mjs hazirla sabah`): sıradaki senaryoyu seçer (en uzun süredir kullanılmayan), Gemini yeni bir anlatım ve YouTube başlığı yazar, evin ve toprağın renkleri her gün değişir, video `auto/kazi.mjs` ile kare kare çizilir ve GitHub Release'te bekler. Sabah ~08:13'te (`make sabah`) YouTube'a yüklenir. Akşam hazırlanamadıysa sabah yapılıp yüklenir.
 
 ## Ücretsiz API'ler
 | İş | Servis | Anahtar |

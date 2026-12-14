@@ -2,6 +2,8 @@
 //   node auto/run.mjs plan         → sabah: YouTube'u tara, öğlen videosunun senaryosunu yaz + kanal raporunu güncelle
 //   node auto/run.mjs make ogle    → öğlen videosunu yap ve yükle (varsayılan: çizgi film, gündem)
 //   node auto/run.mjs make aksam   → akşam videosunu yap ve yükle (varsayılan: 3D adım adım yapım)
+//   node auto/run.mjs hazirla sabah → akşam: ertesi sabahın 3D kesit videosunu hazırla (TARIH=yarın), GitHub Release'te beklet
+//   node auto/run.mjs make sabah   → sabah: hazırlanan videoyu YouTube'a yükle (hazır değilse şimdi yap ve yükle)
 //   node auto/run.mjs stats        → sadece istatistik + rapor (auto/rapor.md)
 //   node auto/run.mjs all          → plan + öğlen videosu (elle deneme için)
 import { chromium } from 'playwright';
@@ -16,7 +18,7 @@ const REPORT = path.join(ROOT, 'auto/rapor.md');
 const OUT = path.join(ROOT, 'out');
 const env = process.env;
 const mode = process.argv[2] || 'all';
-const SLOT = process.argv[3] === 'aksam' ? 'aksam' : 'ogle';
+const SLOT = ['aksam', 'sabah'].includes(process.argv[3]) ? process.argv[3] : 'ogle';
 const PLAN = path.join(ROOT, `auto/plan-${SLOT}.json`);
 const today = /^\d{4}-\d\d-\d\d$/.test(env.TARIH || '') ? env.TARIH : new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date()); // TARIH: ileri tarihli video önceden hazırlanıp onaya gönderilebilir
 const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
@@ -32,6 +34,7 @@ const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 /* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
 function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != null && ageDays(h.date) <= days && ageDays(h.date) >= 1); }
 function styleFor(slot) {
+  if (slot === 'sabah') return 'kazi'; // kullanıcı isteği: sabahları "evinin altını kazarsan" 3D kesit videosu (akşamdan hazırlanır)
   if (['cizgi', '3d', 'sim'].includes(env.STYLE)) return env.STYLE;
   if (slot === 'aksam' && !env.AKSAM_3D) return 'sim'; // kullanıcı isteği: akşamları "sıkıştır, çoğalsın" + duygusal/psikolojik anlatım
   return '3d'; // kullanıcı isteği: her iki video da 3D adım adım yapım tarzında
@@ -70,6 +73,7 @@ await page.evaluate(k => {
 }, { yt: env.YT_API_KEY, gm: env.GEMINI_API_KEY || '', region: env.REGION || 'TR', tone: env.TONE || 'komik ve esprili', voice: VOICE });
 
 async function plan() {
+  if (STYLE === 'kazi') return planKazi();
   if (STYLE === 'sim') return planSim();
   if (STYLE === '3d') return plan3D();
   const hist = readJSON(HIST, []);
@@ -190,6 +194,47 @@ async function renderSim(p, file) {
   log('Sıkıştırma videosu hazır · en çok top:', r.maxN, '· anlatım sesi:', r.ses ? 'var' : 'YOK'); return r.ses;
 }
 
+/* ---- Sabah: "Evinin altını kazarsan" 3D kesit videosu (kazi.html) ---- */
+const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik' };
+async function planKazi() {
+  const kp = await browser.newPage(); await kp.goto(`http://127.0.0.1:${server.address().port}/kazi.html?oto=1`); await kp.waitForFunction(() => window.__kazi);
+  const SEN = await kp.evaluate(() => window.__kazi.SENARYOLAR); await kp.close();
+  const hist = readJSON(HIST, []), kh = hist.filter(h => h.style === 'kazi'), last = id => { const h = kh.find(x => x.sen === id); return h ? h.date : '0000'; };
+  const pend = readJSON(BEK, []).filter(b => b.entry?.style === 'kazi').map(b => b.entry.sen);
+  const sen = env.KAZI_SEN && SEN.find(x => x.id === env.KAZI_SEN) || [...SEN].filter(x => !pend.includes(x.id)).sort((a, b) => last(a.id).localeCompare(last(b.id)))[0] || SEN[0];
+  const N = sen.adim.length, recent = kh.slice(0, 20).map(h => h.title).filter(Boolean), tohum = 1 + Math.floor(Math.random() * 9999);
+  log('Sabah 3D kesit videosu:', sen.ad, '· tohum', tohum);
+  const prompt = `Sen YouTube Shorts'ta milyonlarca izlenen "evinin altını kazarsan ne olur" tarzı 3D kesit animasyonlarının Türkçe anlatım yazarısın.
+Konu: ${sen.konu}.
+Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (görüntü değişmez, sen sadece anlatımı yazarsın):
+${sen.adim.map((m, i) => `${i + 1}. ${m}`).join('\n')}
+Her adım için TEK cümle yaz (7-14 kelime). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
+Bilgiler DOĞRU olsun; sadece şu bilgileri kullan: ${sen.bilgi}
+Emoji yok, tırnak işareti yok.
+Son videoların başlıkları (başlığın bunlardan farklı olsun): ${recent.length ? recent.join(' | ') : '-'}
+Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu başlığı (en fazla 5 kelime)","yt_title":"merak uyandıran YouTube başlığı, en fazla 70 karakter","yt_desc":"2 cümlelik açıklama, sonunda soru","hashtags":["#shorts","5-7 Türkçe etiket"]}`;
+  let m = null, err;
+  for (let a = 0; a < 3 && !m; a++) {
+    try { const t = await page.evaluate(p => GA.gem(p), prompt), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+      const c = (j.anlatim || []).map(x => String(x).replace(/["“”]/g, '').trim()).filter(Boolean), w = c.map(x => x.split(/\s+/).length);
+      if (c.length !== N || w.some(x => x < 4 || x > 20)) throw new Error(`anlatım uygun değil (${c.length}/${N} cümle, kelime: ${w.join(',')})`);
+      m = { ...j, anlatim: c }; }
+    catch (e) { err = e; log('Anlatım denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
+  }
+  if (!m) { log('Gemini anlatım yazamadı, varsayılan anlatım kullanılıyor:', err?.message); m = { anlatim: sen.adim, baslik: sen.varsayilan.title, ...sen.varsayilan }; }
+  const tags = [...new Set(['#shorts', ...(m.hashtags || []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, '')).filter(h => h.length > 2)])].slice(0, 8);
+  const story = { kind: 'kazi', title: m.baslik || sen.varsayilan.title, hook: m.anlatim[0], yt_title: m.yt_title || sen.varsayilan.yt_title, yt_desc: m.yt_desc || sen.varsayilan.yt_desc, hashtags: tags };
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'kazi', format: 'kazi', source: { id: `kazi-${today}-${sen.id}`, title: sen.ad }, theme: sen.konu,
+    kazi: { sen: sen.id, tohum, metinler: m.anlatim, ses: env.KAZI_SES || 'Charon|onyx', muzik: KAZI_MUZIK[sen.id] || 'gizem' }, story }, null, 1));
+  log('Anlatım hazır:', story.title, '·', story.yt_title);
+}
+async function renderKazi(p, file) {
+  const pj = path.join(OUT, 'kazi-plan.json'); fs.writeFileSync(pj, JSON.stringify(p.kazi));
+  await new Promise((ok, no) => spawn(process.execPath, [path.join(ROOT, 'auto/kazi.mjs'), pj, file], { cwd: ROOT, stdio: 'inherit', env }).on('close', c => c ? no(new Error('kazi.mjs hata kodu ' + c)) : ok()));
+  const r = readJSON(file + '.json', {}); fs.rmSync(pj, { force: true }); fs.rmSync(file + '.json', { force: true });
+  log('3D kesit videosu hazır · süre', Math.round(r.total || 0), 'sn · anlatım sesi:', r.ses ? 'var' : 'YOK'); return !!r.ses;
+}
+
 // Videoyu kare kare çizip ffmpeg ile MP4 yap (yavaş bilgisayarda da akıcı 30 fps)
 async function renderMp4(file) {
   const total = await page.evaluate(() => GA.total), fps = 30, n = Math.ceil(total * fps);
@@ -232,11 +277,11 @@ async function stats() {
     `- Yüklenen video: ${up.length} (son 90 gün: ${d90.length})${priv ? ` · ⚠️ ${priv} video herkese açık değil` : ''}`,
     `- Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.`, '',
     '## Hangi tarz daha çok tutuyor? (son 30 gün)', '| Tarz | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
-    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Sıkıştırma (akşam)', m.filter(h => h.style === 'sim')), '',
+    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Sıkıştırma (akşam)', m.filter(h => h.style === 'sim')), row('3D kesit (sabah)', m.filter(h => h.style === 'kazi')), '',
     '## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)', '| Kanca | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
     ...HOOK_ORDER.map(k => row(k, measured(45).filter(h => h.hookType === k))), '',
     '## En çok izlenen 5 video', ...[...up].filter(h => h.views != null).sort((a, b) => b.views - a.views).slice(0, 5).map((h, i) => `${i + 1}. [${h.title}](${h.youtube}) — ${fmtN(h.views)} izlenme · ${h.style || 'cizgi'}${h.hookType ? ' · ' + h.hookType : ''}`), '',
-    '## Sistemin yarınki kararı', `- Öğlen: **${styleFor('ogle')}** · Akşam: **${styleFor('aksam')}** · Sıradaki kanca: **${hookFor()}**`,
+    '## Sistemin yarınki kararı', `- Sabah: **kazi (3D kesit)** · Öğlen: **${styleFor('ogle')}** · Akşam: **${styleFor('aksam')}** · Sıradaki kanca: **${hookFor()}**`,
     '- Kural: bir tarz 6+ videoda diğerinin 2,5 katı izlenirse iki saatte de o tarz yapılır. Kancalar önce hepsi denenir, sonra en iyi 3 kanca ağırlıklı kullanılır.'];
   fs.writeFileSync(REPORT, L.join('\n') + '\n');
   log(`Rapor güncellendi: abone ${subs}, son 90 gün ${v90} izlenme.`);
@@ -255,7 +300,7 @@ async function upload(buf, type, s) {
   const tags = (s.hashtags || []).map(h => String(h).replace(/^#/, '')).filter(Boolean).slice(0, 15);
   let title = String(s.yt_title || s.title).trim();
   if (!/#shorts/i.test(title)) title = (title.slice(0, 90) + ' #shorts');
-  const is3d = s.kind === '3d', isSim = s.kind === 'sim';
+  const is3d = s.kind === '3d' || s.kind === 'kazi', isSim = s.kind === 'sim';
   const description = `${s.yt_desc || s.hook}\n\n${(s.hashtags || []).join(' ')}\n\n${isSim ? 'Bu fizik simülasyonu kanalımıza özeldir; anlatım ve ses yapay zekâ yardımıyla hazırlanmıştır.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
   const meta = {
     snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : isSim ? '22' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
@@ -284,6 +329,7 @@ async function make() {
   const pend = readJSON(BEK, []).find(b => b.date === today && b.slot === SLOT);
   const duzelt = !old && pend && pend.duzelt; // kullanıcı düzeltme istedi: plan dosyasındaki düzeltilmiş senaryoyla yeniden çiz (onay:true ise doğrudan yükle)
   if (duzelt) log('Düzeltilmiş senaryo yeniden çiziliyor:', pend.plan.story.title);
+  else if (!old && pend && mode === 'hazirla') { log(`${today} ${SLOT} videosu zaten hazır, tekrar yapılmıyor.`); return; }
   else if (!old && pend && mode === 'make') { if (pend.onay) { log('Önceden hazırlanıp ONAYLANMIŞ video yükleniyor:', pend.plan.story.title); return yayinla(); } log(`Bugünün ${SLOT} videosu onay bekliyor, tekrar yapılmıyor.`); return; }
   let p = readJSON(PLAN, null);
   if (!old && (!p || p.date !== today || p.style !== STYLE || readJSON(HIST, []).some(h => h.sourceId === p.source.id))) { log('Bugünün senaryosu yok, şimdi hazırlanıyor.'); await plan(); p = readJSON(PLAN, null); }
@@ -291,7 +337,10 @@ async function make() {
   fs.mkdirSync(OUT, { recursive: true });
   const file = path.join(OUT, `${today}-${SLOT}.mp4`);
   let hasVoice;
-  if (p.style === 'sim') { hasVoice = await renderSim(p, file); if (!hasVoice) alert(`Akşam videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama anlatımsız hazırlandı: "${p.story.title}"`); }
+  if (p.style === 'kazi') { hasVoice = await renderKazi(p, file);
+    if (!hasVoice && mode === 'hazirla') throw new Error('Anlatım sesi alınamadı (Gemini); video sabah yeniden denenecek.');
+    if (!hasVoice) alert(`Sabah videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama anlatımsız yüklendi: "${p.story.title}"`); }
+  else if (p.style === 'sim') { hasVoice = await renderSim(p, file); if (!hasVoice) alert(`Akşam videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama anlatımsız hazırlandı: "${p.story.title}"`); }
   else {
     await page.evaluate(s => GA.openStory(s), p.story);
     hasVoice = await page.evaluate(() => !!GA.story.voice);
@@ -304,10 +353,10 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
-  if (ONAY && !old && !(duzelt && pend.onay)) return review(file, p, entry0);
+  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), ...(p.style === 'kazi' ? { sen: p.kazi.sen, tohum: p.kazi.tohum } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  if ((ONAY || mode === 'hazirla') && !old && !(duzelt && pend.onay)) return review(file, p, entry0);
   await publish(file, p, entry0, old);
-  if (duzelt) { fs.writeFileSync(BEK, JSON.stringify(readJSON(BEK, []).filter(x => !(x.date === pend.date && x.slot === pend.slot)), null, 1)); fs.rmSync(path.join(ROOT, pend.onizleme), { force: true });
+  if (duzelt) { fs.writeFileSync(BEK, JSON.stringify(readJSON(BEK, []).filter(x => !(x.date === pend.date && x.slot === pend.slot)), null, 1)); if (pend.onizleme) fs.rmSync(path.join(ROOT, pend.onizleme), { force: true });
     await sh('gh', ['release', 'delete', pend.tag, '-y', '--cleanup-tag']).catch(e => log('release silinemedi:', e.message)); }
 }
 
@@ -315,15 +364,15 @@ async function make() {
 const ONAY = env.ONAY !== '0', BEK = path.join(ROOT, 'auto/bekleyen.json'), ONAYDIR = path.join(ROOT, 'pv/onay');
 const sh = (cmd, args) => new Promise((ok, no) => { let e = ''; const p = spawn(cmd, args, { cwd: ROOT, env }); p.stderr.on('data', d => e += d); p.stdout.on('data', d => e += d); p.on('close', c => c ? no(new Error(cmd + ' ' + c + ': ' + e.slice(-400))) : ok(e)); });
 async function review(file, p, entry) {
-  const tag = `onay-${today}-${SLOT}`, prev = path.join(ONAYDIR, `${today}-${SLOT}.mp4`);
+  const tag = `onay-${today}-${SLOT}`, prev = path.join(ONAYDIR, `${today}-${SLOT}.mp4`), oto = mode === 'hazirla'; // oto: akşam hazırlanıp sabah kendiliğinden yüklenir (önizleme dosyası yok)
   fs.mkdirSync(ONAYDIR, { recursive: true });
-  await sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '26', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', prev]);
+  if (!oto) await sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '26', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', prev]);
   await sh('gh', ['release', 'delete', tag, '-y', '--cleanup-tag']).catch(() => {});
-  await sh('gh', ['release', 'create', tag, file, '--title', `Onay bekliyor: ${p.story.title}`, '--notes', 'YouTube\'a yüklenmeden önce onay bekleyen video (otomatik).', '--prerelease']);
+  await sh('gh', ['release', 'create', tag, file, '--title', `${oto ? 'Sabah yüklenecek' : 'Onay bekliyor'}: ${p.story.title}`, '--notes', oto ? `${today} sabahı YouTube'a otomatik yüklenecek video.` : 'YouTube\'a yüklenmeden önce onay bekleyen video (otomatik).', '--prerelease']);
   const bek = readJSON(BEK, []).filter(b => !(b.date === today && b.slot === SLOT));
-  bek.unshift({ date: today, slot: SLOT, tag, onizleme: `pv/onay/${today}-${SLOT}.mp4`, entry, plan: p });
+  bek.unshift({ date: today, slot: SLOT, tag, onizleme: oto ? null : `pv/onay/${today}-${SLOT}.mp4`, ...(oto ? { onay: true } : {}), entry, plan: p });
   fs.writeFileSync(BEK, JSON.stringify(bek, null, 1));
-  log(`ONAY BEKLİYOR: ${p.story.title} · önizleme ${prev} · tam video release ${tag}. Yüklemek için: mode=yayinla slot=${SLOT}`);
+  if (oto) log(`HAZIR: ${p.story.title} · ${today} sabahı yüklenecek (release ${tag}).`); else log(`ONAY BEKLİYOR: ${p.story.title} · önizleme ${prev} · tam video release ${tag}. Yüklemek için: mode=yayinla slot=${SLOT}`);
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `video=${file}\n`);
 }
 async function yayinla() {
@@ -334,7 +383,7 @@ async function yayinla() {
   log('Onaylandı, yükleniyor:', b.plan.story.title);
   await publish(file, b.plan, b.entry, null);
   fs.writeFileSync(BEK, JSON.stringify(bek.filter(x => x !== b && !(x.date === b.date && x.slot === b.slot)), null, 1));
-  fs.rmSync(path.join(ROOT, b.onizleme), { force: true });
+  if (b.onizleme) fs.rmSync(path.join(ROOT, b.onizleme), { force: true });
   await sh('gh', ['release', 'delete', b.tag, '-y', '--cleanup-tag']).catch(e => log('release silinemedi:', e.message));
 }
 
@@ -370,7 +419,7 @@ async function publish(file, p, entry, old) {
 try {
   log(`Mod: ${mode} · yuva: ${SLOT} · tarz: ${STYLE}`);
   if (mode === 'plan') { try { await stats(); } catch (e) { log('İstatistik alınamadı:', e.message); } await plan(); }
-  else if (mode === 'make') await make();
+  else if (mode === 'make' || mode === 'hazirla') await make();
   else if (mode === 'stats') await stats();
   else if (mode === 'yayinla') await yayinla();
   else { await plan(); await make(); }

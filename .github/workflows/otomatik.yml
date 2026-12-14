@@ -2,15 +2,17 @@ name: Otomatik video
 on:
   schedule:
     - cron: '7 4 * * *'    # her sabah ~07:07 (TR): YouTube'daki en viral konuyu incele, senaryoyu yaz
+    - cron: '13 5 * * *'   # her sabah ~08:13 (TR): akşamdan hazırlanan 3D kesit videosunu (evinin altını kazarsan) YouTube'a yükle
+    - cron: '17 18 * * *'  # her akşam ~21:17 (TR): ertesi sabahın 3D kesit videosunu hazırla (yüklemez, bekletir)
     - cron: '23 8 * * *'   # her gün ~11:23 (TR): öğlen videosu (3D adım adım yapım, trend konu)
     - cron: '41 14 * * *'  # her gün ~17:41 (TR): akşam videosu (sıkıştır-çoğalsın + duygusal/psikolojik anlatım)
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan = incele + rapor, make = video yap (onaya gönder), yayinla = onaylanan videoyu YouTube a yükle, stats = sadece rapor, all = hepsi'
+        description: 'plan = incele + rapor, make = video yap (sabah: hazırı yükle), hazirla = yarın sabahın videosunu hazırla, yayinla = onaylanan videoyu YouTube a yükle, stats = sadece rapor, all = hepsi'
         default: all
       slot:
-        description: 'make için: ogle ya da aksam'
+        description: 'make için: sabah (3D kesit), ogle ya da aksam'
         default: ogle
       style:
         description: 'boş = sırayla, cizgi = çizgi film, 3d = 3D adım adım yapım'
@@ -69,7 +71,10 @@ jobs:
             "7 4 * * *") MODE=plan ;;
             "23 8 * * *") MODE=make; SLOT=ogle ;;
             "41 14 * * *") MODE=make; SLOT=aksam ;;
+            "13 5 * * *") MODE=make; SLOT=sabah ;;
+            "17 18 * * *") MODE=hazirla; SLOT=sabah ;;
           esac
+          if [ "$MODE" = hazirla ] && [ -z "$TARIH" ]; then export TARIH=$(TZ=Europe/Istanbul date -d tomorrow +%F); echo "Hazırlanan gün: $TARIH"; fi
           echo "Mod: $MODE / $SLOT"
           node auto/run.mjs "$MODE" "$SLOT"
       - name: Planı ve geçmişi kaydet
