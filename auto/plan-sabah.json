@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-15",
+ "style": "kazi",
+ "format": "kazi",
+ "source": {
+  "id": "kazi-2026-12-15-sehir",
+  "title": "Yeraltı şehri"
+ },
+ "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak",
+ "kazi": {
+  "sen": "sehir",
+  "tohum": 8235,
+  "metinler": [
+   "Bahçende kimse görmeden dik bir kuyu kazarsan, işe aşağıdan başlarsın.",
+   "Çıkan toprağı gece taşırsın, komşuların hiçbir şey fark etmez.",
+   "Ama odayı kare oyarsan, tavan toprağın ağırlığına dayanamaz ve çöker.",
+   "Bu yüzden tavanı kemer gibi oyar, aradaki kalın duvarı taşıyıcı bırakırsın.",
+   "Aşağısı zifiri karanlık; duvara oyduğun nişlere kandil yakarsın.",
+   "Ama kandil havayı tüketir, duman birikir. Yüzeye bir hava bacası açarsın.",
+   "Daha derine inersin. Aşağısı yaz kış aynı serinlikte: burası kilerin olur.",
+   "Su için bir kuyuyu taban suyuna kadar indirirsin; dışarı çıkmana gerek kalmaz.",
+   "Tehlike gelirse dev yuvarlak taş kapıyı yuvarlar, geçidi içeriden kapatırsın.",
+   "Kat kat inersin: ahırlar, salonlar, yatak odaları. Artık bir şehrin var.",
+   "Kapadokyada Derinkuyu tam böyle; seksen metreden derine iner. Sen olsan ilk neyi kazardın?"
+  ],
+  "ses": "Charon|onyx",
+  "muzik": "gizem"
+ },
+ "story": {
+  "kind": "kazi",
+  "title": "Evinin Altına Yeraltı Şehri",
+  "hook": "Bahçende kimse görmeden dik bir kuyu kazarsan, işe aşağıdan başlarsın.",
+  "yt_title": "Evinin Altını Kazıp Yeraltı Şehri Yaparsan Ne Olur?",
+  "yt_desc": "Bahçenin altına gizli bir yeraltı şehri inşa etmenin s sırlarını keşfet. Sence bu devasa labirentte yaşamak nasıl olurdu?",
+  "hashtags": [
+   "#shorts",
+   "#yeraltışehri",
+   "#kapadokya",
+   "#derinkuyu",
+   "#mimari",
+   "#tarih",
+   "#keşfet"
+  ]
+ }
+}
