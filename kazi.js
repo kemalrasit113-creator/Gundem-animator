@@ -241,5 +241,17 @@ export function createKazi(width, height) {
   }
   function project(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return { x: (v.x + 1) / 2 * width, y: (1 - v.y) / 2 * height, ok: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 }; }
   function resize(w, h) { width = w; height = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  return { canvas, setPlan, render, project, resize, stepAt: t => stepAt(t) };
+  // ses efektleri için olay listesi: ne, ne zaman, ne kadar
+  function events() {
+    if (!plan) return []; const ev = plan.ev, out = [];
+    for (const [id, e] of Object.entries(ev.cav)) out.push({ t: e.t, dur: e.dur, ne: /kuyu|baca/.test(id) ? 'kazDik' : 'kaz', id });
+    for (const [id, e] of Object.entries(ev.prop)) {
+      const ne = /^k\d/.test(id) ? 'kandil' : id === 'moloz' ? 'cokus' : id === 'duman' ? 'ruzgar' : id === 'su' ? 'su' : id === 'kova' ? 'kova' : id === 'kapi' ? 'kapi' : id === 'yigin' ? 'toprak' : /merdiven|agiz/.test(id) ? 'tahta' : 'koy';
+      const x = { t: e.t, ne, id }; if (ne === 'kapi') { const i = plan.findIndex(a => (a.hareket || []).includes(id)); if (segs[i]) { x.t = segs[i].start + 1.4; x.dur = 2.2; } } out.push(x);
+    }
+    const gi = plan.findIndex(a => a.gece); if (gi >= 0 && segs[gi]) out.push({ t: segs[gi].start, ne: 'gece' });
+    const yi = plan.findIndex(a => (a.kaz || []).some(id => !/kuyuA$|tunA$/.test(id))); if (yi >= 0 && segs[yi]) out.push({ t: segs[yi].start, ne: 'yeralti' });
+    return out.sort((a, b) => a.t - b.t);
+  }
+  return { canvas, setPlan, render, project, resize, events, stepAt: t => stepAt(t) };
 }
