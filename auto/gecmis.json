@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-14",
+  "slot": "ogle",
+  "sablon": "kopru",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Asma Köprü Nasıl İnşa Edilir?",
+  "sourceId": "3d-2026-12-14-ogle",
+  "source": "Asma Köprü Nasıl İnşa Edilir?",
+  "title": "Asma Köprü Nasıl İnşa Edilir?",
+  "hook": "Dev bir asma köprü nasıl inşa edilir?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/npHpU1wx_3U",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-13",
   "slot": "aksam",
   "spec": "makas:altigen:neon:3:auto:46",
