@@ -7,3 +7,5 @@ lib/jsm/Sky.js, Water.js, RoundedBoxGeometry.js, RGBELoader.js — from three.js
 lib/env/royal_esplanade_1k.hdr — "Royal Esplanade" HDRI from Poly Haven (https://polyhaven.com), CC0 1.0.
 
 lib/gradio-client.min.js — @gradio/client 2.9.0 (https://github.com/gradio-app/gradio), ISC License. Hugging Face Spaces'e tarayıcıdan bağlanmak için.
+
+ses/kazi/*.mp3 — Piper TTS (https://github.com/OHF-Voice/piper1-gpl) "tr_TR-dfki-medium" sesiyle üretilmiştir. Ses verisi: DFKI / MaryTTS (https://github.com/marytts/dfki-ot-data), lisans CC BY-NC-SA 4.0 — yalnızca ticari olmayan kullanım. Para kazanılan videolarda Gemini TTS ile seslendirme kullanılır (kazi.html bunu video yaparken otomatik yapar).
