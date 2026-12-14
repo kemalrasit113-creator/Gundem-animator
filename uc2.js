@@ -155,7 +155,7 @@ const B = {
     ...[-.8, 0, .8].map(x => mesh(new THREE.CylinderGeometry(.06, .06, .22, 6), mat('boya', '#e8e8e8'), x, H - .32, 0))); },
   lamba: (b, m, p) => { const H = b[1] || 5, lm = new THREE.MeshStandardMaterial({ color: 0x555555, emissive: 0xfff0b0, emissiveIntensity: .2 }); night.push([lm, 3.5]);
     return grp(mesh(new THREE.CylinderGeometry(.07, .1, H, 8), mat('celik', '#4a4f55'), 0, H / 2, 0), mesh(new THREE.BoxGeometry(.9, .08, .1), mat('celik', '#4a4f55'), .4, H, 0), mesh(new THREE.BoxGeometry(.4, .14, .26), lm, .8, H - .08, 0)); },
-  kablo: (b, m, p, rel) => { const a = V(0, 0, 0), e = rel || V(b[0], 0, 0), d = e.clone(), L = Math.max(d.length(), .01), r = Math.max(.03, (b[1] && b[1] < 1 ? b[1] : .06) / 2, L * .006); // uzun kablo uzaktan da görünsün
+  kablo: (b, m, p, rel) => { const a = V(0, 0, 0), e = rel || V(b[0], 0, 0), d = e.clone(), L = Math.max(d.length(), .01), r = Math.max(.03, (b[1] && (b[1] < 1 || b[1] > 1.5) ? b[1] : .06) / 2, L * .006); // uzun kablo uzaktan da görünsün
     const o = mesh(new THREE.CylinderGeometry(r, r, L, 8), p.malzeme || p.renk ? m : mat('karbon')); o.geometry.translate(0, L / 2, 0); o.quaternion.setFromUnitVectors(UP, d.normalize()); const g = grp(o);
     g.userData.draw = k => { o.scale.set(1, Math.max(.001, k), 1); }; return g; },
   kopru: (b, m, p) => { const [L, H, W] = [b[0], b[1] || 6, b[2] || 8], g = new THREE.Group(), mm = p.malzeme ? m : mat('beton'), n = Math.max(2, Math.round(L / 25));
@@ -348,7 +348,10 @@ export function createEngine(width = 1080, height = 1920) {
       else if (ortam === 'col') { bg('#6aa3d6', '#d9d2b6', '#f0dfb8'); scene.fog = new THREE.Fog(0xf0dfb8, R0 * 1.2, R0 * 6); add(dunes(R0 * 7, S * 1.4, S * .9 + 6, '#dcbf86', 1)); sun.color.set(0xfff0d6); sun.intensity = 3; }
       else if (vadi && (ortam === 'kar' || ortam === 'kirsal')) { const kar = ortam === 'kar';
         if (kar) { bg('#9db7cf', '#dfe8ef', '#f2f5f7'); scene.fog = new THREE.Fog(0xf2f5f7, R0 * 1.2, R0 * 6); } else scene.fog = new THREE.Fog(0xe2e9ea, R0 * 1.6, R0 * 8);
-        for (const k in parts) { const q = parts[k], bz = Array.isArray(q.p.boy) ? +q.p.boy[2] : 0; if (q.p.tip === 'su' && bz > 0) q.holder.scale.z = Math.max(1, R0 * 16 / bz); } // dere ufka kadar aksın, bir anda kesilmesin
+        for (const k in parts) { const q = parts[k], bz = Array.isArray(q.p.boy) ? +q.p.boy[2] : 0, pz = +q.p.poz[2] || 0; if (q.p.tip !== 'su' || bz < 1500) continue; // uzun dere/göl ufka kadar aksın, bir anda kesilmesin
+          if (Math.abs(pz) < 1) q.holder.scale.z = Math.max(1, R0 * 16 / bz);
+          else { const L = Math.max(bz, R0 * 8), near = Math.abs(pz) - bz / 2; q.holder.scale.z = L / bz; q.base.z = q.holder.position.z = Math.sign(pz) * (near + L / 2); } }
+        for (const k in parts) { const q = parts[k]; if (q.p.tip === 'su') { q.holder.updateMatrixWorld(true); q.wbox = new THREE.Box3().setFromObject(q.holder); } }
         add(vadiZemin(R0 * 8, kar), vadiAgac(kar ? 700 : 900, kar, 4, R0 * 5)); }
       else if (ortam === 'kar') { bg('#9db7cf', '#dfe8ef', '#f2f5f7'); scene.fog = new THREE.Fog(0xf2f5f7, R0, R0 * 5); add(dunes(R0 * 7, S * 1.4, S * .6 + 5, '#f4f7fa', 2), trees(260, R0 * .9, R0 * 3, true, 3)); }
       else if (ortam === 'deniz') { const wt = normalTex('wave').clone(); wt.needsUpdate = true; const rep = R0 * 12 / 9; wt.repeat.set(rep, rep); waterT = wt;
@@ -478,6 +481,9 @@ export function createEngine(width = 1080, height = 1920) {
     if (vadi) { // kamera dağın içine girmesin: vadi boyunca bak, yamacın üstünde kal
       const lim = vadi.bant * .8, h = Math.hypot(p.x - tgt.x, p.z - tgt.z), nx = clamp(p.x, -lim, lim) - tgt.x;
       if (Math.abs(nx) < Math.abs(p.x - tgt.x)) { p.x = tgt.x + nx; p.z = tgt.z + Math.sign(p.z - tgt.z || 1) * Math.sqrt(Math.max(0, h * h - nx * nx)); }
+      if (vadi.yon && Math.sign(p.z - tgt.z) !== Math.sign(vadi.yon)) p.z = tgt.z - (p.z - tgt.z);
+      for (const k in parts) { const q = parts[k]; if (q.p.tip !== 'su' || !q.wbox || t < q.t0 && q.t0 < Infinity || t > q.gone) continue; const b = q.wbox; // kamera suyun (gölün) içine girmesin
+        if (p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z && p.y < b.max.y + 4) p.y = b.max.y + 4; }
       p.y = Math.max(p.y, vadiH(p.x, p.z) + 6); }
     if (!['uzay', 'deniz_alti'].includes(ortam)) p.y = Math.max(p.y, ortam === 'deniz' ? .8 : Math.max(.35, r * .08));
     return { p, tgt };
