@@ -5,22 +5,22 @@
  "sablon": "kopru",
  "source": {
   "id": "3d-2026-12-14-ogle",
-  "title": "Asma Köprü Nasıl İnşa Edilir?"
+  "title": "Dev Asma Köprü Nasıl Yapılır?"
  },
- "theme": "Asma Köprü Nasıl İnşa Edilir?",
+ "theme": "Dev Asma Köprü Nasıl Yapılır?",
  "story": {
-  "title": "Asma Köprü Nasıl İnşa Edilir?",
+  "title": "Dev Asma Köprü Nasıl Yapılır?",
   "hook": "Dev bir asma köprü nasıl inşa edilir?",
-  "outro": "Sen bu 384 metrelik dev köprüden geçmeye cesaret eder miydin?",
-  "yt_title": "Dev Asma Köprü Sıfırdan Nasıl Yapılır?",
-  "yt_desc": "Devasa bir asma köprünün sıfırdan inşasını adım adım 3D animasyonla keşfedin. Kazıklardan ana kablolara kadar tüm mühendislik detayları bu videoda!",
+  "outro": "Sence bu köprünün en zorlu aşaması hangisiydi?",
+  "yt_title": "Dev Asma Köprü Sıfırdan Nasıl İnşa Edilir? 🏗️",
+  "yt_desc": "Dev bir asma köprünün temelinden asfaltına kadar adım adım mühendislik yolculuğunu keşfedin. Kulelerin yükselişinden çelik kabloların örülmesine kadar tüm süreç bu animasyonda.",
   "hashtags": [
    "#shorts",
    "#mühendislik",
    "#köprü",
    "#nasılyapılır",
    "#animasyon",
-   "#teknoloji"
+   "#inşaat"
   ],
   "ortam": "kirsal",
   "parcalar": [
@@ -1478,7 +1478,7 @@
   "dunya": "genel",
   "scenes": [
    {
-    "narration": "Önce nehrin iki yanına dev beton kazıklar çakıp kesson temelleri dökersin.",
+    "narration": "Nehrin iki yakasına çakılan dev beton kazıkların üzerine kesson temeli döküyorsun.",
     "ekle": [
      "kazik_sol_on",
      "kazik_sol_arka",
@@ -1499,7 +1499,7 @@
     "vurgu": []
    },
    {
-    "narration": "Kule vinciyle çalışarak beton kalıpları adım adım 60 metreye yükseltirsin.",
+    "narration": "Kayar kalıplar ve vinçle dört kule ayağını altmış metreye yükseltiyorsun.",
     "ekle": [
      "kule_alt_sol_on",
      "kule_alt_sol_arka",
@@ -1519,7 +1519,7 @@
     "vurgu": []
    },
    {
-    "narration": "Kuleler 111 metreye ulaşınca ayakları enine kirişlerle birbirine sağlamca bağlarsın.",
+    "narration": "Fakat kuleleri yüz on bir metreye ulaştırıp enine kirişlerle birbirine bağlıyorsun.",
     "ekle": [
      "kule_ust_sol_on",
      "kule_ust_sol_arka",
@@ -1542,7 +1542,7 @@
     "vurgu": []
    },
    {
-    "narration": "Fakat bu kuleler kablo yükünü taşıyamaz, kıyılara devasa beton ankrajlar dökersin.",
+    "narration": "Kablo çekmeden önce iki kıyıya devasa beton ankraj blokları döküyorsun.",
     "ekle": [
      "ankraj_sol",
      "ankraj_sag",
@@ -1561,7 +1561,7 @@
     "vurgu": []
    },
    {
-    "narration": "Binlerce çelik telden örülen ana kabloları ankrajlar arasında çekip gerersin.",
+    "narration": "Binlerce çelik telden örülen ana kabloyu ankrajdan kulelerin üstüne çekiyorsun.",
     "ekle": [
      "yan_kablo_sol_on",
      "ana_kablo_on_1",
@@ -1592,7 +1592,7 @@
     "vurgu": []
    },
    {
-    "narration": "Ama tabliyeyi taşımak için ana kablodan aşağı dikey askı halatları sarkıtırsın.",
+    "narration": "Ama yolla bağlantı kurmak için ana kablodan aşağı askı halatları sarkıtıyorsun.",
     "ekle": [
      "aski_on_1",
      "aski_on_2",
@@ -1617,7 +1617,7 @@
     "vurgu": []
    },
    {
-    "narration": "Dubayla gelen 24 metrelik tabliyeleri kaldırıp 220 metrelik açıklığa tek tek asarsın.",
+    "narration": "Dubayla getirilen yirmi dört metrelik tabliye parçalarını kaldırıp askılara asıyorsun.",
     "ekle": [
      "duba",
      "tabliye_orta_1",
@@ -1639,7 +1639,7 @@
     "vurgu": []
    },
    {
-    "narration": "Yan açıklıkları tamamlayıp 384 metrelik dev köprünün üzerine ilk asfaltı dökersin.",
+    "narration": "Yan açıklıkları da tamamlayıp üç yüz seksen dört metrelik köprüye asfaltı döküyorsun.",
     "ekle": [
      "tabliye_sol_1",
      "tabliye_sol_2",
@@ -1662,7 +1662,7 @@
     "vurgu": []
    },
    {
-    "narration": "Lambaları yakar ve köprüyü test etmek için ilk ağır kamyonu sürersin.",
+    "narration": "Lambalar yandığında köprüyü test etmek için ilk ağır kamyonu üstünden geçiriyorsun.",
     "ekle": [
      "lamba_1",
      "lamba_2",

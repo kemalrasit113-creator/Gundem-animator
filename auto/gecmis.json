@@ -15,7 +15,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/5ERMky-Yql4",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 252,
+  "likes": 1,
+  "comments": 0,
+  "statsAt": "2026-12-14"
  },
  {
   "date": "2026-12-13",
@@ -30,7 +34,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/2x7Eue6Fiwo",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 454,
+  "likes": 2,
+  "comments": 0,
+  "statsAt": "2026-12-14"
  },
  {
   "date": "2026-12-12",
@@ -45,10 +53,10 @@
   "youtube": "https://youtube.com/shorts/qh9QHkiK3k4",
   "privacy": "public",
   "check": "public",
-  "views": 460,
+  "views": 479,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-13"
+  "statsAt": "2026-12-14"
  },
  {
   "date": "2026-12-11",
@@ -64,10 +72,10 @@
   "privacy": "public",
   "check": "public",
   "replaces": "https://youtube.com/shorts/DepoMQDHick",
-  "views": 8,
-  "likes": 3,
+  "views": 1515,
+  "likes": 19,
   "comments": 0,
-  "statsAt": "2026-12-13"
+  "statsAt": "2026-12-14"
  },
  {
   "date": "2026-12-10",

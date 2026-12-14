@@ -1,16 +1,17 @@
-# 📊 Kanal raporu — 2026-12-13
+# 📊 Kanal raporu — 2026-12-14
 
 ## Para kazanma hedefi (YouTube Partner Programı)
-- Abone: **854 / 1.000** ▓▓▓▓▓▓▓▓▓░ %85.4
-- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **468 / 10.000.000** ░░░░░░░░░░ %0.00
-- Yüklenen video: 2 (son 90 gün: 2)
+- Abone: **855 / 1.000** ▓▓▓▓▓▓▓▓▓░ %85.5
+- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **2.700 / 10.000.000** ░░░░░░░░░░ %0.03
+- Yüklenen video: 4 (son 90 gün: 4)
 - Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.
 
 ## Hangi tarz daha çok tutuyor? (son 30 gün)
 | Tarz | Video | Ortalama izlenme | Beğeni oranı |
 |---|---|---|---|
 | Çizgi film (gündem) | 0 | 0 | - |
-| 3D adım adım | 2 | 234 | 18.9% |
+| 3D adım adım | 3 | 816 | 0.6% |
+| Sıkıştırma (akşam) | 1 | 252 | 0.4% |
 
 ## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)
 | Kanca | Video | Ortalama izlenme | Beğeni oranı |
@@ -27,9 +28,11 @@
 | tepki | 0 | 0 | - |
 
 ## En çok izlenen 5 video
-1. [Açık Denizde Rüzgar Türbini](https://youtube.com/shorts/qh9QHkiK3k4) — 460 izlenme · 3d
-2. [Dereden Elektriğe](https://youtube.com/shorts/JdE-CxxUF38) — 8 izlenme · 3d
+1. [Dereden Elektriğe](https://youtube.com/shorts/JdE-CxxUF38) — 1.515 izlenme · 3d
+2. [Açık Denizde Rüzgar Türbini](https://youtube.com/shorts/qh9QHkiK3k4) — 479 izlenme · 3d
+3. [Dev Asma Köprü Nasıl Yapılır?](https://youtube.com/shorts/2x7Eue6Fiwo) — 454 izlenme · 3d
+4. [Zeigarnik Etkisi](https://youtube.com/shorts/5ERMky-Yql4) — 252 izlenme · sim
 
 ## Sistemin yarınki kararı
-- Öğlen: **3d** · Akşam: **3d** · Sıradaki kanca: **merak**
+- Öğlen: **3d** · Akşam: **sim** · Sıradaki kanca: **merak**
 - Kural: bir tarz 6+ videoda diğerinin 2,5 katı izlenirse iki saatte de o tarz yapılır. Kancalar önce hepsi denenir, sonra en iyi 3 kanca ağırlıklı kullanılır.
