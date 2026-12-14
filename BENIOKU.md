@@ -24,6 +24,9 @@ Fikrini yaz → Gemini sahnelere böler (her sahnede aynı karakter tarifi) → 
 - AI video kotası dolarsa sahne sinema motoruyla hareketlenir, video yine çıkar.
 - Üretilen görsel, video ve sesler tarayıcıda (IndexedDB) saklanır; sayfa yenilense de kaybolmaz.
 
+## ⛏ Evinin altını kazarsan: 3D kesit videosu (kazi.html)
+Bahçeli bir evin altı önden kesilmiş toprak olarak görünür ve adım adım bir yeraltı şehri kazılır: kuyu ve merdiven, çöken kare oda, kemerli odalar ve taşıyıcı duvar, kandiller, hava bacası (duman ve oklar), kiler, taban suyuna inen kuyu, yuvarlak taş kapı, üç kat ve gece finali. Tamamen tarayıcıda three.js ile çizilir; yapay zekâ kotası harcamaz. Ekranda kelime kelime büyük altyazı çıkar, Gemini TTS ile seslendirilir (anahtar yoksa müzik ve altyazıyla), MP4/WebM olarak indirilir. Sahne `kazi.js` içindeki `OYUK` (oyuklar) ve `SENARYO.adim` (adımlar) ile tanımlıdır.
+
 ## Ücretsiz API'ler
 | İş | Servis | Anahtar |
 |---|---|---|
