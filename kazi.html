@@ -61,14 +61,14 @@ label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
   </section>
   <section class="card">
     <h2>Anlatım</h2>
-    <p class="small">Her adımda ekranda ne olacağı sabit; sen sadece cümleleri değiştirebilirsin. Seslendirme için ücretsiz Gemini anahtarı gerekir (Stüdyo'nun ⚙ ayarlarına girdiysen burada da hazır). Ses efektleri (kazma, çöküş, ateş, su, taş kapı…) ve müzik anahtarsız da her zaman eklenir. Video yaparken anlatıcı sesi yoksa otomatik hazırlanır.</p>
+    <p class="small">Her adımda ekranda ne olacağı sabit; sen sadece cümleleri değiştirebilirsin. Önizleme için hazır bir anlatıcı sesi var (açık kaynak Piper; lisansı ticari olmayan kullanım içindir). Gemini anahtarın varsa “Video yap” sırasında otomatik olarak Gemini sesiyle değiştirilir; Gemini sesini kanalında kullanabilirsin. Daha doğal ses istersen “Gemini ile seslendir”e bas; ücretsiz Gemini anahtarı gerekir (Stüdyo'nun ⚙ ayarlarına girdiysen burada da hazır). Ses efektleri (kazma, çöküş, ateş, su, taş kapı…) ve müzik anahtarsız da her zaman eklenir. Video yaparken anlatıcı sesi yoksa otomatik hazırlanır.</p>
     <div class="row">
       <div><label for="voiceName">Ses</label><select id="voiceName"><option value="Charon|onyx">Erkek – tok, belgesel</option><option value="Puck|echo">Erkek – enerjik</option><option value="Kore|nova">Kadın – net</option><option value="Aoede|shimmer">Kadın – sıcak</option></select></div>
       <div><label for="sfx">Ses efektleri</label><select id="sfx"><option value="1">Açık (kazma, çöküş, ateş, su…)</option><option value="0">Kapalı</option></select></div>
       <div><label for="mood">Müzik</label><select id="mood"><option value="gizem">Gizemli</option><option value="epik">Epik</option><option value="huzur">Huzurlu</option><option value="yok">Müzik yok</option></select></div>
     </div>
     <div class="row" style="margin-top:10px">
-      <button class="ok" id="btnVoice">🔊 Hepsini seslendir</button>
+      <button class="ok" id="btnVoice">🔊 Gemini ile seslendir</button>
       <button id="btnRewrite">✨ Anlatımı yeniden yaz (Gemini)</button>
       <button id="btnReset">↺ Varsayılan metin</button>
     </div>
@@ -91,12 +91,14 @@ const gk=()=>store.get('gmKey').trim();
 const S=SENARYO,N=S.adim.length;
 let texts;try{texts=JSON.parse(store.get('kaziText')||'null')}catch(e){}
 if(!Array.isArray(texts)||texts.length!==N)texts=S.adim.map(a=>a.metin);
-const voices=new Array(N).fill(null);
-function renderSteps(){$('steps').innerHTML=S.adim.map((a,i)=>`<div class="st" data-i="${i}"><b title="Bu adıma git">${i+1}</b><div><textarea rows="2" aria-label="Adım ${i+1} anlatımı">${esc(texts[i])}</textarea><div class="small">${voices[i]?`✓ ses ${voices[i].duration.toFixed(1)} sn`:'ses yok'}</div></div></div>`).join('');
+const voices=new Array(N).fill(null),vsrc=new Array(N).fill('');
+// hazır anlatıcı sesi (açık kaynak Piper TTS ile üretildi): metin varsayılansa otomatik yüklenir
+async function loadDefaults(){let n=0;await Promise.all(S.adim.map(async(a,i)=>{if(voices[i]||texts[i]!==a.metin)return;try{const r=await fetch(`ses/kazi/${i+1}.mp3`);if(!r.ok)return;voices[i]=await ac().decodeAudioData(await r.arrayBuffer());vsrc[i]='hazir';n++}catch(e){console.warn('hazır ses',i,e)}}));if(n){renderSteps();relayout();status('Hazır anlatıcı sesi yüklendi. ▶ Oynat ile dinle. Daha doğal ses için 🔊 Gemini ile seslendir.')}}
+function renderSteps(){$('steps').innerHTML=S.adim.map((a,i)=>`<div class="st" data-i="${i}"><b title="Bu adıma git">${i+1}</b><div><textarea rows="2" aria-label="Adım ${i+1} anlatımı">${esc(texts[i])}</textarea><div class="small">${voices[i]?`✓ ses ${voices[i].duration.toFixed(1)} sn${vsrc[i]==='hazir'?' (hazır ses)':vsrc[i]==='gemini'?' (Gemini)':''}`:'ses yok'}</div></div></div>`).join('');
   $('meta').textContent=`${S.varsayilan.yt_title}\n\n${S.varsayilan.yt_desc}\n\n${S.varsayilan.hashtags.join(' ')}`}
-$('steps').addEventListener('input',e=>{const st=e.target.closest('.st');if(!st)return;const i=+st.dataset.i;texts[i]=e.target.value;voices[i]=null;st.querySelector('.small').textContent='ses yok (metin değişti)';store.set('kaziText',JSON.stringify(texts));relayout()});
+$('steps').addEventListener('input',e=>{const st=e.target.closest('.st');if(!st)return;const i=+st.dataset.i;texts[i]=e.target.value;voices[i]=null;vsrc[i]='';st.querySelector('.small').textContent='ses yok (metin değişti)';store.set('kaziText',JSON.stringify(texts));relayout()});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('b');if(!b)return;const i=+b.closest('.st').dataset.i;stop();setT(segs[i].start+.05)});
-$('btnReset').onclick=()=>{if(!confirm('Metinler varsayılana dönsün mü?'))return;texts=S.adim.map(a=>a.metin);voices.fill(null);store.set('kaziText',JSON.stringify(texts));renderSteps();relayout()};
+$('btnReset').onclick=()=>{if(!confirm('Metinler varsayılana dönsün mü?'))return;texts=S.adim.map(a=>a.metin);voices.fill(null);vsrc.fill('');store.set('kaziText',JSON.stringify(texts));renderSteps();relayout();loadDefaults()};
 
 /* ---- 3D ve zaman çizelgesi ---- */
 const cv=$('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
@@ -137,10 +139,10 @@ async function gemini(model,body){if(!gk())throw new Error('Gemini anahtarı yok
   throw new Error('Gemini şu an yoğun ya da günlük ücretsiz kota doldu')}
 $('btnVoice').onclick=()=>narrate(true);
 async function narrate(manual){if(!gk()){if(manual)status('Seslendirme için ücretsiz Gemini anahtarı gerekir: Stüdyo sayfasında ⚙ API ayarlarına ekle.');return}
-  if(!voices.some(v=>!v))return;$('btnVoice').disabled=true;const voice=$('voiceName').value.split('|')[0],model=store.get('gmTts')||'gemini-2.5-flash-preview-tts';let fail=0;
-  for(let i=0;i<N;i++){if(voices[i])continue;status(`Adım ${i+1}/${N} seslendiriliyor…`,i/N*100);
+  const need=i=>!voices[i]||(manual&&vsrc[i]==='hazir');if(!S.adim.some((a,i)=>need(i))){if(manual)status('Tüm adımlar zaten seslendirildi.');return}$('btnVoice').disabled=true;const voice=$('voiceName').value.split('|')[0],model=store.get('gmTts')||'gemini-2.5-flash-preview-tts';let fail=0;
+  for(let i=0;i<N;i++){if(!need(i))continue;status(`Adım ${i+1}/${N} seslendiriliyor…`,i/N*100);
     try{const j=await gemini(model,{contents:[{parts:[{text:`Merak uyandıran, sakin ve net bir belgesel anlatıcısı gibi, doğal tempoda Türkçe oku: ${texts[i]}`}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}});
-      const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);if(!part)throw new Error('ses gelmedi');voices[i]=pcmToBuffer(part.inlineData.data,+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1])}
+      const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);if(!part)throw new Error('ses gelmedi');voices[i]=pcmToBuffer(part.inlineData.data,+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1]);vsrc[i]='gemini'}
     catch(e){fail++;status('⚠ '+e.message);if(/kota|quota|yoğun/i.test(e.message))break}}
   musicBuf=null;sfxBuf=null;renderSteps();relayout();$('btnVoice').disabled=false;status(fail?`Bazı adımlar seslendirilemedi (${fail}). Tekrar basabilirsin.`:'Seslendirme hazır!',100)}
 $('btnRewrite').onclick=async()=>{if(!gk()){status('Bunun için ücretsiz Gemini anahtarı gerekir.');return}$('btnRewrite').disabled=true;status('Anlatım yeniden yazılıyor…');
@@ -151,7 +153,7 @@ Her adım için yeni, TEK kısa cümle yaz (8-14 kelime), izleyiciye "sen" diye 
 Sadece JSON: {"anlatim":["${N} cümle"]}`;
     const j=await gemini(store.get('stModel')||'gemini-2.5-flash',{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}});
     const t=j.candidates[0].content.parts.map(x=>x.text||'').join(''),x=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-    if(!Array.isArray(x.anlatim)||x.anlatim.length!==N)throw new Error('cümle sayısı tutmadı, tekrar dene');texts=x.anlatim.map(String);voices.fill(null);store.set('kaziText',JSON.stringify(texts));renderSteps();relayout();status('Yeni anlatım hazır. Şimdi 🔊 Hepsini seslendir.')}
+    if(!Array.isArray(x.anlatim)||x.anlatim.length!==N)throw new Error('cümle sayısı tutmadı, tekrar dene');texts=x.anlatim.map(String);voices.fill(null);vsrc.fill('');store.set('kaziText',JSON.stringify(texts));renderSteps();relayout();status('Yeni anlatım hazır. Şimdi 🔊 Hepsini seslendir.')}
   catch(e){status('⚠ '+e.message)}$('btnRewrite').disabled=false};
 async function renderMusic(dur,mood){const sr=44100,oc=new OfflineAudioContext(2,Math.ceil(sr*(dur+1.5)),sr);
   const MS={epik:{r:110,p:[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]],arp:1},gizem:{r:98,p:[[0,3,7],[1,4,8],[0,3,6],[-2,1,5]],arp:1},huzur:{r:130.81,p:[[0,4,7],[5,9,12],[-3,0,4],[7,11,14]],arp:1}}[mood]||{r:98,p:[[0,3,7]],arp:0};
@@ -207,7 +209,7 @@ async function play(onEnd){stop();const a=ac();await a.resume();if(gk()&&voices.
   const tick=()=>{const t=a.currentTime-st;if(t>=total){setT(total-.001);stop();onEnd&&onEnd();return}if(t>=0){T=t;$('scrub').value=t;$('tm').textContent=`${fmt(t)} / ${fmt(total)}`;draw(t)}raf=requestAnimationFrame(tick)};tick()}
 $('btnPlay').onclick=()=>playing?stop():play();
 $('btnRec').onclick=async()=>{if(!cv.captureStream||!window.MediaRecorder){status('Bu tarayıcı video kaydını desteklemiyor. Chrome kullan.');return}
-  $('btnRec').disabled=$('btnPlay').disabled=true;if(gk()&&voices.some(v=>!v)){status('Önce anlatıcı sesi hazırlanıyor (Gemini)…');await narrate(false)}status(`Kaydediliyor… (${Math.round(total)} sn) Bu sekmede kal, ekranı kapatma.`);
+  $('btnRec').disabled=$('btnPlay').disabled=true;if(gk()&&voices.some((v,i)=>!v||vsrc[i]==='hazir')){status('Anlatıcı sesi Gemini ile hazırlanıyor (videoda bu ses kullanılır)…');await narrate(true)}status(`Kaydediliyor… (${Math.round(total)} sn) Bu sekmede kal, ekranı kapatma.`);
   const stream=cv.captureStream(30);ac();dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:14e6}:{}),chunks=[];let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
@@ -218,7 +220,7 @@ $('btnRec').onclick=async()=>{if(!cv.captureStream||!window.MediaRecorder){statu
   rec.start(500);await play(()=>setTimeout(()=>rec.stop(),400))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)status('⚠ Sekmeden çıkınca çizim yavaşlar; kayıtta bu sekmede kal.')});
 
-renderSteps();relayout();document.fonts?.ready.then(()=>setT(T));
+renderSteps();relayout();document.fonts?.ready.then(()=>setT(T));loadDefaults();
 window.__kazi={setT,get segs(){return segs},get total(){return total}};
 </script>
 </body>
