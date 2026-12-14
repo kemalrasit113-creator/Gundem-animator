@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-14",
+  "slot": "aksam",
+  "spec": "pres:daire:lav:2.3:auto:46",
+  "mek": "pres",
+  "tur": "duygusal",
+  "style": "sim",
+  "format": "sim",
+  "theme": "yalnizlik ve cogalan sevgi",
+  "sourceId": "sim-2026-12-14-aksam",
+  "source": "yalnizlik ve cogalan sevgi",
+  "title": "yalnizlik ve cogalan sevgi",
+  "hook": "Bu top, bazen o kalabalık dünyada yapayalnız kalan kalbin ta kendisi.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/3QE2qHWTXh4",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-14",
   "slot": "ogle",
   "sablon": "kopru",
   "style": "3d",

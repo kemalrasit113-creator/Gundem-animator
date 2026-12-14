@@ -1,43 +1,43 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "style": "sim",
  "format": "sim",
- "spec": "makas:altigen:neon:3:auto:46",
- "mek": "makas",
- "tur": "psikolojik",
+ "spec": "pres:daire:lav:2.3:auto:46",
+ "mek": "pres",
+ "tur": "duygusal",
  "source": {
-  "id": "sim-2026-12-13-aksam",
-  "title": "Zeigarnik Etkisi"
+  "id": "sim-2026-12-14-aksam",
+  "title": "yalnizlik ve cogalan sevgi"
  },
- "theme": "Zeigarnik Etkisi",
+ "theme": "yalnizlik ve cogalan sevgi",
  "metin": {
-  "baslik": "Zeigarnik Etkisi",
-  "tur": "psikolojik",
+  "baslik": "yalnizlik ve cogalan sevgi",
+  "tur": "duygusal",
   "cumleler": [
-   "Bu top, yarım bıraktığın o işlerden biri.",
-   "Zihnin tamamlanmayan görevleri asla unutmaz.",
-   "Her bitmeyen iş içten içe seni sıkıştırır.",
-   "Baskı arttıkça zihnindeki o tek mesele çoğalır.",
-   "Biri biterken diğeri başlar, yükün ağırlaşır.",
-   "Düşünceler arenayı doldurur, nefesin daralır.",
-   "Sonunda o yoğunluk taşıyamayacağın bir noktaya varır.",
-   "Bazen zihni rahatlatmanın tek yolu, sadece bitirmektir."
+   "Bu top, bazen o kalabalık dünyada yapayalnız kalan kalbin ta kendisi.",
+   "Zaman gelir, hayatın o ağır baskısı tam üstüne çöker.",
+   "Sanki her şey seni ezmek ve yok etmek için yarışır.",
+   "Ama o daracık ve karanlık sıkışma anında mucize başlar.",
+   "Çektiğin acılar birer birer sevgiye ve umuda dönüşür.",
+   "Küçücük yalnızlığın birdenbire kocaman bir aileye yayılır.",
+   "İçindeki o sonsuz sevgi sığmaz olur taşar taştığı yere.",
+   "Unutma, bazen en büyük çoğalmalar en derin ezilmelerle başlar."
   ]
  },
  "story": {
   "kind": "sim",
-  "title": "Zeigarnik Etkisi",
-  "hook": "Bu top, yarım bıraktığın o işlerden biri.",
-  "yt_title": "Yarım kalan işler zihnini nasıl ele geçirir?",
-  "yt_desc": "Tamamlanmayan görevler zihnimizde neden birikir ve bizi nasıl baskı altına alır? Zeigarnik etkisinin ezici gücünü keşfet.",
+  "title": "yalnizlik ve cogalan sevgi",
+  "hook": "Bu top, bazen o kalabalık dünyada yapayalnız kalan kalbin ta kendisi.",
+  "yt_title": "Yalnızlık Nasıl Sevgiye Dönüşür?",
+  "yt_desc": "Hayatın getirdiği baskılar bazen bizi tüketiyor gibi görünse de içimizdeki sevgiyi çoğaltır. Karanlıktan aydınlığa uzanan bu duygusal yolculuğa sen de katıl.",
   "hashtags": [
    "#shorts",
-   "#psikoloji",
-   "#zeigarniketkisi",
-   "#kişiselgelişim",
-   "#zihin",
-   "#farkındalık",
-   "#motivasyon"
+   "#duygusal",
+   "#yalnızlık",
+   "#sevgi",
+   "#umut",
+   "#hayatdersi",
+   "#kalpten"
   ]
  }
 }
