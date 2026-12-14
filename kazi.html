@@ -61,9 +61,10 @@ label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
   </section>
   <section class="card">
     <h2>Anlatım</h2>
-    <p class="small">Her adımda ekranda ne olacağı sabit; sen sadece cümleleri değiştirebilirsin. Seslendirme için ücretsiz Gemini anahtarı gerekir (Stüdyo'nun ⚙ ayarlarına girdiysen burada da hazır). Anahtar yoksa video sadece altyazı ve müzikle çıkar.</p>
+    <p class="small">Her adımda ekranda ne olacağı sabit; sen sadece cümleleri değiştirebilirsin. Seslendirme için ücretsiz Gemini anahtarı gerekir (Stüdyo'nun ⚙ ayarlarına girdiysen burada da hazır). Ses efektleri (kazma, çöküş, ateş, su, taş kapı…) ve müzik anahtarsız da her zaman eklenir. Video yaparken anlatıcı sesi yoksa otomatik hazırlanır.</p>
     <div class="row">
       <div><label for="voiceName">Ses</label><select id="voiceName"><option value="Charon|onyx">Erkek – tok, belgesel</option><option value="Puck|echo">Erkek – enerjik</option><option value="Kore|nova">Kadın – net</option><option value="Aoede|shimmer">Kadın – sıcak</option></select></div>
+      <div><label for="sfx">Ses efektleri</label><select id="sfx"><option value="1">Açık (kazma, çöküş, ateş, su…)</option><option value="0">Kapalı</option></select></div>
       <div><label for="mood">Müzik</label><select id="mood"><option value="gizem">Gizemli</option><option value="epik">Epik</option><option value="huzur">Huzurlu</option><option value="yok">Müzik yok</option></select></div>
     </div>
     <div class="row" style="margin-top:10px">
@@ -83,7 +84,7 @@ const store={get:k=>{try{return localStorage.getItem('ga_'+k)||''}catch(e){retur
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function status(m,p){if(m!=null)$('status').textContent=m;if(p!=null)$('prog').style.width=clamp(p,0,100)+'%'}
-['voiceName','mood'].forEach(k=>{const v=store.get(k==='mood'?'kaziMood':k);if(v&&[...$(k).options].some(o=>o.value===v))$(k).value=v;$(k).addEventListener('change',()=>{store.set(k==='mood'?'kaziMood':k,$(k).value);musicBuf=null})});
+['voiceName','mood','sfx'].forEach(k=>{const v=store.get(k==='mood'?'kaziMood':k==='sfx'?'kaziSfx':k);if(v&&[...$(k).options].some(o=>o.value===v))$(k).value=v;$(k).addEventListener('change',()=>{store.set(k==='mood'?'kaziMood':k==='sfx'?'kaziSfx':k,$(k).value);musicBuf=null})});
 const gk=()=>store.get('gmKey').trim();
 
 /* ---- senaryo ve metinler ---- */
@@ -101,7 +102,7 @@ $('btnReset').onclick=()=>{if(!confirm('Metinler varsayılana dönsün mü?'))re
 const cv=$('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
 const K=createKazi(W,H);
 let segs=[],total=0;
-function relayout(){let t=0;segs=S.adim.map((a,i)=>{const v=voices[i],w=texts[i].split(/\s+/).filter(Boolean).length;let d=Math.max(v?v.duration+.7:w*.42+1.2,4.2);if(a.efekt==='cokus')d=Math.max(d,4.8);if(a.hareket)d=Math.max(d,5.2);if(i===N-1)d+=1.6;const s={start:t,dur:d};t+=d;return s});total=t;K.setPlan(S.adim,segs);$('scrub').max=total;setT(Math.min(T,total))}
+function relayout(){sfxBuf=null;let t=0;segs=S.adim.map((a,i)=>{const v=voices[i],w=texts[i].split(/\s+/).filter(Boolean).length;let d=Math.max(v?v.duration+.7:w*.42+1.2,4.2);if(a.efekt==='cokus')d=Math.max(d,4.8);if(a.hareket)d=Math.max(d,5.2);if(i===N-1)d+=1.6;const s={start:t,dur:d};t+=d;return s});total=t;K.setPlan(S.adim,segs);$('scrub').max=total;setT(Math.min(T,total))}
 
 // kelime kelime altyazı (sesin süresine yayılır)
 function wordAt(i,lt){const words=texts[i].split(/\s+/).filter(Boolean);if(!words.length)return null;const v=voices[i],span=v?v.duration:segs[i].dur-.6,st=v?.3:.2;
@@ -121,7 +122,7 @@ $('scrub').addEventListener('input',()=>{stop();setT(+$('scrub').value)});
 
 /* ---- ses: Gemini TTS + müzik ---- */
 let AC=null,bus=null,dest=null,musicBuf=null,musicKey='',srcs=[],playing=false,raf=0;
-function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination();bus=AC.createGain();bus.connect(AC.destination);bus.connect(dest)}return AC}
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination();bus=AC.createGain();const lim=AC.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=.003;lim.release.value=.2;bus.connect(lim);lim.connect(AC.destination);lim.connect(dest)}return AC}
 function pcmToBuffer(b64,rate=24000){const bin=atob(b64),n=bin.length>>1,buf=ac().createBuffer(1,n,rate),d=buf.getChannelData(0);for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;d[i]=v/32768}return buf}
 const GB='https://generativelanguage.googleapis.com/v1beta';let GM_LIST=null;const GM_SWAP={};
 async function gemPick(tts){if(!GM_LIST){const j=await (await fetch(`${GB}/models?pageSize=1000&key=${encodeURIComponent(gk())}`)).json();if(j.error)throw new Error(j.error.message);GM_LIST=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
@@ -134,13 +135,14 @@ async function gemini(model,body){if(!gk())throw new Error('Gemini anahtarı yok
     if([0,429,500,502,503,504].includes(e.code)||/overload|unavailable|quota|exhausted|high demand/i.test(e.message)){status(`Gemini yoğun, bekleniyor… (${a+1}/6)`);await sleep([3e3,7e3,12e3,20e3,30e3,40e3][a]);continue}
     throw new Error('Gemini: '+e.message)}
   throw new Error('Gemini şu an yoğun ya da günlük ücretsiz kota doldu')}
-$('btnVoice').onclick=async()=>{if(!gk()){status('Seslendirme için ücretsiz Gemini anahtarı gerekir: Stüdyo sayfasında ⚙ API ayarlarına ekle.');return}
-  $('btnVoice').disabled=true;const voice=$('voiceName').value.split('|')[0],model=store.get('gmTts')||'gemini-2.5-flash-preview-tts';let fail=0;
+$('btnVoice').onclick=()=>narrate(true);
+async function narrate(manual){if(!gk()){if(manual)status('Seslendirme için ücretsiz Gemini anahtarı gerekir: Stüdyo sayfasında ⚙ API ayarlarına ekle.');return}
+  if(!voices.some(v=>!v))return;$('btnVoice').disabled=true;const voice=$('voiceName').value.split('|')[0],model=store.get('gmTts')||'gemini-2.5-flash-preview-tts';let fail=0;
   for(let i=0;i<N;i++){if(voices[i])continue;status(`Adım ${i+1}/${N} seslendiriliyor…`,i/N*100);
     try{const j=await gemini(model,{contents:[{parts:[{text:`Merak uyandıran, sakin ve net bir belgesel anlatıcısı gibi, doğal tempoda Türkçe oku: ${texts[i]}`}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}});
       const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);if(!part)throw new Error('ses gelmedi');voices[i]=pcmToBuffer(part.inlineData.data,+(/rate=(\d+)/.exec(part.inlineData.mimeType||'')||[0,24000])[1])}
     catch(e){fail++;status('⚠ '+e.message);if(/kota|quota|yoğun/i.test(e.message))break}}
-  musicBuf=null;renderSteps();relayout();$('btnVoice').disabled=false;status(fail?`Bazı adımlar seslendirilemedi (${fail}). Tekrar basabilirsin.`:'Seslendirme hazır! ▶ Oynat ile izle.',100)};
+  musicBuf=null;sfxBuf=null;renderSteps();relayout();$('btnVoice').disabled=false;status(fail?`Bazı adımlar seslendirilemedi (${fail}). Tekrar basabilirsin.`:'Seslendirme hazır!',100)}
 $('btnRewrite').onclick=async()=>{if(!gk()){status('Bunun için ücretsiz Gemini anahtarı gerekir.');return}$('btnRewrite').disabled=true;status('Anlatım yeniden yazılıyor…');
   try{const p=`Sen YouTube Shorts'ta milyonlarca izlenen "evinin altını kazarsan" tarzı 3D animasyonların Türkçe anlatım yazarısın.
 Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (değişmez):
@@ -162,18 +164,50 @@ async function renderMusic(dur,mood){const sr=44100,oc=new OfflineAudioContext(2
     if(MS.arp)for(let j=0;j<4;j++){const o=oc.createOscillator(),g=oc.createGain(),tt=t+j;o.type='triangle';o.frequency.value=MS.r*4*Math.pow(2,ch[j%3]/12);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.02,tt+.02);g.gain.exponentialRampToValueAtTime(.0008,tt+1.6);o.connect(g);g.connect(lp);o.start(tt);o.stop(tt+1.7)}}
   return oc.startRendering()}
 
+/* ---- ses efektleri: tamamen tarayıcıda üretilir (telifsiz) ---- */
+let sfxBuf=null,sfxKey='';
+async function renderSfx(dur){const sr=44100,oc=new OfflineAudioContext(2,Math.ceil(sr*(dur+2)),sr),R=(()=>{let s=12345;return()=>(s=s*16807%2147483647)/2147483647})();
+  const nb=oc.createBuffer(1,sr*2,sr);{const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const out=oc.createGain();out.gain.value=.9;out.connect(oc.destination);
+  const pan=(x)=>{const p=oc.createStereoPanner();p.pan.value=x;p.connect(out);return p};
+  const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0005,t+a+d)};
+  const noise=(t,len,type,f,q,peak,a,d,dst=out,rate=1)=>{const s=oc.createBufferSource();s.buffer=nb;s.loop=true;s.playbackRate.value=rate;const fl=oc.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=oc.createGain();env(g,t,a,peak,d);s.connect(fl);fl.connect(g);g.connect(dst);s.start(t,R()*1.5);s.stop(t+len);return{fl,g}};
+  const tone=(t,f0,f1,len,type,peak,dst=out)=>{const o=oc.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+len);const g=oc.createGain();env(g,t,.004,peak,len);o.connect(g);g.connect(dst);o.start(t);o.stop(t+len+.05)};
+  const thud=(t,peak=.5,f=120)=>{tone(t,f*1.6,f*.6,.25,'sine',peak);noise(t,.15,'lowpass',600,.7,peak*.5,.002,.12)};
+  const pick=(t,p)=>{noise(t,.12,'bandpass',2600+R()*900,6,.35,.001,.07,p);tone(t,180,70,.12,'sine',.35,p);noise(t+.03,.4,'lowpass',900,.5,.12,.01,.3,p)};
+  const ev=K.events();
+  for(const e of ev){const t=e.t;
+    if(e.ne==='kaz'||e.ne==='kazDik'){const p=pan((R()-.5)*.6);for(let x=t;x<t+e.dur+.3;x+=.32+R()*.12)pick(x,p)}
+    else if(e.ne==='cokus'){const r=noise(t,3.2,'lowpass',90,.8,1,.25,2.6);r.fl.frequency.setValueAtTime(70,t);r.fl.frequency.linearRampToValueAtTime(220,t+.5);r.fl.frequency.linearRampToValueAtTime(80,t+2.5);noise(t,2.8,'lowpass',400,.6,.5,.15,2.2);for(let i=0;i<10;i++)thud(t+.1+R()*1.4,.35+R()*.3,80+R()*80)}
+    else if(e.ne==='kandil'){noise(t,.12,'highpass',3000,.7,.35,.002,.08);const w=noise(t+.05,.7,'bandpass',500,1.2,.3,.08,.5);w.fl.frequency.setValueAtTime(400,t+.05);w.fl.frequency.exponentialRampToValueAtTime(1600,t+.5);
+      for(let x=t+.4;x<Math.min(dur,t+3);x+=.08+R()*.25)noise(x,.03,'highpass',2500+R()*2000,1,.05+R()*.05,.001,.02)}
+    else if(e.ne==='ruzgar'){const w=noise(t,dur-t+1,'bandpass',500,.9,.16,1.5,dur-t);const lfo=oc.createOscillator(),lg=oc.createGain();lfo.frequency.value=.13;lg.gain.value=220;lfo.connect(lg);lg.connect(w.fl.frequency);lfo.start(t);lfo.stop(dur+1);w.g.gain.cancelScheduledValues(t);w.g.gain.setValueAtTime(0,t);w.g.gain.linearRampToValueAtTime(.16,t+1.5);w.g.gain.setValueAtTime(.16,dur-1);w.g.gain.linearRampToValueAtTime(0,dur+.5)}
+    else if(e.ne==='su'){noise(t,1.6,'lowpass',1200,.7,.3,.1,1.3);for(let x=t+1;x<dur;x+=1.1+R()*1.8)tone(x,1400+R()*500,380,.08,'sine',.18)}
+    else if(e.ne==='kova'){for(let x=t+.6;x<Math.min(dur,t+6);x+=1.9)noise(x,.5,'bandpass',900,3,.06,.05,.35)}
+    else if(e.ne==='kapi'){const r=noise(t,e.dur+.4,'lowpass',160,1.5,.75,.2,e.dur);const am=oc.createOscillator(),ag=oc.createGain();am.frequency.value=7;ag.gain.value=.25;am.connect(ag);ag.connect(r.g.gain);am.start(t);am.stop(t+e.dur);noise(t,e.dur,'bandpass',700,2,.12,.2,e.dur);thud(t+e.dur,.9,70);noise(t+e.dur,1.2,'lowpass',300,.7,.4,.01,1)}
+    else if(e.ne==='toprak'){for(let i=0;i<4;i++){const x=t+i*.45;noise(x,.6,'lowpass',700+R()*400,.6,.3,.03,.45)}}
+    else if(e.ne==='tahta'){tone(t,260,180,.15,'triangle',.25);noise(t,.06,'bandpass',1800,3,.15,.001,.05)}
+    else if(e.ne==='koy'){thud(t+.55,.3,150)}
+    else if(e.ne==='yeralti'){const d=oc.createOscillator(),g=oc.createGain();d.type='sine';d.frequency.value=48;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+3);g.gain.setValueAtTime(.09,dur-1.5);g.gain.linearRampToValueAtTime(0,dur+.3);d.connect(g);g.connect(out);d.start(t);d.stop(dur+.5);
+      const c=noise(t,dur-t+1,'lowpass',260,.5,.05,3,dur-t);c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(0,t);c.g.gain.linearRampToValueAtTime(.05,t+3);c.g.gain.setValueAtTime(.05,dur-1.5);c.g.gain.linearRampToValueAtTime(0,dur+.3)}
+    else if(e.ne==='gece'){for(let x=t+1;x<dur;x+=.55+R()*.4){const p=pan((R()-.5)*1.4);for(let k=0;k<3;k++)tone(x+k*.06,4600+R()*300,4400,.035,'sine',.035,p)}}}
+  // açılış: kuşlar ve hafif rüzgâr (ilk iki adım)
+  const yer=ev.find(e=>e.ne==='yeralti'),birdEnd=yer?yer.t:8;noise(0,birdEnd+1,'bandpass',800,.5,.04,1,birdEnd);
+  for(let x=.6;x<birdEnd;x+=.8+R()*1.6){const p=pan((R()-.5)*1.2),f=2600+R()*1800,n=2+Math.floor(R()*3);for(let k=0;k<n;k++)tone(x+k*.11,f*(1+R()*.2),f*.7,.08,'sine',.05,p)}
+  return oc.startRendering()}
+
 /* ---- oynatma ve kayıt ---- */
 function stop(){cancelAnimationFrame(raf);playing=false;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];$('btnPlay').textContent='▶ Oynat'}
-async function play(onEnd){stop();const a=ac();await a.resume();const mood=$('mood').value;
+async function play(onEnd){stop();const a=ac();await a.resume();if(gk()&&voices.some(v=>!v)){status('Önce anlatıcı sesi hazırlanıyor (Gemini)…');await narrate(false)}const mood=$('mood').value;
+  if($('sfx').value==='1'){const key=total.toFixed(2);if(!sfxBuf||sfxKey!==key){status('Ses efektleri hazırlanıyor…');sfxBuf=await renderSfx(total);sfxKey=key;status('')}}
   if(mood!=='yok'){const key=mood+total.toFixed(1);if(!musicBuf||musicKey!==key){status('Müzik hazırlanıyor…');musicBuf=await renderMusic(total,mood);musicKey=key;status('')}}
   const st=a.currentTime+.15,add=(b,at,g)=>{const s=a.createBufferSource(),gn=a.createGain();s.buffer=b;gn.gain.value=g;s.connect(gn);gn.connect(bus);s.start(at);srcs.push(s)};
-  if(mood!=='yok')add(musicBuf,st,voices.some(Boolean)?.3:.6);voices.forEach((v,i)=>{if(v)add(v,st+segs[i].start+.3,1)});
+  if(mood!=='yok')add(musicBuf,st,voices.some(Boolean)?.22:.45);if($('sfx').value==='1'&&sfxBuf)add(sfxBuf,st,voices.some(Boolean)?.7:1);voices.forEach((v,i)=>{if(v)add(v,st+segs[i].start+.3,1)});
   playing=true;$('btnPlay').textContent='■ Durdur';
   const tick=()=>{const t=a.currentTime-st;if(t>=total){setT(total-.001);stop();onEnd&&onEnd();return}if(t>=0){T=t;$('scrub').value=t;$('tm').textContent=`${fmt(t)} / ${fmt(total)}`;draw(t)}raf=requestAnimationFrame(tick)};tick()}
 $('btnPlay').onclick=()=>playing?stop():play();
 $('btnRec').onclick=async()=>{if(!cv.captureStream||!window.MediaRecorder){status('Bu tarayıcı video kaydını desteklemiyor. Chrome kullan.');return}
-  if(!voices.some(Boolean)&&gk()&&!confirm('Henüz seslendirme yok. Sessiz (sadece müzik ve altyazı) video yapılsın mı?'))return;
-  $('btnRec').disabled=$('btnPlay').disabled=true;status(`Kaydediliyor… (${Math.round(total)} sn) Bu sekmede kal, ekranı kapatma.`);
+  $('btnRec').disabled=$('btnPlay').disabled=true;if(gk()&&voices.some(v=>!v)){status('Önce anlatıcı sesi hazırlanıyor (Gemini)…');await narrate(false)}status(`Kaydediliyor… (${Math.round(total)} sn) Bu sekmede kal, ekranı kapatma.`);
   const stream=cv.captureStream(30);ac();dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:14e6}:{}),chunks=[];let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
