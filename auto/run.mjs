@@ -206,11 +206,11 @@ async function planKazi() {
   log('Sabah 3D kesit videosu:', sen.ad, '· tohum', tohum);
   const prompt = `Sen YouTube Shorts'ta milyonlarca izlenen "evinin altını kazarsan ne olur" tarzı 3D kesit animasyonlarının Türkçe anlatım yazarısın.
 Konu: ${sen.konu}.
-Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (görüntü değişmez, sen sadece anlatımı yazarsın):
+Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (görüntü değişmez, sen sadece anlatımı yazarsın). Buradaki cümleler sadece ekranda ne olduğunu anlatır; bunları KOPYALAMA, her adım için tamamen YENİ ve farklı kelimelerle cümle kur:
 ${sen.adim.map((m, i) => `${i + 1}. ${m}`).join('\n')}
 Her adım için TEK cümle yaz (7-14 kelime). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
 Bilgiler DOĞRU olsun; sadece şu bilgileri kullan: ${sen.bilgi}
-Emoji yok, tırnak işareti yok.
+Emoji ve çift tırnak kullanma (kesme işareti serbest: Kapadokya'da).
 Son videoların başlıkları (başlığın bunlardan farklı olsun): ${recent.length ? recent.join(' | ') : '-'}
 Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu başlığı (en fazla 5 kelime)","yt_title":"merak uyandıran YouTube başlığı, en fazla 70 karakter","yt_desc":"2 cümlelik açıklama, sonunda soru","hashtags":["#shorts","5-7 Türkçe etiket"]}`;
   let m = null, err;
@@ -218,6 +218,8 @@ Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu baş
     try { const t = await page.evaluate(p => GA.gem(p), prompt), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
       const c = (j.anlatim || []).map(x => String(x).replace(/["“”]/g, '').trim()).filter(Boolean), w = c.map(x => x.split(/\s+/).length);
       if (c.length !== N || w.some(x => x < 4 || x > 20)) throw new Error(`anlatım uygun değil (${c.length}/${N} cümle, kelime: ${w.join(',')})`);
+      const ayni = c.filter((x, i) => x.toLocaleLowerCase('tr').replace(/[^a-zçğıöşü]/g, '') === sen.adim[i].toLocaleLowerCase('tr').replace(/[^a-zçğıöşü]/g, '')).length;
+      if (ayni > N / 3) throw new Error(`anlatım hazır metnin kopyası (${ayni}/${N} cümle aynı)`);
       m = { ...j, anlatim: c }; }
     catch (e) { err = e; log('Anlatım denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
