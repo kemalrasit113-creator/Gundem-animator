@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-15",
+  "slot": "sabah",
+  "sen": "sehir",
+  "tohum": 8235,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak",
+  "sourceId": "kazi-2026-12-15-sehir",
+  "source": "Yeraltı şehri",
+  "title": "Evinin Altına Yeraltı Şehri",
+  "hook": "Bahçende kimse görmeden dik bir kuyu kazarsan, işe aşağıdan başlarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/xuJ2mS_zwPA",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-14",
   "slot": "aksam",
   "spec": "pres:daire:lav:2.3:auto:46",
