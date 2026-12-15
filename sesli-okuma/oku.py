@@ -9,6 +9,7 @@ import pymupdf
 HERE = pathlib.Path(__file__).resolve().parent
 WORK = pathlib.Path(sys.argv[1])
 SAYFA = 10
+KELIME = 3200  # günlük üst sınır (~22 dk); yoğun yönetmelik sayfalarında 10 sayfadan önce durur
 KITAPLAR = [  # kitabın kapağındaki sıra: (mevzuat kodu, ad)
     ("1.4.211", "Türk Silahlı Kuvvetleri İç Hizmet Kanunu"),
     ("7.5.5905", "Türk Silahlı Kuvvetleri İç Hizmet Yönetmeliği"),
@@ -68,6 +69,7 @@ def duzelt(t):
     t = re.sub(r"\bvb\.", "ve benzeri", t)
     t = re.sub(r"\bS\.\s*K\.", "Sayılı Kanun", t)
     t = re.sub(r"Madde (\d+)\s*[–-]", r"Madde \1. ", t)
+    t = re.sub(r"Madde (\d+)(?=[A-ZÇĞİÖŞÜ])", r"Madde \1. ", t)
     t = re.sub(r"\s*[–—]\s*", ", ", t)
     t = re.sub(r"[˥“”\"]", "", t)
     t = re.sub(r"\s+", " ", t).strip()
@@ -79,17 +81,31 @@ def main():
     durum = json.loads(durum_yolu.read_text()) if durum_yolu.exists() else {"gun": 0, "kitap": 0, "sayfa": 0}
     if durum["kitap"] >= len(KITAPLAR):
         print("BITTI"); return
-    no, ad = KITAPLAR[durum["kitap"]]
-    doc = pymupdf.open(WORK / "mevzuat" / f"{no}.pdf")
-    bas, son = durum["sayfa"], min(durum["sayfa"] + SAYFA, len(doc))
     gun = durum["gun"] + 1
-    govde = govde_boyutu(doc)
-    metin = [f"{gun}. gün. {ad}. Sayfa {bas + 1} ile {son} arası."]
-    for i in range(bas, son):
-        metin += [duzelt(p) for p in sayfa_metni(doc[i], govde)]
-    maddeler = [int(m) for m in re.findall(r"Madde (\d+)\.", " ".join(metin[1:]))]
-    if maddeler:  # kitapla karşılaştırmak için madde aralığı
-        metin[0] += f" Madde {maddeler[0]} ile madde {maddeler[-1]} arası."
+    metin = [f"{gun}. gün."]
+    kitap, sayfa, kalan, kelime = durum["kitap"], durum["sayfa"], SAYFA, 0
+    while kalan > 0 and kitap < len(KITAPLAR) and kelime < KELIME:  # 10 sayfa dolana kadar, gerekirse sonraki kanuna geç
+        no, ad = KITAPLAR[kitap]
+        doc = pymupdf.open(WORK / "mevzuat" / f"{no}.pdf")
+        govde = govde_boyutu(doc)
+        bolum, son = [], sayfa
+        while son < len(doc) and kalan - (son - sayfa) > 0:
+            if son > sayfa and kelime >= KELIME:
+                break
+            parca = [duzelt(p) for p in sayfa_metni(doc[son], govde)]
+            bolum += parca
+            kelime += sum(len(x.split()) for x in parca)
+            son += 1
+        baslik = f"{ad}. Sayfa {sayfa + 1} ile {son} arası."
+        maddeler = [int(m) for m in re.findall(r"Madde (\d+)\.", " ".join(bolum))]
+        if maddeler:  # kitapla karşılaştırmak için madde aralığı
+            baslik += f" Madde {maddeler[0]} ile madde {max(maddeler)} arası."
+        metin += [baslik] + bolum
+        kalan -= son - sayfa
+        if son >= len(doc):
+            kitap, sayfa = kitap + 1, 0
+        else:
+            sayfa = son
     not_yolu = WORK / "not.txt"  # uzman erbaş için kısa not (isteğe bağlı)
     if not_yolu.exists() and not_yolu.read_text().strip():
         metin.append("Uzman erbaş olarak sizin için not. " + not_yolu.read_text().strip())
@@ -105,9 +121,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af",
                     "highpass=f=70,loudnorm=I=-16:TP=-1.5", "-ac", "1", "-ar", "22050", "-b:a", "48k",
                     str(HERE / f"{ad_dosya}.mp3")], check=True)
-    yeni = {"gun": gun, "kitap": durum["kitap"], "sayfa": son}
-    if son >= len(doc):
-        yeni.update(kitap=durum["kitap"] + 1, sayfa=0)
+    yeni = {"gun": gun, "kitap": kitap, "sayfa": sayfa}
     durum_yolu.write_text(json.dumps(yeni) + "\n")
     print(HERE / f"{ad_dosya}.mp3")
 
