@@ -1,45 +1,42 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-15-sehir",
-  "title": "Yeraltı şehri"
+  "id": "kazi-2026-12-16-havuz",
+  "title": "Gizli havuz"
  },
- "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak",
+ "theme": "Evinin altına gizli bir yeraltı havuzu yapmak",
  "kazi": {
-  "sen": "sehir",
-  "tohum": 8235,
+  "sen": "havuz",
+  "tohum": 5419,
   "metinler": [
-   "Bahçende kimse görmeden dik bir kuyu kazarsan, işe aşağıdan başlarsın.",
-   "Çıkan toprağı gece taşırsın, komşuların hiçbir şey fark etmez.",
-   "Ama odayı kare oyarsan, tavan toprağın ağırlığına dayanamaz ve çöker.",
-   "Bu yüzden tavanı kemer gibi oyar, aradaki kalın duvarı taşıyıcı bırakırsın.",
-   "Aşağısı zifiri karanlık; duvara oyduğun nişlere kandil yakarsın.",
-   "Ama kandil havayı tüketir, duman birikir. Yüzeye bir hava bacası açarsın.",
-   "Daha derine inersin. Aşağısı yaz kış aynı serinlikte: burası kilerin olur.",
-   "Su için bir kuyuyu taban suyuna kadar indirirsin; dışarı çıkmana gerek kalmaz.",
-   "Tehlike gelirse dev yuvarlak taş kapıyı yuvarlar, geçidi içeriden kapatırsın.",
-   "Kat kat inersin: ahırlar, salonlar, yatak odaları. Artık bir şehrin var.",
-   "Kapadokyada Derinkuyu tam böyle; seksen metreden derine iner. Sen olsan ilk neyi kazardın?"
+   "Bahçenin tenha köşesinde gizli bir tünel açarak işe koyulursun.",
+   "Karanlıkta saatlerce toprak kazarak devasa bir gizli salon oluşturursun.",
+   "Odanın tam ortasında havuz için daha derin bir çukur açarsın.",
+   "Toprak suyu hemen emdiği için her tarafı beton ve yalıtımla kaplarsın.",
+   "Havuzun tabanına parlak seramikler döşeyerek lüks bir görünüm kazandırırsın.",
+   "Onlarca ton suyu doldurursun ve artık devasa bir yeraltın var.",
+   "Mavi su altı lambalarını yakarak odayı büyüleyici bir ışığa boğarsın.",
+   "Kapalı mekanda küf oluşmaması için güçlü bir havalandırma bacası kurarsın.",
+   "Sekiz metrelik bu havuza ilk kiminle dalmak isterdin"
   ],
   "ses": "Charon|onyx",
-  "muzik": "gizem"
+  "muzik": "huzur"
  },
  "story": {
   "kind": "kazi",
-  "title": "Evinin Altına Yeraltı Şehri",
-  "hook": "Bahçende kimse görmeden dik bir kuyu kazarsan, işe aşağıdan başlarsın.",
-  "yt_title": "Evinin Altını Kazıp Yeraltı Şehri Yaparsan Ne Olur?",
-  "yt_desc": "Bahçenin altına gizli bir yeraltı şehri inşa etmenin s sırlarını keşfet. Sence bu devasa labirentte yaşamak nasıl olurdu?",
+  "title": "Evinin Altına Gizli Havuz",
+  "hook": "Bahçenin tenha köşesinde gizli bir tünel açarak işe koyulursun.",
+  "yt_title": "Evinin Altına Gizli Yeraltı Havuzu Yaparsan Ne Olur?",
+  "yt_desc": "Evinin altına devasa bir havuz yaparak hayallerini gerçeğe dönüştürdük. Sence bu çılgın gizli havuzda ilk kim yüzmeli?",
   "hashtags": [
    "#shorts",
-   "#yeraltışehri",
-   "#kapadokya",
-   "#derinkuyu",
+   "#havuz",
+   "#kendinyap",
+   "#gizli",
    "#mimari",
-   "#tarih",
-   "#keşfet"
+   "#eğlence"
   ]
  }
 }
