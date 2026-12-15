@@ -1,43 +1,43 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "style": "sim",
  "format": "sim",
- "spec": "pres:daire:lav:2.3:auto:46",
- "mek": "pres",
- "tur": "duygusal",
+ "spec": "disli:kare:zehir:2.5:auto:46",
+ "mek": "disli",
+ "tur": "psikolojik",
  "source": {
-  "id": "sim-2026-12-14-aksam",
-  "title": "yalnizlik ve cogalan sevgi"
+  "id": "sim-2026-12-15-aksam",
+  "title": "Felaketleştirme"
  },
- "theme": "yalnizlik ve cogalan sevgi",
+ "theme": "Felaketleştirme",
  "metin": {
-  "baslik": "yalnizlik ve cogalan sevgi",
-  "tur": "duygusal",
+  "baslik": "Felaketleştirme",
+  "tur": "psikolojik",
   "cumleler": [
-   "Bu top, bazen o kalabalık dünyada yapayalnız kalan kalbin ta kendisi.",
-   "Zaman gelir, hayatın o ağır baskısı tam üstüne çöker.",
-   "Sanki her şey seni ezmek ve yok etmek için yarışır.",
-   "Ama o daracık ve karanlık sıkışma anında mucize başlar.",
-   "Çektiğin acılar birer birer sevgiye ve umuda dönüşür.",
-   "Küçücük yalnızlığın birdenbire kocaman bir aileye yayılır.",
-   "İçindeki o sonsuz sevgi sığmaz olur taşar taştığı yere.",
-   "Unutma, bazen en büyük çoğalmalar en derin ezilmelerle başlar."
+   "Bu sen olabilirdin, içindeki tek bir küçük endişeyle.",
+   "Zihin o ufak düşünceyi yakalar ve sıkıştırmaya başlar.",
+   "Baskı arttıkça korkular da hızla çoğalır.",
+   "Her sıkışmada o kaygı biraz daha büyür.",
+   "Bir bakarsın ki kafandaki senaryolar tüm benliğini sarmış.",
+   "Zihninin karanlık odası artık bu yüzlerce korkuyla doludur.",
+   "Ve sonunda o dayanılmaz baskı her şeyi patlatır.",
+   "Oysa korktuğun felaketler gerçekte hiç var olmamıştı."
   ]
  },
  "story": {
   "kind": "sim",
-  "title": "yalnizlik ve cogalan sevgi",
-  "hook": "Bu top, bazen o kalabalık dünyada yapayalnız kalan kalbin ta kendisi.",
-  "yt_title": "Yalnızlık Nasıl Sevgiye Dönüşür?",
-  "yt_desc": "Hayatın getirdiği baskılar bazen bizi tüketiyor gibi görünse de içimizdeki sevgiyi çoğaltır. Karanlıktan aydınlığa uzanan bu duygusal yolculuğa sen de katıl.",
+  "title": "Felaketleştirme",
+  "hook": "Bu sen olabilirdin, içindeki tek bir küçük endişeyle.",
+  "yt_title": "Zihninin seni nasıl kandırdığını hiç fark ettin mi?",
+  "yt_desc": "Küçük bir endişenin zihnimizde nasıl devasa bir kaosa dönüştüğünü hiç düşündünüz mü? Felaketleştirme eğiliminin arkasındaki psikolojik gerçeği keşfedin.",
   "hashtags": [
    "#shorts",
-   "#duygusal",
-   "#yalnızlık",
-   "#sevgi",
-   "#umut",
-   "#hayatdersi",
-   "#kalpten"
+   "#psikoloji",
+   "#kişiselgelişim",
+   "#farkındalık",
+   "#zihin",
+   "#anksiyete",
+   "#düşünce"
   ]
  }
 }

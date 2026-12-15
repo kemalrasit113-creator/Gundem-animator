@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-15",
+  "slot": "aksam",
+  "spec": "disli:kare:zehir:2.5:auto:46",
+  "mek": "disli",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Felaketleştirme",
+  "sourceId": "sim-2026-12-15-aksam",
+  "source": "Felaketleştirme",
+  "title": "Felaketleştirme",
+  "hook": "Bu sen olabilirdin, içindeki tek bir küçük endişeyle.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/PQwCZOHZHjE",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-15",
   "slot": "ogle",
   "sablon": "baraj",
   "style": "3d",
