@@ -15,7 +15,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/3QE2qHWTXh4",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 339,
+  "likes": 0,
+  "comments": 0,
+  "statsAt": "2026-12-15"
  },
  {
   "date": "2026-12-14",
@@ -31,7 +35,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/npHpU1wx_3U",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 473,
+  "likes": 1,
+  "comments": 0,
+  "statsAt": "2026-12-15"
  },
  {
   "date": "2026-12-13",
@@ -50,10 +58,10 @@
   "youtube": "https://youtube.com/shorts/5ERMky-Yql4",
   "privacy": "public",
   "check": "public",
-  "views": 252,
+  "views": 257,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-14"
+  "statsAt": "2026-12-15"
  },
  {
   "date": "2026-12-13",
@@ -69,10 +77,10 @@
   "youtube": "https://youtube.com/shorts/2x7Eue6Fiwo",
   "privacy": "public",
   "check": "public",
-  "views": 454,
+  "views": 458,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-14"
+  "statsAt": "2026-12-15"
  },
  {
   "date": "2026-12-12",
@@ -87,10 +95,10 @@
   "youtube": "https://youtube.com/shorts/qh9QHkiK3k4",
   "privacy": "public",
   "check": "public",
-  "views": 479,
+  "views": 480,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-14"
+  "statsAt": "2026-12-15"
  },
  {
   "date": "2026-12-11",
@@ -106,10 +114,10 @@
   "privacy": "public",
   "check": "public",
   "replaces": "https://youtube.com/shorts/DepoMQDHick",
-  "views": 1515,
+  "views": 1535,
   "likes": 19,
   "comments": 0,
-  "statsAt": "2026-12-14"
+  "statsAt": "2026-12-15"
  },
  {
   "date": "2026-12-10",
