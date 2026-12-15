@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-15",
+  "slot": "ogle",
+  "sablon": "baraj",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Dev Beton Baraj Nasıl Yapılır",
+  "sourceId": "3d-2026-12-15-ogle",
+  "source": "Dev Beton Baraj Nasıl Yapılır",
+  "title": "Dev Beton Baraj Nasıl Yapılır",
+  "hook": "Dev bir nehri durdurup baraj nasıl kurarsın?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/f8vBFoaTrs0",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-15",
   "slot": "sabah",
   "sen": "sehir",
   "tohum": 8235,
