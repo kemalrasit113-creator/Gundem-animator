@@ -191,7 +191,6 @@ export const SABLON = {
     }
   },
   ruzgar: {
-    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
     ad: 'Rüzgâr santrali',
     konu: 'Tepelere dev rüzgâr türbinleri nasıl kurulur: yol ve temel, kule parçaları, kanatların gelişi, göbeğe takılması ve elektriğin şebekeye verilmesi',
     yap(seed = 1) {
