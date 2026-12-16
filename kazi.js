@@ -12,6 +12,17 @@ const rng = seed => { let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1; ret
 
 const XW = 24, YD = 48, MW = 1024, MH = 1024; // toprak yüzü: x -24..24, y -48..0; maske çözünürlüğü
 
+/* ================= MEKANLAR =================
+   Aynı kazı senaryosu farklı yerlerde oynar: yüzey (yer, yapı, ağaçlar), gökyüzü ve toprak rengi değişir.
+   yer: anlatımda kullanılacak ifade ("... altına") */
+export const MEKANLAR = [
+  { id: 'ev', ad: 'Bahçeli ev', yer: 'evinin bahçesinin', gok: ['#a9cdea', '#b5d6f0', '#9fc6e6', '#c3dcef'], toprak: ['#d9c2a6', '#d2b494', '#cdbba4', '#d8b99c'], serit: '#3f6d28' },
+  { id: 'col', ad: 'Çöl', yer: 'çölün ortasındaki kerpiç evinin', gok: ['#f3dcae', '#eed3a0', '#f6e2bb'], toprak: ['#e3b97f', '#dcae72', '#e8c08a'], serit: '#d9b26a', ton: 10, acik: 22, bilgi: 'Çölde gündüz sıcaklık 40 derecenin üstüne çıkar ama birkaç metre derinde toprak serin kalır; bu yüzden Tunus\'un Matmata köyünde insanlar yüzyıllardır yerin altına oyulmuş evlerde yaşar.' },
+  { id: 'kar', ad: 'Karlı dağ', yer: 'karlı dağdaki kütük evinin', gok: ['#cfdeec', '#d8e5f0', '#c4d7e8'], toprak: ['#a8978a', '#9e8e80', '#b09d8c'], serit: '#f4f7fa', ton: -6, acik: 2, bilgi: 'Kar iyi bir yalıtkandır; toprağın donmayan derinliği soğuk bölgelerde 1-2 metreye kadar iner, daha aşağısı kış boyunca donmaz.' },
+  { id: 'ada', ad: 'Tropik ada', yer: 'ıssız bir adadaki kulübenin', gok: ['#8fd3f4', '#9bdaf6', '#86cdee'], toprak: ['#e8d3a6', '#e2c998', '#edd9b0'], serit: '#efe0b5', ton: 14, acik: 26, bilgi: 'Kumsala yakın kazılarda belli bir derinlikten sonra deniz suyu sızar; kıyıya yakın adalarda tatlı su, tuzlu suyun üstünde ince bir tabaka olarak durur.' },
+  { id: 'orman', ad: 'Orman', yer: 'ormanın derinliklerindeki kulübenin', gok: ['#b8d6c6', '#c2dccd', '#aed0bd'], toprak: ['#b8946e', '#ad8a64', '#c09d78'], serit: '#2f5a24', ton: -3, acik: -3, bilgi: 'Orman toprağının üst katmanı çürümüş yapraklardan oluşan koyu humustur; ağaç kökleri birkaç metre derine ve çok geniş bir alana yayılır.' }
+];
+
 /* ================= SENARYOLAR =================
    oyuk: x0,x1,y0,y1 (metre), tip kare|kemer, d derinlik, buyu: asagi|yukari|yatay|sol|olcek
    esya: id → [tip, parametreler]
@@ -202,7 +213,70 @@ const MADEN = {
   varsayilan: { title: 'Bahçende Altın Madeni', yt_title: 'Bahçende Altın Madeni Kazarsan Ne Olur?', yt_desc: 'Maden kuyusu, galeriler, ahşap destekler, raylı vagon, kanarya ve altın damarı: bahçenin altına maden adım adım. Sen ne kadar derine kazardın?', hashtags: ['#shorts', '#altın', '#maden', '#yeraltı', '#mühendislik', '#nasılyapılır'] }
 };
 
-export const SENARYOLAR = [SEHIR, SIGINAK, HAVUZ, KILER, MADEN];
+const SERA = {
+  id: 'sera', ad: 'Yeraltı serası', konu: 'Yerin altına güneşsiz çalışan gizli bir sera kurmak',
+  bilgi: 'Bitkiler fotosentez için ışığa ihtiyaç duyar; LED bitki lambaları ağırlıkla kırmızı ve mavi ışık verdiği için yeraltı seraları pembe-mor görünür. Yerin altında sıcaklık yıl boyu neredeyse sabittir. Londra\'da eski bir savaş sığınağında, yerin yaklaşık 33 metre altında salata ve yeşillik yetiştiren gerçek bir çiftlik vardır.',
+  oyuk: {
+    kuyu: { x0: -7, x1: -5.8, y0: -5.6, y1: 0, tip: 'kare', d: 2, buyu: 'asagi' },
+    sera: { x0: -5.8, x1: 6.2, y0: -5.6, y1: -1.8, tip: 'kare', d: 3.4, buyu: 'yatay' },
+    baca: { x0: 4.8, x1: 5.4, y0: -1.8, y1: 0, tip: 'kare', d: 1, buyu: 'yukari' }
+  },
+  esya: {
+    merdiven: ['merdiven', { x: -6.4, y0: -5.6, y1: .6, z: -.6 }], agiz: ['agiz', { x: -6.4, z: -1, kare: 1 }], yigin: ['yigin', { x: -1, z: -5.5 }],
+    L1: ['lamba', { x: -3.8, y: -1.8, z: -1.7, renk: '#ff7ae0' }], L2: ['lamba', { x: -1, y: -1.8, z: -1.7, renk: '#ff7ae0' }], L3: ['lamba', { x: 1.8, y: -1.8, z: -1.7, renk: '#ff7ae0' }], L4: ['lamba', { x: 4.4, y: -1.8, z: -1.7, renk: '#ff7ae0' }],
+    b1: ['bitki', { x: -4.8, y: -5.6, z: -2.5, s: .8 }], b2: ['bitki', { x: -3.6, y: -5.6, z: -2.5, s: .9 }], b3: ['bitki', { x: -2.4, y: -5.6, z: -2.5, s: .8 }], b4: ['bitki', { x: -1.2, y: -5.6, z: -2.5, s: .95 }],
+    b5: ['bitki', { x: 0, y: -5.6, z: -2.5, s: 1.25 }], b6: ['bitki', { x: 1.2, y: -5.6, z: -2.5, s: 1.35 }], b7: ['bitki', { x: 2.4, y: -5.6, z: -2.5, s: 1.2 }], b8: ['bitki', { x: 3.6, y: -5.6, z: -2.5, s: 1.3 }],
+    tank: ['tank', { x: 5.2, y: -5.6, z: -1.9 }], boru: ['boru', { x: 5.1, y0: -2, y1: 1.4, z: -.5 }], masa: ['masa', { x: -3, y: -5.6, z: -.9 }]
+  },
+  adim: [
+    { metin: 'Bahçende kimsenin görmediği bir köşeye dar bir kuyu kazarsın.', kaz: ['kuyu'], ekle: ['merdiven', 'agiz'], kam: [-4, -1.6, 26] },
+    { metin: 'Dibinden yana doğru uzun, geniş bir oda oyarsın.', kaz: ['sera'], ekle: ['yigin'], kam: [0, -3.6, 26] },
+    { metin: 'Duvarları betonla kaplarsın; toprak dökülmez, nem içeri sızmaz.', kapla: { kuyu: 'beton', sera: 'beton' }, kam: [0, -3.7, 20] },
+    { metin: 'Ama aşağıda güneş yok; tavana pembe ışıklı bitki lambaları asarsın.', ekle: ['L1', 'L2', 'L3', 'L4'], isik: 1, kam: [0, -3.4, 19] },
+    { metin: 'Toprak saksılara ilk fideleri dikersin.', ekle: ['b1', 'b2', 'b3', 'b4', 'masa'], isik: 1, kam: [-2.4, -4.2, 14] },
+    { metin: 'Bir su deposu koyarsın; damla damla her fideye su gider.', ekle: ['tank'], isik: 1, kam: [3.6, -4.2, 13] },
+    { metin: 'Ama bitkiler de nefes alır; yüzeye bir havalandırma borusu açarsın.', kaz: ['baca'], ekle: ['boru'], oklar: [[5.1, 2.2, 'asagi'], [5.1, -.8, 'asagi'], [2.4, -3.2, 'sol']], isik: 1, kam: [2.6, -2.6, 22] },
+    { metin: 'Haftalar sonra sera yemyeşil olur; dışarıda kar yağsa da hasat bitmez.', ekle: ['b5', 'b6', 'b7', 'b8'], isik: 1, kam: [.4, -4, 17] },
+    { metin: 'Londra\'da yerin 33 metre altında gerçekten böyle bir çiftlik var. Sen ilk ne yetiştirirdin?', gece: .8, isik: 1, kam: [0, -3.2, 30] }
+  ],
+  varsayilan: { title: 'Yerin Altına Gizli Sera', yt_title: 'Yerin Altına Gizli Sera Kurarsan Ne Olur?', yt_desc: 'Beton oda, pembe bitki lambaları, damla sulama ve havalandırma: güneşsiz bir sera adım adım. Sen ilk ne yetiştirirdin?', hashtags: ['#shorts', '#sera', '#yeraltı', '#tarım', '#mühendislik', '#nasılyapılır'] }
+};
+
+const KUTUPHANE = {
+  id: 'kutuphane', ad: 'Gizli kütüphane', konu: 'Yerin altına iki katlı, mermer kaplı gizli bir kütüphane kazmak',
+  bilgi: 'Kâğıt nemden, ışıktan ve sıcaktan zarar görür; değerli kitaplar serin, kuru ve loş odalarda saklanır. Kemerli tavan üstteki toprağın ağırlığını yanlara dağıtır. Antik İskenderiye Kütüphanesi\'nde yüz binlerce papirüs rulosu olduğu düşünülür.',
+  oyuk: {
+    kuyu: { x0: -7, x1: -5.8, y0: -5.4, y1: 0, tip: 'kare', d: 2, buyu: 'asagi' },
+    salon: { x0: -5.8, x1: 6, y0: -5.4, y1: -1.2, tip: 'kemer', d: 3.6, buyu: 'olcek' },
+    baca: { x0: 3.8, x1: 4.4, y0: -2.2, y1: 0, tip: 'kare', d: 1, buyu: 'yukari' },
+    kuyu2: { x0: 6, x1: 7.2, y0: -11, y1: -5.4, tip: 'kare', d: 2, buyu: 'asagi' },
+    okuma: { x0: -3, x1: 6, y0: -11, y1: -7.6, tip: 'kemer', d: 3, buyu: 'olcek' }
+  },
+  esya: {
+    merdiven: ['merdiven', { x: -6.4, y0: -5.4, y1: .6 }], agiz: ['agiz', { x: -6.4, z: -1 }], yigin: ['yigin', { x: -1.2, z: -5.5 }],
+    r1: ['raf', { x: -4.6, y: -5.4, z: -3.15, w: 2, h: 2.6, tur: 'kitap' }], r2: ['raf', { x: -2.4, y: -5.4, z: -3.15, w: 2, h: 2.6, tur: 'kitap' }],
+    r3: ['raf', { x: -.2, y: -5.4, z: -3.15, w: 2, h: 2.6, tur: 'kitap' }], r4: ['raf', { x: 2, y: -5.4, z: -3.15, w: 2, h: 2.6, tur: 'kitap' }],
+    k1: ['kandil', { x: -3.5, y: -2.3, z: -3.45 }], k2: ['kandil', { x: .9, y: -2.3, z: -3.45 }], k3: ['kandil', { x: 4.6, y: -3, z: -3.45 }],
+    masa: ['masa', { x: 4.4, y: -5.4, z: -1.6 }], boru: ['boru', { x: 4.1, y0: -2.4, y1: 1.4, z: -.5 }],
+    merdiven2: ['merdiven', { x: 6.6, y0: -11, y1: -4.8 }],
+    r5: ['raf', { x: -1.6, y: -11, z: -2.6, w: 2, h: 2.2, tur: 'kitap' }], r6: ['raf', { x: .6, y: -11, z: -2.6, w: 2, h: 2.2, tur: 'kitap' }],
+    masa2: ['masa', { x: 3, y: -11, z: -1.4 }], sandik: ['sandik', { x: 4.8, y: -11, z: -1.4 }], L1: ['lamba', { x: 1.6, y: -7.9, z: -1.5 }]
+  },
+  adim: [
+    { metin: 'Kimse görmeden yerin altına inen dik bir kuyu kazarsın.', kaz: ['kuyu'], ekle: ['merdiven', 'agiz'], kam: [-4.2, -1.5, 26] },
+    { metin: 'Dibinde kemerli, geniş bir salon oyarsın; kemer toprağın ağırlığını taşır.', kaz: ['salon'], ekle: ['yigin'], kam: [0, -3.2, 24] },
+    { metin: 'Duvarları ve tavanı parlak mermerle kaplarsın.', kapla: { kuyu: 'mermer', salon: 'mermer' }, kam: [0, -3.3, 19] },
+    { metin: 'Duvar boyunca tavana kadar uzanan kitap rafları kurarsın.', ekle: ['r1', 'r2', 'r3', 'r4'], kam: [-1.3, -3.8, 16] },
+    { metin: 'Kandilleri yakarsın; salon sıcak, loş bir ışıkla dolar.', ekle: ['k1', 'k2', 'k3', 'masa'], isik: 1, kam: [0, -3.4, 18] },
+    { metin: 'Ama nem kitapları çürütür; yüzeye bir havalandırma açarsın.', kaz: ['baca'], ekle: ['boru'], oklar: [[4.1, 2.2, 'asagi'], [4.1, -.6, 'asagi']], isik: 1, kam: [2.6, -2.2, 20] },
+    { metin: 'Bir kat daha inersin: en değerli kitaplar için bir okuma odası.', kaz: ['kuyu2', 'okuma'], kapla: { kuyu2: 'mermer', okuma: 'mermer' }, ekle: ['merdiven2', 'r5', 'r6', 'L1'], isik: 1, kam: [2, -8, 24] },
+    { metin: 'Çalışma masasının yanına kilitli bir sandık koyarsın.', ekle: ['masa2', 'sandik'], isik: 1, kam: [3.6, -9.6, 12] },
+    { metin: 'Antik İskenderiye Kütüphanesi\'nde yüz binlerce rulo vardı. Senin ilk kitabın ne olurdu?', gece: .8, isik: 1, kam: [0, -5.4, 34] }
+  ],
+  varsayilan: { title: 'Yerin Altına Gizli Kütüphane', yt_title: 'Yerin Altına Gizli Kütüphane Kazarsan Ne Olur?', yt_desc: 'Kemerli salon, mermer duvarlar, tavana kadar raflar ve gizli bir okuma odası: yeraltı kütüphanesi adım adım. Senin ilk kitabın ne olurdu?', hashtags: ['#shorts', '#kütüphane', '#gizlioda', '#yeraltı', '#kitap', '#nasılyapılır'] }
+};
+
+export const SENARYOLAR = [SEHIR, SIGINAK, HAVUZ, KILER, MADEN, SERA, KUTUPHANE];
 export const SENARYO = SEHIR;
 
 /* ---------------- dokular ---------------- */
@@ -210,11 +284,11 @@ function tex(w, h, draw, rep = [1, 1], srgb = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-function soilDraw(dark, hueOff = 0, seed = 0) {
+function soilDraw(dark, hueOff = 0, seed = 0, lOff = 0) {
   return (g, w, h) => {
     const r = rng((dark ? 7 : 3) + seed * 31);
-    let y = 0; while (y < h) { const bh = 20 + r() * 70, l = (dark ? 16 : 26) + r() * 10, hue = 24 + hueOff + r() * 8; g.fillStyle = `hsl(${hue},${38 + r() * 14}%,${l}%)`; g.fillRect(0, y, w, bh + 2); y += bh; }
-    for (let i = 0; i < 26000; i++) { const x = r() * w, yy = r() * h, l = (dark ? 10 : 18) + r() * 26; g.fillStyle = `hsla(${26 + hueOff},35%,${l}%,${.25 + r() * .35})`; g.fillRect(x, yy, 1 + r() * 2.5, 1 + r() * 2.5); }
+    let y = 0; while (y < h) { const bh = 20 + r() * 70, l = (dark ? 16 : 26) + lOff + r() * 10, hue = 24 + hueOff + r() * 8; g.fillStyle = `hsl(${hue},${38 + r() * 14}%,${l}%)`; g.fillRect(0, y, w, bh + 2); y += bh; }
+    for (let i = 0; i < 26000; i++) { const x = r() * w, yy = r() * h, l = (dark ? 10 : 18) + lOff + r() * 26; g.fillStyle = `hsla(${26 + hueOff},35%,${l}%,${.25 + r() * .35})`; g.fillRect(x, yy, 1 + r() * 2.5, 1 + r() * 2.5); }
     g.lineCap = 'round';
     for (let i = 0; i < (dark ? 160 : 90); i++) { const x = r() * w, yy = r() * h, L = 10 + r() * (dark ? 30 : 60); g.strokeStyle = `hsla(25,40%,${dark ? 6 : 12}%,${.35 + r() * .3})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(x, yy); g.lineTo(x + (r() - .5) * (dark ? 18 : 8), yy + L); g.stroke(); }
     for (let i = 0; i < 70; i++) { const x = r() * w, yy = r() * h, s = 3 + r() * 9, l = 30 + r() * 18; g.fillStyle = `hsl(30,18%,${l}%)`; g.beginPath(); g.ellipse(x, yy, s, s * (.6 + r() * .4), r() * 3, 0, 7); g.fill(); }
@@ -245,7 +319,7 @@ export function createKazi(width, height, SEN = SEHIR, opt = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, width / height, .1, 600);
-  const DAY = new THREE.Color(pickR(['#a9cdea', '#b5d6f0', '#9fc6e6', '#c3dcef'])), NIGHT = new THREE.Color('#0a1226'); scene.background = DAY.clone();
+  const MK0 = MEKANLAR.find(m => m.id === opt.mekan) || MEKANLAR[0], DAY = new THREE.Color(pickR(MK0.gok)), NIGHT = new THREE.Color('#0a1226'); scene.background = DAY.clone();
   const hemi = new THREE.HemisphereLight(0xdfeeff, 0x5a4630, 1.3); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.4); sun.position.set(14, 30, 26); sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -10, near: 1, far: 90 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; scene.add(sun, sun.target);
@@ -255,40 +329,123 @@ export function createKazi(width, height, SEN = SEHIR, opt = {}) {
   const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y + h / 2, z); b.castShadow = b.receiveShadow = true; return b; };
   const cyl = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 16) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); c.position.set(x, y + h / 2, z); c.castShadow = true; return c; };
 
-  /* yüzey: çimen, ev, bahçe (renkler tohuma göre değişir) */
-  const gh = 88 + R0() * 14;
-  const grassTex = tex(512, 512, (g, w, h) => { const r = rng(11 + seed); g.fillStyle = `hsl(${gh},45%,42%)`; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { g.fillStyle = `hsla(${gh + r() * 20},${45 + r() * 20}%,${30 + r() * 20}%,.6)`; g.fillRect(r() * w, r() * h, 1.5, 3 + r() * 4); } for (let i = 0; i < 8; i++) { g.fillStyle = `rgba(255,255,255,${i % 2 ? .04 : 0})`; g.fillRect(0, i * h / 8, w, h / 8); } }, [24, 24]);
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(160, 120), M('#ffffff', { map: grassTex, roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.set(0, 0, -60); grass.receiveShadow = true; scene.add(grass);
-
-  const house = new THREE.Group(); house.position.set((R0() - .5) * 3, 0, -15); scene.add(house);
-  const wallM = M(pickR(['#cfcbc3', '#e6dccb', '#d7c3a8', '#c9d2d6', '#efe9df', '#d9b9a0']), { roughness: .9 }), trimM = M('#f4f2ee'), roofM = M(pickR(['#8f3d2f', '#5b4a44', '#3f4f63', '#a2553a', '#6b3b2e']), { roughness: .75 }), shutM = M(pickR(['#24395e', '#2f5a3a', '#6a2b2b', '#3b3b3b', '#7a5a2b']));
+  /* yüzey: mekâna göre (ev bahçesi, çöl, karlı dağ, ada, orman); renkler tohuma göre değişir */
+  const MK = MEKANLAR.find(m => m.id === opt.mekan) || MEKANLAR[0];
   const glassM = new THREE.MeshStandardMaterial({ color: '#1d2b3d', roughness: .15, metalness: .4, emissive: '#ffcf7a', emissiveIntensity: 0 });
-  house.add(box(13, .5, 9, M('#8d8a83'), 0, 0, 0), box(12.4, 6.6, 8.4, wallM, 0, .5, 0));
-  { const sh = new THREE.Shape(); sh.moveTo(-7, 0); sh.lineTo(7, 0); sh.lineTo(0, 3.4); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 9.6, bevelEnabled: false }); g.translate(0, 0, -4.8);
-    const roof = new THREE.Mesh(g, roofM); roof.position.y = 7.1; roof.castShadow = true; house.add(roof); house.add(box(1, 2.4, 1, M('#7a6a5c'), 3.6, 8.2, -1.5)); }
-  const win = (x, y) => { const z = 4.21; house.add(box(1.5, 1.9, .12, trimM, x, y - .1, z)); house.add(box(1.25, 1.6, .14, glassM, x, y + .05, z + .02));
-    house.add(box(.12, 1.6, .16, trimM, x, y + .05, z + .03), box(1.25, .1, .16, trimM, x, y + .8, z + .03)); house.add(box(.5, 1.8, .1, shutM, x - 1.05, y - .05, z), box(.5, 1.8, .1, shutM, x + 1.05, y - .05, z)); };
-  [-4.6, -1.8, 1.8, 4.6].forEach(x => win(x, 4.6)); [-4.6, 4.6].forEach(x => win(x, 1.6));
-  house.add(box(2.6, 2.6, .12, trimM, 0, .5, 4.21), box(2.2, 2.3, .16, glassM, 0, .55, 4.24));
-  house.add(box(4.6, .2, 2.2, trimM, 0, 3.4, 5.2), box(.16, 2.9, .16, trimM, -2.1, .5, 6.1), box(.16, 2.9, .16, trimM, 2.1, .5, 6.1));
-  const treeM = [M('#3d6e2c'), M('#4f8a34'), M('#2f5a24')], trunkM = M('#5b4430');
-  const tree = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(box(.45 * s, 2.6 * s, .45 * s, trunkM)); const r = rng(x * 13 + z * 7 + 99 + seed);
-    for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry((1.3 + r() * .7) * s, 1), treeM[i % 3]); b.position.set((r() - .5) * 1.6 * s, (2.8 + r() * 1.6) * s, (r() - .5) * 1.6 * s); b.castShadow = true; g.add(b); } scene.add(g); };
+  const trunkM = M('#5b4430');
+  const house = new THREE.Group(); house.position.set((R0() - .5) * 3, 0, -15); scene.add(house);
+  let duman = { x: 3.6, y: 10.6, z: -1.5 }; // ev bacası dumanı (house'a göre); null = duman yok
+  const groundTex = (hue, sat, lig, spr = 20, cizgi = true) => tex(512, 512, (g, w, h) => { const r = rng(11 + seed); g.fillStyle = `hsl(${hue},${sat}%,${lig}%)`; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `hsla(${hue + r() * spr},${sat + r() * 15}%,${lig - 10 + r() * 20}%,.55)`; g.fillRect(r() * w, r() * h, 1.5, cizgi ? 3 + r() * 4 : 1.5 + r() * 2); } }, [24, 24]);
+  const ground = (t) => { const gm = new THREE.Mesh(new THREE.PlaneGeometry(160, 120), M('#ffffff', { map: t, roughness: 1 })); gm.rotation.x = -Math.PI / 2; gm.position.set(0, 0, -60); gm.receiveShadow = true; scene.add(gm); return gm; };
   const tside = R0() < .5 ? 1 : -1;
-  tree(-11 * tside, -9, 1.2); tree(10.5 * tside, -11, 1.4); tree(-15, -24, 1.6); tree(16, -26, 1.5); tree(4, -30, 1.8); tree(-6, -32, 1.7);
-  const fenceM = M('#e8e4dc'); for (let x = -22; x <= 22; x += 1.2) scene.add(box(.12, 1.1, .12, fenceM, x, 0, -26)); scene.add(box(44, .1, .08, fenceM, 0, .9, -26), box(44, .1, .08, fenceM, 0, .5, -26));
-  { const tx = 6.5 * tside; const t = box(1.4, .08, 1, M('#6d5640'), tx, .8, -6); scene.add(t, box(.1, .8, .1, trunkM, tx, 0, -6)); for (const dx of [-1, 1]) scene.add(box(.6, .5, .6, M('#6d5640'), tx + dx * 1.1, 0, -6)); }
+  const pencere = (grp, x, y, z, w = 1.2, h = 1.4, cer = M('#f4f2ee')) => { grp.add(box(w + .25, h + .25, .12, cer, x, y - .12, z), box(w, h, .14, glassM, x, y, z + .02)); };
+  const kutuk = (r, L, m, x, y, z, eksen = 'x') => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 8), m); c.position.set(x, y, z); if (eksen === 'x') c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; c.castShadow = c.receiveShadow = true; return c; };
+  const mesh = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
+  const YAP = {
+    ev: () => {
+      const gh = 88 + R0() * 14; ground(groundTex(gh, 45, 42));
+      const wallM = M(pickR(['#cfcbc3', '#e6dccb', '#d7c3a8', '#c9d2d6', '#efe9df', '#d9b9a0']), { roughness: .9 }), trimM = M('#f4f2ee'), roofM = M(pickR(['#8f3d2f', '#5b4a44', '#3f4f63', '#a2553a', '#6b3b2e']), { roughness: .75 }), shutM = M(pickR(['#24395e', '#2f5a3a', '#6a2b2b', '#3b3b3b', '#7a5a2b']));
+      house.add(box(13, .5, 9, M('#8d8a83'), 0, 0, 0), box(12.4, 6.6, 8.4, wallM, 0, .5, 0));
+      { const sh = new THREE.Shape(); sh.moveTo(-7, 0); sh.lineTo(7, 0); sh.lineTo(0, 3.4); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 9.6, bevelEnabled: false }); g.translate(0, 0, -4.8);
+        const roof = new THREE.Mesh(g, roofM); roof.position.y = 7.1; roof.castShadow = true; house.add(roof); house.add(box(1, 2.4, 1, M('#7a6a5c'), 3.6, 8.2, -1.5)); }
+      const win = (x, y) => { const z = 4.21; house.add(box(1.5, 1.9, .12, trimM, x, y - .1, z)); house.add(box(1.25, 1.6, .14, glassM, x, y + .05, z + .02));
+        house.add(box(.12, 1.6, .16, trimM, x, y + .05, z + .03), box(1.25, .1, .16, trimM, x, y + .8, z + .03)); house.add(box(.5, 1.8, .1, shutM, x - 1.05, y - .05, z), box(.5, 1.8, .1, shutM, x + 1.05, y - .05, z)); };
+      [-4.6, -1.8, 1.8, 4.6].forEach(x => win(x, 4.6)); [-4.6, 4.6].forEach(x => win(x, 1.6));
+      house.add(box(2.6, 2.6, .12, trimM, 0, .5, 4.21), box(2.2, 2.3, .16, glassM, 0, .55, 4.24));
+      house.add(box(4.6, .2, 2.2, trimM, 0, 3.4, 5.2), box(.16, 2.9, .16, trimM, -2.1, .5, 6.1), box(.16, 2.9, .16, trimM, 2.1, .5, 6.1));
+      const treeM = [M('#3d6e2c'), M('#4f8a34'), M('#2f5a24')];
+      const tree = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(box(.45 * s, 2.6 * s, .45 * s, trunkM)); const r = rng(x * 13 + z * 7 + 99 + seed);
+        for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry((1.3 + r() * .7) * s, 1), treeM[i % 3]); b.position.set((r() - .5) * 1.6 * s, (2.8 + r() * 1.6) * s, (r() - .5) * 1.6 * s); b.castShadow = true; g.add(b); } scene.add(g); };
+      tree(-11 * tside, -9, 1.2); tree(10.5 * tside, -11, 1.4); tree(-15, -24, 1.6); tree(16, -26, 1.5); tree(4, -30, 1.8); tree(-6, -32, 1.7);
+      const fenceM = M('#e8e4dc'); for (let x = -22; x <= 22; x += 1.2) scene.add(box(.12, 1.1, .12, fenceM, x, 0, -26)); scene.add(box(44, .1, .08, fenceM, 0, .9, -26), box(44, .1, .08, fenceM, 0, .5, -26));
+      { const tx = 6.5 * tside; const t = box(1.4, .08, 1, M('#6d5640'), tx, .8, -6); scene.add(t, box(.1, .8, .1, trunkM, tx, 0, -6)); for (const dx of [-1, 1]) scene.add(box(.6, .5, .6, M('#6d5640'), tx + dx * 1.1, 0, -6)); }
+    },
+    col: () => {
+      const sh = 36 + R0() * 6; ground(groundTex(sh, 55, 68, 8, false));
+      const kumM = M(`hsl(${sh},50%,66%)`, { roughness: 1 });
+      for (const [x, z, r, h] of [[-26, -40, 14, 5], [20, -46, 18, 7], [-4, -62, 22, 9], [36, -30, 10, 4], [-40, -28, 10, 3.5]]) { const d = mesh(new THREE.SphereGeometry(r, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), kumM, x, 0, z); d.scale.y = h / r; scene.add(d); }
+      const kerM = M(pickR(['#c98f5a', '#b97a48', '#d4a06a', '#c2864f']), { roughness: 1 }), kapM = M('#5b3a22');
+      house.add(box(11, 5.2, 8, kerM, 0, 0, 0), box(11.4, .5, 8.4, kerM, 0, 5.2, 0), box(4.6, 2.6, 4.6, kerM, -2.6, 5.7, -1));
+      for (let x = -5; x <= 5; x += 1.25) house.add(kutuk(.12, .8, darkWood(), x, 4.6, 4.2, 'z'));
+      house.add(box(1.9, 3, .14, kapM, 0, 0, 4.05)); [-3.6, 3.6].forEach(x => pencere(house, x, 2.6, 4.02, 1.1, 1.1, kerM)); pencere(house, -2.6, 6.9, 1.32, .9, .9, kerM);
+      duman = null;
+      const kaktusM = M('#4f8a3c');
+      const kaktus = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(cyl(.45 * s, .5 * s, 4.2 * s, kaktusM, 0, 0, 0, 10));
+        for (const [dx, y, h] of [[-.9, 1.6, 1.6], [.9, 2.2, 1.3]]) { g.add(kutuk(.3 * s, .9 * s, kaktusM, dx * .55 * s, y * s, 0)); g.add(cyl(.3 * s, .3 * s, h * s, kaktusM, dx * s, y * s, 0, 8)); } scene.add(g); };
+      kaktus(-11 * tside, -8, 1); kaktus(12 * tside, -12, 1.2); kaktus(-17, -27, 1.4); kaktus(15, -30, 1.1); kaktus(6, -24, .8);
+      const palm = (x, z, s) => palmiye(x, z, s); palm(-8 * tside, -26, 1.3); palm(-12 * tside, -30, 1.1);
+      scene.add(box(1.4, .9, 1, M('#8a5b34'), 7 * tside, 0, -5), cyl(.5, .4, 1.3, M('#b5683d'), 8.6 * tside, 0, -6, 12));
+    },
+    kar: () => {
+      ground(groundTex(205, 30, 93, 6, false));
+      const karM = M('#f6f9fc', { roughness: .95 }), kayaM = M('#8c8f96', { roughness: 1 });
+      for (const [x, z, r, h] of [[-36, -70, 26, 30], [10, -85, 34, 42], [46, -66, 24, 26], [-60, -90, 30, 34]]) { const d = mesh(new THREE.ConeGeometry(r, h, 7), kayaM, x, h / 2, z); scene.add(d); const c = mesh(new THREE.ConeGeometry(r * .42, h * .42, 7), karM, x, h - h * .21 + .2, z); scene.add(c); }
+      const logM = M(pickR(['#7a4f2e', '#6b4428', '#8a5a34']), { roughness: .9 });
+      house.add(box(11, .6, 8, kayaM, 0, 0, 0)); for (let y = .88; y < 6; y += .55) house.add(kutuk(.28, 11.2, logM, 0, y, 3.85), kutuk(.28, 8, logM, 5.35, y, 0, 'z'), kutuk(.28, 8, logM, -5.35, y, 0, 'z'));
+      house.add(box(10.6, 5.4, 7.6, logM, 0, .6, 0));
+      { const sh = new THREE.Shape(); sh.moveTo(-6.6, 0); sh.lineTo(6.6, 0); sh.lineTo(0, 4); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 9.4, bevelEnabled: false }); g.translate(0, 0, -4.7);
+        const roof = new THREE.Mesh(g, karM); roof.position.y = 6; roof.castShadow = true; house.add(roof); house.add(box(1, 2.6, 1, kayaM, 3.4, 7.4, -1.5)); }
+      house.add(box(1.8, 3, .14, M('#4a2e1a'), 0, .6, 4.05)); [-3.4, 3.4].forEach(x => pencere(house, x, 3, 4.05, 1.2, 1.2, M('#e9e2d6')));
+      duman = { x: 3.4, y: 10.2, z: -1.5 };
+      const camM = [M('#24522f'), M('#2d6238')];
+      const cam = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(box(.4 * s, 1.4 * s, .4 * s, trunkM));
+        for (let i = 0; i < 3; i++) { g.add(mesh(new THREE.ConeGeometry((2 - i * .5) * s, 2.4 * s, 9), camM[i % 2], 0, (2 + i * 1.5) * s, 0)); g.add(mesh(new THREE.ConeGeometry((1.1 - i * .28) * s, .9 * s, 9), karM, 0, (2.9 + i * 1.5) * s, 0)); } scene.add(g); };
+      cam(-11 * tside, -9, 1.2); cam(10 * tside, -11, 1.4); cam(-15, -25, 1.6); cam(16, -24, 1.5); cam(5, -31, 1.8); cam(-6, -33, 1.7); cam(-22, -18, 1.3); cam(23, -16, 1.2);
+      { const g = new THREE.Group(); g.position.set(7 * tside, 0, -6); g.add(mesh(new THREE.SphereGeometry(1, 14, 10), karM, 0, .9, 0), mesh(new THREE.SphereGeometry(.7, 14, 10), karM, 0, 2.3, 0), mesh(new THREE.SphereGeometry(.48, 14, 10), karM, 0, 3.3, 0), mesh(new THREE.ConeGeometry(.1, .6, 8), M('#e07020'), 0, 3.3, .7).rotateX(Math.PI / 2)); scene.add(g); }
+    },
+    ada: () => {
+      ground(groundTex(44, 55, 80, 6, false));
+      const deniz = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), new THREE.MeshStandardMaterial({ color: pickR(['#1f8fc4', '#1a9bb8', '#2a86c9']), roughness: .25, metalness: .1 })); deniz.rotation.x = -Math.PI / 2; deniz.position.set(0, .05, -160); scene.add(deniz);
+      const sig = new THREE.Mesh(new THREE.PlaneGeometry(400, 14), new THREE.MeshStandardMaterial({ color: '#58c9d6', roughness: .3, transparent: true, opacity: .85 })); sig.rotation.x = -Math.PI / 2; sig.position.set(0, .06, -57); scene.add(sig);
+      const sazM = M(pickR(['#c9a45a', '#b8934e', '#d4b06a']), { roughness: 1 }), tahM = M(pickR(['#8a6240', '#9a6c44', '#7a5636']));
+      for (const x of [-4.6, 4.6]) for (const z of [-3.4, 3.4]) house.add(box(.4, 1.4, .4, tahM, x, 0, z));
+      house.add(box(10, .3, 7.6, tahM, 0, 1.4, 0), box(9, 4.2, 6.6, tahM, 0, 1.7, 0));
+      { const r = mesh(new THREE.ConeGeometry(7.4, 4.4, 4), sazM, 0, 8.1, 0); r.rotation.y = Math.PI / 4; r.scale.z = .85; house.add(r); }
+      house.add(box(1.7, 2.8, .14, M('#5a3d26'), 0, 1.7, 3.35)); [-3, 3].forEach(x => pencere(house, x, 3.8, 3.35, 1.1, 1, tahM));
+      house.add(box(3, .25, 1.8, tahM, 0, .9, 4.6));
+      duman = null;
+      palmiye(-11 * tside, -8, 1.3); palmiye(12 * tside, -12, 1.5); palmiye(-17, -27, 1.6); palmiye(16, -30, 1.4); palmiye(5, -36, 1.2); palmiye(-24, -14, 1.2);
+      scene.add(box(.08, 2.2, .08, trunkM, 7 * tside, 0, -5)); { const s = mesh(new THREE.ConeGeometry(2, 1, 12), M(pickR(['#e8533f', '#f2b134', '#3e8fd1'])), 7 * tside, 2.5, -5); scene.add(s); }
+      scene.add(box(.7, .3, 1.8, M('#efefef'), 9 * tside, 0, -6));
+    },
+    orman: () => {
+      const gh = 100 + R0() * 12; ground(groundTex(gh, 40, 32));
+      const logM = M(pickR(['#6b4428', '#7a4f2e', '#5e3b22']), { roughness: .9 }), catiM = M(pickR(['#3b4a3a', '#5b3a2a', '#4a4038']));
+      house.add(box(10, .5, 7.5, M('#6f6a62'), 0, 0, 0)); for (let y = .77; y < 5.3; y += .55) house.add(kutuk(.27, 10.2, logM, 0, y, 3.55), kutuk(.27, 7.4, logM, 4.85, y, 0, 'z'), kutuk(.27, 7.4, logM, -4.85, y, 0, 'z'));
+      house.add(box(9.6, 4.8, 7, logM, 0, .5, 0));
+      { const sh = new THREE.Shape(); sh.moveTo(-6, 0); sh.lineTo(6, 0); sh.lineTo(0, 3.6); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 8.6, bevelEnabled: false }); g.translate(0, 0, -4.3);
+        const roof = new THREE.Mesh(g, catiM); roof.position.y = 5.3; roof.castShadow = true; house.add(roof); house.add(box(.9, 2.4, .9, M('#77716a'), 3, 6.4, -1.4)); }
+      house.add(box(1.7, 2.8, .14, M('#3e2615'), 0, .5, 3.6)); [-3, 3].forEach(x => pencere(house, x, 2.8, 3.62, 1.1, 1.1, M('#d9cdb8')));
+      duman = { x: 3, y: 8.8, z: -1.4 };
+      const treeM = [M('#2c5a26'), M('#386b2c'), M('#24491f')], camM = [M('#1f4a28'), M('#28593a')];
+      const tree = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(box(.5 * s, 3 * s, .5 * s, trunkM)); const r = rng(x * 13 + z * 7 + 99 + seed);
+        for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry((1.4 + r() * .7) * s, 1), treeM[i % 3]); b.position.set((r() - .5) * 1.6 * s, (3.2 + r() * 1.6) * s, (r() - .5) * 1.6 * s); b.castShadow = true; g.add(b); } scene.add(g); };
+      const cam = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(box(.4 * s, 1.6 * s, .4 * s, trunkM)); for (let i = 0; i < 3; i++) g.add(mesh(new THREE.ConeGeometry((2 - i * .5) * s, 2.6 * s, 9), camM[i % 2], 0, (2.2 + i * 1.6) * s, 0)); scene.add(g); };
+      const rr = rng(seed * 31 + 7); for (let i = 0; i < 26; i++) { const x = (rr() - .5) * 70, z = -20 - rr() * 40; if (Math.abs(x) < 8 && z > -24) continue; (i % 2 ? tree : cam)(x, z, 1.2 + rr() * .9); }
+      tree(-11 * tside, -9, 1.3); cam(10.5 * tside, -10, 1.5); tree(-16, -16, 1.5); cam(17, -17, 1.6);
+      { const g = new THREE.Group(); g.position.set(7 * tside, 0, -5); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; g.add(mesh(new THREE.DodecahedronGeometry(.32, 0), M('#7d7a74'), Math.cos(a) * .9, .2, Math.sin(a) * .9)); }
+        for (let i = 0; i < 3; i++) { const l = kutuk(.1, 1.4, trunkM, 0, .35, 0); l.rotation.set(0, i * 2.1, 1.2); g.add(l); } g.add(mesh(new THREE.ConeGeometry(.45, 1, 8), new THREE.MeshStandardMaterial({ color: '#ff9a2e', emissive: '#ff6a00', emissiveIntensity: 1.4 }), 0, .7, 0)); scene.add(g);
+        for (const dx of [-1.9, 1.9]) scene.add(kutuk(.35, 1.6, logM, 7 * tside + dx, .35, -5, 'z')); }
+    }
+  };
+  function darkWood() { return M('#4e3622'); }
+  function palmiye(x, z, s = 1) { const g = new THREE.Group(); g.position.set(x, 0, z); const gm = M('#8a6a45'), ym = [M('#3d8a34'), M('#4f9e3c')]; let px = 0, py = 0;
+    for (let i = 0; i < 7; i++) { const c = cyl(.28 * s - i * .015 * s, .32 * s - i * .015 * s, 1.1 * s, gm, px, py, 0, 8); c.rotation.z = -.05 * i; g.add(c); px += .12 * s * i * .25; py += 1.05 * s; }
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, y = new THREE.Mesh(new THREE.BoxGeometry(3.4 * s, .08, .7 * s), ym[i % 2]); y.position.set(px + Math.cos(a) * 1.5 * s, py - .2 * s, Math.sin(a) * 1.5 * s); y.rotation.y = -a; y.rotation.z = -.35; y.castShadow = true; g.add(y); }
+    scene.add(g); }
+  (YAP[MK.id] || YAP.ev)();
 
   /* toprak kesit yüzü */
-  const hueOff = (R0() - .5) * 10;
+  const hueOff = (R0() - .5) * 10 + (MK.ton || 0), lOff = MK.acik || 0;
   const maskC = document.createElement('canvas'); maskC.width = MW; maskC.height = MH; const mg = maskC.getContext('2d');
   const maskT = new THREE.CanvasTexture(maskC); maskT.colorSpace = THREE.NoColorSpace;
-  const soilT = tex(1024, 1024, soilDraw(false, hueOff, seed), [3, 3]), soilB = tex(1024, 1024, soilDraw(false, hueOff, seed), [3, 3], false);
-  const faceCol = new THREE.Color(pickR(['#d9c2a6', '#d2b494', '#cdbba4', '#d8b99c']));
+  const soilT = tex(1024, 1024, soilDraw(false, hueOff, seed, lOff), [3, 3]), soilB = tex(1024, 1024, soilDraw(false, hueOff, seed, lOff), [3, 3], false);
+  const faceCol = new THREE.Color(pickR(MK.toprak));
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2 * XW, YD), new THREE.MeshStandardMaterial({ map: soilT, bumpMap: soilB, bumpScale: 2.2, alphaMap: maskT, alphaTest: .5, roughness: 1, color: faceCol }));
   face.position.set(0, -YD / 2, 0); face.receiveShadow = true; scene.add(face);
-  scene.add(box(2 * XW, .18, .3, M('#3f6d28'), 0, -.12, -.12));
-  const innerT = tex(512, 512, soilDraw(true, hueOff, seed), [1, 1]), innerB = tex(512, 512, soilDraw(true, hueOff, seed), [1, 1], false);
+  scene.add(box(2 * XW, .18, .3, M(MK.serit), 0, -.12, -.12));
+  const innerT = tex(512, 512, soilDraw(true, hueOff, seed, lOff), [1, 1]), innerB = tex(512, 512, soilDraw(true, hueOff, seed, lOff), [1, 1], false);
   const MATS = { toprak: new THREE.MeshStandardMaterial({ map: innerT, bumpMap: innerB, bumpScale: 3, color: '#c79a72', roughness: 1, side: THREE.BackSide, emissive: '#ff8a3a', emissiveIntensity: 0, emissiveMap: innerT }) };
   const matOf = k => { if (!MATS[k]) { const t = tex(512, 512, MAT_DRAW[k]); MATS[k] = new THREE.MeshStandardMaterial({ map: t, roughness: k === 'karo' ? .35 : k === 'mermer' ? .6 : .95, color: k === 'mermer' ? '#d8d3cb' : '#ffffff', side: THREE.BackSide, emissive: '#ffb070', emissiveIntensity: 0, emissiveMap: t }); } return MATS[k]; };
 
@@ -451,7 +608,7 @@ export function createKazi(width, height, SEN = SEHIR, opt = {}) {
         if (pr.tip === 'tasKapi') o.children[0].rotation.y = -(x - pr.base.x) / pr.kayar.r; if (o.userData.wheels) o.userData.wheels.forEach(w => { w.rotation.y = -(x - pr.base.x) / pr.kayar.r; }); } }
       if (pr.smoke) { const u = o.userData, a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const ph = ((lt * .35 + i / a.count) % 1); a.setXYZ(i, u.x + Math.sin(i * 7.1 + lt) * .25 * ph * 3, u.y0 + ph * (u.y1 - u.y0), u.z + Math.cos(i * 3.3) * .3); } a.needsUpdate = true; o.material.opacity = .5 * ease(k); }
     }
-    { const a = hSmoke.geometry.attributes.position, hx = house.position.x; for (let i = 0; i < a.count; i++) { const ph = ((t * .12 + i / a.count) % 1); a.setXYZ(i, hx + 3.6 + ph * 2.5 + Math.sin(i + t) * .3, 10.6 + ph * 6, -16.5 + Math.cos(i) * .3); } a.needsUpdate = true; }
+    if (duman) { const a = hSmoke.geometry.attributes.position, hx = house.position.x; for (let i = 0; i < a.count; i++) { const ph = ((t * .12 + i / a.count) % 1); a.setXYZ(i, hx + duman.x + ph * 2.5 + Math.sin(i + t) * .3, duman.y + ph * 6, -15 + duman.z + Math.cos(i) * .3); } a.needsUpdate = true; } else hSmoke.visible = false;
     scene.background.copy(DAY).lerp(NIGHT, gece); hemi.intensity = lerp(1.3, .35, gece); sun.intensity = lerp(2.4, .3, gece); ambUnder.intensity = .25 * isik + .35 * gece;
     glassM.emissiveIntensity = 2.2 * gece; for (const [k, m] of Object.entries(MATS)) m.emissiveIntensity = (k === 'toprak' ? 1 : .35) * (.1 * isik + .22 * gece); face.material.color.copy(faceCol).multiplyScalar(lerp(1, .8, gece));
     const i = stepAt(t), s = segs[i], want = plan[i].kam || [0, -5, 30], prev = i ? (plan[i - 1].kam || want) : want, k = smooth(clamp((t - s.start) / 1.6));

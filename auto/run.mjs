@@ -204,10 +204,10 @@ async function renderSim(p, file) {
 
 /* ---- Sabah: "Evinin altını kazarsan" 3D kesit videosu (kazi.html) ---- */
 // En çok izlenmesi beklenenden aza (ilk tahmin). Hepsi denendikten sonra gerçek izlenmelere göre seçilir.
-const KAZI_ONCELIK = ['havuz', 'maden', 'kiler', 'sehir', 'siginak'];
+const KAZI_ONCELIK = ['havuz', 'maden', 'sera', 'kutuphane', 'kiler', 'sehir', 'siginak'];
 function kaziSec(SEN, kh, pend) {
   const ids = [...KAZI_ONCELIK.filter(id => SEN.some(x => x.id === id)), ...SEN.map(x => x.id).filter(id => !KAZI_ONCELIK.includes(id))];
-  // Tekrar kuralı: son 4 günde yapılan senaryo seçilmez (5 senaryo var: her biri en erken 5 günde bir tekrar eder)
+  // Tekrar kuralı: son 4 günde yapılan yapı seçilmez (her yapı en erken 5 günde bir tekrar eder)
   const sinir = new Date(Date.parse(today) - 4 * 864e5).toISOString().slice(0, 10);
   const yakin = new Set(kh.filter(h => h.date && h.date > sinir).map(h => h.sen));
   let cand = ids.filter(id => !yakin.has(id) && !pend.includes(id));
@@ -220,21 +220,31 @@ function kaziSec(SEN, kh, pend) {
   const last = id => (kh.find(h => h.sen === id) || { date: '0000' }).date;
   return [[...cand].sort((a, b) => last(a).localeCompare(last(b)))[0], 'çeşitlilik (en uzun süredir yapılmayan)'];
 }
-const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik' };
+const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik', sera: 'huzur', kutuphane: 'gizem' };
+// Mekân seçimi: son 3 günde kullanılan mekân seçilmez; kalanlardan en uzun süredir kullanılmayan (eşitse rastgele)
+function mekanSec(MEK, kh) {
+  const sinir = new Date(Date.parse(today) - 3 * 864e5).toISOString().slice(0, 10), mk = h => h.mekan || 'ev';
+  const yakin = new Set(kh.filter(h => h.date && h.date > sinir).map(mk));
+  let cand = MEK.map(m => m.id).filter(id => !yakin.has(id)); if (!cand.length) cand = MEK.map(m => m.id).filter(id => id !== mk(kh[0] || {}));
+  const last = id => (kh.find(h => mk(h) === id) || { date: '0000' }).date, en = cand.map(last).sort()[0];
+  const eski = cand.filter(id => last(id) === en); return eski[Math.floor(Math.random() * eski.length)];
+}
 async function planKazi() {
   const kp = await browser.newPage(); await kp.goto(`http://127.0.0.1:${server.address().port}/kazi.html?oto=1`); await kp.waitForFunction(() => window.__kazi);
-  const SEN = await kp.evaluate(() => window.__kazi.SENARYOLAR); await kp.close();
+  const SEN = await kp.evaluate(() => window.__kazi.SENARYOLAR), MEK = await kp.evaluate(() => window.__kazi.MEKANLAR || [{ id: 'ev', ad: 'Bahçeli ev', yer: 'evinin bahçesinin', bilgi: '' }]); await kp.close();
   const hist = readJSON(HIST, []), kh = hist.filter(h => h.style === 'kazi');
   const pend = readJSON(BEK, []).filter(b => b.entry?.style === 'kazi').map(b => b.entry.sen);
   const [secId, neden] = env.KAZI_SEN ? [env.KAZI_SEN, 'elle seçildi'] : kaziSec(SEN, kh, pend), sen = SEN.find(x => x.id === secId) || SEN[0]; log('Senaryo seçimi:', sen.ad, '·', neden);
+  let mek = MEK.find(m => m.id === (env.KAZI_MEKAN || mekanSec(MEK, kh))) || MEK[0]; log('Mekân seçimi:', mek.ad);
   const N = sen.adim.length, recent = kh.slice(0, 20).map(h => h.title).filter(Boolean), tohum = 1 + Math.floor(Math.random() * 9999);
-  log('Sabah 3D kesit videosu:', sen.ad, '· tohum', tohum);
+  log('Sabah 3D kesit videosu:', sen.ad, '·', mek.ad, '· tohum', tohum);
   const prompt = `Sen YouTube Shorts'ta milyonlarca izlenen "evinin altını kazarsan ne olur" tarzı 3D kesit animasyonlarının Türkçe anlatım yazarısın.
 Konu: ${sen.konu}.
+MEKÂN: ${mek.ad}. Her şey ${mek.yer} altında oluyor. Konudaki ve adımlardaki ev/bahçe ifadelerini bu mekâna uyarla (örnek: "${mek.yer} altına"); başlıkta da bu mekânı kullan.
 Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (görüntü değişmez, sen sadece anlatımı yazarsın). Buradaki cümleler sadece ekranda ne olduğunu anlatır; bunları KOPYALAMA, her adım için tamamen YENİ ve farklı kelimelerle cümle kur:
 ${sen.adim.map((m, i) => `${i + 1}. ${m}`).join('\n')}
 Her adım için TEK cümle yaz (7-14 kelime). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
-Bilgiler DOĞRU olsun; sadece şu bilgileri kullan: ${sen.bilgi}
+Bilgiler DOĞRU olsun; sadece şu bilgileri kullan: ${sen.bilgi}${mek.bilgi ? ' Mekân hakkında (istersen bir cümlede kullan): ' + mek.bilgi : ''}
 Emoji ve çift tırnak kullanma (kesme işareti serbest: Kapadokya'da).
 Son videoların başlıkları (başlığın bunlardan farklı olsun): ${recent.length ? recent.join(' | ') : '-'}
 Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu başlığı (en fazla 5 kelime)","yt_title":"merak uyandıran YouTube başlığı, en fazla 70 karakter","yt_desc":"2 cümlelik açıklama, sonunda soru","hashtags":["#shorts","5-7 Türkçe etiket"]}`;
@@ -248,11 +258,11 @@ Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu baş
       m = { ...j, anlatim: c }; }
     catch (e) { err = e; log('Anlatım denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
-  if (!m) { log('Gemini anlatım yazamadı, varsayılan anlatım kullanılıyor:', err?.message); m = { anlatim: sen.adim, baslik: sen.varsayilan.title, ...sen.varsayilan }; }
+  if (!m) { log('Gemini anlatım yazamadı, varsayılan anlatım kullanılıyor:', err?.message); mek = MEK[0]; m = { anlatim: sen.adim, baslik: sen.varsayilan.title, ...sen.varsayilan }; }
   const tags = [...new Set(['#shorts', ...(m.hashtags || []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, '')).filter(h => h.length > 2)])].slice(0, 8);
   const story = { kind: 'kazi', title: m.baslik || sen.varsayilan.title, hook: m.anlatim[0], yt_title: m.yt_title || sen.varsayilan.yt_title, yt_desc: m.yt_desc || sen.varsayilan.yt_desc, hashtags: tags };
-  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'kazi', format: 'kazi', source: { id: `kazi-${today}-${sen.id}`, title: sen.ad }, theme: sen.konu,
-    kazi: { sen: sen.id, tohum, metinler: m.anlatim, ses: env.KAZI_SES || 'Charon|onyx', muzik: KAZI_MUZIK[sen.id] || 'gizem' }, story }, null, 1));
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'kazi', format: 'kazi', source: { id: `kazi-${today}-${sen.id}`, title: `${sen.ad} · ${mek.ad}` }, theme: `${sen.konu} (${mek.ad})`,
+    kazi: { sen: sen.id, mekan: mek.id, tohum, metinler: m.anlatim, ses: env.KAZI_SES || 'Charon|onyx', muzik: KAZI_MUZIK[sen.id] || 'gizem' }, story }, null, 1));
   log('Anlatım hazır:', story.title, '·', story.yt_title);
 }
 async function renderKazi(p, file) {
@@ -382,7 +392,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), ...(p.style === 'kazi' ? { sen: p.kazi.sen, tohum: p.kazi.tohum } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), ...(p.style === 'kazi' ? { sen: p.kazi.sen, mekan: p.kazi.mekan || 'ev', tohum: p.kazi.tohum } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if ((ONAY || mode === 'hazirla') && !old && !(duzelt && pend.onay)) return review(file, p, entry0);
   await publish(file, p, entry0, old);
   if (duzelt) { fs.writeFileSync(BEK, JSON.stringify(readJSON(BEK, []).filter(x => !(x.date === pend.date && x.slot === pend.slot)), null, 1)); if (pend.onizleme) fs.rmSync(path.join(ROOT, pend.onizleme), { force: true });

@@ -22,8 +22,8 @@ try {
   page.on('console', m => { const t = m.text(); if (/Gemini|ses|⚠/.test(t) && !/GL Driver/.test(t)) log('sayfa:', t.slice(0, 200)); });
   await page.goto(`http://127.0.0.1:${server.address().port}/kazi.html?oto=1`);
   await page.waitForFunction(() => window.__kazi);
-  const a = await page.evaluate(p => window.__kazi.ayarla(p), { sen: P.sen, tohum: P.tohum, metinler: P.metinler, ses: P.ses || 'Charon|onyx', muzik: P.muzik || 'gizem', anahtar: env.GEMINI_API_KEY || '' });
-  log(`senaryo ${P.sen} · ${a.N} adım`);
+  const a = await page.evaluate(p => window.__kazi.ayarla(p), { sen: P.sen, tohum: P.tohum, mekan: P.mekan || "ev", metinler: P.metinler, ses: P.ses || 'Charon|onyx', muzik: P.muzik || 'gizem', anahtar: env.GEMINI_API_KEY || '' });
+  log(`senaryo ${P.sen} · mekân ${P.mekan || "ev"} · ${a.N} adım`);
   let v = { tamam: false, total: a.total, sureler: [] };
   if (env.GEMINI_API_KEY) { log('anlatım seslendiriliyor (Gemini)…'); v = await page.evaluate(() => window.__kazi.seslendir()); log('seslendirme:', v.tamam ? 'tamam' : 'EKSİK', v.sureler.join(' ')); }
   else log('GEMINI_API_KEY yok: anlatımsız (altyazı + efekt + müzik)');

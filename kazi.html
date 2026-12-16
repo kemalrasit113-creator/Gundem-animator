@@ -61,7 +61,7 @@ label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
   </section>
   <section class="card">
     <h2>Senaryo</h2>
-    <div class="row" style="margin-bottom:14px"><div><label for="sen">Ne kazılsın?</label><select id="sen"></select></div><button id="btnSeed" title="Evin ve toprağın renklerini değiştir">🎲 Farklı görünüm</button></div>
+    <div class="row" style="margin-bottom:14px"><div><label for="sen">Ne kazılsın?</label><select id="sen"></select></div><div><label for="mekan">Nerede?</label><select id="mekan"></select></div><button id="btnSeed" title="Evin ve toprağın renklerini değiştir">🎲 Farklı görünüm</button></div>
     <h2>Anlatım</h2>
     <p class="small">Her adımda ekranda ne olacağı sabit; sen sadece cümleleri değiştirebilirsin. Yeraltı şehri senaryosunda önizleme için hazır bir anlatıcı sesi var (açık kaynak Piper; lisansı ticari olmayan kullanım içindir). Gemini anahtarın varsa “Video yap” sırasında otomatik olarak Gemini sesiyle değiştirilir; Gemini sesini kanalında kullanabilirsin. Daha doğal ses istersen “Gemini ile seslendir”e bas; ücretsiz Gemini anahtarı gerekir (Stüdyo'nun ⚙ ayarlarına girdiysen burada da hazır). Ses efektleri (kazma, çöküş, ateş, su, taş kapı…) ve müzik anahtarsız da her zaman eklenir. Video yaparken anlatıcı sesi yoksa otomatik hazırlanır.</p>
     <div class="row">
@@ -79,7 +79,7 @@ label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
   </section>
 </main>
 <script type="module">
-import { createKazi, SENARYOLAR } from './kazi.js';
+import { createKazi, SENARYOLAR, MEKANLAR } from './kazi.js';
 const OTO=new URLSearchParams(location.search).has('oto'); // otomatik video üretimi (GitHub Actions): hazır Piper sesi ve kayıtlı metinler kullanılmaz
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -91,15 +91,17 @@ function status(m,p){if(m!=null)$('status').textContent=m;if(p!=null)$('prog').s
 const gk=()=>store.get('gmKey').trim();
 
 /* ---- senaryo ve metinler ---- */
-let S,N,texts,voices=[],vsrc=[],meta,K=null,seed=+store.get('kaziSeed')||1;
+let S,N,texts,voices=[],vsrc=[],meta,K=null,seed=+store.get('kaziSeed')||1,mekan=store.get('kaziMekan')||'ev';
 const textKey=()=>S.id==='sehir'?'kaziText':'kaziText_'+S.id;
+$('mekan').innerHTML=MEKANLAR.map(x=>`<option value="${x.id}">${esc(x.ad)}</option>`).join('');$('mekan').value=mekan;
 $('sen').innerHTML=SENARYOLAR.map(x=>`<option value="${x.id}">${esc(x.ad)}</option>`).join('');
-function loadScenario(id,sd){S=SENARYOLAR.find(x=>x.id===id)||SENARYOLAR[0];N=S.adim.length;$('sen').value=S.id;if(sd!=null)seed=sd;
+function loadScenario(id,sd,mk){if(mk)mekan=mk;$('mekan').value=mekan;S=SENARYOLAR.find(x=>x.id===id)||SENARYOLAR[0];N=S.adim.length;$('sen').value=S.id;if(sd!=null)seed=sd;
   texts=null;if(!OTO)try{texts=JSON.parse(store.get(textKey())||'null')}catch(e){}
   if(!Array.isArray(texts)||texts.length!==N)texts=S.adim.map(a=>a.metin);
   voices=new Array(N).fill(null);vsrc=new Array(N).fill('');meta={...S.varsayilan};musicBuf=null;sfxBuf=null;
-  if(K)K.dispose();K=createKazi(W,H,S,{seed});renderSteps();relayout();if(!OTO)loadDefaults()}
+  if(K)K.dispose();K=createKazi(W,H,S,{seed,mekan});renderSteps();relayout();if(!OTO)loadDefaults()}
 $('sen').addEventListener('change',()=>{stop();store.set('kaziSen',$('sen').value);loadScenario($('sen').value);status('')});
+$('mekan').addEventListener('change',()=>{stop();store.set('kaziMekan',$('mekan').value);const v=voices.slice(),vs=vsrc.slice(),tx=texts.slice();loadScenario(S.id,null,$('mekan').value);voices=v;vsrc=vs;texts=tx;renderSteps();relayout();status('')});
 $('btnSeed').onclick=()=>{stop();seed=1+Math.floor(Math.random()*9999);store.set('kaziSeed',seed);const v=voices.slice(),vs=vsrc.slice();loadScenario(S.id,seed);voices=v;vsrc=vs;renderSteps();relayout()};
 // hazır anlatıcı sesi (açık kaynak Piper TTS ile üretildi, yalnız yeraltı şehri): metin varsayılansa otomatik yüklenir
 async function loadDefaults(){if(S.id!=='sehir')return;const sid=S.id;let n=0;await Promise.all(S.adim.map(async(a,i)=>{if(voices[i]||texts[i]!==a.metin)return;try{const r=await fetch(`ses/kazi/${i+1}.mp3`);if(!r.ok)return;const b=await ac().decodeAudioData(await r.arrayBuffer());if(S.id!==sid)return;voices[i]=b;vsrc[i]='hazir';n++}catch(e){console.warn('hazır ses',i,e)}}));if(n&&S.id===sid){renderSteps();relayout();status('Hazır anlatıcı sesi yüklendi. ▶ Oynat ile dinle. Daha doğal ses için 🔊 Gemini ile seslendir.')}}
@@ -270,8 +272,8 @@ async function mixWav(){const sr=44100,oc=new OfflineAudioContext(2,Math.ceil(sr
   w(0,'RIFF');dv.setUint32(4,36+n*4,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*4,true);
   for(let i=0,o=44;i<n;i++,o+=4){dv.setInt16(o,Math.max(-1,Math.min(1,L[i]))*32767,true);dv.setInt16(o+2,Math.max(-1,Math.min(1,R[i]))*32767,true)}
   const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=32768)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(bin)}
-window.__kazi={setT,get segs(){return segs},get total(){return total},get N(){return N},SENARYOLAR:SENARYOLAR.map(x=>({id:x.id,ad:x.ad,konu:x.konu,bilgi:x.bilgi,adim:x.adim.map(a=>a.metin),varsayilan:x.varsayilan})),
-  ayarla({sen,tohum,metinler,ses,muzik,anahtar}){if(anahtar)store.set('gmKey',anahtar);if(ses)$('voiceName').value=ses;if(muzik)$('mood').value=muzik;$('sfx').value='1';loadScenario(sen,tohum);if(Array.isArray(metinler)&&metinler.length===N){texts=metinler.map(String);renderSteps();relayout()}return{N,total}},
+window.__kazi={setT,get segs(){return segs},get total(){return total},get N(){return N},MEKANLAR:MEKANLAR.map(x=>({id:x.id,ad:x.ad,yer:x.yer,bilgi:x.bilgi||''})),SENARYOLAR:SENARYOLAR.map(x=>({id:x.id,ad:x.ad,konu:x.konu,bilgi:x.bilgi,adim:x.adim.map(a=>a.metin),varsayilan:x.varsayilan})),
+  ayarla({sen,tohum,mekan:mk,metinler,ses,muzik,anahtar}){if(anahtar)store.set('gmKey',anahtar);if(ses)$('voiceName').value=ses;if(muzik)$('mood').value=muzik;$('sfx').value='1';loadScenario(sen,tohum,mk||'ev');if(Array.isArray(metinler)&&metinler.length===N){texts=metinler.map(String);renderSteps();relayout()}return{N,total}},
   async seslendir(){await narrate(true);return{tamam:voices.every(Boolean),sureler:voices.map(v=>v?+v.duration.toFixed(2):0),total}},
   mixWav,_split:splitVoice,_ac:()=>ac(),shot:t=>{draw(t);return cv.toDataURL('image/jpeg',.9)}};
 </script>
