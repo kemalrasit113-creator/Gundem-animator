@@ -141,5 +141,313 @@ export const SABLON = {
         varsayilan: { title: 'Dev Beton Baraj', hook: 'Bir nehri nasıl durdurursun?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dev Baraj Adım Adım Nasıl Yapılır?', yt_desc: `Nehri yana çevirmekten gölün dolmasına, ${H} metrelik bir barajın yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#baraj', '#mühendislik', '#inşaat', '#nasılyapılır', '#enerji'] }
       };
     }
+  },
+  gokdelen: {
+    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
+    ad: 'Gökdelen',
+    konu: 'Şehrin ortasında dev bir gökdelen sıfırdan nasıl yükselir: kazıklar, radye temel, beton çekirdek, çelik kolonlar, kat döşemeleri ve cam cephe',
+    yap(seed = 1) {
+      const r = rng(seed * 6007);
+      const N = 40 + Math.round(r() * 4) * 5, fh = 4, H = N * fh;    // kat sayısı / kat yüksekliği / bina yüksekliği
+      const w = 36, h2 = w / 2, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      // çevre: cadde ve komşu binalar (baştan beri orada, şehir hissi verir)
+      k('cevre_cadde', 'yol', [0, 0, -46], [420, .3, 14], 'beton');
+      [[-80, -95, 22, 38], [-40, -100, 18, 26], [45, -98, 24, 48], [95, -92, 20, 30], [-95, 10, 24, 56], [-90, 60, 20, 34], [95, 15, 22, 44], [90, 70, 26, 28], [-30, 90, 30, 40], [35, 95, 24, 62]]
+        .forEach(([x, z, w0, hh], i) => k(`cevre_bina_${i + 1}`, 'bina', [x, 0, z], [w0, hh, w0], 'boya', { renk: ['#d8d2c6', '#c9cfd6', '#e3d5c0', '#bfc6c9'][i % 4] }));
+      const kazik = []; for (const x of [-15, -5, 5, 15]) for (const z of [-15, -5, 5, 15]) kazik.push(k(`kazik_${kazik.length + 1}`, 'silindir', [x, 0, z], [1.6, 2.2, 1.6], 'beton', { renk: '#8f8a80', giris: 'yuksel' }));
+      const saha = k('temel_cukuru', 'zemin', [0, .02, 0], [56, .1, 56], 'toprak', { renk: '#6b5238' });
+      const kamyon = [k('kamyon_1', 'kamyon', [-40, 0, 22], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [38, 0, -26], [10, 4, 3.2], 'boya', { renk: '#e0a020' })];
+      const isci = [k('isci_1', 'insan', [-22, 0, 24], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-24, 0, 21], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const radye = k('radye_temel', 'kutu', [0, 0, 0], [w + 8, 3, w + 8], 'beton', { renk: '#a9a499' });
+      const cekirdek = k('beton_cekirdek', 'kutu', [0, 3, 0], [13, H - 3, 13], 'beton', { renk: '#bdb8ad', giris: 'yuksel' });
+      const vinc = k('kule_vinc', 'vinc', [h2 + 7, 3, 0], [50, H + 22, 6], 'celik', { renk: '#e2b23a' });
+      // çelik kolonlar (alt yarı / üst yarı) ve her 5 katta bir döşeme
+      const Hy = Math.round(N / 2) * fh, kolA = [], kolU = [], dosA = [], dosU = [];
+      const kp = [[-h2 + 1, -h2 + 1], [0, -h2 + 1], [h2 - 1, -h2 + 1], [h2 - 1, 0], [h2 - 1, h2 - 1], [0, h2 - 1], [-h2 + 1, h2 - 1], [-h2 + 1, 0]];
+      kp.forEach(([x, z], i) => { kolA.push(k(`kolon_alt_${i + 1}`, 'kutu', [x, 3, z], [1.2, Hy - 3, 1.2], 'celik', { renk: '#6f7780', giris: 'yuksel' })); kolU.push(k(`kolon_ust_${i + 1}`, 'kutu', [x, Hy, z], [1.1, H - Hy, 1.1], 'celik', { renk: '#6f7780', giris: 'yuksel' })); });
+      for (let f = 5; f <= N; f += 5) { const y = f * fh - .5; (y < Hy ? dosA : dosU).push(k(`doseme_${f}`, 'kutu', [0, y, 0], [w, .5, w], 'beton', { renk: '#c9c4b8', giris: 'dus' })); }
+      const cephe = k('cam_cephe', 'gokdelen', [0, 3, 0], [w + .4, H - 3, w + .4], 'cam', { renk: '#5c86a8', giris: 'yuksel' });
+      const anten = k('anten', 'silindir', [0, H + 3, 0], [1.2, 24, 1.2], 'metal', { renk: '#d7dde3', giris: 'yuksel' });
+      const plaza = k('plaza', 'zemin', [0, .03, 0], [70, .1, 70], 'beton', { renk: '#b9b4aa' });
+      const agac = []; for (const [x, z] of [[-30, -30], [30, -30], [-30, 30], [30, 30], [0, -32], [-32, 0]]) agac.push(k(`agac_${agac.length + 1}`, 'agac', [x, 0, z], [5, 9, 5], 'bitki'));
+      const lamba = []; for (const [x, z] of [[-24, -33], [24, -33], [-33, 24], [33, 24]]) lamba.push(k(`lamba_${lamba.length + 1}`, 'lamba', [x, 0, z], [1, 7, 1], 'metal'));
+      const araba = k('araba', 'araba', [-70, 0, -42], [4.3, 1.5, 1.9], 'boya', { renk: '#c0392b' });
+      const adim = [
+        { ekle: [saha, ...kazik, ...kamyon, ...isci], kamera: 'alcak', odak: '*', etiket: 'KAZIK', karakter: 'goster', icerik: 'arsada temel çukuru açılır, zemine onlarca metre derinliğe beton kazıklar çakılır', varsayilan: 'Önce zemine onlarca metre derinliğe beton kazıklar çakılır.' },
+        { ekle: [radye], kamera: 'genis', odak: '*', etiket: 'RADYE TEMEL', karakter: 'goster', icerik: 'kazıkların üstüne binayı taşıyacak kalın tek parça beton radye temel dökülür', varsayilan: 'Kazıkların üstüne tek parça dev bir beton temel dökülür.' },
+        { ekle: [vinc, cekirdek], kamera: 'yan', odak: '*', etiket: 'ÇEKİRDEK', karakter: 'sasir', icerik: `kule vinçle beton çekirdek ${H} metreye yükselir, asansörler ve merdivenler bunun içinde olacak`, varsayilan: 'Önce ortada asansörlerin geçeceği beton çekirdek yükselir.' },
+        { ekle: [...kolA, ...dosA], kamera: 'genis', odak: '*', etiket: `${Math.round(N / 2)}. KAT`, karakter: 'goster', icerik: 'çekirdeğin etrafına çelik kolonlar dikilir, kat döşemeleri birer birer yerleşir', varsayilan: 'Etrafına çelik kolonlar dikilir, katlar birer birer yerleşir.' },
+        { ekle: [...kolU, ...dosU], kamera: 'genis', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `katlar ${N}. kata, ${H} metreye ulaşır, rüzgârı çekirdek ve kolonlar birlikte karşılar`, varsayilan: `Katlar ${N}. kata çıkar, rüzgârı çekirdek ve kolonlar karşılar.` },
+        { ekle: [cephe], kamera: 'alcak', odak: '*', etiket: 'CAM CEPHE', karakter: 'goster', icerik: 'dışı aşağıdan yukarıya cam panellerle kaplanır, bina parlamaya başlar', varsayilan: 'Dış yüzey aşağıdan yukarıya cam panellerle kaplanır.' },
+        { ekle: [anten], kaldir: [vinc, ...kamyon, ...isci, saha], kamera: 'dron', odak: '*', etiket: `${H + 24} M`, karakter: 'goster', icerik: 'tepeye anten takılır, iş bitince kule vinç parça parça sökülür', varsayilan: 'Tepeye anten takılır, vinç parça parça sökülüp indirilir.' },
+        { ekle: [plaza, ...agac, ...lamba], kamera: 'alcak', odak: 'plaza', etiket: 'MEYDAN', karakter: 'goster', icerik: 'binanın önüne ağaçlı bir meydan ve aydınlatma yapılır', varsayilan: 'Binanın önüne ağaçlı, aydınlatmalı bir meydan yapılır.' },
+        { ekle: [araba], hareket: [{ id: araba, tip: 'git', hedef: [70, 0, -42] }], kamera: 'genis', odak: '*', etiket: 'HAZIR', karakter: 'basparmak', zaman: 'gece', isik: true, icerik: 'gece olur, binlerce pencerenin ışığı yanar, gökdelen şehrin yeni simgesi olur', varsayilan: 'Gece ışıklar yanar ve gökdelen şehrin yeni simgesi olur.' }
+      ];
+      return {
+        ortam: 'sehir', parcalar: P, adim,
+        olcu: { kat: N, yukseklik: H, anten_dahil: H + 24, taban: w },
+        varsayilan: { title: 'Dev Gökdelen', hook: `${H} metrelik bina nasıl ayakta durur?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Gökdelen Adım Adım Nasıl Yapılır?', yt_desc: `Kazıklardan cam cepheye, ${N} katlı bir gökdelenin yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#gökdelen', '#mühendislik', '#inşaat', '#nasılyapılır', '#mimari'] }
+      };
+    }
+  },
+  ruzgar: {
+    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
+    ad: 'Rüzgâr santrali',
+    konu: 'Tepelere dev rüzgâr türbinleri nasıl kurulur: yol ve temel, kule parçaları, kanatların gelişi, göbeğe takılması ve elektriğin şebekeye verilmesi',
+    yap(seed = 1) {
+      const r = rng(seed * 3571);
+      const H = 80 + Math.round(r() * 2) * 10, X = [-90, 0, 90], P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const yol = k('servis_yolu', 'zemin', [0, .03, 22], [240, .1, 7], 'toprak', { renk: '#9b8466' });
+      const temel = X.map((x, i) => k(`temel_${i + 1}`, 'silindir', [x, 0, 0], [20, 2.5, 20], 'beton', { renk: '#a9a499' }));
+      const dd = [6.4, 5.2, 4.1], kule = X.map((x, i) => dd.map((d, j) => k(`kule_${i + 1}_${j + 1}`, 'silindir', [x, 2.5 + j * (H - 2.5) / 3, 0], [d, (H - 2.5) / 3, d], 'celik', { renk: '#eef0f1', giris: 'yuksel' })));
+      const vinc = k('vinc', 'vinc', [X[0] + 22, 0, -6], [40, H + 25, 5], 'celik', { renk: '#e2b23a' });
+      const kamyon = k('kamyon', 'kamyon', [-200, 0, 22], [14, 4, 3.2], 'boya', { renk: '#d8d4cc' });
+      const L = Math.round(H * .45), kanat = [0, 1, 2].map(i => k(`yerdeki_kanat_${i + 1}`, 'kutu', [X[0] - 4, .3 + i * .9, 12 + i * 1.2], [L, .7, 3], 'boya', { renk: '#f4f5f6' }));
+      const gondol = k('gondol', 'kutu', [X[0] + 12, 0, 10], [H * .12, H * .05, H * .06], 'boya', { renk: '#f4f5f6' });
+      const turbin = X.map((x, i) => k(`turbin_${i + 1}`, 'turbin', [x, 0, 0], [H * .9, H, H * .9], 'boya', { giris: 'belir' }));
+      const trafo = k('trafo', 'kutu', [140, 0, 30], [12, 6, 8], 'metal', { renk: '#7d858e' });
+      const direk = [k('direk_1', 'direk', [160, 0, 40], [1, 14, 1], 'metal'), k('direk_2', 'direk', [200, 0, 60], [1, 14, 1], 'metal'), k('direk_3', 'direk', [240, 0, 80], [1, 14, 1], 'metal')];
+      const hat = [k('hat_1', 'kablo', [146, 6, 30], [1, .3, 1], 'celik', { son: [160, 13.5, 40], renk: '#222' }), k('hat_2', 'kablo', [160, 13.5, 40], [1, .3, 1], 'celik', { son: [200, 13.5, 60], renk: '#222' }), k('hat_3', 'kablo', [200, 13.5, 60], [1, .3, 1], 'celik', { son: [240, 13.5, 80], renk: '#222' })];
+      const isci = [k('isci_1', 'insan', [X[0] - 14, 0, 16], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [X[0] - 17, 0, 14], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const lamba = X.map((x, i) => k(`ikaz_lambasi_${i + 1}`, 'kure', [x, H + H * .03, -H * .02], [1.4, 1.4, 1.4], 'boya', { renk: '#ff2b2b', giris: 'belir' }));
+      const adim = [
+        { ekle: [yol, temel[0], ...isci], kamera: 'alcak', odak: 'temel_1', etiket: 'TEMEL', karakter: 'goster', icerik: 'tepeye servis yolu açılır, türbinin altına yüzlerce ton betonla dev yuvarlak temel dökülür', varsayilan: 'Önce tepeye yol açılır, dev yuvarlak bir temel dökülür.' },
+        { ekle: [vinc, ...kule[0]], kamera: 'yan', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `dev vinç çelik kule parçalarını üst üste koyar, kule ${H} metreye yükselir`, varsayilan: `Vinç çelik kule parçalarını üst üste koyar, kule ${H} metreye çıkar.` },
+        { ekle: [kamyon, ...kanat, gondol], hareket: [{ id: kamyon, tip: 'git', hedef: [X[0] - 30, 0, 22] }], kamera: 'alcak', odak: 'yerdeki_kanat_1', etiket: `${L} M KANAT`, karakter: 'dusun', icerik: `${L} metrelik kanatlar ve gondol özel kamyonlarla tepeye getirilir`, varsayilan: `Ama ${L} metrelik kanatlar tepeye nasıl çıkar? Özel kamyonlarla gelir.` },
+        { ekle: [turbin[0]], kaldir: [...kanat, gondol], kamera: 'genis', odak: 'turbin_1', etiket: 'GÖBEK', karakter: 'goster', icerik: 'gondol kulenin tepesine kaldırılır, kanatlar göbeğe takılır ve türbin dönmeye başlar', varsayilan: 'Gondol tepeye çıkar, kanatlar takılır ve türbin dönmeye başlar.' },
+        { ekle: [temel[1], temel[2], ...kule[1], ...kule[2]], kamera: 'genis', odak: '*', etiket: 'KULE 2-3', karakter: 'goster', icerik: 'aynı işlem yan tepelerde tekrarlanır, yeni kuleler yükselir', varsayilan: 'Aynı işlem yan tepelerde tekrarlanır, yeni kuleler yükselir.' },
+        { ekle: [turbin[1], turbin[2]], kamera: 'dron', odak: '*', etiket: 'RÜZGÂR', karakter: 'sasir', icerik: 'tüm kanatlar takılır, rüzgâr esince üç türbin birden döner', varsayilan: 'Tüm kanatlar takılır, rüzgâr esince türbinler birlikte döner.' },
+        { ekle: [trafo, ...direk, ...hat], kaldir: [vinc, kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ŞEBEKE', karakter: 'goster', icerik: 'trafo merkezi kurulur, elektrik direklerle şehre taşınır, vinç ve kamyonlar gider', varsayilan: 'Trafo kurulur, elektrik direklerle şehre doğru yola çıkar.' },
+        { ekle: [...lamba], kamera: 'alcak', odak: 'turbin_2', etiket: 'ELEKTRİK', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam olur, kırmızı uçak ikaz lambaları yanar, türbinler binlerce eve elektrik verir', varsayilan: 'Akşam ikaz lambaları yanar, türbinler binlerce eve elektrik verir.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { kule: H, kanat: L, turbin_sayisi: 3 },
+        varsayilan: { title: 'Dev Rüzgâr Türbini', hook: `${L} metrelik kanat oraya nasıl çıkar?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dev Rüzgâr Türbini Adım Adım Nasıl Kurulur?', yt_desc: `Temelden kanatlara, ${H} metrelik rüzgâr türbinlerinin kurulumu. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#rüzgârtürbini', '#enerji', '#mühendislik', '#nasılyapılır', '#yenilenebilirenerji'] }
+      };
+    }
+  },
+  viyaduk: {
+    ad: 'Tren viyadüğü',
+    konu: 'İki dağ arasındaki derin vadiden tren geçirmek için dev bir demiryolu viyadüğü nasıl yapılır: ayaklar, tünel ağızları, itmeli tabliye, raylar ve ilk tren',
+    yap(seed = 1) {
+      const r = rng(seed * 2711);
+      const bant = 34, yuk = 320, rampa = 360, nh = 26, D = 80 + Math.round(r() * 2) * 10, P = [];   // dar ve derin vadi: ayaklar yamaçlarda farklı boylarda
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      // uc2.js vadiH ile aynı yüzey (z=0): tabliyenin dağa girdiği yeri bul
+      const sm = x => x * x * (3 - 2 * x), cl = x => Math.max(0, Math.min(1, x));
+      const hz = x => { const e = Math.abs(x) - bant; if (e <= 0) return 0; const n = .72 + .22 * Math.sin(x > 0 ? 1.3 : 4.1) + .12 * Math.sin(x * .006) + .06 * Math.sin(-x * .03); return sm(cl(e / rampa)) * yuk * n + e * .04 * Math.sin(x * .015); };
+      const ucu = s => { let x = bant; while (x < bant + rampa && hz(s * x) < D + 4) x += 2; return x; };
+      const xL = -ucu(-1), xR = ucu(1), span = 40, ayakX = [];
+      for (let x = Math.ceil((xL + 20) / span) * span; x <= xR - 20; x += span) ayakX.push(x);
+      const zy = x => Math.max(0, hz(x) - 4); // ayak tabanı yamaçtaki zeminin biraz altında
+      const pab = ayakX.map((x, i) => k(`ayak_temeli_${i + 1}`, 'kutu', [x, zy(x), 0], [12, 4, 16], 'beton', { renk: '#a9a499' }));
+      const ayak = ayakX.map((x, i) => k(`ayak_${i + 1}`, 'kutu', [x, zy(x) + 4, 0], [6, D - 7 - zy(x), 9], 'beton', { renk: '#c9c4b8', giris: 'yuksel' }));
+      const basl = ayakX.map((x, i) => k(`ayak_basligi_${i + 1}`, 'kutu', [x, D - 3, 0], [8, 1.2, 13], 'beton', { renk: '#b8b3a8' }));
+      const yarim = Math.ceil(ayak.length / 2);
+      const kamyon = [k('kamyon_1', 'kamyon', [-36, 0, 40], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [36, 0, -45], [10, 4, 3.2], 'boya', { renk: '#e0a020' })];
+      const isci = [k('isci_1', 'insan', [-10, 0, 20], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-13, 0, 18], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const vx = ayakX.reduce((b, x) => Math.abs(x) < Math.abs(b) ? x : b, 0) + span / 2;
+      const vinc = k('vinc', 'vinc', [vx, zy(vx), 22], [40, D + 20 - zy(vx), 5], 'celik', { renk: '#e2b23a' });
+      const portal = [k('tunel_agzi_bati', 'tunel', [xL - 6, D - 1.8, 0], [12, 12, 26], 'beton', { don: [0, 90, 0], renk: '#9c978d' }),
+                      k('tunel_agzi_dogu', 'tunel', [xR + 6, D - 1.8, 0], [12, 12, 26], 'beton', { don: [0, 90, 0], renk: '#9c978d' })];
+      const xs = [xL, ...ayakX, xR], tab = [];
+      for (let i = 0; i < xs.length - 1; i++) tab.push(k(`tabliye_${i + 1}`, 'kutu', [(xs[i] + xs[i + 1]) / 2, D - 3, 0], [xs[i + 1] - xs[i] - .3, 3, 12], 'beton', { renk: '#bdb8ad', giris: 'kay' }));
+      const yarimT = Math.ceil(tab.length / 2), Lr = xR - xL;
+      const ray = [k('ray_1', 'ray', [(xL + xR) / 2, D, -2.5], [Lr, .3, 2], 'celik'), k('ray_2', 'ray', [(xL + xR) / 2, D, 2.5], [Lr, .3, 2], 'celik')];
+      const dX = [xL + 10, ...ayakX, xR - 10], direk = dX.map((x, i) => k(`katener_direk_${i + 1}`, 'direk', [x, D, -5.5], [1, 8, 1], 'metal', { renk: '#6f7780' }));
+      const tel = []; for (let i = 0; i < dX.length - 1; i++) tel.push(k(`katener_teli_${i + 1}`, 'kablo', [dX[i], D + 7.5, -4.6], [1, .15, 1], 'celik', { son: [dX[i + 1], D + 7.5, -4.6], renk: '#222' }));
+      const vagon = [0, 1, 2, 3].map(i => k(i ? `vagon_${i}` : 'lokomotif', 'tren', [xL - 14 - i * 20.5, D + .3, -2.5], [20, 4, 3], 'boya', { renk: i ? '#d9d9d9' : '#c0392b', giris: 'belir' }));
+      const adim = [
+        { ekle: [...pab, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'TEMEL', karakter: 'goster', icerik: 'vadinin dibine her ayak için kayaya oturan beton temeller dökülür', varsayilan: 'Önce vadinin dibine her ayak için beton temeller dökülür.' },
+        { ekle: [vinc, ...ayak.slice(0, yarim), ...basl.slice(0, yarim)], kamera: 'alcak', odak: '*', etiket: `${D} M`, karakter: 'sasir', icerik: `kayar kalıpla beton ayaklar ${D} metreye yükselir`, varsayilan: `Kayar kalıpla beton ayaklar ${D} metreye kadar yükselir.` },
+        { ekle: [...ayak.slice(yarim), ...basl.slice(yarim)], kamera: 'genis', odak: '*', etiket: `${ayak.length} AYAK`, karakter: 'goster', icerik: `vadinin karşı yakasına kadar ${ayak.length} ayak sırayla tamamlanır`, varsayilan: `Karşı yakaya kadar ${ayak.length} ayak sırayla tamamlanır.` },
+        { ekle: portal, kamera: 'genis', odak: '*', etiket: 'TÜNEL', karakter: 'dusun', icerik: 'iki dağın yamacına raylar için tünel ağızları açılır', varsayilan: 'Fakat tren dağdan nasıl çıkacak? Yamaçlara tünel ağızları açılır.' },
+        { ekle: tab.slice(0, yarimT), kamera: 'genis', odak: '*', etiket: 'İTMELİ TABLİYE', karakter: 'goster', icerik: 'tabliye kıyıda parça parça dökülüp hidrolik krikolarla ayakların üstünden ileri itilir', varsayilan: 'Tabliye kıyıda dökülür, krikolarla ayakların üstünden ileri itilir.' },
+        { ekle: tab.slice(yarimT), kamera: 'yan', odak: '*', etiket: `${Math.round(Lr)} M`, karakter: 'sasir', icerik: `tabliye karşı tünele ulaşır, ${Math.round(Lr)} metrelik viyadük iki dağı birleştirir`, varsayilan: `Tabliye karşı tünele ulaşır, ${Math.round(Lr)} metrelik yol tamamlanır.` },
+        { ekle: [...ray, ...direk, ...tel], kaldir: [vinc, ...kamyon, ...isci], kamera: 'alcak', odak: '*', etiket: 'RAY + KATENER', karakter: 'goster', icerik: 'tabliyeye çift hat ray döşenir, elektrikli tren için katener direkleri ve teller çekilir', varsayilan: 'Raylar döşenir, elektrikli tren için katener telleri çekilir.' },
+        { ekle: vagon, hareket: vagon.map((id, i) => ({ id, tip: 'git', hedef: [xR + 30 - i * 20.5, D + .3, -2.5] })), kamera: 'alcak', odak: 'vagon_1', etiket: 'İLK TREN', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'ilk tren tünelden çıkar, vadinin üstünden geçip karşı dağa girer', varsayilan: 'İlk tren tünelden çıkar ve vadinin üstünden süzülerek geçer.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        vadi: { bant, yuk, rampa, nehir: nh },
+        olcu: { yukseklik: D, uzunluk: Math.round(Lr), ayak: ayak.length, aciklik: span },
+        varsayilan: { title: 'Dev Tren Viyadüğü', hook: 'Tren bu vadiyi nasıl geçer?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dev Tren Viyadüğü Adım Adım Nasıl Yapılır?', yt_desc: `Ayaklardan raylara, ${Math.round(Lr)} metrelik bir demiryolu viyadüğünün yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#viyadük', '#tren', '#mühendislik', '#inşaat', '#nasılyapılır'] }
+      };
+    }
+  },
+  roket: {
+    ad: 'Roket fırlatma rampası',
+    konu: 'Dev bir roket fırlatmaya nasıl hazırlanır: alev çukurlu fırlatma platformu, servis kulesi, kademelerin üst üste dizilmesi, yakıt tankları ve fırlatma anı',
+    yap(seed = 1) {
+      const r = rng(seed * 4409);
+      const H = 70 + Math.round(r() * 2) * 10, dr = 7, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const zemin = k('rampa_sahasi', 'zemin', [0, .03, 0], [120, .1, 120], 'beton', { renk: '#9c978d' });
+      const platform = k('firlatma_platformu', 'kutu', [0, 0, 0], [40, 8, 40], 'beton', { renk: '#b8b3a8' });
+      const kanal = k('alev_kanali', 'kutu', [0, 0, -34], [14, 4, 30], 'beton', { renk: '#6f6a61' });
+      const kamyon = [k('kamyon_1', 'kamyon', [-50, 0, 30], [10, 4, 3.2], 'boya', { renk: '#e0a020' })];
+      const isci = [k('isci_1', 'insan', [-26, 0, 24], [1, 1.8, 1], 'boya', { renk: '#f2f2f2' }), k('isci_2', 'insan', [-29, 0, 22], [1, 1.8, 1], 'boya', { renk: '#f2f2f2' })];
+      const kule = k('servis_kulesi', 'kule', [-15, 8, 0], [10, H + 18, 10], 'celik', { renk: '#c9472f' });
+      const vinc = k('vinc', 'vinc', [-15, H + 26, 0], [22, 8, 3], 'celik', { renk: '#e2b23a' });
+      // kademeler: önce 1. kademe, sonra 2. kademe, sonra burun; hepsi tamamlanınca gerçek roket gövdesi görünür
+      const k1 = k('birinci_kademe', 'silindir', [0, 8, 0], [dr, H * .5, dr], 'boya', { renk: '#f1f2f4', giris: 'yuksel' });
+      const k2 = k('ikinci_kademe', 'silindir', [0, 8 + H * .5, 0], [dr, H * .3, dr], 'boya', { renk: '#e6e7ea', giris: 'dus' });
+      const burun = k('burun_konisi', 'koni', [0, 8 + H * .8, 0], [dr, H * .2, dr], 'boya', { renk: '#2c2f36', giris: 'dus' });
+      const roket = k('roket', 'roket', [0, 8, 0], [dr, H, dr], 'boya', { giris: 'belir' });
+      const kol = k('erisim_kolu', 'kutu', [-9.5, 8 + H * .82, 0], [9, 2, 3], 'celik', { renk: '#7d858e' });
+      const tank = [k('oksijen_tanki', 'kure', [42, 0, 32], [18, 18, 18], 'metal', { renk: '#eef0f1' }), k('yakit_tanki', 'kure', [42, 0, -32], [18, 18, 18], 'metal', { renk: '#eef0f1' })];
+      const hat = [k('yakit_hatti_1', 'kablo', [33, 2, 30], [1, 1.6, 1], 'celik', { son: [-10, 9, 2], renk: '#6f7780' }), k('yakit_hatti_2', 'kablo', [33, 2, -30], [1, 1.6, 1], 'celik', { son: [-10, 9, -2], renk: '#6f7780' })];
+      const paratoner = [k('paratoner_1', 'kule', [40, 0, 0], [4, H + 30, 4], 'celik', { renk: '#9aa3ab' }), k('paratoner_2', 'kule', [-40, 0, -40], [4, H + 30, 4], 'celik', { renk: '#9aa3ab' })];
+      const ates = k('ates', 'ates', [0, 4, 0], [14, 14, 14], 'boya', { giris: 'buyu' }), duman = k('duman', 'duman', [0, 2, -40], [40, 40, 40], 'boya', { giris: 'buyu' });
+      const yuk = 900, adim = [
+        { ekle: [zemin, platform, kanal, ...kamyon, ...isci], kamera: 'alcak', odak: 'firlatma_platformu', etiket: 'PLATFORM', karakter: 'goster', icerik: 'kalın beton fırlatma platformu ve altına alevi dışarı atacak alev kanalı yapılır', varsayilan: 'Önce dev alevi dışarı atacak bir kanal ve beton platform yapılır.' },
+        { ekle: [kule, vinc], kamera: 'yan', odak: '*', etiket: `${H + 18} M`, karakter: 'goster', icerik: `roketin yanına ${H + 18} metrelik çelik servis kulesi dikilir`, varsayilan: 'Yanına roketi tutacak çelik bir servis kulesi dikilir.' },
+        { ekle: [k1], kamera: 'alcak', odak: '*', etiket: '1. KADEME', karakter: 'goster', icerik: 'birinci kademe dik konuma getirilip platforma oturtulur', varsayilan: 'Motorlu birinci kademe dikilip platforma oturtulur.' },
+        { ekle: [k2, burun], kamera: 'genis', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: 'vinçle ikinci kademe ve burun konisi üstüne yerleştirilir', varsayilan: 'Vinç ikinci kademeyi ve burun konisini üstüne yerleştirir.' },
+        { ekle: [roket, kol], kaldir: [k1, k2, burun], kamera: 'alcak', odak: 'roket', etiket: 'ROKET', karakter: 'goster', icerik: 'kademeler birleşir, kuleden roketin tepesine erişim kolu uzanır', varsayilan: 'Kademeler birleşir, kuleden roketin tepesine erişim kolu uzanır.' },
+        { ekle: [...tank, ...hat], kamera: 'genis', odak: '*', etiket: 'YAKIT', karakter: 'dusun', icerik: 'dev küresel tanklardan sıvı oksijen ve yakıt borularla rokete basılır', varsayilan: 'Fakat yakıt nereden gelir? Dev tanklardan borularla basılır.' },
+        { ekle: paratoner, kaldir: [...kamyon, ...isci], kamera: 'dron', odak: '*', etiket: 'HAZIR', karakter: 'dusun', icerik: 'yıldırımdan korumak için paratoner kuleleri dikilir, ekip sahayı boşaltır', varsayilan: 'Yıldırıma karşı paratoner kuleleri dikilir, ekip sahayı boşaltır.' },
+        { ekle: [ates, duman], kaldir: [kol], hareket: [{ id: roket, tip: 'git', hedef: [0, 8 + yuk, 0] }, { id: ates, tip: 'git', hedef: [0, 4 + yuk, 0] }], kamera: 'genis', odak: roket, etiket: 'ATEŞLEME', karakter: 'sasir', zaman: 'aksam', isik: true, icerik: 'geri sayım biter, motorlar ateşlenir ve roket gökyüzüne yükselir', varsayilan: 'Geri sayım biter, motorlar ateşlenir ve roket gökyüzüne yükselir.' }
+      ];
+      return {
+        ortam: 'col', parcalar: P, adim,
+        olcu: { roket: H, kule: H + 18, cap: dr },
+        varsayilan: { title: 'Roket Fırlatma Rampası', hook: `${H} metrelik roket nasıl fırlatılır?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Roket Fırlatmaya Adım Adım Nasıl Hazırlanır?', yt_desc: `Platformdan ateşlemeye, ${H} metrelik bir roketin fırlatma hazırlığı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#roket', '#uzay', '#mühendislik', '#nasılyapılır', '#bilim'] }
+      };
+    }
+  },
+  platform: {
+    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
+    ad: 'Petrol platformu',
+    konu: 'Açık denizin ortasına dev bir petrol platformu nasıl kurulur: deniz tabanına oturan çelik ayaklar, çapraz kirişler, güverte, sondaj kulesi, yaşam modülü ve helikopter pisti',
+    yap(seed = 1) {
+      const r = rng(seed * 8821);
+      const dep = 60 + Math.round(r() * 2) * 10, G = 22, a = 18, P = [];   // deniz derinliği / güverte kotu / ayak yarı açıklığı
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const pos = [[-a, -a], [a, -a], [a, a], [-a, a]];
+      const ayak = pos.map(([x, z], i) => k(`ayak_${i + 1}`, 'silindir', [x, -dep, z], [4, dep + G - 4, 4], 'celik', { renk: '#e0a020', giris: 'yuksel' }));
+      const kazik = pos.map(([x, z], i) => k(`kazik_${i + 1}`, 'silindir', [x, -dep - 2, z], [6, 3, 6], 'celik', { renk: '#6f7780' }));
+      const capraz = []; const lv = [-dep + 10, -dep / 2, -3, G - 6]; // son sıra su üstünde: çapraz kirişler görünsün
+      for (let j = 0; j < lv.length - 1; j++) for (let i = 0; i < 4; i++) { const [x0, z0] = pos[i], [x1, z1] = pos[(i + 1) % 4]; capraz.push(k(`capraz_${j + 1}_${i + 1}`, 'kablo', [x0, lv[j], z0], [1, 1.8, 1], 'celik', { son: [x1, lv[j + 1], z1], renk: '#c7911a' })); }
+      const gemi = k('vinc_gemisi', 'gemi', [70, -1.5, 0], [70, 10, 18], 'celik', { renk: '#c9472f' });
+      const guverte = k('guverte', 'kutu', [0, G - 4, 0], [2 * a + 14, 4, 2 * a + 14], 'celik', { renk: '#7d858e', giris: 'dus' });
+      const ust = k('ust_guverte', 'kutu', [0, G + 6, 0], [2 * a + 10, 2, 2 * a + 10], 'celik', { renk: '#8e969e', giris: 'dus' });
+      const kolon = pos.map(([x, z], i) => k(`guverte_kolonu_${i + 1}`, 'kutu', [x * .9, G, z * .9], [1.4, 6, 1.4], 'celik', { renk: '#5d6670' }));
+      const sondaj = k('sondaj_kulesi', 'kule', [-8, G + 8, -6], [10, 46, 10], 'celik', { renk: '#d9d4cc' });
+      const tank = [k('tank_1', 'tank', [12, G, -14], [6, 8, 6], 'metal'), k('tank_2', 'tank', [12, G, -5], [6, 8, 6], 'metal')];
+      const yasam = k('yasam_modulu', 'bina', [12, G + 8, 12], [18, 12, 14], 'boya', { renk: '#e9e4da' });
+      const pist = k('helikopter_pisti', 'silindir', [12, G + 20, 12], [20, .8, 20], 'boya', { renk: '#2f6b3a' });
+      const baca = k('alev_bacasi', 'kablo', [-a - 4, G + 6, a], [1, 1.6, 1], 'celik', { son: [-a - 30, G + 34, a + 14], renk: '#9aa3ab' });
+      const ates = k('alev', 'ates', [-a - 30, G + 34, a + 14], [6, 6, 6], 'boya', { giris: 'buyu' });
+      const heli = k('helikopter', 'helikopter', [140, G + 60, 80], [14, 4, 3], 'boya', { renk: '#c4382c' });
+      const adim = [
+        { ekle: [...kazik], kamera: 'alcak', odak: '*', etiket: `${dep} M DERİNLİK`, karakter: 'dusun', icerik: `${dep} metre derinlikte deniz tabanına dev çelik kazıklar çakılır`, varsayilan: `Önce ${dep} metre derindeki deniz tabanına çelik kazıklar çakılır.` },
+        { ekle: [...ayak, gemi], kamera: 'genis', odak: '*', etiket: 'AYAKLAR', karakter: 'goster', icerik: 'vinç gemisi dört dev çelik ayağı kazıkların üstüne oturtur, ayaklar denizden yükselir', varsayilan: 'Vinç gemisi dört dev çelik ayağı yerine oturtur.' },
+        { ekle: capraz, kamera: 'genis', odak: '*', etiket: 'ÇAPRAZ KİRİŞ', karakter: 'dusun', icerik: 'dalgalara karşı ayaklar su altında çapraz kirişlerle birbirine bağlanır', varsayilan: 'Ama dev dalgalar ne olacak? Ayaklar çapraz kirişlerle bağlanır.' },
+        { ekle: [guverte, ...kolon, ust], kamera: 'genis', odak: '*', etiket: 'GÜVERTE', karakter: 'goster', icerik: 'dalgaların ulaşamayacağı yüksekliğe iki katlı çelik güverte yerleştirilir', varsayilan: 'Dalgaların ulaşamayacağı yüksekliğe çelik güverte yerleştirilir.' },
+        { ekle: [sondaj, ...tank], kamera: 'alcak', odak: 'sondaj_kulesi', etiket: 'SONDAJ', karakter: 'sasir', icerik: 'güverteye sondaj kulesi ve depolama tankları kurulur, matkap deniz tabanının altına iner', varsayilan: 'Güverteye sondaj kulesi kurulur, matkap tabanın altına iner.' },
+        { ekle: [yasam, pist], kamera: 'genis', odak: '*', etiket: 'YAŞAM', karakter: 'goster', icerik: 'yüzlerce işçinin aylarca yaşayacağı yaşam modülü ve üstüne helikopter pisti eklenir', varsayilan: 'İşçilerin aylarca yaşayacağı modül ve helikopter pisti eklenir.' },
+        { ekle: [baca, ates], kaldir: [gemi], kamera: 'dron', odak: '*', etiket: 'ALEV BACASI', karakter: 'goster', icerik: 'fazla gazı güvenle yakmak için uzun alev bacası takılır, vinç gemisi ayrılır', varsayilan: 'Fazla gazı yakmak için alev bacası takılır, vinç gemisi ayrılır.' },
+        { ekle: [heli], hareket: [{ id: heli, tip: 'git', hedef: [12, G + 21, 12] }], kamera: 'genis', odak: '*', etiket: 'İLK EKİP', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam ilk ekip helikopterle piste iner, platform çalışmaya başlar', varsayilan: 'Akşam ilk ekip helikopterle iner ve platform çalışmaya başlar.' }
+      ];
+      return {
+        ortam: 'deniz', parcalar: P, adim,
+        olcu: { derinlik: dep, guverte: G, toplam_yukseklik: dep + G + 46 },
+        varsayilan: { title: 'Dev Petrol Platformu', hook: 'Denizin ortasında bu nasıl duruyor?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Petrol Platformu Adım Adım Nasıl Kurulur?', yt_desc: `Deniz tabanından helikopter pistine, ${dep} metre derinlikte bir platformun kurulumu. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#petrolplatformu', '#deniz', '#mühendislik', '#nasılyapılır', '#inşaat'] }
+      };
+    }
+  },
+  egik_kopru: {
+    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
+    ad: 'Eğik askılı köprü',
+    konu: 'Denizin üstüne eğik askılı dev bir köprü nasıl yapılır: denizdeki temeller, A şeklindeki pilonlar, dengeli konsol yöntemiyle tabliye ve yelpaze gibi açılan askı kabloları',
+    yap(seed = 1) {
+      const r = rng(seed * 5153);
+      const a = 110 + Math.round(r() * 3) * 10, H = Math.round(a * .9), D = 40, dw = 24, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const Lc = a - 2, uc = a + Lc;              // her pilondan iki yana uzanan konsol / köprü ucu
+      const kara = [-1, 1].map(s => k(`cevre_kara_${s < 0 ? 'bati' : 'dogu'}`, 'kutu', [s * (uc + 150), -8, 0], [300, 12, 900], 'toprak', { renk: '#5f7f45' }));
+      const temel = [-1, 1].map(s => k(`ada_temeli_${s < 0 ? 'bati' : 'dogu'}`, 'silindir', [s * a, -10, 0], [34, 13, 34], 'beton', { renk: '#a9a499' }));
+      const ayak = [], kiris = [], tepe = [];
+      for (const s of [-1, 1]) {
+        const ad = s < 0 ? 'bati' : 'dogu';
+        for (const z of [-1, 1]) ayak.push(k(`pilon_ayagi_${ad}_${z < 0 ? 'on' : 'arka'}`, 'kablo', [s * a, 2, z * 14], [1, 5, 1], 'beton', { son: [s * a, H, z * 2.2], renk: '#cfc9bd' }));
+        kiris.push(k(`pilon_kirisi_${ad}`, 'kutu', [s * a, D - 6, 0], [6, 4, 2 * 12], 'beton', { renk: '#c2bdb1' }));
+        tepe.push(k(`pilon_tepesi_${ad}`, 'kutu', [s * a, H - 1, 0], [5, 26, 7], 'beton', { renk: '#cfc9bd', giris: 'yuksel' }));
+      }
+      // tabliye: her pilondan iki yana simetrik 3 parça (dengeli konsol), sonra orta kilit parçası
+      const L = Lc / 3, tab = [[], [], []], kab = [[], [], []];
+      for (const s of [-1, 1]) for (let i = 0; i < 3; i++) for (const d of [-1, 1]) {
+        const x0 = s * a + d * (i * L + 2), xm = x0 + d * L / 2, ad = `${s < 0 ? 'b' : 'd'}_${d < 0 ? 'sol' : 'sag'}_${i + 1}`;
+        tab[i].push(k(`tabliye_${ad}`, 'kutu', [xm, D - 3, 0], [L - .4, 3, dw], 'celik', { renk: '#7d858e', giris: 'dus' }));
+        const xt = x0 + d * L * .8, yt = H + 10 - i * 4;
+        for (const z of [-1, 1]) kab[i].push(k(`kablo_${ad}_${z < 0 ? 'on' : 'arka'}`, 'kablo', [s * a, yt, z * 1.8], [1, .7, 1], 'celik', { son: [xt, D, z * (dw / 2 - .6)], renk: '#e8e8e8' }));
+      }
+      const yanaklar = [-1, 1].map(s => k(`yaklasim_${s < 0 ? 'bati' : 'dogu'}`, 'kutu', [s * (uc + 2), D - 3, 0], [4, 3, dw], 'celik', { renk: '#7d858e' }));
+      const yanAyak = [-1, 1].map(s => k(`yaklasim_ayagi_${s < 0 ? 'bati' : 'dogu'}`, 'kutu', [s * (uc - 2), -6, 0], [6, D - 3 + 6, 10], 'beton', { renk: '#c9c4b8', giris: 'yuksel' }));
+      const gemi = k('yuk_gemisi', 'gemi', [-260, -1.5, 160], [90, 16, 16], 'celik', { renk: '#2f5d8a' });
+      const vinc = [-1, 1].map(s => k(`vinc_${s < 0 ? 'bati' : 'dogu'}`, 'vinc', [s * a + s * 16, 2, 18], [40, H + 20, 5], 'celik', { renk: '#e2b23a' }));
+      const yol = k('asfalt', 'yol', [0, D, 0], [2 * uc, .3, dw - 4], 'beton');
+      const lamba = []; for (const x of [-a * .5, 0, a * .5]) for (const z of [-1, 1]) lamba.push(k(`lamba_${lamba.length + 1}`, 'lamba', [x, D + .3, z * (dw / 2 - 1)], [1, 9, 1], 'metal'));
+      const araba = [k('araba_1', 'araba', [-uc, D + .3, -4], [4.3, 1.5, 1.9], 'boya', { renk: '#c0392b' }), k('araba_2', 'araba', [uc, D + .3, 4], [4.3, 1.5, 1.9], 'boya', { renk: '#2b6cb0' })];
+      const toplam = Math.round(2 * uc), adim = [
+        { ekle: [...temel, ...yanAyak], kamera: 'genis', odak: '*', etiket: 'TEMEL', karakter: 'goster', icerik: 'denizin ortasında kazıklarla iki dev ada temeli ve kıyılara yaklaşım ayakları yapılır', varsayilan: 'Önce denizin ortasında kazıklarla iki dev ada temeli yapılır.' },
+        { ekle: [...vinc, ...ayak, ...kiris], kamera: 'yan', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `pilon ayakları eğik olarak ${H} metreye yükselir ve tepede birleşerek A harfi oluşturur`, varsayilan: `Pilon ayakları eğik yükselir ve ${H} metrede A harfi gibi birleşir.` },
+        { ekle: tepe, kamera: 'alcak', odak: 'pilon_tepesi_bati', etiket: 'PİLON', karakter: 'goster', icerik: 'pilonun tepesine kabloların bağlanacağı ankraj başlığı dökülür', varsayilan: 'Tepeye kabloların bağlanacağı ankraj başlığı dökülür.' },
+        { ekle: [...tab[0], ...kab[0]], kamera: 'genis', odak: '*', etiket: 'DENGELİ KONSOL', karakter: 'dusun', icerik: 'tabliye pilonun iki yanına aynı anda birer parça eklenerek büyür, her parça hemen kabloya asılır', varsayilan: 'Tabliye iki yana aynı anda uzar ki pilon devrilmesin.' },
+        { ekle: [...tab[1], ...kab[1]], kamera: 'genis', odak: '*', etiket: 'KABLO', karakter: 'goster', icerik: 'yeni parçalar eklendikçe askı kabloları yelpaze gibi açılır', varsayilan: 'Parçalar eklendikçe kablolar yelpaze gibi açılır.' },
+        { ekle: [...tab[2], ...kab[2], ...yanaklar], kamera: 'dron', odak: '*', etiket: `${toplam} M`, karakter: 'sasir', icerik: `iki konsol ortada buluşur, ${toplam} metrelik köprü iki kıyıyı birleştirir`, varsayilan: `İki konsol ortada buluşur ve ${toplam} metrelik köprü tamamlanır.` },
+        { ekle: [yol, gemi], kaldir: vinc, hareket: [{ id: gemi, tip: 'git', hedef: [260, -1.5, -160] }], kamera: 'genis', odak: '*', etiket: 'GEMİ GEÇİŞİ', karakter: 'goster', icerik: 'vinçler sökülür, asfalt dökülür, dev gemiler köprünün altından rahatça geçer', varsayilan: 'Vinçler sökülür, asfalt dökülür, gemiler altından rahatça geçer.' },
+        { ekle: [...lamba, ...araba], hareket: [{ id: araba[0], tip: 'git', hedef: [uc, D + .3, -4] }, { id: araba[1], tip: 'git', hedef: [-uc, D + .3, 4] }], kamera: 'alcak', odak: '*', etiket: 'AÇILIŞ', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam lambalar yanar ve ilk arabalar köprüden geçer', varsayilan: 'Akşam lambalar yanar ve ilk arabalar köprüden geçer.' }
+      ];
+      return {
+        ortam: 'deniz', parcalar: P, adim,
+        olcu: { ana_aciklik: 2 * a, pilon: H, uzunluk: toplam, tabliye: D },
+        varsayilan: { title: 'Eğik Askılı Köprü', hook: `${toplam} metrelik köprü denizde nasıl durur?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Eğik Askılı Köprü Adım Adım Nasıl Yapılır?', yt_desc: `Denizdeki temellerden yelpaze kablolara, ${toplam} metrelik bir köprünün yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#köprü', '#mühendislik', '#inşaat', '#nasılyapılır', '#deniz'] }
+      };
+    }
+  },
+  fener: {
+    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
+    ad: 'Deniz feneri',
+    konu: 'Fırtınalı denizde kayalık bir adaya deniz feneri nasıl yapılır: kayaya oyulan temel, taş taş yükselen kule, balkon, fener odası ve dev mercek',
+    yap(seed = 1) {
+      const r = rng(seed * 9091);
+      const H = 40 + Math.round(r() * 2) * 5, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const kaya = [k('ada', 'silindir', [0, -3, 0], [56, 6, 56], 'tas', { renk: '#6d6a64' }), k('ada_kenari', 'silindir', [0, -5, 0], [66, 3, 66], 'tas', { renk: '#5f5c57' })];
+      for (const [x, z, s0] of [[22, 18, 9], [-24, -14, 8], [-20, 20, 6], [26, -16, 7], [0, -27, 6], [-28, 4, 5]]) kaya.push(k(`kaya_${kaya.length}`, 'kaya', [x, 0, z], [s0, s0 * .6, s0], 'tas', { renk: '#66625c' }));
+      const temel = k('temel', 'silindir', [0, 3, 0], [16, 3, 16], 'beton', { renk: '#a9a499' });
+      const seg = []; const n = 5, sh = (H - 6) / n;
+      for (let i = 0; i < n; i++) seg.push(k(`kule_${i + 1}`, 'silindir', [0, 6 + i * sh, 0], [11 - i * .9, sh, 11 - i * .9], 'boya', { renk: i % 2 ? '#c0392b' : '#f4f2ee', giris: 'yuksel' }));
+      const balkon = k('balkon', 'silindir', [0, H, 0], [10, .8, 10], 'metal', { renk: '#2c2f36' });
+      const korkuluk = k('korkuluk', 'halka', [0, H + .8, 0], [10, 1.2, .2], 'metal', { renk: '#2c2f36', don: [90, 0, 0] });
+      const oda = k('fener_odasi', 'silindir', [0, H + .8, 0], [6, 5, 6], 'cam', { renk: '#bfe3ff' });
+      const mercek = k('mercek', 'lamba', [0, H + .8, 0], [1, 4.4, 1], 'metal');
+      const kubbe = k('kubbe', 'kubbe', [0, H + 5.8, 0], [6.6, 3.3, 6.6], 'metal', { renk: '#2c2f36' });
+      const ev = k('bekci_evi', 'ev', [12, 3, 10], [10, 7, 8], 'boya', { renk: '#e9dfcc' });
+      const iskele = k('iskele', 'kutu', [30, -.5, -6], [18, 1.2, 5], 'ahsap', { renk: '#7a5c3e' });
+      const tekne = k('malzeme_teknesi', 'gemi', [48, -1, -12], [22, 5, 7], 'boya', { renk: '#2f5d8a' });
+      const vinc = k('vinc', 'vinc', [-9, 3, 6], [20, H + 14, 3], 'celik', { renk: '#e2b23a' });
+      const isci = [k('isci_1', 'insan', [6, 3, -8], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [8, 3, -7], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const gemi = k('gemi', 'gemi', [-220, -1.5, 120], [60, 12, 12], 'celik', { renk: '#7d858e' });
+      const adim = [
+        { ekle: [iskele, tekne, ...isci], kamera: 'genis', odak: '*', etiket: 'ADA', karakter: 'dusun', icerik: 'denizin ortasındaki çıplak kayalık adaya malzeme teknelerle taşınır, önce bir iskele kurulur', varsayilan: 'Bu kayalığa nasıl fener yapılır? Önce tekneler için iskele kurulur.' },
+        { ekle: [temel], kamera: 'alcak', odak: 'temel', etiket: 'TEMEL', karakter: 'goster', icerik: 'kaya oyulur ve fırtınaya dayanacak yuvarlak beton temel dökülür', varsayilan: 'Kaya oyulur, fırtınaya dayanacak yuvarlak bir temel dökülür.' },
+        { ekle: [vinc, seg[0], seg[1]], kamera: 'yan', odak: '*', etiket: 'KULE', karakter: 'goster', icerik: 'kule aşağıda kalın başlar, halka halka yukarı örülür', varsayilan: 'Kule altta kalın başlar ve halka halka yukarı örülür.' },
+        { ekle: [seg[2], seg[3], seg[4]], kamera: 'alcak', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `kule incelerek ${H} metreye çıkar, kırmızı beyaz şeritler gündüz uzaktan seçilir`, varsayilan: `Kule incelerek ${H} metreye çıkar, şeritleri gündüz uzaktan görünür.` },
+        { ekle: [balkon, korkuluk, oda, kubbe], kamera: 'alcak', odak: 'fener_odasi', etiket: 'FENER ODASI', karakter: 'goster', icerik: 'tepeye balkon, cam fener odası ve metal kubbe takılır', varsayilan: 'Tepeye balkon, cam fener odası ve metal kubbe takılır.' },
+        { ekle: [mercek, ev], kaldir: [vinc, tekne, ...isci], kamera: 'genis', odak: '*', etiket: 'MERCEK', karakter: 'dusun', icerik: 'odaya ışığı kilometrelerce uzağa yollayan dev mercek yerleştirilir, bekçi evi yapılır', varsayilan: 'Odaya ışığı kilometrelerce uzağa yollayan dev mercek konur.' },
+        { ekle: [gemi], hareket: [{ id: gemi, tip: 'git', hedef: [220, -1.5, 140] }], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'gece fener yanar ve kayalığa yaklaşan gemiye güvenli yolu gösterir', varsayilan: 'Gece fener yanar ve gemilere kayalıktan uzak durmayı söyler.' }
+      ];
+      return {
+        ortam: 'deniz', parcalar: P, adim,
+        olcu: { yukseklik: H + 9, kule: H },
+        varsayilan: { title: 'Deniz Feneri', hook: 'Kayalığın ortasına fener nasıl yapılır?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Deniz Feneri Adım Adım Nasıl Yapılır?', yt_desc: `Kayalık adadan dev merceğe, ${H} metrelik bir deniz fenerinin yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#denizfeneri', '#deniz', '#mühendislik', '#nasılyapılır', '#inşaat'] }
+      };
+    }
   }
 };

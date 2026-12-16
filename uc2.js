@@ -300,11 +300,11 @@ export function createEngine(width = 1080, height = 1920) {
   function city(n, r0, r1, seed) { const m = new THREE.MeshStandardMaterial({ map: windowTex(5, false), roughness: .85 }), im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color();
     m.map.repeat.set(2, 3); ring(n, r0, r1, (x, z, r, i) => { const w = 10 + r() * 16, h = 12 + r() ** 2 * 70; im.setMatrixAt(i, m4.compose(v.set(x, h / 2, z), q, s.set(w, h, w))); im.setColorAt(i, c.setHSL(.08 + r() * .5, .08, .55 + r() * .25)); }, seed); return im; }
   function dunes(R, flat, amp, color, seed) { const g = new THREE.PlaneGeometry(R * 2, R * 2, 140, 140); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z), f = smooth(clamp((d - flat) / (flat * 1.5))); p.setY(i, f * amp * (Math.sin(x * .035 + seed) * .6 + Math.cos(z * .028 + seed * 2) * .5 + Math.sin((x + z) * .09) * .2 + .4)); }
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z), f = smooth(clamp((d - flat) / (flat * 1.5))); const q = 40 / Math.max(40, amp); p.setY(i, f * amp * (Math.sin(x * .035 * q + seed) * .6 + Math.cos(z * .028 * q + seed * 2) * .5 + Math.sin((x + z) * .09 * q) * .2 + .4)); } // büyük sahnede tepeler sivri diken gibi olmasın
     g.computeVertexNormals(); const o = mesh(g, tileM(mat('kum', color), R * 2)); o.position.set(C0.x, 0, C0.z); o.castShadow = false; return o; }
 
   // vadi: köprü/baraj gibi şablonlarda dere x=0 boyunca (z ekseninde) akar, |x| > bant ötesinde iki yanda dağlar yükselir
-  function vadiH(wx, wz) { const v = vadi, e = Math.abs(wx) - v.bant; if (e <= 0) return 0; const f = smooth(clamp(e / (v.bant * .9)));
+  function vadiH(wx, wz) { const v = vadi, e = Math.abs(wx) - v.bant; if (e <= 0) return 0; const f = smooth(clamp(e / (+v.rampa || v.bant * .9)));
     const n = .72 + .22 * Math.sin(wz * .0047 + (wx > 0 ? 1.3 : 4.1)) + .12 * Math.sin(wz * .013 + wx * .006) + .06 * Math.sin(wz * .041 - wx * .03);
     return f * v.yuk * n + e * .04 * Math.sin(wz * .02 + wx * .015); }
   function vadiZemin(R, kar) { const g = new THREE.PlaneGeometry(R * 2, R * 2, 220, 220); g.rotateX(-Math.PI / 2); const p = g.attributes.position, cl = new Float32Array(p.count * 3), c = new THREE.Color();
@@ -315,8 +315,8 @@ export function createEngine(width = 1080, height = 1920) {
     const m = mat('boya', '#ffffff', { roughness: 1, map: texFor('noise'), normalMap: normalTex('rough'), vertexColors: true }); m.userData.tile = true;
     const o = mesh(g, tileM(m, R * 2)); o.position.set(C0.x, 0, C0.z); o.castShadow = false; return o; }
   function vadiAgac(n, pine, seed, R) { const v = vadi, nh = +v.nehir || v.bant * .5;
-    return trees(n, 0, 0, pine, seed, r => { const x = (r() < .5 ? -1 : 1) * (nh + 8 + r() * (v.bant * 1.5 - nh)), z = (r() * 2 - 1) * R + C0.z, h = vadiH(x, z);
-      if (h > v.yuk * .45 || (Math.abs(z) < 45 && Math.abs(x) < v.bant)) return null; return [x, h - .5, z]; }); }
+    return trees(n, 0, 0, pine, seed, r => { const x = (r() < .5 ? -1 : 1) * (nh + 8 + r() * (v.bant + (+v.rampa || v.bant * .9) * .6 - nh)), z = (r() * 2 - 1) * R + C0.z, h = vadiH(x, z);
+      if (h > v.yuk * .45 || (Math.abs(z) < 30 && Math.abs(x) < v.bant + (+v.rampa || 0))) return null; return [x, h - .5, z]; }); }
 
   function setupEnv() {
     scene.remove(envG); envG = new THREE.Group(); scene.add(envG); waterT = null; waterM = null; stars = null; scene.fog = null; rim.intensity = 0; scene.environmentIntensity = 1; scene.environmentRotation.set(0, 0, 0);
@@ -383,7 +383,7 @@ export function createEngine(width = 1080, height = 1920) {
     return { p, holder, app, pivot, obj, box, giris, fix: V(0, 0, 0), size: Math.max(.5, box.getSize(new THREE.Vector3()).length() / 2), base: holder.position.clone(), t0: Infinity, dur: 1.2, gone: Infinity, moves: [], spins: [] };
   }
   /* ---------- fizik düzeltici: havada asılı parça, suya batmış gemi, milinden kopuk pervane kalmasın ---------- */
-  const ENVT = new Set(['su', 'zemin']); // nehir/zemin gibi çevre parçaları kadrajı ve sahne ölçeğini büyütmesin
+  const ENVT = new Set(['su', 'zemin']), cevre = q => ENVT.has(q.p.tip) || /^cevre_/.test(q.p.id); // cevre_*: şablonların arka plan parçaları (kara, komşu bina) kadraja girmez // nehir/zemin gibi çevre parçaları kadrajı ve sahne ölçeğini büyütmesin
   const FREE = new Set(['kablo', 'ucak', 'helikopter', 'uydu', 'gezegen', 'yildiz', 'duman', 'ates', 'denizalti']), ROT = new Set(['pervane', 'tekerlek', 'disli']);
   function physics(story) {
     if (ortam === 'uzay') return;
@@ -428,7 +428,7 @@ export function createEngine(width = 1080, height = 1920) {
       if (ortam === 'deniz' && (p.tip === 'su' || (p.tip === 'zemin' && (p.malzeme === 'su' || (Array.isArray(p.poz) && +p.poz[1] < 0))))) { const b = Array.isArray(p.boy) ? p.boy : [1, 1, 1]; if ((+b[0] || 1) * (+b[2] || +b[0] || 1) > 60) continue; }
       parts[p.id] = makePart(p); }
     if (!story.sablon) physics(story); // şablonlar elle doğru tasarlandı (asılı tabliye gibi) — düzeltici dokunmasın
-    allBox = new THREE.Box3(); for (const k in parts) if (!ENVT.has(parts[k].p.tip)) allBox.union(parts[k].box); if (allBox.isEmpty()) for (const k in parts) allBox.union(parts[k].box); if (allBox.isEmpty()) allBox.set(V(-5, 0, -5), V(5, 5, 5));
+    allBox = new THREE.Box3(); for (const k in parts) if (!cevre(parts[k])) allBox.union(parts[k].box); if (allBox.isEmpty()) for (const k in parts) allBox.union(parts[k].box); if (allBox.isEmpty()) allBox.set(V(-5, 0, -5), V(5, 5, 5));
     allBox.getCenter(C0); S = Math.max(4, allBox.getSize(new THREE.Vector3()).length() / 2);
     Object.assign(sun.shadow.camera, { left: -S * 1.4, right: S * 1.4, top: S * 1.4, bottom: -S * 1.4, near: .5, far: S * 8 }); sun.shadow.camera.updateProjectionMatrix();
     camera.near = Math.max(.05, S * .01); camera.far = Math.max(4000, S * 60); camera.updateProjectionMatrix();
@@ -463,7 +463,7 @@ export function createEngine(width = 1080, height = 1920) {
   const posAt = (q, t) => { let p = q.base.clone(); for (const m of q.moves) if (t > m.st) { const k = smooth(clamp((t - m.st) / m.d)); p.lerp(m.to, k); } return p; };
   function boxOf(k, t) { if (k === '*' || !parts[k]) { if (!t || t < plan.segs[1].start) return allBox.clone(); const b = new THREE.Box3();
       const sg = plan.segs.find(e => t >= e.start && t < e.start + e.dur), te = sg ? sg.start + sg.dur : t; // sahne sonunda görünecek her şey (kamera sahne boyunca sabit kadraj)
-      for (const kk in parts) { const q = parts[kk]; if (te > q.t0 && t < q.gone + .5 && !ENVT.has(q.p.tip)) b.union(boxOf(kk, t)); } return b.isEmpty() ? allBox.clone() : b; } const q = parts[k], b = q.box.clone(); return b.translate(posAt(q, t).sub(q.base)); }
+      for (const kk in parts) { const q = parts[kk]; if (te > q.t0 && t < q.gone + .5 && !cevre(q)) b.union(boxOf(kk, t)); } return b.isEmpty() ? allBox.clone() : b; } const q = parts[k], b = q.box.clone(); return b.translate(posAt(q, t).sub(q.base)); }
   function camPose(i, lt, dur, t) {
     const { k, cam } = focusOf(i), bx = boxOf(k, t), c = bx.getCenter(new THREE.Vector3()), sz = bx.getSize(new THREE.Vector3()), r0 = Math.max(.6, sz.length() / 2), r = k === '*' ? r0 : Math.max(r0, Math.min(S * .3, r0 * 3)), sd = ((i * 37) % 5 - 2);
     const fit = r / Math.sin(hf / 2) * .92; let dist = fit, el = .32, az = .55 + sd * .22, spd = .06;
