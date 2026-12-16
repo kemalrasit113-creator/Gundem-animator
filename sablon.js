@@ -320,7 +320,6 @@ export const SABLON = {
     }
   },
   platform: {
-    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
     ad: 'Petrol platformu',
     konu: 'Açık denizin ortasına dev bir petrol platformu nasıl kurulur: deniz tabanına oturan çelik ayaklar, çapraz kirişler, güverte, sondaj kulesi, yaşam modülü ve helikopter pisti',
     yap(seed = 1) {
@@ -361,7 +360,6 @@ export const SABLON = {
     }
   },
   egik_kopru: {
-    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
     ad: 'Eğik askılı köprü',
     konu: 'Denizin üstüne eğik askılı dev bir köprü nasıl yapılır: denizdeki temeller, A şeklindeki pilonlar, dengeli konsol yöntemiyle tabliye ve yelpaze gibi açılan askı kabloları',
     yap(seed = 1) {
@@ -411,7 +409,6 @@ export const SABLON = {
     }
   },
   fener: {
-    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
     ad: 'Deniz feneri',
     konu: 'Fırtınalı denizde kayalık bir adaya deniz feneri nasıl yapılır: kayaya oyulan temel, taş taş yükselen kule, balkon, fener odası ve dev mercek',
     yap(seed = 1) {
@@ -433,7 +430,7 @@ export const SABLON = {
       const tekne = k('malzeme_teknesi', 'gemi', [48, -1, -12], [22, 5, 7], 'boya', { renk: '#2f5d8a' });
       const vinc = k('vinc', 'vinc', [-9, 3, 6], [20, H + 14, 3], 'celik', { renk: '#e2b23a' });
       const isci = [k('isci_1', 'insan', [6, 3, -8], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [8, 3, -7], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
-      const gemi = k('gemi', 'gemi', [-220, -1.5, 120], [60, 12, 12], 'celik', { renk: '#7d858e' });
+      const gemi = k('gemi', 'gemi', [-110, -1.5, 80], [60, 12, 12], 'celik', { renk: '#7d858e' });
       const adim = [
         { ekle: [iskele, tekne, ...isci], kamera: 'genis', odak: '*', etiket: 'ADA', karakter: 'dusun', icerik: 'denizin ortasındaki çıplak kayalık adaya malzeme teknelerle taşınır, önce bir iskele kurulur', varsayilan: 'Bu kayalığa nasıl fener yapılır? Önce tekneler için iskele kurulur.' },
         { ekle: [temel], kamera: 'alcak', odak: 'temel', etiket: 'TEMEL', karakter: 'goster', icerik: 'kaya oyulur ve fırtınaya dayanacak yuvarlak beton temel dökülür', varsayilan: 'Kaya oyulur, fırtınaya dayanacak yuvarlak bir temel dökülür.' },
@@ -441,7 +438,7 @@ export const SABLON = {
         { ekle: [seg[2], seg[3], seg[4]], kamera: 'alcak', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `kule incelerek ${H} metreye çıkar, kırmızı beyaz şeritler gündüz uzaktan seçilir`, varsayilan: `Kule incelerek ${H} metreye çıkar, şeritleri gündüz uzaktan görünür.` },
         { ekle: [balkon, korkuluk, oda, kubbe], kamera: 'alcak', odak: 'fener_odasi', etiket: 'FENER ODASI', karakter: 'goster', icerik: 'tepeye balkon, cam fener odası ve metal kubbe takılır', varsayilan: 'Tepeye balkon, cam fener odası ve metal kubbe takılır.' },
         { ekle: [mercek, ev], kaldir: [vinc, tekne, ...isci], kamera: 'genis', odak: '*', etiket: 'MERCEK', karakter: 'dusun', icerik: 'odaya ışığı kilometrelerce uzağa yollayan dev mercek yerleştirilir, bekçi evi yapılır', varsayilan: 'Odaya ışığı kilometrelerce uzağa yollayan dev mercek konur.' },
-        { ekle: [gemi], hareket: [{ id: gemi, tip: 'git', hedef: [220, -1.5, 140] }], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'gece fener yanar ve kayalığa yaklaşan gemiye güvenli yolu gösterir', varsayilan: 'Gece fener yanar ve gemilere kayalıktan uzak durmayı söyler.' }
+        { ekle: [gemi], hareket: [{ id: gemi, tip: 'git', hedef: [110, -1.5, 95] }], kamera: 'genis', odak: '*', etiket: 'IŞIK', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'gece fener yanar ve kayalığa yaklaşan gemiye güvenli yolu gösterir', varsayilan: 'Gece fener yanar ve gemilere kayalıktan uzak durmayı söyler.' }
       ];
       return {
         ortam: 'deniz', parcalar: P, adim,
