@@ -1,42 +1,43 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-16-havuz",
-  "title": "Gizli havuz"
+  "id": "kazi-2026-12-17-maden",
+  "title": "Altın madeni · Karlı dağ"
  },
- "theme": "Evinin altına gizli bir yeraltı havuzu yapmak",
+ "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Karlı dağ)",
  "kazi": {
-  "sen": "havuz",
-  "tohum": 5419,
+  "sen": "maden",
+  "mekan": "kar",
+  "tohum": 6907,
   "metinler": [
-   "Bahçenin tenha köşesinde gizli bir tünel açarak işe koyulursun.",
-   "Karanlıkta saatlerce toprak kazarak devasa bir gizli salon oluşturursun.",
-   "Odanın tam ortasında havuz için daha derin bir çukur açarsın.",
-   "Toprak suyu hemen emdiği için her tarafı beton ve yalıtımla kaplarsın.",
-   "Havuzun tabanına parlak seramikler döşeyerek lüks bir görünüm kazandırırsın.",
-   "Onlarca ton suyu doldurursun ve artık devasa bir yeraltın var.",
-   "Mavi su altı lambalarını yakarak odayı büyüleyici bir ışığa boğarsın.",
-   "Kapalı mekanda küf oluşmaması için güçlü bir havalandırma bacası kurarsın.",
-   "Sekiz metrelik bu havuza ilk kiminle dalmak isterdin"
+   "Karlı dağdaki kütük evinin altında hazine bulmak için dimdik bir kuyu kazarsın.",
+   "Derinlere indikçe ana kayada galeri adını verdiğin uzun tüneller açarsın.",
+   "Fakat tavanı desteksiz bırakırsan ağır kütleler aniden üzerine çökecektir.",
+   "Bu tehlikeyi önlemek için her adımda sağlam ahşap destekler çakarsın.",
+   "Çıkan tonlarca taşı raylar üzerine oturttuğun vagonlarla hızla taşırsın.",
+   "Oksijensiz kalan karanlıkta zehirli gazı fark etmek için kanarya kullanırsın.",
+   "Yerin altını basan suları güçlü pompalar yardımıyla dışarıya fırlatırsın.",
+   "Ve sonunda en derindeki sert kayanın içinde parlayan altını bulursun!",
+   "Gerçek altın madenleri üç kilometreden derine iner sen ne kadar kazardın?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "huzur"
+  "muzik": "epik"
  },
  "story": {
   "kind": "kazi",
-  "title": "Evinin Altına Gizli Havuz",
-  "hook": "Bahçenin tenha köşesinde gizli bir tünel açarak işe koyulursun.",
-  "yt_title": "Evinin Altına Gizli Yeraltı Havuzu Yaparsan Ne Olur?",
-  "yt_desc": "Evinin altına devasa bir havuz yaparak hayallerini gerçeğe dönüştürdük. Sence bu çılgın gizli havuzda ilk kim yüzmeli?",
+  "title": "Kutuk Evin Altinda Altin",
+  "hook": "Karlı dağdaki kütük evinin altında hazine bulmak için dimdik bir kuyu kazarsın.",
+  "yt_title": "Kutuk Evinin Altini Altin Icin Kazarsan Ne Olur",
+  "yt_desc": "Karlar altindaki evin altinda devasa bir maden tulu kurduk. Sen olsan kac metre kazardin?",
   "hashtags": [
    "#shorts",
-   "#havuz",
-   "#kendinyap",
-   "#gizli",
-   "#mimari",
-   "#eğlence"
+   "#kesit",
+   "#altin",
+   "#maden",
+   "#kesfet",
+   "#viral"
   ]
  }
 }
