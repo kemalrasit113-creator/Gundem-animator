@@ -1,0 +1,11 @@
+{
+  "title": "İstanbul'un Fethi: Okulda Anlatılmayan İnanılmaz Detaylar",
+  "description": "1453'te 21 yaşındaki Sultan Mehmed, bin yıl boyunca hiçbir ordunun geçemediği surları nasıl aştı? Dev Orban topu, karadan yürüyen gemiler, Haliç'i kapatan zincir, yerin altındaki lağım savaşı ve bir imparatorluğun son gecesi. İstanbul'un fethini çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+  "tags": ["İstanbul'un Fethi", "Fatih Sultan Mehmet", "1453", "Osmanlı tarihi", "Bizans", "tarih", "Orban topu", "gemiler karadan", "Konstantinopolis", "animasyon"],
+  "chapters": {
+    "giris": "Giriş", "sehir": "Düşmez denilen şehir", "padisah": "Genç padişah", "hisar": "Boğazkesen: Rumeli Hisarı", "top": "Orban'ın dev topu",
+    "kusatma": "Kuşatma başlıyor", "deniz": "Denizdeki büyük savaş", "zincir": "Haliç'in zinciri", "gemiler": "Gemiler karadan yürüyor",
+    "lagim": "Yerin altındaki savaş", "kule": "Dev kuşatma kulesi", "isaretler": "Ay tutulması ve garip işaretler", "teklif": "Son teklif",
+    "son": "Son saldırı", "kerkoporta": "Kerkoporta efsanesi", "sonra": "Fetihten sonra", "sonuc": "Fatih"
+  }
+}

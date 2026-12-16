@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>html,body{margin:0;background:#fff}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message)});</script>
+<script type="module">
+// Character test sheet: every outfit in OUTFITS (frame 0) or every expression for one outfit (frame 1: ?who=key via HASH #who=key)
+import * as T from './toon.js';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const EXPR = ['neutral', 'stern', 'grin', 'laugh', 'shock', 'nervous', 'smile', 'squint', 'stubborn', 'snore', 'whistle', 'dazed'];
+window.renderFrame = (f) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#e9e4da'; g.fillRect(0, 0, 1080, 1920);
+  if (f === 2) { const L=[{},{run:1,ph:0},{run:1,ph:0.25},{run:1,ph:0.5},{peck:1},{expr:'smug',hat:true},{expr:'wide',run:1,ph:0.7},{expr:'angry'}]; L.forEach((o,i)=>{ g.setTransform(0.6,0,0,0.6,(i%3)*360,Math.floor(i/3)*620); T.emuCard(new T.Pen(g),{seed:i,...o}); }); g.setTransform(1,0,0,1,0,0); return true; }
+  const who = (location.hash.match(/who=(\w+)/) || [])[1] || 'office';
+  const items = f === 0 ? Object.keys(T.OUTFITS).map((k) => [k, {}]) : EXPR.map((e) => [who, { expr: e }]);
+  const cols = 5, cw = 1080 / cols, ch = cw / 0.6, rows = Math.ceil(items.length / cols), s = Math.min(1, 1920 / (rows * (ch + 40)));
+  items.forEach(([k, o], i) => {
+    const x = (i % cols) * cw, y = Math.floor(i / cols) * (ch + 40) * s;
+    g.setTransform(cw / 600 * s, 0, 0, ch / 1000 * s, x + cw * (1 - s) / 2, y);
+    T.personFront(new T.Pen(g), k, { seed: 3 + i, L: 'hang', ...o });
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#241726'; g.font = 'bold 26px Arial'; g.textAlign = 'center';
+    g.fillText(f === 0 ? k : o.expr, x + cw / 2, y + (ch + 30) * s);
+  });
+  return true;
+};
+window.ready = true;
+</script></body></html>

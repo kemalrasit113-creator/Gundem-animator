@@ -1,0 +1,101 @@
+name: Uzun video - çizim
+# uzun/<konu>/render.istek dosyası değişince: videoyu PARCA iş parçasında aynı anda çizer, birleştirir,
+# sesi ekler, önizlemeyi dala kaydeder ve YouTube'a GİZLİ olarak yükler (yayına alma ayrı bir onayla yapılır).
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['uzun/*/render.istek']
+  workflow_dispatch:
+    inputs:
+      konu: { description: 'uzun/ altındaki klasör', required: true, default: 'fetih' }
+permissions:
+  contents: write
+concurrency:
+  group: uzun-render
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      konu: ${{ steps.p.outputs.konu }}
+      parts: ${{ steps.p.outputs.parts }}
+      total: ${{ steps.p.outputs.total }}
+      test: ${{ steps.p.outputs.test }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: p
+        run: |
+          K="${{ github.event.inputs.konu }}"
+          if [ -z "$K" ]; then K=$(git diff --name-only HEAD~1 HEAD | grep -m1 'render.istek' | cut -d/ -f2); fi
+          N=$(tr -dc '0-9' < uzun/$K/render.istek); N=${N:-20}
+          cd uzun/$K/proje && T=$(node shots.mjs | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).total))")
+          if grep -qi test ../render.istek; then T=$(( T < 150 ? T : 150 )); echo "test=1" >> $GITHUB_OUTPUT; fi
+          echo "konu=$K" >> $GITHUB_OUTPUT; echo "total=$T" >> $GITHUB_OUTPUT
+          echo "parts=$(node -e "console.log(JSON.stringify([...Array($N).keys()]))")" >> $GITHUB_OUTPUT
+          echo "konu $K, $T kare, $N parça"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Hazırlık
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          cd uzun/${{ needs.plan.outputs.konu }}/proje && npm i --silent
+      - name: Kareleri çiz
+        working-directory: uzun/${{ needs.plan.outputs.konu }}/proje
+        run: |
+          T=${{ needs.plan.outputs.total }}; N=${{ strategy.job-total }}; I=${{ matrix.part }}
+          A=$(( T * I / N )); B=$(( T * (I + 1) / N - 1 ))
+          echo "kareler $A-$B"
+          CPU=1 node render.mjs frames "$A-$B" 1 0.92
+          ffmpeg -v error -y -framerate 30 -start_number $A -i frames/f%05d.jpg -frames:v $(( B - A + 1 )) -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p parca.mp4
+          mkdir -p ../../../parca && mv parca.mp4 ../../../parca/p$(printf %03d $I).mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parca-${{ matrix.part }}
+          path: parca/
+          retention-days: 3
+  birlestir:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { path: parca, pattern: parca-*, merge-multiple: true }
+      - name: Birleştir ve sesi ekle
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          K=${{ needs.plan.outputs.konu }}; cd parca
+          ls p*.mp4 | sort | sed "s#^#file '#; s#\$#'#" > list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4
+          AU=../uzun/$K/proje/mix.m4a; [ -f "$AU" ] || { ffmpeg -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t 1000 -c:a aac sessiz.m4a; AU=sessiz.m4a; }
+          ffmpeg -v error -y -i video.mp4 -i $AU -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../final.mp4
+          cd .. && ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
+          ffmpeg -v error -y -i final.mp4 -vf scale=-2:360 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k uzun/$K/onizleme.mp4
+          ffmpeg -v error -y -i final.mp4 -vf "fps=1/20,scale=320:-1,tile=6x8" -frames:v 1 uzun/$K/onizleme.jpg
+      - name: YouTube'a gizli yükle
+        if: needs.plan.outputs.test != '1'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node auto/uzun-yukle.mjs uzun/${{ needs.plan.outputs.konu }} final.mp4
+      - name: Kaydet
+        run: |
+          git config user.name "gundem-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uzun/${{ needs.plan.outputs.konu }}
+          git diff --cached --quiet || (git commit -m "Uzun video: çizim ve gizli yükleme" && (git push || (git pull --rebase && git push)))
