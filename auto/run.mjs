@@ -207,7 +207,12 @@ async function renderSim(p, file) {
 const KAZI_ONCELIK = ['havuz', 'maden', 'kiler', 'sehir', 'siginak'];
 function kaziSec(SEN, kh, pend) {
   const ids = [...KAZI_ONCELIK.filter(id => SEN.some(x => x.id === id)), ...SEN.map(x => x.id).filter(id => !KAZI_ONCELIK.includes(id))];
-  const dun = kh[0]?.sen, cand = ids.filter(id => id !== dun && !pend.includes(id)); if (!cand.length) return [ids[0], 'varsayılan'];
+  // Tekrar kuralı: son 4 günde yapılan senaryo seçilmez (5 senaryo var: her biri en erken 5 günde bir tekrar eder)
+  const sinir = new Date(Date.parse(today) - 4 * 864e5).toISOString().slice(0, 10);
+  const yakin = new Set(kh.filter(h => h.date && h.date > sinir).map(h => h.sen));
+  let cand = ids.filter(id => !yakin.has(id) && !pend.includes(id));
+  if (!cand.length) cand = ids.filter(id => id !== kh[0]?.sen && !pend.includes(id));
+  if (!cand.length) return [ids[0], 'varsayılan'];
   const untried = cand.filter(id => !kh.some(h => h.sen === id)); if (untried.length) return [untried[0], 'henüz denenmedi'];
   const m = measured(30).filter(h => h.style === 'kazi'), sc = id => avg(m.filter(h => h.sen === id).map(h => h.views));
   const best = [...cand].sort((a, b) => sc(b) - sc(a));
