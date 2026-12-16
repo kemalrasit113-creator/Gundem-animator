@@ -24,8 +24,8 @@ jobs:
           ls -la ses
       - name: Sesleri dala kaydet
         run: |
-          for f in ses/*.wav; do d=$(basename $f .wav); ffmpeg -v error -y -i $f -c:a libmp3lame -q:a 2 "cizgi/${d%%-*}/ses-${d#*-}.mp3"; done
+          for f in ses/*.wav; do d=$(basename $f .wav); cp $f "cizgi/${d%%-*}/ses-${d#*-}.wav"; done
           git config user.name "gundem-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cizgi/*/ses-*.mp3
+          git add cizgi/*/ses-*.wav
           git diff --cached --quiet || (git commit -m "Çizgi film denemesi: anlatım sesleri" && git push)
