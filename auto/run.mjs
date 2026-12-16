@@ -174,7 +174,7 @@ async function planSim() {
   log('Akşam sıkıştırma videosu:', mek, arena, palet, '· tür:', tur);
   const prompt = `YouTube Shorts için Türkçe, yumuşak bir kadın sesinin okuyacağı bir "iç ses" anlatımı yaz.
 GÖRÜNTÜ: Karanlık, parlak çizgili bir arenada TEK bir top var. Ortadaki makine (${SIM_MEK[mek]}) topu sıkıştırdıkça top çoğalıyor; her sıkışmada daha çok top oluyor, sonunda yüzlerce top arenayı dolduruyor ve arena patlıyor. Görüntüde hiç yazı yok, sadece senin cümlelerin altyazı olarak görünecek.
-ANLATIM bu görüntüyü bir metafor olarak kullansın: ilk cümle izleyiciyi topla özdeşleştirsin ("Bu top, ..." gibi), ortada baskıyla/sıkışmayla çoğalma, son cümle izleyicinin içine dokunan bir ders ya da umut olsun.
+ANLATIM görüntüden BAĞIMSIZ olsun: top, makine, arena, sıkıştırma, çoğalma, patlama gibi görüntüdeki şeylerden HİÇ bahsetme; "top", "makine", "arena" kelimelerini kullanma. Görüntü sadece arka planda dikkat çekmek için oynayacak. Sadece seçtiğin konuyu doğrudan izleyiciye ("sen" diye) anlat: güçlü bir ilk cümleyle başla, ortada konuyu açıkla ya da küçük bir hikâye anlat, son cümle izleyicinin içine dokunan bir ders ya da umut olsun.
 TÜR: ${tur}. ${tur === 'duygusal' ? 'Sevgi, özlem, iyilik, aile, dostluk, yalnızlık, umut, affetmek gibi kalbe dokunan bir konu.' : 'Zihnin iyi bilinen bir özelliği: örneğin beyaz ayı etkisi, felaketleştirme, sosyal kıyaslama, erteleme, Zeigarnik etkisi, olumsuzluk yanlılığı, sahtekârlık sendromu, öğrenilmiş çaresizlik gibi.'}
 KURALLAR: 8 ya da 9 kısa cümle, toplam 65-85 kelime. Her cümle en fazla 12 kelime. Bilgi verirsen sadece iyi bilinen ve doğru bilgiler. Tıbbi tavsiye, teşhis, ilaç, intihar ya da kendine zarar konusu YOK. Emoji yok, tırnak işareti yok.
 Son videoların başlıkları (bunlardan FARKLI bir konu seç): ${recent.length ? recent.join(' | ') : '-'}
@@ -183,6 +183,7 @@ Sadece şu JSON'u döndür: {"baslik":"kısa konu başlığı","tur":"${tur}","c
   for (let a = 0; a < 3 && !m; a++) {
     try { const t = await page.evaluate(p => GA.gem(p), prompt), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
       const c = (j.cumleler || []).map(x => String(x).trim()).filter(Boolean), w = c.join(' ').split(/\s+/).length;
+      if (/\b(top|topu|topa|toplar\w*|toptan|makine\w*|arena\w*)\b/i.test(c.join(' '))) throw new Error('metin görüntüden (top/makine/arena) bahsediyor');
       if (c.length < 6 || c.length > 11 || w < 45 || w > 110) throw new Error(`metin uygun değil (${c.length} cümle, ${w} kelime)`);
       m = { ...j, cumleler: c, tur }; }
     catch (e) { err = e; log('Anlatım denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
