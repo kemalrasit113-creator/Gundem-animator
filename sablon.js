@@ -408,6 +408,54 @@ export const SABLON = {
       };
     }
   },
+  gunes: {
+    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
+    ad: 'Güneş kulesi santrali',
+    konu: 'Çölün ortasında güneş kulesi santrali nasıl kurulur: beton kule, tepedeki ısı alıcısı, kuleye dönük binlerce ayna, erimiş tuz tankları ve şebekeye bağlantı',
+    yap(seed = 1) {
+      const r = rng(seed * 7703);
+      const H = 160 + Math.round(r() * 2) * 20, T = 5, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const adet = (R0, R1) => { let n = 0; for (let q = R0; q <= R1; q += 13) n += Math.max(6, Math.floor(2 * Math.PI * q / 13)); return n; }; // uc2 'ayna' ile aynı dizilim
+      const zemin = k('saha', 'zemin', [0, .03, 0], [620, .1, 620], 'beton', { renk: '#cdb68c' });
+      const kamyon = [k('kamyon_1', 'kamyon', [60, 0, 40], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [-55, 0, -45], [10, 4, 3.2], 'boya', { renk: '#d8d8d8' })];
+      const isci = [k('isci_1', 'insan', [22, 0, 20], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [25, 0, 18], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const temel = k('temel', 'silindir', [0, 0, 0], [36, T, 36], 'beton', { renk: '#a9a499' });
+      const vinc = k('vinc', 'vinc', [-24, 0, 10], [32, H + 26, 3], 'celik', { renk: '#e2b23a' });
+      const seg = []; const sh = H / 4;
+      for (let i = 0; i < 4; i++) seg.push(k(`kule_${i + 1}`, 'silindir', [0, T + i * sh, 0], [26 - i * 2, sh, 26 - i * 2], 'beton', { renk: i % 2 ? '#d9d4ca' : '#cfc9be', giris: 'yuksel' }));
+      const alici = k('alici', 'silindir', [0, T + H, 0], [19, 24, 19], 'metal', { renk: '#3b2c22' });
+      const kapak = k('alici_kapagi', 'koni', [0, T + H + 24, 0], [19, 7, 19], 'metal', { renk: '#c9c4ba' });
+      const alan = [[50, 110], [115, 190], [195, 270]].map(([a, b], i) => k(`ayna_alani_${i + 1}`, 'ayna', [0, 0, 0], [b * 2, 4, a * 2], 'metal', { giris: 'belir' }));
+      const n1 = adet(50, 110), nT = n1 + adet(115, 190) + adet(195, 270);
+      const sicak = k('sicak_tuz_tanki', 'tank', [30, 0, 24], [18, 13, 18], 'metal', { renk: '#b9a48a' });
+      const soguk = k('soguk_tuz_tanki', 'tank', [30, 0, -24], [18, 13, 18], 'metal', { renk: '#d7dbdf' });
+      const bina = k('turbin_binasi', 'bina', [-30, 0, -18], [22, 14, 16], 'boya', { renk: '#e4e0d6' });
+      const boru = [k('tuz_borusu_1', 'kablo', [24, 12, 18], [1, 1.6, 1], 'celik', { son: [9, 14, 6], renk: '#8a929b' }), k('tuz_borusu_2', 'kablo', [24, 12, -18], [1, 1.6, 1], 'celik', { son: [9, 14, -6], renk: '#8a929b' }), k('buhar_borusu', 'kablo', [21, 6, -24], [1, 1.6, 1], 'celik', { son: [-19, 8, -18], renk: '#8a929b' })];
+      const trafo = k('trafo', 'kutu', [-30, 0, 18], [10, 7, 8], 'metal', { renk: '#7b8690' });
+      const pil = [-90, -170, -250, -330].map((x, i) => k(`enerji_kulesi_${i + 1}`, 'kule', [x, 0, 30], [7, 34, 7], 'celik', { renk: '#9aa3ab' }));
+      const tel = [k('hat_1', 'kablo', [-30, 7, 18], [1, .4, 1], 'celik', { son: [-90, 33, 30], renk: '#30343a' })];
+      for (let i = 0; i < 3; i++) tel.push(k(`hat_${i + 2}`, 'kablo', [-90 - i * 80, 33, 30], [1, .4, 1], 'celik', { son: [-170 - i * 80, 33, 30], renk: '#30343a' }));
+      const isik = k('isik', 'yildiz', [0, T + H + 2, 0], [28, 28, 28], 'boya', { giris: 'buyu' });
+      const adim = [
+        { ekle: [zemin, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ÇÖL', karakter: 'dusun', icerik: 'güneşin en sert vurduğu çölün ortasında kilometrelerce düz bir saha hazırlanır', varsayilan: 'Çölün ortasına neden dev bir kule yapılır? Önce saha düzlenir.' },
+        { ekle: [temel], kamera: 'alcak', odak: 'temel', etiket: 'TEMEL', karakter: 'goster', icerik: 'kumun altına inen kalın yuvarlak beton temel dökülür', varsayilan: 'Kumun altına inen kalın, yuvarlak bir beton temel dökülür.' },
+        { ekle: [vinc, seg[0], seg[1]], kamera: 'yan', odak: '*', etiket: 'BETON KULE', karakter: 'goster', icerik: 'kayar kalıpla beton kule gece gündüz yukarı dökülür', varsayilan: 'Kayar kalıpla beton kule gece gündüz durmadan yukarı dökülür.' },
+        { ekle: [seg[2], seg[3]], kamera: 'alcak', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `kule incelerek ${H} metreye ulaşır`, varsayilan: `Kule incelerek tam ${H} metreye ulaşır.` },
+        { ekle: [alici, kapak], kamera: 'alcak', odak: 'alici', etiket: 'ALICI', karakter: 'goster', icerik: 'tepeye içinden tuz akan siyah borulardan oluşan ısı alıcısı yerleştirilir', varsayilan: 'Tepeye, içinden tuz akan siyah borulu bir ısı alıcısı takılır.' },
+        { ekle: [alan[0]], kamera: 'genis', odak: '*', etiket: `${n1} AYNA`, karakter: 'goster', icerik: 'kulenin çevresine güneşi takip edip ışığı tepeye yansıtan aynalar dizilir', varsayilan: 'Kulenin çevresine güneşi takip eden aynalar halka halka dizilir.' },
+        { ekle: [alan[1], alan[2]], kamera: 'dron', odak: '*', etiket: `${nT} AYNA`, karakter: 'sasir', icerik: `ayna tarlası büyür, toplam ${nT} ayna hepsi aynı noktaya bakar`, varsayilan: `Tarla büyür; ${nT} aynanın hepsi tek bir noktaya bakar.` },
+        { ekle: [sicak, soguk, bina, ...boru], kaldir: [vinc, ...kamyon, ...isci], kamera: 'alcak', odak: 'sicak_tuz_tanki', etiket: 'ERİMİŞ TUZ', karakter: 'dusun', icerik: 'ısınan tuz dev tanklarda saklanır, buharı türbini döndürür; böylece gece de elektrik üretilir', varsayilan: 'Peki gece ne olur? Isı, erimiş tuz tanklarında saklanır.' },
+        { ekle: [trafo, ...pil, ...tel], kamera: 'genis', odak: '*', etiket: 'ŞEBEKE', karakter: 'goster', icerik: 'trafo ve enerji hatlarıyla santral şehre bağlanır', varsayilan: 'Trafo ve enerji hatlarıyla santral şehirlere bağlanır.' },
+        { ekle: [isik], kamera: 'yan', odak: '*', etiket: '565°C', karakter: 'basparmak', icerik: 'binlerce aynanın ışığı tepede toplanır, alıcı güneş gibi parlar ve tuz 565 dereceye ısınır', varsayilan: 'Işık tepede toplanır, alıcı ikinci bir güneş gibi parlar.' }
+      ];
+      return {
+        ortam: 'col', parcalar: P, adim,
+        olcu: { kule: H, ayna: nT },
+        varsayilan: { title: 'Güneş Kulesi Santrali', hook: `${nT} ayna tek bir noktaya bakarsa ne olur?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Güneş Kulesi Santrali Adım Adım Nasıl Kurulur?', yt_desc: `Çöl ortasında ${H} metrelik kule ve ${nT} aynalı güneş santralinin yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#güneşenerjisi', '#enerji', '#mühendislik', '#nasılyapılır', '#inşaat'] }
+      };
+    }
+  },
   fener: {
     ad: 'Deniz feneri',
     konu: 'Fırtınalı denizde kayalık bir adaya deniz feneri nasıl yapılır: kayaya oyulan temel, taş taş yükselen kule, balkon, fener odası ve dev mercek',

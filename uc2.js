@@ -90,7 +90,7 @@ export const PARTS = {
   direk: 'elektrik direği', lamba: 'sokak lambası', kablo: 'iki nokta arası kablo/halat/ip ("son":[x,y,z] ver)', kopru: 'x boyunca köprü (en = uzunluk, yükseklik = tabliye yüksekliği, derinlik = genişlik)',
   araba: 'otomobil (en = uzunluk ~4.3)', kamyon: 'kamyon (en = uzunluk ~8)', tren: 'tren vagonu (en = uzunluk)', otobus: 'otobüs', bisiklet: 'bisiklet',
   tekerlek: 'tekerlek, x-y düzleminde dik (en = çap, derinlik = genişlik)', disli: 'dişli çark, x-y düzleminde dik (en = çap, derinlik = kalınlık)', pervane: 'pervane/fan, x-y düzleminde (en = çap)',
-  motor: 'motor bloğu (silindirli)', piston: 'piston (içinde inip çıkan kafa)', yay: 'helezon yay', tank: 'dik depo/tank', panel: 'güneş paneli', turbin: 'rüzgâr türbini (kendiliğinden döner)',
+  motor: 'motor bloğu (silindirli)', piston: 'piston (içinde inip çıkan kafa)', yay: 'helezon yay', tank: 'dik depo/tank', panel: 'güneş paneli', ayna: 'güneş santrali ayna tarlası (en = dış çap, derinlik = iç çap)', turbin: 'rüzgâr türbini (kendiliğinden döner)',
   roket: 'roket (yükseklik = boy)', ucak: 'uçak (en = uzunluk)', helikopter: 'helikopter (en = uzunluk)', gemi: 'gemi (en = uzunluk)', denizalti: 'denizaltı (en = uzunluk)', uydu: 'uydu', gezegen: 'gezegen (en = çap)',
   agac: 'ağaç', insan: 'basit insan figürü (yükseklik ~1.8)', ates: 'alev (canlı)', duman: 'duman (canlı)', su: 'su kütlesi (şeffaf mavi kutu; "yuksel" ile dolar)',
   ekran: 'parlayan ekran/panel', cit: 'x boyunca çit', koni_trafik: 'trafik konisi', varil: 'varil', kasa: 'ahşap kasa', yildiz: 'parlayan yıldız/enerji küresi'
@@ -199,6 +199,16 @@ const B = {
   tank: (b, m, p) => { const r = b[0] / 2, H = b[1] || b[0] * 1.5, mm = p.malzeme || p.renk ? m : mat('metal', '#d7dbdf'); return grp(mesh(new THREE.CylinderGeometry(r, r, H, 36), mm, 0, H / 2, 0), mesh(new THREE.SphereGeometry(r, 36, 12, 0, Math.PI * 2, 0, Math.PI / 2), mm, 0, H, 0)); },
   panel: (b, m, p) => { const w = b[0] || 2, d = b[2] || 1.2, t = T('pv', () => tex(128, 128, (g, W, H) => { g.fillStyle = '#16264a'; g.fillRect(0, 0, W, H); g.strokeStyle = '#8aa0c8'; g.lineWidth = 2; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, H); g.stroke(); g.beginPath(); g.moveTo(0, i * 16); g.lineTo(W, i * 16); g.stroke(); } }));
     const pl = mesh(new THREE.BoxGeometry(w, .06, d), new THREE.MeshStandardMaterial({ map: t, metalness: .5, roughness: .25 })); pl.rotation.x = -.5; pl.position.y = (b[1] || 1.2); return grp(pl, mesh(new THREE.CylinderGeometry(.05, .05, b[1] || 1.2, 6), mat('celik'), 0, (b[1] || 1.2) / 2, 0)); },
+  ayna: (b, m, p) => { // güneş kulesi santrali için ayna (heliostat) tarlası: merkezdeki kuleye dönük halkalar. en = dış çap, yükseklik = ayak boyu, derinlik = iç çap
+    const R1 = b[0] / 2, R0 = Math.max(10, (b[2] || 0) / 2), hp = b[1] || 4, w = 9, d = 6, gap = 13, g = new THREE.Group(), pos = [];
+    for (let r = R0; r <= R1; r += gap) { const n = Math.max(6, Math.floor(2 * Math.PI * r / gap)), o = (r / gap) % 2 * .5; for (let i = 0; i < n; i++) { const a = (i + o) / n * Math.PI * 2; pos.push([Math.cos(a) * r, Math.sin(a) * r]); } }
+    const mm = new THREE.MeshStandardMaterial({ color: col(p.renk || '#d6e8f5', '#d6e8f5'), metalness: .92, roughness: .07 }), pm = mat('celik', '#7d858e');
+    const mi = new THREE.InstancedMesh(new THREE.BoxGeometry(w, .14, d), mm, pos.length), pi = new THREE.InstancedMesh(new THREE.CylinderGeometry(.25, .3, hp, 6), pm, pos.length);
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S1 = V(1, 1, 1);
+    pos.forEach(([x, z], i) => { const L = Math.hypot(x, z) || 1, nrm = V(-x / L * .7, 1, -z / L * .7).normalize(), side = V(-z / L, 0, x / L);
+      Q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, nrm, side.clone().cross(nrm).normalize()));
+      mi.setMatrixAt(i, M.compose(V(x, hp, z), Q, S1)); pi.setMatrixAt(i, M.compose(V(x, hp / 2, z), new THREE.Quaternion(), S1)); });
+    mi.castShadow = pi.castShadow = true; mi.receiveShadow = true; g.add(mi, pi); g.userData.adet = pos.length; return g; },
   turbin: (b, m, p) => { const H = b[1] || 30, L = H * .45, g = new THREE.Group(), wm = mat('boya', p.renk || '#f2f4f5'); g.add(mesh(new THREE.CylinderGeometry(H * .018, H * .035, H, 16), wm, 0, H / 2, 0), mesh(new THREE.BoxGeometry(H * .06, H * .05, H * .12), wm, 0, H, -H * .02));
     const rot = new THREE.Group(); rot.position.set(0, H, H * .05); for (let i = 0; i < 3; i++) { const bl = mesh(new THREE.BoxGeometry(H * .03, L, H * .008), wm, 0, L / 2, 0), h = new THREE.Group(); h.add(bl); h.rotation.z = i * Math.PI * 2 / 3; rot.add(h); }
     rot.add(mesh(new THREE.SphereGeometry(H * .025, 12, 10), wm)); g.add(rot); g.userData.auto = t => { rot.rotation.z = t * 1.4; }; return g; },
