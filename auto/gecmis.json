@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-16",
+  "slot": "sabah",
+  "sen": "havuz",
+  "tohum": 5419,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına gizli bir yeraltı havuzu yapmak",
+  "sourceId": "kazi-2026-12-16-havuz",
+  "source": "Gizli havuz",
+  "title": "Evinin Altına Gizli Havuz",
+  "hook": "Bahçenin tenha köşesinde gizli bir tünel açarak işe koyulursun.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/cZ8t7hzgdBo",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-15",
   "slot": "aksam",
   "spec": "disli:kare:zehir:2.5:auto:46",
