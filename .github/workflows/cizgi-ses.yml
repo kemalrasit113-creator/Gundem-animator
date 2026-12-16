@@ -1,0 +1,29 @@
+name: Çizgi film denemesi - anlatım sesi
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['cizgi/**/script.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sesleri üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p ses
+          for s in cizgi/*/script.txt; do d=$(basename $(dirname $s)); for v in Charon Puck; do node auto/cizgi-ses.mjs "$s" "ses/$d-$v.wav" $v || true; done; done
+          ls -la ses
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cizgi-ses
+          path: ses/
+          retention-days: 3
