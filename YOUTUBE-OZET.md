@@ -39,10 +39,11 @@ YouTube dışı sohbetler birleştirilmedi: Kitap analizi/sesli kanun okuma, "50
 | Sabah videosu yükleme kontrolü (tekrar) | 08:47 TR | Ücretsiz animasyon uygulaması |
 | Öğlen videosu yükleme kontrolü | 13:53 TR | YouTube viral events animation app |
 | Akşam videosu yükleme kontrolü | 20:07 TR | YouTube viral events animation app |
-| İcat videosu #3 üret + yükle | 21 Ara 11:05 TR | eski bir sohbet (listede görünmüyor) |
-| Kredi yenilenmeden önce plan hatırlatması | 27 Ara 11:05 TR | eski bir sohbet (listede görünmüyor) |
 
 Not: Sabah kontrolü iki ayrı sohbette iki kez çalışıyor (08:47 ve 10:13). Üç kontrol görevi eski klasör yolunu (`/home/user/viral-animasyon`) kullanıyor.
+
+## Kapatılan görevler (16 Ara)
+- "Nasıl İcat Edersin?" videoları (11, 16, 21 Ara) ve 27 Ara plan hatırlatması: bağlı oldukları eski sohbet silindiği için hiç çalışmadı; kapatıldı. vidIQ kredisi 2, 28 Aralık'ta 2.000'e yenileniyor.
 
 ## Açık konular
 - `auto/plan-ogle.json`: yerel testin yazdığı değişiklik, bilerek gönderilmedi.
