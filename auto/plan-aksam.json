@@ -1,43 +1,42 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "style": "sim",
  "format": "sim",
- "spec": "disli:kare:zehir:2.5:auto:46",
- "mek": "disli",
- "tur": "psikolojik",
+ "spec": "makas:daire:pembe:3:auto:46",
+ "mek": "makas",
+ "tur": "duygusal",
  "source": {
-  "id": "sim-2026-12-15-aksam",
-  "title": "Felaketleştirme"
+  "id": "sim-2026-12-16-aksam",
+  "title": "Kırıldıkça Çoğalan Şefkat"
  },
- "theme": "Felaketleştirme",
+ "theme": "Kırıldıkça Çoğalan Şefkat",
  "metin": {
-  "baslik": "Felaketleştirme",
-  "tur": "psikolojik",
+  "baslik": "Kırıldıkça Çoğalan Şefkat",
+  "tur": "duygusal",
   "cumleler": [
-   "Bu sen olabilirdin, içindeki tek bir küçük endişeyle.",
-   "Zihin o ufak düşünceyi yakalar ve sıkıştırmaya başlar.",
-   "Baskı arttıkça korkular da hızla çoğalır.",
-   "Her sıkışmada o kaygı biraz daha büyür.",
-   "Bir bakarsın ki kafandaki senaryolar tüm benliğini sarmış.",
-   "Zihninin karanlık odası artık bu yüzlerce korkuyla doludur.",
-   "Ve sonunda o dayanılmaz baskı her şeyi patlatır.",
-   "Oysa korktuğun felaketler gerçekte hiç var olmamıştı."
+   "Bu top, hayatın ağırlığı altında ezildiğini hissettiğin o yorgun kalbin.",
+   "Üzerine gelen her dert seni tamamen yok edecek sanıyorsun.",
+   "Ama hayat seni her sıkıştırdığında içindeki şefkat uyanıyor.",
+   "Ezildikçe azalmıyor, her baskıda biraz daha çoğalıp güçleniyorsun.",
+   "Canını yakan her tecrübe, ruhuna yeni pencereler açıyor.",
+   "Sonunda içindeki o saf sevgi artık hiçbir kalıba sığmıyor.",
+   "Seni hapsetmeye çalışan bütün sınırlar birer birer yıkılıyor.",
+   "Sen asla yenilmedin; sadece dünyaya sığmayacak kadar büyüdün."
   ]
  },
  "story": {
   "kind": "sim",
-  "title": "Felaketleştirme",
-  "hook": "Bu sen olabilirdin, içindeki tek bir küçük endişeyle.",
-  "yt_title": "Zihninin seni nasıl kandırdığını hiç fark ettin mi?",
-  "yt_desc": "Küçük bir endişenin zihnimizde nasıl devasa bir kaosa dönüştüğünü hiç düşündünüz mü? Felaketleştirme eğiliminin arkasındaki psikolojik gerçeği keşfedin.",
+  "title": "Kırıldıkça Çoğalan Şefkat",
+  "hook": "Bu top, hayatın ağırlığı altında ezildiğini hissettiğin o yorgun kalbin.",
+  "yt_title": "Bazen Ezildiğini Sanırsın Ama Sadece Büyüyorsundur",
+  "yt_desc": "Hayatın baskısı bazen seni yok etmek için değil, içindeki sevgiyi ortaya çıkarmak içindir. Kırıldığın yerden nasıl çoğaldığını hatırla. Sen tahmin ettiğinden çok daha güçlüsün.",
   "hashtags": [
    "#shorts",
-   "#psikoloji",
    "#kişiselgelişim",
+   "#motivasyon",
    "#farkındalık",
-   "#zihin",
-   "#anksiyete",
-   "#düşünce"
+   "#umut",
+   "#içhuzur"
   ]
  }
 }
