@@ -13,11 +13,11 @@ Always eyeball phrases.json against the audio waveform; hand-fix if a phrase lan
 import json, re, subprocess, sys, os
 
 def syll(w):
-    w = re.sub(r"[^a-z]", "", w.lower())
+    w = re.sub(r"[^a-z0-9çğıöşüâîû]", "", w.replace("İ", "i").replace("I", "ı").lower())
     if not w: return 1
     if w.isdigit(): return 2
-    v = re.findall(r"[aeiouy]+", w); n = len(v)
-    if w.endswith("e") and n > 1 and not w.endswith("le"): n -= 1
+    v = re.findall(r"[aeiouyıöüâîû]+", w); n = len(v)
+    if LANG in (None, "en") and w.endswith("e") and n > 1 and not w.endswith("le"): n -= 1
     return max(1, n)
 
 def num_words(text):  # "30" spoken as "thirty" -> 2 syllables handled by isdigit
