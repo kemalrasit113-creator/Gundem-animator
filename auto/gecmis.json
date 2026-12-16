@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-16",
+  "slot": "aksam",
+  "spec": "makas:daire:pembe:3:auto:46",
+  "mek": "makas",
+  "tur": "duygusal",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Kırıldıkça Çoğalan Şefkat",
+  "sourceId": "sim-2026-12-16-aksam",
+  "source": "Kırıldıkça Çoğalan Şefkat",
+  "title": "Kırıldıkça Çoğalan Şefkat",
+  "hook": "Bu top, hayatın ağırlığı altında ezildiğini hissettiğin o yorgun kalbin.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/9M7jNdZXwCk",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-16",
   "slot": "ogle",
   "sablon": "kopru",
   "style": "3d",
