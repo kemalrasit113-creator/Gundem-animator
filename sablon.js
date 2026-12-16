@@ -143,7 +143,6 @@ export const SABLON = {
     }
   },
   gokdelen: {
-    deneme: true, // test videosu kontrol edilene kadar otomatik seçilmez
     ad: 'Gökdelen',
     konu: 'Şehrin ortasında dev bir gökdelen sıfırdan nasıl yükselir: kazıklar, radye temel, beton çekirdek, çelik kolonlar, kat döşemeleri ve cam cephe',
     yap(seed = 1) {
