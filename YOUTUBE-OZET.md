@@ -8,7 +8,7 @@ Bundan sonra YouTube işleri için tek sohbet olarak **"Sohbetleri birleştirme"
 |---|---|---|---|
 | **YouTube viral events animation app** | 10–16 Ara | Ana proje: Gündem Animatör sitesi, GitHub otomasyonu, günde 3 video, inşaat şablonları (köprü, baraj, rüzgâr türbini, fener, eğik köprü, petrol platformu, güneş kulesi, gökdelen…) | Aktif, zamanlanmış görevleri var |
 | **Ücretsiz animasyon uygulaması** | 13–16 Ara | Sabah 3D kesit ("Evinin altını kazarsan") videolarının yükleme kontrolü; GitHub zamanlayıcı çalışmazsa yüklemeyi elle başlatma | Aktif, sabah 08:47 kontrolü var |
-| **Yeni proje** | 13 Ara | Düşünce Evi kanalı için psikoloji videosu + "sıkıştır, çoğalsın" top mekaniği; 37 sn sesli önizleme | Önizleme gönderildi, main'e birleştirilmedi |
+| **Yeni proje** | 13 Ara | Düşünce Evi kanalı için psikoloji videosu + "sıkıştır, çoğalsın" top mekaniği; 37 sn sesli önizleme | Fikir ana sistemde yeniden yapıldı (`sim/sikistirma.js`, her akşam 17:41); bu dal (`ccr-484079a2-q491s7`) eski kopya, gerekmiyor |
 | **Karakter oluşturma** | 12–13 Ara | "Yaprak" kampçı karakteri denemesi; beğenilmedi, VRoid Studio (.vrm) önerildi | Arşivlendi; `ccr-cd09e0da-fumxq9` dalı GitHub'da kaldı (elle silinebilir) |
 
 YouTube dışı sohbetler birleştirilmedi: Kitap analizi/sesli kanun okuma, "50 yazmış ne yazalım", Bilgisayar oyunu.
@@ -47,5 +47,4 @@ Not: Sabah kontrolü iki ayrı sohbette iki kez çalışıyor (08:47 ve 10:13). 
 ## Açık konular
 - `auto/plan-ogle.json`: yerel testin yazdığı değişiklik, bilerek gönderilmedi.
 - Güneş santrali şablonu "deneme" durumunda: test videosu onaylanınca otomatiğe girer.
-- Düşünce Evi psikoloji otomasyonu `main`'e birleştirilmedi (karar bekliyor).
 - 28 Aralık'ta vidIQ kredisi 2.000'e yenileniyor.
