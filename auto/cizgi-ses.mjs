@@ -7,7 +7,7 @@ const B = 'https://generativelanguage.googleapis.com/v1beta';
 const text = fs.readFileSync(inp, 'utf8').trim();
 const list = (await (await fetch(`${B}/models?pageSize=1000&key=${key}`)).json()).models || [];
 const tts = list.map(m => m.name.replace(/^models\//, '')).filter(n => /^gemini-.*tts/.test(n));
-const pick = ['gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts'].filter(n => tts.includes(n)).concat(tts);
+const pick = ['gemini-2.5-flash-preview-tts'].filter(n => tts.includes(n)).concat(tts);
 let pcm, err;
 for (const model of [...new Set(pick)]) {
   for (let a = 0; a < 3 && !pcm; a++) {

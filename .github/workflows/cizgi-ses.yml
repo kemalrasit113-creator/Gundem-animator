@@ -2,10 +2,10 @@ name: Çizgi film denemesi - anlatım sesi
 on:
   push:
     branches: ['claude/**']
-    paths: ['cizgi/**/script.txt']
+    paths: ['cizgi/**/script.txt', '.github/workflows/cizgi-ses.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ses:
     runs-on: ubuntu-latest
@@ -22,8 +22,10 @@ jobs:
           mkdir -p ses
           for s in cizgi/*/script.txt; do d=$(basename $(dirname $s)); for v in Charon Puck; do node auto/cizgi-ses.mjs "$s" "ses/$d-$v.wav" $v || true; done; done
           ls -la ses
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cizgi-ses
-          path: ses/
-          retention-days: 3
+      - name: Sesleri dala kaydet
+        run: |
+          for f in ses/*.wav; do d=$(basename $f .wav); ffmpeg -v error -y -i $f -c:a libmp3lame -q:a 2 "cizgi/${d%%-*}/ses-${d#*-}.mp3"; done
+          git config user.name "gundem-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cizgi/*/ses-*.mp3
+          git diff --cached --quiet || (git commit -m "Çizgi film denemesi: anlatım sesleri" && git push)
