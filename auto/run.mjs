@@ -356,12 +356,23 @@ async function upload(buf, type, s) {
     snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : isSim ? '22' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
     status: { privacyStatus: env.PRIVACY || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true }
   };
+  // Yabancı izleyici: başlık ve açıklama YouTube'un en büyük pazarlarının dillerine çevrilir (izleyici kendi dilinde görür; ses Türkçe kalır)
+  if (!env.CEVIRI_OFF) try {
+    const t = await page.evaluate(q => GA.gem(q), `Bu YouTube Shorts başlığını ve açıklamasını şu dillere çevir: en (İngilizce), es (İspanyolca), pt (Portekizce), hi (Hintçe), id (Endonezce), ar (Arapça), de (Almanca), ru (Rusça). Başlıktaki #shorts etiketini koru, başlık en fazla 95 karakter. Açıklamadaki hashtag'leri o dile uyarla. Sadece JSON döndür: {"en":{"title":"","description":""},...}
+BAŞLIK: ${title}
+AÇIKLAMA: ${description.slice(0, 1500)}`);
+    const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)), loc = {};
+    for (const [k, v] of Object.entries(j)) if (/^[a-z]{2}$/.test(k) && k !== 'tr' && v?.title) loc[k] = { title: String(v.title).slice(0, 100), description: String(v.description || '').slice(0, 4900) };
+    if (Object.keys(loc).length) { meta.localizations = loc; log('Başlık/açıklama çevirileri:', Object.keys(loc).join(', ')); }
+  } catch (e) { log('Çeviri yapılamadı, sadece Türkçe yükleniyor:', e.message); }
   const at = await token();
-  const r = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+  const start = m => fetch(`https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status${m.localizations ? ',localizations' : ''}`, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + at, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': type, 'X-Upload-Content-Length': String(buf.length) },
-    body: JSON.stringify(meta)
+    body: JSON.stringify(m)
   });
+  let r = await start(meta);
+  if (!r.ok && meta.localizations) { log('Çevirilerle yükleme reddedildi, çevirisiz deneniyor:', (await r.text()).slice(0, 200)); delete meta.localizations; r = await start(meta); }
   if (!r.ok) throw new Error('YouTube yükleme başlatılamadı: ' + (await r.text()).slice(0, 400));
   const r2 = await fetch(r.headers.get('location'), { method: 'PUT', headers: { 'Content-Type': type }, body: buf });
   const j = await r2.json();

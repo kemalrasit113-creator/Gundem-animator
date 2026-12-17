@@ -85,3 +85,4 @@ Kullanıcı Fetih v3'ü onayladı (17 Aralık): yeni uzun videolar bu düzende y
 - Akşam sıkıştırma/psikoloji (sim) videoları kaldırıldı: ortanca 267 izlenme, en düşük 4 video. Akşam artık 3D tür videosu (doğa, ne olur, kıyas, tarih; "duygu" yok). Gerekirse `AKSAM_SIM=1` ile geri açılır.
 - Tekrar yasak: öğlen yapısı 10 gün içinde tekrar etmez; kazı senaryosu 6 gün içinde tekrar etmez, aynı senaryo+mekân hiç tekrar etmez; akşam konusu/başlığı son 60 günün başlıklarına benziyorsa değiştirilir.
 - Her açıklama yorum sorusuyla başlar ve abone çağrısı içerir (uzun videolarda `bilgi.json` → `soru`).
+- Yabancı izleyici: Shorts başlık ve açıklaması yüklemede en, es, pt, hi, id, ar, de, ru dillerine çevrilip `localizations` olarak eklenir (ses ve ekrandaki Türkçe altyazı aynı kalır). `CEVIRI_OFF=1` ile kapanır; YouTube reddederse çevirisiz yüklenir.
