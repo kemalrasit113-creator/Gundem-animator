@@ -42,13 +42,13 @@ async function tts(text, wav) {
   for (const m of models) for (let tr = 0; tr < 3; tr++) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'Yumuşak, sıcak ve duygulu bir kadın sesiyle, içten bir iç ses gibi, akıcı ve doğal tempoda Türkçe oku. Cümleler arasında uzun duraklama yapma, cümleleri birbirine bağla: \n\n' + text }] }],
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Canlı, enerjik ve merak uyandıran bir kadın sesiyle, izleyiciyle konuşur gibi, HIZLI ve akıcı tempoda Türkçe oku. Önemli kelimeleri vurgula, sesin tonunu iniş çıkışlı tut, monoton olma. Cümleler arasında neredeyse hiç durma, cümleleri birbirine bağla: \n\n' + text }] }],
           generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }) });
       if (r.status === 429 || r.status >= 500) { log('TTS bekle', m, r.status); await new Promise(z => setTimeout(z, 25000)); continue; }
       if (!r.ok) { log('TTS hata', m, r.status, (await r.text()).slice(0, 200)); break; }
       const j = await r.json(), part = j.candidates[0].content.parts.find(p => p.inlineData), rate = +(/rate=(\d+)/.exec(part.inlineData.mimeType || '') || [0, 24000])[1];
       const raw = wav + '.pcm'; fs.writeFileSync(raw, Buffer.from(part.inlineData.data, 'base64'));
-      await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-40dB:stop_silence=0.1', '-ar', String(SR), wav]);
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw, '-af', 'atempo=' + (env.SES_HIZ || '1.15') + ',silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-40dB:stop_silence=0.1', '-ar', String(SR), wav]);
       fs.rmSync(raw); return wav;
     } catch (e) { log('TTS', m, e.message); }
   }
