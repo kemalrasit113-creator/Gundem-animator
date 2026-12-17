@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-17",
+  "slot": "sabah",
+  "sen": "maden",
+  "mekan": "kar",
+  "tohum": 6907,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Karlı dağ)",
+  "sourceId": "kazi-2026-12-17-maden",
+  "source": "Altın madeni · Karlı dağ",
+  "title": "Kutuk Evin Altinda Altin",
+  "hook": "Karlı dağdaki kütük evinin altında hazine bulmak için dimdik bir kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/a9hiHzGQHg4",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-16",
   "slot": "aksam",
   "spec": "makas:daire:pembe:3:auto:46",
