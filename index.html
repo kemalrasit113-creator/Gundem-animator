@@ -516,7 +516,7 @@ function prepGen(s){
   s.dunya='genel';s.ortam=String(s.ortam||'studyo');
   s.parcalar=(Array.isArray(s.parcalar)?s.parcalar:[]).filter(p=>p&&p.id&&p.tip).slice(0,s.sablon?90:40).map(p=>{let id=String(p.id).slice(0,30);while(ids.has(id))id+='_';ids.add(id);
     const hr=p.hareket&&typeof p.hareket==='object'&&p.hareket.tip?{tip:String(p.hareket.tip),eksen:String(p.hareket.eksen||'y'),hiz:+p.hareket.hiz||1}:null;
-    return{id,tip:String(p.tip),poz:num(p.poz)||[0,0,0],boy:num(p.boy,.02,2000)||[1,1,1],malzeme:p.malzeme?String(p.malzeme):'',renk:/^#[0-9a-f]{3,6}$/i.test(p.renk||'')?p.renk:'',don:num(p.don,-360,360),son:num(p.son),giris:p.giris?String(p.giris):'',hareket:hr}});
+    return{id,tip:String(p.tip),poz:num(p.poz)||[0,0,0],boy:num(p.boy,.02,2000)||[1,1,1],malzeme:p.malzeme?String(p.malzeme):'',renk:/^#[0-9a-f]{3,6}$/i.test(p.renk||'')?p.renk:'',don:num(p.don,-360,360),son:num(p.son),giris:p.giris?String(p.giris):'',hareket:hr,...(p.kabin?{kabin:+p.kabin||0}:{}),...(['iskelet','kabin'].includes(p.sadece)?{sadece:p.sadece}:{})}});
   if(s.parcalar.length<2)throw new Error('3D sahnede parça yok');
   const seen=new Set();
   s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,s.sablon?12:9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,s.sablon?40:5);ekle.forEach(k=>seen.add(k));

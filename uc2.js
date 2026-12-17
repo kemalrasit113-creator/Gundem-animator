@@ -89,7 +89,7 @@ export const PARTS = {
   bina: 'pencereli bina (gece ışıkları yanar)', gokdelen: 'cam gökdelen', ev: 'çatılı ev', kule: 'kafes çelik kule', vinc: 'kule vinç (en = bom uzunluğu, yükseklik = kule)',
   direk: 'elektrik direği', lamba: 'sokak lambası', kablo: 'iki nokta arası kablo/halat/ip ("son":[x,y,z] ver)', kopru: 'x boyunca köprü (en = uzunluk, yükseklik = tabliye yüksekliği, derinlik = genişlik)',
   araba: 'otomobil (en = uzunluk ~4.3)', kamyon: 'kamyon (en = uzunluk ~8)', tren: 'tren vagonu (en = uzunluk)', otobus: 'otobüs', bisiklet: 'bisiklet',
-  tekerlek: 'tekerlek, x-y düzleminde dik (en = çap, derinlik = genişlik)', disli: 'dişli çark, x-y düzleminde dik (en = çap, derinlik = kalınlık)', pervane: 'pervane/fan, x-y düzleminde (en = çap)',
+  tekerlek: 'tekerlek, x-y düzleminde dik (en = çap, derinlik = genişlik)', cark: 'dönme dolap çarkı, x-y düzleminde dik, z ekseninde döner (en = çap, derinlik = genişlik; "kabin": sayı; "sadece": "iskelet"|"kabin")', disli: 'dişli çark, x-y düzleminde dik (en = çap, derinlik = kalınlık)', pervane: 'pervane/fan, x-y düzleminde (en = çap)',
   motor: 'motor bloğu (silindirli)', piston: 'piston (içinde inip çıkan kafa)', yay: 'helezon yay', tank: 'dik depo/tank', panel: 'güneş paneli', ayna: 'güneş santrali ayna tarlası (en = dış çap, derinlik = iç çap)', turbin: 'rüzgâr türbini (kendiliğinden döner)',
   roket: 'roket (yükseklik = boy)', ucak: 'uçak (en = uzunluk)', helikopter: 'helikopter (en = uzunluk)', gemi: 'gemi (en = uzunluk)', denizalti: 'denizaltı (en = uzunluk)', uydu: 'uydu', gezegen: 'gezegen (en = çap)',
   agac: 'ağaç', insan: 'basit insan figürü (yükseklik ~1.8)', ates: 'alev (canlı)', duman: 'duman (canlı)', su: 'su kütlesi (şeffaf mavi kutu; "yuksel" ile dolar)',
@@ -182,6 +182,25 @@ const B = {
     const pd = V(0, r, 0), seat = V(-L * .08, r * 2.3, 0), head = V(L * .2, r * 2.5, 0); g.add(beam(V(-L * .3, r, 0), pd, .025, f), beam(pd, seat, .025, f), beam(seat, head, .025, f), beam(pd, head, .025, f), beam(head, V(L * .3, r, 0), .025, f), beam(V(-L * .3, r, 0), seat, .02, f));
     g.add(mesh(new THREE.BoxGeometry(.25, .05, .1), mat('lastik'), seat.x, seat.y + .05, 0), mesh(new THREE.BoxGeometry(.05, .05, .5), mat('celik'), head.x, head.y + .08, 0)); g.userData.wheels = { list: wh, r }; return g; },
   tekerlek: (b, m, p) => { const g = wheel(b[0] / 2, b[2] || b[0] * .3, p.malzeme || p.renk ? m : null); g.position.y = b[0] / 2; return grp(g); },
+  // dönme dolap çarkı: göbek y = R + kabin boyu; görünmez dengeleyiciler kutuyu göbeğe ortalar (dönüş ekseni göbekte kalır)
+  // sadece: 'iskelet' (kabinsiz) | 'kabin' (yalnız kabinler); 'ciz' girişi dilim dilim kurar; kabinler dönerken dik asılı kalır
+  cark: (b, m, p) => { const R = b[0] / 2, W = b[2] || R * .16, n = clamp(Math.round(p.kabin || 24), 8, 48), rr = Math.max(.12, R * .014), cr = Math.min(R * Math.PI / n * .55, W * .45), ch = cr * 2.4, hy = R + ch * 1.4;
+    const g = new THREE.Group(), w = new THREE.Group(); w.position.y = hy; g.add(w); const st = p.malzeme || p.renk ? m : mat('boya', '#f1f1ee'), cel = mat('celik', '#a7afb7'), segs = [], hang = [];
+    const inv = new THREE.MeshBasicMaterial({ visible: false }); for (const [x, y] of [[0, -hy], [0, hy], [-R - cr * 2, 0], [R + cr * 2, 0]]) w.add(new THREE.Mesh(new THREE.BoxGeometry(.01, .01, .01), inv).translateX(x).translateY(y));
+    const P = (a, r, z) => V(Math.cos(a) * r, Math.sin(a) * r, z), da = Math.PI * 2 / n, kab = ['#d64541', '#f2b134', '#3a87c8', '#4caf7a', '#9b59b6', '#ef7d32'];
+    const lm = new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffd27a, emissiveIntensity: 0, roughness: .4 }); night.push([lm, 2.6]);
+    if (p.sadece !== 'kabin') { const hub = mesh(new THREE.CylinderGeometry(R * .07, R * .07, W * 1.6, 24), cel); hub.rotation.x = Math.PI / 2; w.add(hub); }
+    for (let i = 0; i < n; i++) { const a = i * da, s = new THREE.Group(); w.add(s); segs.push(s);
+      if (p.sadece !== 'kabin') { for (const z of [-W / 2, W / 2]) { const t1 = mesh(new THREE.TorusGeometry(R, rr * 1.7, 8, 12, da + .002), st), t2 = mesh(new THREE.TorusGeometry(R * .9, rr, 8, 12, da + .002), st); t1.rotation.z = t2.rotation.z = a; t1.position.z = t2.position.z = z; s.add(t1, t2);
+          s.add(beam(P(a, R * .9, z), P(a + da / 2, R, z), rr * .7, st), beam(P(a + da / 2, R, z), P(a + da, R * .9, z), rr * .7, st), beam(V(0, 0, z * 1.6), P(a, R * .9, z), rr * .55, cel), beam(V(0, 0, z * 1.6), P(a + da / 2, R, z * .96), rr * .4, cel)); }
+        s.add(beam(P(a, R, -W / 2), P(a, R, W / 2), rr, st), beam(P(a + da / 2, R * .9, -W / 2), P(a + da / 2, R * .9, W / 2), rr * .8, st));
+        const bulb = mesh(new THREE.SphereGeometry(rr * 2.2, 8, 6), lm); bulb.position.copy(P(a + da / 2, R + rr * 2, W / 2 + rr)); s.add(bulb); }
+      if (p.sadece !== 'iskelet') { const h = new THREE.Group(); h.position.copy(P(a, R, 0)); s.add(h); hang.push(h); const km = mat('boya', kab[i % kab.length]);
+        h.add(beam(V(0, 0, -W * .5), V(0, 0, W * .5), rr * .9, cel), beam(V(0, 0, 0), V(0, -ch * .3, 0), rr * .8, cel));
+        const body = mesh(new THREE.CapsuleGeometry(cr, ch - cr * 2, 6, 16), km, 0, -ch * .3 - ch / 2, 0), glass = mesh(new THREE.CylinderGeometry(cr * 1.03, cr * 1.03, ch * .32, 16), mat('cam', '#bfe3ff'), 0, -ch * .3 - ch * .42, 0);
+        h.add(body, glass, mesh(new THREE.ConeGeometry(cr * .75, ch * .22, 16), km, 0, -ch * .3 + ch * .02, 0)); } }
+    g.userData.draw = k => { const c = k >= 1 ? n : Math.floor(k * n); segs.forEach((s, i) => { s.visible = i < c; }); };
+    g.userData.auto = () => { const pv = g.parent?.parent, a = pv ? pv.rotation.z : 0; for (const h of hang) h.rotation.z = -a; }; return g; },
   disli: (b, m, p) => { const r = b[0] / 2, d = b[2] || r * .3, n = clamp(Math.round(r * 14), 10, 40), s = new THREE.Shape(), r0 = r * .86;
     for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * Math.PI * 2, rr = [r0, r, r, r0][i % 4]; i ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } s.closePath();
     const hole = new THREE.Path(); hole.absarc(0, 0, r * .2, 0, Math.PI * 2, true); s.holes.push(hole);

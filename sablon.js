@@ -6,6 +6,60 @@ const rng = seed => { let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1; ret
 const r1 = x => Math.round(x * 10) / 10;
 
 export const SABLON = {
+  donme_dolap: {
+    ad: 'Dev dönme dolap',
+    konu: 'Şehrin ortasına dev bir dönme dolap nasıl kurulur: beton temeller, A şeklinde çelik ayaklar, tonlarca ağırlıktaki mil, dilim dilim kurulan çark, kabinler ve ilk tur',
+    yap(seed = 1) {
+      const r = rng(seed * 5309);
+      const D = 80 + Math.round(r() * 2) * 20, R = D / 2, W = Math.round(D * .12), n = 24 + Math.round(r() * 2) * 4, P = [];
+      const cr = Math.min(R * Math.PI / n * .55, W * .45), ch = cr * 2.4, PL = 2, hy = PL + R + ch * 1.4, top = Math.round(hy + R + 2); // uc2 'cark' ile aynı ölçü
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      // çevre: cadde ve uzak binalar (kadraja ve ölçeğe girmez)
+      k('cevre_cadde', 'yol', [0, 0, 70], [600, .3, 14], 'beton');
+      [[-150, -120, 26, 44], [-95, -140, 22, 30], [-30, -150, 30, 58], [40, -145, 24, 36], [105, -135, 28, 50], [160, -110, 22, 32], [-170, 20, 24, 40], [175, 30, 26, 46]]
+        .forEach(([x, z, w0, hh], i) => k(`cevre_bina_${i + 1}`, 'bina', [x, 0, z], [w0, hh, w0], 'boya', { renk: ['#d8d2c6', '#c9cfd6', '#e3d5c0', '#bfc6c9'][i % 4] }));
+      const saha = k('saha', 'zemin', [0, .02, 0], [D + 50, .1, 90], 'toprak', { renk: '#7a6248' });
+      const kamyon = [k('kamyon_1', 'kamyon', [R + 18, 0, 30], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [-R - 14, 0, -28], [10, 4, 3.2], 'boya', { renk: '#d8d8d8' })];
+      const isci = [k('isci_1', 'insan', [10, 0, 26], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [13, 0, 24], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [-12, 0, 27], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const L = R * .55, Z0 = W * 1.7, Z1 = W * 1.05, ust = hy - 1;
+      const temel = [], ayak = [], capraz = [];
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        temel.push(k(`temel_${temel.length + 1}`, 'kutu', [sx * L, 0, sz * Z0], [9, 3, 9], 'beton', { renk: '#a9a499' }));
+        ayak.push(k(`ayak_${ayak.length + 1}`, 'kablo', [sx * L, 2.5, sz * Z0], [1, 2.6, 1], 'boya', { son: [sx * 1.2, ust, sz * Z1], renk: '#ecebe6' }));
+      }
+      const yk = .42, lx = L + (1.2 - L) * yk, lz = Z0 + (Z1 - Z0) * yk, by = 2.5 + (ust - 2.5) * yk;
+      for (const sz of [-1, 1]) capraz.push(k(`yatay_${capraz.length + 1}`, 'kablo', [-lx, by, sz * lz], [1, 1.7, 1], 'boya', { son: [lx, by, sz * lz], renk: '#ecebe6' }));
+      for (const sx of [-1, 1]) capraz.push(k(`baglanti_${capraz.length + 1}`, 'kablo', [sx * lx, by, -lz], [1, 1.7, 1], 'boya', { son: [sx * lx, by, lz], renk: '#ecebe6' }));
+      const vinc = k('vinc', 'vinc', [-R - 22, 0, -Z0 - 16], [R + 40, hy + 34, 4], 'celik', { renk: '#e2b23a' });
+      const mil = k('mil', 'silindir', [0, hy, -Z1 - 2], [R * .07, Z1 * 2 + 4, R * .07], 'celik', { renk: '#8a939c', don: [90, 0, 0] });
+      const cark = k('cark', 'cark', [0, PL, 0], [D, D, W], 'boya', { renk: '#f1f1ee', kabin: n, sadece: 'iskelet', giris: 'ciz' });
+      const kabin = k('kabinler', 'cark', [0, PL, 0], [D, D, W], 'boya', { kabin: n, sadece: 'kabin', giris: 'ciz' });
+      const platform = k('binis_platformu', 'kutu', [0, 0, 0], [cr * 9, PL, W * 1.5], 'beton', { renk: '#c9c4b8' });
+      const merdiven = k('merdiven', 'merdiven', [0, 0, W * .75 + 2], [6, PL, 4], 'beton', { renk: '#b9b4aa', don: [0, 180, 0] });
+      const gise = k('gise', 'bina', [R * .8, 0, 26], [12, 6, 8], 'boya', { renk: '#e8d8b8' });
+      const plaza = k('plaza', 'zemin', [0, .03, 0], [D + 40, .1, 80], 'beton', { renk: '#b9b4aa' });
+      const agac = []; for (const [x, z] of [[-R, 32], [-R * .5, 34], [R * .3, 34], [-R - 10, -20], [R + 10, -20], [R + 12, 12]]) agac.push(k(`agac_${agac.length + 1}`, 'agac', [x, 0, z], [5, 9, 5], 'bitki'));
+      const lamba = []; for (const [x, z] of [[-18, 24], [18, 24], [-R * .9, 0], [R * .9, -8]]) lamba.push(k(`lamba_${lamba.length + 1}`, 'lamba', [x, 0, z], [1, 7, 1], 'metal'));
+      const insan = []; for (let i = 0; i < 7; i++) insan.push(k(`ziyaretci_${i + 1}`, 'insan', [4 + i * 1.6, 0, W * .75 + 8 + (i % 2) * .8], [1, 1.75, 1], 'boya', { renk: ['#3a87c8', '#d64541', '#4caf7a', '#f2b134', '#9b59b6', '#2c3e50', '#ef7d32'][i] }));
+      const tur = Math.round(Math.PI * D / .26 / 60);
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ŞANTİYE', karakter: 'dusun', icerik: `şehrin ortasında ${D} metrelik bir dönme dolap için geniş bir saha hazırlanır`, varsayilan: `Şehrin ortasına ${D} metrelik çark nasıl kurulur? Önce saha hazırlanır.` },
+        { ekle: [...temel], kamera: 'alcak', odak: '*', etiket: 'TEMEL', karakter: 'goster', icerik: 'ayakların basacağı dört noktaya derin ve kalın beton temeller dökülür', varsayilan: 'Ayakların basacağı dört noktaya kalın beton temeller dökülür.' },
+        { ekle: [vinc, ...ayak], kamera: 'yan', odak: '*', etiket: 'AYAKLAR', karakter: 'goster', icerik: 'dev vinçle çelik ayaklar A harfi gibi birbirine yaslanarak dikilir', varsayilan: 'Çelik ayaklar A harfi gibi birbirine yaslanarak dikilir.' },
+        { ekle: [...capraz, mil], kamera: 'yan', odak: '*', etiket: `${Math.round(hy)} M`, karakter: 'sasir', icerik: `ayaklar çaprazlarla bağlanır, tonlarca ağırlıktaki mil ${Math.round(hy)} metre yüksekliğe kaldırılır`, varsayilan: `Tonlarca ağırlıktaki mil ${Math.round(hy)} metreye kaldırılır.` },
+        { ekle: [cark], kamera: 'yan', odak: '*', etiket: 'ÇARK', karakter: 'goster', icerik: 'çark milin etrafında dilim dilim kurulur, jantlar çelik kollarla göbeğe bağlanır', varsayilan: 'Çark milin etrafında dilim dilim, bir bisiklet tekerleği gibi kurulur.' },
+        { ekle: [kabin], kamera: 'alcak', odak: '*', etiket: `${n} KABİN`, karakter: 'sasir', icerik: `${n} kabin tek tek jantlara asılır, her biri dönerken dik kalacak şekilde serbest sallanır`, varsayilan: `${n} kabin tek tek asılır; dönerken hep dik kalırlar.` },
+        { ekle: [plaza, platform, merdiven, gise, ...agac, ...lamba], kaldir: [vinc, saha, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'PLATFORM', karakter: 'goster', icerik: 'vinç sökülür, altına biniş platformu, gişe ve ağaçlı bir meydan yapılır', varsayilan: 'Vinç sökülür; biniş platformu, gişe ve meydan yapılır.' },
+        { hareket: [{ id: cark, tip: 'don', eksen: 'z', hiz: .035 }, { id: kabin, tip: 'don', eksen: 'z', hiz: .035 }], kamera: 'yan', odak: '*', etiket: 'İLK TUR', karakter: 'dusun', icerik: `motorlar çalışır ve çark ilk kez döner, gerçek hızında bir tur yaklaşık ${tur} dakika sürer`, varsayilan: `Motorlar çalışır, çark ilk kez döner; bir tur ${tur} dakika sürer.` },
+        { ekle: [...insan], kamera: 'yan', odak: '*', etiket: `${top} M`, karakter: 'basparmak', zaman: 'gece', isik: true, icerik: `gece ışıklar yanar, ziyaretçiler ${top} metre yükseklikten şehri izler`, varsayilan: `Gece ışıklar yanar, şehir ${top} metreden izlenir.` }
+      ];
+      return {
+        ortam: 'sehir', parcalar: P, adim,
+        olcu: { cap: D, yukseklik: top, kabin: n, tur_dk: tur },
+        varsayilan: { title: 'Dev Dönme Dolap', hook: `${D} metrelik çark havada nasıl durur?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dev Dönme Dolap Adım Adım Nasıl Kurulur?', yt_desc: `Temelden ilk tura, ${D} metre çaplı ve ${n} kabinli bir dönme dolabın yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#dönmedolap', '#mühendislik', '#inşaat', '#nasılyapılır', '#lunapark'] }
+      };
+    }
+  },
   kopru: {
     ad: 'Asma köprü',
     konu: 'Dev bir asma köprü sıfırdan nasıl inşa edilir: kazıklar, kuleler, ankrajlar, ana kablolar, askı halatları ve tabliye',
