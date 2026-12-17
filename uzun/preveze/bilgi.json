@@ -1,0 +1,71 @@
+{
+ "title": "Preveze 1538: Okulda Anlatılmayan İnanılmaz Detaylar",
+ "description": "1538'de Barbaros Hayreddin Paşa, neredeyse iki kat büyük Avrupa donanmasını nasıl yendi? Gümüş kollu Oruç Reis, korsanlıktan Kaptan-ı Deryalığa uzanan bir hayat, körfeze saklanan donanma, devasa Venedik kalyonu, rüzgârsız bir gün ve gece fenerlerini söndürüp kaçan Andrea Doria. Preveze Deniz Savaşı'nı çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "soru": "Sence Barbaros'un zaferindeki en önemli hamle hangisiydi?",
+ "tags": [
+  "Preveze",
+  "Preveze Deniz Savaşı",
+  "1538",
+  "Barbaros Hayreddin Paşa",
+  "Oruç Reis",
+  "Kanuni Sultan Süleyman",
+  "Andrea Doria",
+  "Osmanlı donanması",
+  "tarih",
+  "animasyon"
+ ],
+ "chapters": {
+  "giris": "Giriş",
+  "kardesler": "Midilli'den gelen dört kardeş",
+  "oruc": "Gümüş kollu Oruç Reis",
+  "cezayir": "Cezayir ve Osmanlı'ya bağlanış",
+  "kanuni": "Kanuni'nin deniz sorunu",
+  "kaptan": "Barbaros Kaptan-ı Derya oluyor",
+  "kadirga": "Kadırga mı kalyon mu?",
+  "ittifak": "Kutsal İttifak",
+  "doria": "Andrea Doria ve güvensiz ittifak",
+  "preveze": "Körfeze saklanan donanma",
+  "aktion": "Karaya çıkan askerler",
+  "sabah": "28 Eylül sabahı",
+  "kalyon": "Dev Venedik kalyonu",
+  "ruzgar": "Rüzgârsız gün",
+  "kacis": "Fenerleri söndürüp kaçış",
+  "mektup": "Zafer haberi",
+  "sonra": "Akdeniz'in yeni efendisi",
+  "sonuc": "Sonuç"
+ },
+ "localizations": {
+  "en": {
+   "title": "Battle of Preveza 1538: Incredible Details They Never Taught You",
+   "description": "How did Barbarossa Hayreddin Pasha defeat a European fleet almost twice his size? The silver-armed Oruç Reis, a corsair who became grand admiral, a fleet hidden in a gulf, a giant Venetian galleon, a windless day and Andrea Doria slipping away at night, told as a cartoon with real historical detail."
+  },
+  "es": {
+   "title": "La batalla de Préveza 1538: detalles increíbles que no te contaron",
+   "description": "¿Cómo venció Barbarroja a una flota europea casi el doble de grande? Oruç Reis el del brazo de plata, el galeón veneciano gigante, un día sin viento y la retirada nocturna de Andrea Doria, en dibujos animados."
+  },
+  "pt": {
+   "title": "A Batalha de Preveza 1538: detalhes incríveis que a escola não contou",
+   "description": "Como Barba Ruiva venceu uma frota europeia quase duas vezes maior? Oruç Reis do braço de prata, o galeão veneziano gigante, um dia sem vento e a fuga noturna de Andrea Doria, em desenho animado."
+  },
+  "de": {
+   "title": "Die Seeschlacht von Preveza 1538: Unglaubliche Details, die man dir nie erzählt hat",
+   "description": "Wie besiegte Barbarossa Hayreddin Pascha eine fast doppelt so große europäische Flotte? Der silberarmige Oruç Reis, die riesige venezianische Galeone, ein windstiller Tag und Andrea Dorias nächtlicher Rückzug als Zeichentrick."
+  },
+  "ru": {
+   "title": "Битва при Превезе 1538: невероятные детали, о которых не рассказывали в школе",
+   "description": "Как Барбаросса Хайреддин-паша разбил европейский флот почти вдвое больше своего? Оруч-реис с серебряной рукой, гигантский венецианский галеон, безветренный день и ночное бегство Андреа Дориа в мультфильме."
+  },
+  "ar": {
+   "title": "معركة بروزة 1538: تفاصيل مذهلة لم تُدرَّس لك",
+   "description": "كيف هزم خير الدين بربروس أسطولًا أوروبيًا يقارب ضعف أسطوله؟ عروج ريس ذو الذراع الفضية، والغليون البندقي العملاق، ويوم بلا رياح، وانسحاب أندريا دوريا ليلًا، بأسلوب الرسوم المتحركة."
+  },
+  "hi": {
+   "title": "प्रेवेज़ा की लड़ाई 1538: अविश्वसनीय बातें जो आपको कभी नहीं बताई गईं",
+   "description": "बारबरोसा हैरेद्दीन पाशा ने लगभग दोगुने बड़े यूरोपीय बेड़े को कैसे हराया? चांदी की बांह वाले ओरुच रेइस, विशाल वेनिस गैलियन, बिना हवा का दिन और रात में भागते आंद्रेया डोरिया, कार्टून में।"
+  },
+  "id": {
+   "title": "Pertempuran Preveza 1538: Detail Luar Biasa yang Tak Diajarkan di Sekolah",
+   "description": "Bagaimana Barbarossa Hayreddin Pasha mengalahkan armada Eropa yang hampir dua kali lebih besar? Oruç Reis berlengan perak, galiun Venesia raksasa, hari tanpa angin, dan Andrea Doria yang kabur di malam hari, dalam kartun."
+  }
+ }
+}

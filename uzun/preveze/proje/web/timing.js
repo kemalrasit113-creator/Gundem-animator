@@ -1,0 +1,3 @@
+// tahmini (zamanla.py gerçek değerlerle değiştirir)
+export const SECTIONS = [{"id":"giris","a":0,"b":1203},{"id":"kardesler","a":1204,"b":2338},{"id":"oruc","a":2339,"b":3528},{"id":"cezayir","a":3529,"b":4621},{"id":"kanuni","a":4622,"b":5561},{"id":"kaptan","a":5562,"b":6598},{"id":"kadirga","a":6599,"b":7844},{"id":"ittifak","a":7845,"b":8923},{"id":"doria","a":8924,"b":9780},{"id":"preveze","a":9781,"b":10762},{"id":"aktion","a":10763,"b":11744},{"id":"sabah","a":11745,"b":12559},{"id":"kalyon","a":12560,"b":13638},{"id":"ruzgar","a":13639,"b":14536},{"id":"kacis","a":14537,"b":15434},{"id":"mektup","a":15435,"b":16110},{"id":"sonra","a":16111,"b":16981},{"id":"sonuc","a":16982,"b":18116}];
+export const TOTAL = 18117;
