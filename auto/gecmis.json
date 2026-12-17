@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-17",
+  "slot": "aksam",
+  "spec": "pres:kare:buz:2.3:auto:46",
+  "mek": "pres",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Beyaz Ayı Etkisi",
+  "sourceId": "sim-2026-12-17-aksam",
+  "source": "Beyaz Ayı Etkisi",
+  "title": "Beyaz Ayı Etkisi",
+  "hook": "Unutmaya çalıştığın her düşünce aslında zihninde daha çok büyür.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/mWZKWnLDscA",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-17",
   "slot": "ogle",
   "sablon": "gokdelen",
   "style": "3d",

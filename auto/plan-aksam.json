@@ -1,42 +1,43 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "style": "sim",
  "format": "sim",
- "spec": "makas:daire:pembe:3:auto:46",
- "mek": "makas",
- "tur": "duygusal",
+ "spec": "pres:kare:buz:2.3:auto:46",
+ "mek": "pres",
+ "tur": "psikolojik",
  "source": {
-  "id": "sim-2026-12-16-aksam",
-  "title": "Kırıldıkça Çoğalan Şefkat"
+  "id": "sim-2026-12-17-aksam",
+  "title": "Beyaz Ayı Etkisi"
  },
- "theme": "Kırıldıkça Çoğalan Şefkat",
+ "theme": "Beyaz Ayı Etkisi",
  "metin": {
-  "baslik": "Kırıldıkça Çoğalan Şefkat",
-  "tur": "duygusal",
+  "baslik": "Beyaz Ayı Etkisi",
+  "tur": "psikolojik",
   "cumleler": [
-   "Bu top, hayatın ağırlığı altında ezildiğini hissettiğin o yorgun kalbin.",
-   "Üzerine gelen her dert seni tamamen yok edecek sanıyorsun.",
-   "Ama hayat seni her sıkıştırdığında içindeki şefkat uyanıyor.",
-   "Ezildikçe azalmıyor, her baskıda biraz daha çoğalıp güçleniyorsun.",
-   "Canını yakan her tecrübe, ruhuna yeni pencereler açıyor.",
-   "Sonunda içindeki o saf sevgi artık hiçbir kalıba sığmıyor.",
-   "Seni hapsetmeye çalışan bütün sınırlar birer birer yıkılıyor.",
-   "Sen asla yenilmedin; sadece dünyaya sığmayacak kadar büyüdün."
+   "Unutmaya çalıştığın her düşünce aslında zihninde daha çok büyür.",
+   "Buna psikolojide beyaz ayı etkisi denir.",
+   "Bir şeyi düşünme dedikçe beynin sürekli onu arar.",
+   "Tıpkı kapalı bir kutuyu merak etmek gibi.",
+   "Çünkü insan zihni yasakları sever.",
+   "Onu yok saymak yerine sadece serbest bırakmalısın.",
+   "Kabul ettiğin an yükün hafiflemeye başlar.",
+   "Bazen kurtulmanın tek yolu savaşmayı bırakmaktır."
   ]
  },
  "story": {
   "kind": "sim",
-  "title": "Kırıldıkça Çoğalan Şefkat",
-  "hook": "Bu top, hayatın ağırlığı altında ezildiğini hissettiğin o yorgun kalbin.",
-  "yt_title": "Bazen Ezildiğini Sanırsın Ama Sadece Büyüyorsundur",
-  "yt_desc": "Hayatın baskısı bazen seni yok etmek için değil, içindeki sevgiyi ortaya çıkarmak içindir. Kırıldığın yerden nasıl çoğaldığını hatırla. Sen tahmin ettiğinden çok daha güçlüsün.",
+  "title": "Beyaz Ayı Etkisi",
+  "hook": "Unutmaya çalıştığın her düşünce aslında zihninde daha çok büyür.",
+  "yt_title": "Unutmaya Çalıştıkça Neden Daha Çok Hatırlarsın?",
+  "yt_desc": "Zihnimizin bize oynadığı en yaygın oyunlardan biri olan beyaz ayı etkisini keşfet. Bazen kurtulmanın tek yolu savaşmayı bırakmaktır.",
   "hashtags": [
    "#shorts",
+   "#psikoloji",
    "#kişiselgelişim",
-   "#motivasyon",
+   "#zihin",
    "#farkındalık",
-   "#umut",
-   "#içhuzur"
+   "#yaşam",
+   "#bilinçaltı"
   ]
  }
 }
