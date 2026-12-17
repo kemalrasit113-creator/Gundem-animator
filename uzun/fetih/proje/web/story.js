@@ -22,8 +22,9 @@ const FOG = { ...LIGHTS.storm, fogNear: 6, fogFar: 90, fog: '#c8ccd4', sky: '#c8
 // people helpers used in shot actors
 const army = (c, n, x0, x1, z0, z1, kinds = ['yeniceri', 'yeniceri2'], opt = {}) => {
   for (let i = 0; i < n; i++) {
-    const x = lerp(x0, x1, rnd(i, 1)), z = lerp(z0, z1, rnd(i, 2));
-    c.P(kinds[i % kinds.length], { seed: i % 7, march: !!(opt.dx || opt.dz || opt.march), expr: opt.expr || (i % 3 ? 'stern' : 'grin'), L: opt.L || (i % 4 === 0 ? 'up' : 'hang'), R: opt.R }, [x + (opt.dx ? opt.dx(i) : 0), opt.y || 0, z + (opt.dz ? opt.dz(i) : 0)], { flip: rnd(i, 3) < 0.5 });
+    const wf = c.f * (0.012 + rnd(i, 5) * 0.012) + i * 2.3, up = (opt.y || 0) > 0.5, wx = (opt.still ? 0 : up ? 0.8 : 1.6) * Math.sin(wf), wz = (opt.still || up ? 0 : 0.7) * Math.sin(wf * 0.7 + 1);
+    const x = lerp(x0, x1, rnd(i, 1)) + wx, z = lerp(z0, z1, rnd(i, 2)) + wz, moving = !opt.still && Math.abs(Math.cos(wf)) > 0.25;
+    c.P(kinds[i % kinds.length], { army: true, seed: i % 7, march: moving || !!(opt.dx || opt.dz || opt.march), expr: opt.expr || (i % 3 ? 'stern' : 'grin'), L: opt.L || (i % 4 === 0 ? 'up' : 'hang'), R: opt.R }, [x + (opt.dx ? opt.dx(i) : 0), opt.y || 0, z + (opt.dz ? opt.dz(i) : 0)], { flip: opt.still ? rnd(i, 3) < 0.5 : Math.cos(wf) < 0 });
   }
 };
 const crowd = (c, n, x0, x1, z0, z1, y = 0, opt = {}) => army(c, n, x0, x1, z0, z1, opt.kinds || ['halk', 'halk2'], { y, expr: opt.expr || 'neutral', L: opt.L || 'hang', ...opt });
@@ -362,9 +363,12 @@ export const camAt = (f) => {
   let c;
   if (S.camFn) c = S.camFn(null, t);
   else {
-    const [k0, k1] = S.cam, K = [{ f: S.a, pos: addv(o, k0[0]), look: addv(o, k0[1]), fov: k0[2] }];
-    if (k1) K.push({ f: S.b, pos: addv(o, k1[0]), look: addv(o, k1[1]), fov: k1[2], path: k1[3] ? k1[3].map((p) => addv(o, p)) : undefined });
-    c = camFromKeys(K, f, { kicks: (S.kicks || []).map((u) => ({ f: S.a + Math.round(u * (S.b - S.a)), a: 0.04 })), creep: 0.0004 });
+    const [c0, c1] = S.cam, m = S.move ?? (S.act ? 0.12 : 0.3);
+    // calm camera: hold near the shot's end framing (usually the closer one) and drift only a little into it
+    const k1 = c1, k0 = c1 && m < 1 ? [c1[0].map((v, i) => v + (c0[0][i] - v) * m), c1[1].map((v, i) => v + (c0[1][i] - v) * m), c1[2] + (c0[2] - c1[2]) * m] : c0;
+    const K = [{ f: S.a, pos: addv(o, k0[0]), look: addv(o, k0[1]), fov: k0[2] }];
+    if (k1) K.push({ f: S.b, pos: addv(o, k1[0]), look: addv(o, k1[1]), fov: k1[2] });
+    c = camFromKeys(K, f, { kicks: (S.kicks || []).map((u) => ({ f: S.a + Math.round(u * (S.b - S.a)), a: 0.04 })), creep: 0.0001 });
   }
   c.roll = c.roll || 0;
   // soft fade through black at every section start/end
@@ -397,8 +401,16 @@ const mkCtx = (S, f, T, out) => {
       const phrase = Math.sin(f * 0.045 + k) > -0.35, m = ['o', 'smile', 'O', 'dash', 'smileWide', 'o'];
       if (phrase) life.mouth = m[Math.floor((f + sd) / 3) % m.length];
     }
+    // gestures: arms left free ('hang' or unset) cycle through poses so people talk with their hands
+    if (!opts.army && opts.gest !== false) {
+      const G = ['point', 'hang', 'up', 'hip', 'wave', 'hang', 'point', 'cheek'], gi = Math.floor((f + sd * 23) / 45);
+      if (!opts.R || opts.R === 'hang') life.R = G[gi % G.length];
+      if (!opts.L || opts.L === 'hang') life.L = G[(gi + 3) % G.length];
+      if (life.R === 'wave' || life.L === 'wave') life.wv = q(f * 0.35 % 6.28, 1);
+      life.bob = q(life.bob + 0.02 * Math.max(0, Math.sin(f * 0.14 + k)) ** 4, 3); // little hops on emphasis
+    }
     if (opts.march || opts.step) life.step = q(((f * 0.045 + rnd(sd, 9)) % 1), 2);
-    const o2 = { ...life, ...opts };
+    const o2 = { ...opts, ...life }; for (const kk of ['L', 'R']) if (opts[kk] && opts[kk] !== 'hang') o2[kk] = opts[kk]; for (const kk of ['expr', 'look', 'headTilt', 'blink', 'seed', 'mouth', 'step', 'wv']) if (opts[kk] !== undefined && !(kk === 'wv' && life.wv !== undefined && opts.wv === undefined)) o2[kk] = opts[kk];
     const sway = 0.05 * Math.sin(f * 0.035 + k);
     out.push({ key: who + JSON.stringify(o2), draw: (p) => T.personFront(p, who, o2), x: o[0] + pos[0] + sway, y: o[1] + pos[1], z: o[2] + pos[2], ...extra });
   };

@@ -14,7 +14,7 @@ const tiled = (ctx, m, rx, ry) => { const c = m.clone(); if (m.map) { c.map = m.
 /** flat ground plane. mat: 'grass' | 'dirt' | 'sand' | 'asphalt' | 'floorWood' | any colour string */
 export function ground(ctx, { size = 600, mat = 'grass', y = 0, tile = 6, x = 0, z = 0, ...o } = {}) {
   const { THREE } = ctx, m = tiled(ctx, matOf(ctx, mat), size / tile, size / tile);
-  const g = ctx.add(new THREE.PlaneGeometry(size, size), m, x, y, z, par(ctx, o), { cast: false }); g.rotation.x = -P2; return g;
+  const g = ctx.add(new THREE.PlaneGeometry(size, size, Math.min(120, Math.ceil(size / 50)), Math.min(120, Math.ceil(size / 50))), m, x, y, z, par(ctx, o), { cast: false }); g.rotation.x = -P2; return g;
 }
 /** distant rolling hills + snowy mountains + painted clouds. Use in every outdoor world (it sells the depth). */
 export function backdrop(ctx, { seed = 3, hills = 16, mountains = 14, clouds = 14, hillMat = null, near = 160, far = 520, snowCaps = true, avoid = [], ...o } = {}) {
