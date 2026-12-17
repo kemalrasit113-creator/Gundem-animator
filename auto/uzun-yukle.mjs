@@ -10,7 +10,7 @@ const tsrc = fs.readFileSync(path.join(dir, 'proje/web/timing.js'), 'utf8');
 const secs = JSON.parse(/SECTIONS = (\[.*?\]);/s.exec(tsrc)[1]);
 const mmss = (f) => { const s = Math.round(f / 30); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const chapters = secs.filter((s) => info.chapters?.[s.id]).map((s, i) => `${i ? mmss(s.a) : '0:00'} ${info.chapters[s.id]}`).join('\n');
-const description = `${info.description}\n\nBölümler:\n${chapters}\n\n${(info.tags || []).map((t) => '#' + t.replace(/\s+/g, '')).slice(0, 5).join(' ')}\n\nBu animasyon yapay zekâ yardımıyla hazırlanmıştır; anlatım tarihî kaynaklara dayanır, "rivayet" diye belirtilen kısımlar kesin değildir.`;
+const description = `${info.soru ? info.soru + ' 👇 Yorumlara yaz!\n\n' : ''}${info.description}\n\n🔔 Yeni tarih videoları için abone ol!\n\nBölümler:\n${chapters}\n\n${(info.tags || []).map((t) => '#' + t.replace(/\s+/g, '')).slice(0, 5).join(' ')}\n\nBu animasyon yapay zekâ yardımıyla hazırlanmıştır; anlatım tarihî kaynaklara dayanır, "rivayet" diye belirtilen kısımlar kesin değildir.`;
 const tok = await (await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
   body: new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, refresh_token: env.YT_REFRESH_TOKEN, grant_type: 'refresh_token' }) })).json();
 if (!tok.access_token) throw new Error('YouTube izni alınamadı: ' + (tok.error_description || tok.error));

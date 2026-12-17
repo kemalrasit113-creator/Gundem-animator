@@ -29,6 +29,10 @@ const alerts = [];
 const alert = m => { alerts.push(m); log('⚠️ UYARI:', m); };
 const flushAlerts = () => { if (alerts.length && env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `uyari<<EOF_UYARI\n${alerts.join('\n\n')}\nEOF_UYARI\n`); };
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+// Tekrar kontrolü: iki başlık/konu aynı şeyden mi bahsediyor? (anlamlı kelimelerin yarısı ortaksa evet)
+const kelimeler = t => new Set(String(t || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !['nasıl', 'neden', 'nedir', 'yapılır', 'olur', 'olsaydı', 'gerçekten', 'sıfırdan'].includes(w)).map(w => w.slice(0, 5)));
+const benzer = (a, b) => { const x = kelimeler(a), y = kelimeler(b); if (!x.size || !y.size) return false; let o = 0; for (const w of x) if (y.has(w)) o++; return o / Math.min(x.size, y.size) >= 0.5; };
+const yakinBasliklar = (gun = 60) => readJSON(HIST, []).filter(h => h.date && ageDays(h.date) <= gun).flatMap(h => [h.title, h.theme]).filter(Boolean);
 const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 
 /* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
@@ -36,7 +40,8 @@ function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != 
 function styleFor(slot) {
   if (slot === 'sabah') return 'kazi'; // kullanıcı isteği: sabahları "evinin altını kazarsan" 3D kesit videosu (akşamdan hazırlanır)
   if (['cizgi', '3d', 'sim'].includes(env.STYLE)) return env.STYLE;
-  if (slot === 'aksam' && !env.AKSAM_3D) return 'sim'; // kullanıcı isteği: akşamları "sıkıştır, çoğalsın" + duygusal/psikolojik anlatım
+  // 17 Aralık analizi: akşam sıkıştırma/psikoloji videoları en az izlenenlerdi (ortanca 267). Akşam artık 3D tür videosu (doğa, ne olur, kıyas, tarih).
+  if (slot === 'aksam' && env.AKSAM_SIM) return 'sim';
   return '3d'; // kullanıcı isteği: her iki video da 3D adım adım yapım tarzında
 }
 function hookFor() {
@@ -108,15 +113,18 @@ async function plan3D() {
   // akşam videosu her gün farklı türde (en uzun süredir kullanılmayan tür); öğlen her zaman mühendislik
   if (SLOT === 'aksam' && !env.FORMAT_OFF) {
     const keys = await page.evaluate(() => GA.FMTKEYS), lastF = k => { const i = hist.findIndex(h => h.format === k); return i < 0 ? 1e9 : i; };
-    const fk = env.FORMAT && keys.includes(env.FORMAT) ? env.FORMAT : [...keys].sort((a, b) => lastF(b) - lastF(a))[0];
+    const fk = env.FORMAT && keys.includes(env.FORMAT) ? env.FORMAT : [...keys.filter(k => k !== 'duygu')].sort((a, b) => lastF(b) - lastF(a))[0];
     const F = await page.evaluate(k => ({ ad: GA.FMT[k].ad, hazir: GA.FMT[k].hazir }), fk);
     log('Akşam türü:', F.ad);
     try { const t = await page.evaluate(([k, r]) => GA.trendFmt(k, r), [fk, recent]); theme = t.theme; src = t.src; log('Trend:', src ? `${src.title} (${src.views} izlenme)` : '-', '→', t.why); }
     catch (e) { log('Trend taraması olmadı, hazır listeden:', e.message); theme = F.hazir.find(x => !recent.includes(x)) || F.hazir[0]; }
+    const eski = yakinBasliklar(60);
+    if (eski.some(t => benzer(t, theme))) { const yeni = F.hazir.find(x => !eski.some(t => benzer(t, x))); log('Konu son 60 günde yapılana benziyor, değiştiriliyor:', theme, '→', yeni || '(hazır listede yeni konu yok)'); if (yeni) theme = yeni; }
     log('Konu:', theme);
     let story, err;
     for (let a = 0; a < 3 && !story; a++) {
-      try { story = await page.evaluate(async ([th, k]) => { const s = GA.strip(GA.prep3D(await GA.write3D(th, 'genel', GA.FMT[k].ek))); s.fmt = k; return s; }, [theme, fk]); }
+      try { story = await page.evaluate(async ([th, k]) => { const s = GA.strip(GA.prep3D(await GA.write3D(th, 'genel', GA.FMT[k].ek))); s.fmt = k; return s; }, [theme, fk]);
+        if (a < 2 && eski.some(t => benzer(t, story.yt_title || story.title))) { log('Başlık eski bir videoya benziyor, yeniden yazılıyor:', story.yt_title); story = null; continue; } }
       catch (e) { err = e; log('Senaryo denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
     }
     if (!story) throw err;
@@ -130,11 +138,11 @@ async function plan3D() {
     const TANI = { kopru: /asma köprü/i, egik_kopru: /eğik askılı/i, baraj: /baraj/i, gokdelen: /gökdelen/i, ruzgar: /rüzg[aâ]r (santrali|türbini)/i, viyaduk: /viyadü/i, roket: /roket/i, platform: /petrol platform/i, gunes: /güneş (kulesi|santrali)/i, fener: /deniz feneri/i };
     const sablonOf = h => h.sablon || (h.style === '3d' ? Object.keys(TANI).find(k => TANI[k].test(`${h.theme || ''} ${h.title || ''}`)) : undefined);
     const keys = await page.evaluate(() => GA.SABLONLAR()), lastS = k => { const i = hist.findIndex(h => sablonOf(h) === k); return i < 0 ? 1e9 : i; };
-    // Tekrar kuralı: son 7 günde kullanılan yapı seçilmez (hepsi kullanıldıysa en uzun süredir kullanılmayan seçilir)
-    const sinir = new Date(Date.parse(today) - 7 * 864e5).toISOString().slice(0, 10);
+    // Tekrar kuralı: son 10 günde kullanılan yapı seçilmez (hepsi kullanıldıysa en uzun süredir kullanılmayan seçilir)
+    const sinir = new Date(Date.parse(today) - 10 * 864e5).toISOString().slice(0, 10);
     const yakin = new Set(hist.filter(h => h.date && h.date > sinir && h.date <= today).map(sablonOf).filter(Boolean));
     const aday = keys.filter(k => !yakin.has(k));
-    if (!env.SABLON) log('Son 7 günde kullanılan yapılar:', [...yakin].join(', ') || '-', '· seçilebilir:', (aday.length ? aday : keys).join(', '));
+    if (!env.SABLON) log('Son 10 günde kullanılan yapılar:', [...yakin].join(', ') || '-', '· seçilebilir:', (aday.length ? aday : keys).join(', '));
     const key = env.SABLON ? env.SABLON : [...(aday.length ? aday : keys)].sort((a, b) => lastS(b) - lastS(a))[0], seed = Math.floor(Date.parse(today) / 864e5) + (SLOT === 'aksam' ? 7 : 0);
     log('İnşaat şablonu:', key, '· varyasyon', seed);
     let story, err;
@@ -208,8 +216,8 @@ async function renderSim(p, file) {
 const KAZI_ONCELIK = ['havuz', 'maden', 'sera', 'kutuphane', 'kiler', 'sehir', 'siginak'];
 function kaziSec(SEN, kh, pend) {
   const ids = [...KAZI_ONCELIK.filter(id => SEN.some(x => x.id === id)), ...SEN.map(x => x.id).filter(id => !KAZI_ONCELIK.includes(id))];
-  // Tekrar kuralı: son 4 günde yapılan yapı seçilmez (her yapı en erken 5 günde bir tekrar eder)
-  const sinir = new Date(Date.parse(today) - 4 * 864e5).toISOString().slice(0, 10);
+  // Tekrar kuralı: son 6 günde yapılan yapı seçilmez (7 senaryo: her yapı en erken haftada bir, farklı mekânla)
+  const sinir = new Date(Date.parse(today) - 6 * 864e5).toISOString().slice(0, 10);
   const yakin = new Set(kh.filter(h => h.date && h.date > sinir).map(h => h.sen));
   let cand = ids.filter(id => !yakin.has(id) && !pend.includes(id));
   if (!cand.length) cand = ids.filter(id => id !== kh[0]?.sen && !pend.includes(id));
@@ -223,9 +231,10 @@ function kaziSec(SEN, kh, pend) {
 }
 const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik', sera: 'huzur', kutuphane: 'gizem' };
 // Mekân seçimi: son 3 günde kullanılan mekân seçilmez; kalanlardan en uzun süredir kullanılmayan (eşitse rastgele)
-function mekanSec(MEK, kh) {
+function mekanSec(MEK, kh, senId) {
   const sinir = new Date(Date.parse(today) - 3 * 864e5).toISOString().slice(0, 10), mk = h => h.mekan || 'ev';
-  const yakin = new Set(kh.filter(h => h.date && h.date > sinir).map(mk));
+  // aynı senaryo + aynı mekân hiç tekrar edilmez
+  const yakin = new Set([...kh.filter(h => h.date && h.date > sinir).map(mk), ...kh.filter(h => h.sen === senId).map(mk)]);
   let cand = MEK.map(m => m.id).filter(id => !yakin.has(id)); if (!cand.length) cand = MEK.map(m => m.id).filter(id => id !== mk(kh[0] || {}));
   const last = id => (kh.find(h => mk(h) === id) || { date: '0000' }).date, en = cand.map(last).sort()[0];
   const eski = cand.filter(id => last(id) === en); return eski[Math.floor(Math.random() * eski.length)];
@@ -236,7 +245,7 @@ async function planKazi() {
   const hist = readJSON(HIST, []), kh = hist.filter(h => h.style === 'kazi');
   const pend = readJSON(BEK, []).filter(b => b.entry?.style === 'kazi').map(b => b.entry.sen);
   const [secId, neden] = env.KAZI_SEN ? [env.KAZI_SEN, 'elle seçildi'] : kaziSec(SEN, kh, pend), sen = SEN.find(x => x.id === secId) || SEN[0]; log('Senaryo seçimi:', sen.ad, '·', neden);
-  let mek = MEK.find(m => m.id === (env.KAZI_MEKAN || mekanSec(MEK, kh))) || MEK[0]; log('Mekân seçimi:', mek.ad);
+  let mek = MEK.find(m => m.id === (env.KAZI_MEKAN || mekanSec(MEK, kh, sen.id))) || MEK[0]; log('Mekân seçimi:', mek.ad);
   const N = sen.adim.length, recent = kh.slice(0, 20).map(h => h.title).filter(Boolean), tohum = 1 + Math.floor(Math.random() * 9999);
   log('Sabah 3D kesit videosu:', sen.ad, '·', mek.ad, '· tohum', tohum);
   const prompt = `Sen YouTube Shorts'ta milyonlarca izlenen "evinin altını kazarsan ne olur" tarzı 3D kesit animasyonlarının Türkçe anlatım yazarısın.
@@ -261,7 +270,7 @@ Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu baş
   }
   if (!m) { log('Gemini anlatım yazamadı, varsayılan anlatım kullanılıyor:', err?.message); mek = MEK[0]; m = { anlatim: sen.adim, baslik: sen.varsayilan.title, ...sen.varsayilan }; }
   const tags = [...new Set(['#shorts', ...(m.hashtags || []).map(h => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, '')).filter(h => h.length > 2)])].slice(0, 8);
-  const story = { kind: 'kazi', title: m.baslik || sen.varsayilan.title, hook: m.anlatim[0], yt_title: m.yt_title || sen.varsayilan.yt_title, yt_desc: m.yt_desc || sen.varsayilan.yt_desc, hashtags: tags };
+  const story = { kind: 'kazi', title: m.baslik || sen.varsayilan.title, hook: m.anlatim[0], metinSon: m.anlatim[m.anlatim.length - 1], yt_title: m.yt_title || sen.varsayilan.yt_title, yt_desc: m.yt_desc || sen.varsayilan.yt_desc, hashtags: tags };
   fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'kazi', format: 'kazi', source: { id: `kazi-${today}-${sen.id}`, title: `${sen.ad} · ${mek.ad}` }, theme: `${sen.konu} (${mek.ad})`,
     kazi: { sen: sen.id, mekan: mek.id, tohum, metinler: m.anlatim, ses: env.KAZI_SES || 'Charon|onyx', muzik: KAZI_MUZIK[sen.id] || 'gizem' }, story }, null, 1));
   log('Anlatım hazır:', story.title, '·', story.yt_title);
@@ -341,7 +350,8 @@ async function upload(buf, type, s) {
   let title = String(s.yt_title || s.title).trim();
   if (!/#shorts/i.test(title)) title = (title.slice(0, 90) + ' #shorts');
   const is3d = s.kind === '3d' || s.kind === 'kazi', isSim = s.kind === 'sim';
-  const description = `${s.yt_desc || s.hook}\n\n${(s.hashtags || []).join(' ')}\n\n${isSim ? 'Bu fizik simülasyonu kanalımıza özeldir; anlatım ve ses yapay zekâ yardımıyla hazırlanmıştır.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
+  const soru = [s.outro, s.metinSon].find(x => x && /\?\s*$/.test(String(x).trim()));
+  const description = `${soru ? soru + ' 👇 Yorumlara yaz!\n\n' : ''}${s.yt_desc || s.hook}\n\n🔔 Her gün yeni video için abone ol!\n\n${(s.hashtags || []).join(' ')}\n\n${isSim ? 'Bu fizik simülasyonu kanalımıza özeldir; anlatım ve ses yapay zekâ yardımıyla hazırlanmıştır.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
   const meta = {
     snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : isSim ? '22' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
     status: { privacyStatus: env.PRIVACY || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true }
