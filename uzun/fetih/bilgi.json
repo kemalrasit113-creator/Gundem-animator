@@ -1,11 +1,71 @@
 {
-  "title": "İstanbul'un Fethi: Okulda Anlatılmayan İnanılmaz Detaylar",
-  "description": "1453'te 21 yaşındaki Sultan Mehmed, bin yıl boyunca hiçbir ordunun geçemediği surları nasıl aştı? Dev Orban topu, karadan yürüyen gemiler, Haliç'i kapatan zincir, yerin altındaki lağım savaşı ve bir imparatorluğun son gecesi. İstanbul'un fethini çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
-  "tags": ["İstanbul'un Fethi", "Fatih Sultan Mehmet", "1453", "Osmanlı tarihi", "Bizans", "tarih", "Orban topu", "gemiler karadan", "Konstantinopolis", "animasyon"],
-  "chapters": {
-    "giris": "Giriş", "sehir": "Düşmez denilen şehir", "padisah": "Genç padişah", "hisar": "Boğazkesen: Rumeli Hisarı", "top": "Orban'ın dev topu",
-    "kusatma": "Kuşatma başlıyor", "deniz": "Denizdeki büyük savaş", "zincir": "Haliç'in zinciri", "gemiler": "Gemiler karadan yürüyor",
-    "lagim": "Yerin altındaki savaş", "kule": "Dev kuşatma kulesi", "isaretler": "Ay tutulması ve garip işaretler", "teklif": "Son teklif",
-    "son": "Son saldırı", "kerkoporta": "Kerkoporta efsanesi", "sonra": "Fetihten sonra", "sonuc": "Fatih"
+ "title": "İstanbul'un Fethi: Okulda Anlatılmayan İnanılmaz Detaylar",
+ "description": "1453'te 21 yaşındaki Sultan Mehmed, bin yıl boyunca hiçbir ordunun geçemediği surları nasıl aştı? Dev Orban topu, karadan yürüyen gemiler, Haliç'i kapatan zincir, yerin altındaki lağım savaşı ve bir imparatorluğun son gecesi. İstanbul'un fethini çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "tags": [
+  "İstanbul'un Fethi",
+  "Fatih Sultan Mehmet",
+  "1453",
+  "Osmanlı tarihi",
+  "Bizans",
+  "tarih",
+  "Orban topu",
+  "gemiler karadan",
+  "Konstantinopolis",
+  "animasyon"
+ ],
+ "chapters": {
+  "giris": "Giriş",
+  "sehir": "Düşmez denilen şehir",
+  "padisah": "Genç padişah",
+  "hisar": "Boğazkesen: Rumeli Hisarı",
+  "top": "Orban'ın dev topu",
+  "kusatma": "Kuşatma başlıyor",
+  "deniz": "Denizdeki büyük savaş",
+  "zincir": "Haliç'in zinciri",
+  "gemiler": "Gemiler karadan yürüyor",
+  "lagim": "Yerin altındaki savaş",
+  "kule": "Dev kuşatma kulesi",
+  "isaretler": "Ay tutulması ve garip işaretler",
+  "teklif": "Son teklif",
+  "son": "Son saldırı",
+  "kerkoporta": "Kerkoporta efsanesi",
+  "sonra": "Fetihten sonra",
+  "sonuc": "Fatih"
+ },
+ "soru": "Sence İstanbul'un fethinde en dahice hamle hangisiydi?",
+ "localizations": {
+  "en": {
+   "title": "The Fall of Constantinople 1453: Incredible Details They Never Taught You",
+   "description": "How did 21-year-old Sultan Mehmed break walls no army had crossed for a thousand years? The giant Orban cannon, ships sailing over land, the Golden Horn chain and the empire's last night, told as a cartoon with real historical detail."
+  },
+  "es": {
+   "title": "La caída de Constantinopla 1453: detalles increíbles que no te contaron",
+   "description": "¿Cómo superó el sultán Mehmed, con 21 años, murallas que ningún ejército cruzó en mil años? El cañón gigante, barcos que cruzaron por tierra y la última noche de un imperio, en dibujos animados."
+  },
+  "pt": {
+   "title": "A Queda de Constantinopla 1453: detalhes incríveis que a escola não contou",
+   "description": "Como o sultão Mehmed, aos 21 anos, venceu muralhas que nenhum exército atravessou em mil anos? O canhão gigante, navios por terra e a última noite de um império, em desenho animado."
+  },
+  "de": {
+   "title": "Der Fall Konstantinopels 1453: Unglaubliche Details, die man dir nie erzählt hat",
+   "description": "Wie überwand der 21-jährige Sultan Mehmed Mauern, die tausend Jahre lang keine Armee bezwang? Die Riesenkanone, Schiffe über Land und die letzte Nacht eines Reiches als Zeichentrick."
+  },
+  "ru": {
+   "title": "Падение Константинополя 1453: невероятные детали, о которых не рассказывали в школе",
+   "description": "Как 21-летний султан Мехмед преодолел стены, которые тысячу лет не мог взять никто? Гигантская пушка, корабли по суше и последняя ночь империи в мультфильме."
+  },
+  "ar": {
+   "title": "فتح القسطنطينية 1453: تفاصيل مذهلة لم تُدرَّس لك",
+   "description": "كيف تجاوز السلطان محمد ذو الـ21 عامًا أسوارًا لم يعبرها جيش منذ ألف عام؟ المدفع العملاق والسفن التي سارت على اليابسة والليلة الأخيرة لإمبراطورية، بأسلوب الرسوم المتحركة."
+  },
+  "hi": {
+   "title": "कॉन्स्टेंटिनोपल की विजय 1453: अविश्वसनीय बातें जो आपको कभी नहीं बताई गईं",
+   "description": "21 साल के सुल्तान मेहमद ने हज़ार साल से अजेय दीवारें कैसे पार कीं? विशाल तोप, ज़मीन पर चलते जहाज़ और एक साम्राज्य की आख़िरी रात, कार्टून में।"
+  },
+  "id": {
+   "title": "Penaklukan Konstantinopel 1453: Detail Luar Biasa yang Tak Diajarkan di Sekolah",
+   "description": "Bagaimana Sultan Mehmed yang berusia 21 tahun menembus tembok yang seribu tahun tak tertembus? Meriam raksasa, kapal yang berlayar di darat, dan malam terakhir sebuah kekaisaran, dalam kartun."
   }
+ },
+ "yeniden": true
 }

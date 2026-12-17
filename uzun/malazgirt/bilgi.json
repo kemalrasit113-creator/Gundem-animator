@@ -1,11 +1,72 @@
 {
-  "title": "Malazgirt 1071: Okulda Anlatılmayan İnanılmaz Detaylar",
-  "description": "1071'de Alparslan, kendisinden çok daha büyük Bizans ordusunu nasıl yendi? Beyaz kefen, hilal taktiği ve sahte kaçış, Romanos Diyojen'i arkadan vuran ihanet, esir imparatorla yapılan o şaşırtıcı sohbet ve Anadolu'nun kapılarının açılışı. Malazgirt Meydan Muharebesi'ni çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
-  "tags": ["Malazgirt", "Malazgirt Meydan Muharebesi", "1071", "Alparslan", "Romanos Diyojen", "Büyük Selçuklu", "Bizans", "tarih", "hilal taktiği", "animasyon"],
-  "chapters": {
-    "giris": "Giriş", "alparslan": "Cesur aslan: Alparslan", "romanos": "İmparator Romanos Diyojen", "ordu": "Dev Bizans ordusu", "halep": "Halep'ten dönüş",
-    "atli": "Türk atlı okçuları", "bolunme": "Ordu ikiye bölünüyor", "elci": "Reddedilen barış", "kefen": "Beyaz kefen", "hilal": "Hilal taktiği",
-    "donus": "Dönüş ve ihanet", "esir": "Esir imparator", "sohbet": "Tarihin en ünlü sohbeti", "anlasma": "Anlaşma", "ihanet": "Romanos'un sonu",
-    "alparslanson": "Alparslan'ın sonu", "sonra": "Malazgirt'ten sonra", "sonuc": "Sonuç"
+ "title": "Malazgirt 1071: Okulda Anlatılmayan İnanılmaz Detaylar",
+ "description": "1071'de Alparslan, kendisinden çok daha büyük Bizans ordusunu nasıl yendi? Beyaz kefen, hilal taktiği ve sahte kaçış, Romanos Diyojen'i arkadan vuran ihanet, esir imparatorla yapılan o şaşırtıcı sohbet ve Anadolu'nun kapılarının açılışı. Malazgirt Meydan Muharebesi'ni çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "tags": [
+  "Malazgirt",
+  "Malazgirt Meydan Muharebesi",
+  "1071",
+  "Alparslan",
+  "Romanos Diyojen",
+  "Büyük Selçuklu",
+  "Bizans",
+  "tarih",
+  "hilal taktiği",
+  "animasyon"
+ ],
+ "chapters": {
+  "giris": "Giriş",
+  "alparslan": "Cesur aslan: Alparslan",
+  "romanos": "İmparator Romanos Diyojen",
+  "ordu": "Dev Bizans ordusu",
+  "halep": "Halep'ten dönüş",
+  "atli": "Türk atlı okçuları",
+  "bolunme": "Ordu ikiye bölünüyor",
+  "elci": "Reddedilen barış",
+  "kefen": "Beyaz kefen",
+  "hilal": "Hilal taktiği",
+  "donus": "Dönüş ve ihanet",
+  "esir": "Esir imparator",
+  "sohbet": "Tarihin en ünlü sohbeti",
+  "anlasma": "Anlaşma",
+  "ihanet": "Romanos'un sonu",
+  "alparslanson": "Alparslan'ın sonu",
+  "sonra": "Malazgirt'ten sonra",
+  "sonuc": "Sonuç"
+ },
+ "soru": "Sence Alparslan'ın zaferindeki en önemli hamle hangisiydi?",
+ "localizations": {
+  "en": {
+   "title": "Battle of Manzikert 1071: Incredible Details They Never Taught You",
+   "description": "How did Alp Arslan defeat a far larger Byzantine army? The white shroud, the crescent tactic and feigned retreat, the betrayal that struck Romanos IV from behind, and his surprising talk with the captured emperor, as a cartoon."
+  },
+  "es": {
+   "title": "La batalla de Manzikert 1071: detalles increíbles que no te contaron",
+   "description": "¿Cómo venció Alp Arslan a un ejército bizantino mucho mayor? La mortaja blanca, la táctica de la media luna, la traición y la sorprendente charla con el emperador capturado, en dibujos animados."
+  },
+  "pt": {
+   "title": "A Batalha de Manzikert 1071: detalhes incríveis que a escola não contou",
+   "description": "Como Alp Arslan venceu um exército bizantino muito maior? A mortalha branca, a tática do crescente, a traição e a conversa surpreendente com o imperador capturado, em desenho animado."
+  },
+  "de": {
+   "title": "Die Schlacht von Manzikert 1071: Unglaubliche Details, die man dir nie erzählt hat",
+   "description": "Wie besiegte Alp Arslan ein viel größeres byzantinisches Heer? Das weiße Totenhemd, die Halbmond-Taktik, der Verrat und das überraschende Gespräch mit dem gefangenen Kaiser als Zeichentrick."
+  },
+  "ru": {
+   "title": "Битва при Манцикерте 1071: невероятные детали, о которых не рассказывали в школе",
+   "description": "Как Алп-Арслан разбил гораздо большую византийскую армию? Белый саван, тактика полумесяца, предательство и удивительный разговор с пленённым императором в мультфильме."
+  },
+  "ar": {
+   "title": "معركة ملاذكرد 1071: تفاصيل مذهلة لم تُدرَّس لك",
+   "description": "كيف هزم ألب أرسلان جيشًا بيزنطيًا أكبر بكثير؟ الكفن الأبيض وتكتيك الهلال والخيانة والحوار المدهش مع الإمبراطور الأسير، بأسلوب الرسوم المتحركة."
+  },
+  "hi": {
+   "title": "मंज़िकर्ट की लड़ाई 1071: अविश्वसनीय बातें जो आपको कभी नहीं बताई गईं",
+   "description": "अल्प अर्सलान ने कहीं बड़ी बीज़ान्टिन सेना को कैसे हराया? सफ़ेद कफ़न, अर्धचंद्र रणनीति, विश्वासघात और बंदी सम्राट से हैरान कर देने वाली बातचीत, कार्टून में।"
+  },
+  "id": {
+   "title": "Pertempuran Manzikert 1071: Detail Luar Biasa yang Tak Diajarkan di Sekolah",
+   "description": "Bagaimana Alp Arslan mengalahkan pasukan Bizantium yang jauh lebih besar? Kain kafan putih, taktik bulan sabit, pengkhianatan, dan percakapan mengejutkan dengan kaisar yang ditawan, dalam kartun."
   }
+ },
+ "yeniden": true
 }
