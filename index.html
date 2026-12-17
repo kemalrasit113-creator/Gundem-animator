@@ -70,17 +70,53 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .empty{padding:24px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
 .chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px;color:var(--mute)}
 .chk input{min-height:auto;width:20px;height:20px}
-@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+::selection{background:var(--yel);color:#1a1400}
+html{scrollbar-color:var(--line) var(--bg);accent-color:var(--yel);caret-color:var(--yel)}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.f{fill:currentColor;stroke:none}
+h2 .ic{color:var(--yel);margin-right:6px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s ease-out,transform .15s ease-out,border-color .15s ease-out}
+button:not(:disabled):hover{filter:brightness(1.15)}
+button:not(:disabled):active{transform:translateY(1px)}
+button:disabled{filter:saturate(.25)}
+.row>div>select,.row>div>input{width:100%}
+a{text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nav a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--yel);font-weight:700;font-size:14px;text-decoration:none;transition:border-color .15s ease-out}
+.nav a:hover{border-color:var(--yel)}
+details summary{gap:8px}
+.pk,.tr{transition:border-color .15s ease-out}
+.pk:hover,.tr:hover{border-color:#3a4070}
+.pk.sel{border-color:var(--yel);box-shadow:0 0 0 1px var(--yel)}
+input[type=file]{padding:6px 8px;color:var(--mute)}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--ink);background:#232848;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin-right:12px;cursor:pointer}
+.mon .row{align-items:stretch}
+.mon #btnPlay{flex:0 0 auto;padding-inline:18px}
+header>div:first-child{flex:1 1 100%}
+button{text-align:center}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}button,.nav a,.pk,.tr{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M7 4v5M12 4v5M17 4v5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></symbol>
+</svg>
 <header>
   <div>
     <h1><span class="live"><i></i>GÜNDEM</span>Animatör</h1>
-    <div class="small">Viral magazin konularını yakala → yapay zekâ senaryo yazsın ve seslendirsin → hareketli çizgi film videosu hazır. · <a href="studio.html" style="color:var(--yel);font-weight:700">🎬 Kendi gerçekçi animasyonunu yap (Stüdyo)</a> · <a href="kazi.html" style="color:var(--yel);font-weight:700">⛏ Evinin altını kazarsan (3D kesit)</a></div>
+    <div class="small">Viral magazin konularını yakala → yapay zekâ senaryo yazsın ve seslendirsin → hareketli çizgi film videosu hazır.</div>
+    <nav class="nav" aria-label="Diğer araçlar"><a href="studio.html"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Kendi gerçekçi animasyonunu yap (Stüdyo)</a><a href="kazi.html"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Evinin altını kazarsan (3D kesit)</a></nav>
   </div>
   <details style="flex:1 1 420px" id="setbox">
-    <summary>⚙ API ayarları (ücretsiz)</summary>
+    <summary><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>API ayarları (ücretsiz)</summary>
     <div class="keys">
       <div><label for="ytKey">YouTube Data API anahtarı</label><input id="ytKey" type="password" placeholder="AIza..." autocomplete="off">
         <div class="small"><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Ücretsiz al</a> · günlük 10.000 birim</div></div>
@@ -101,8 +137,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <div class="wrap">
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
-      <h2 style="margin:0;flex:1 1 auto">⚡ Bugünün videosu · YouTube'un en viral konusu</h2>
-      <button id="btnPack" style="flex:0 0 auto">↻ Yeniden hazırla</button>
+      <h2 style="margin:0;flex:1 1 auto"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Bugünün videosu · YouTube'un en viral konusu</h2>
+      <button id="btnPack" style="flex:0 0 auto"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Yeniden hazırla</button>
     </div>
     <div id="pack"><div class="empty" style="grid-column:1/-1">YouTube anahtarını girince uygulama her gün açılışta en hızlı yayılan magazin & eğlence konusunu seçip senaryosunu hazırlar.</div></div>
     <div id="packStatus" class="small" style="margin-top:8px"></div>
@@ -122,10 +158,10 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   </div>
 
   <div class="card" style="margin-top:16px">
-    <h2>🎬 Videodan özgün animasyon</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Videodan özgün animasyon</h2>
     <div class="small" style="margin-bottom:8px">Bir video yükle: yapay zekâ izler, konusunu ve bilgilerini çıkarır, sonra <b>kendi cümleleriyle, kendi 3D sahnesiyle</b> yepyeni bir animasyon yapar. Anlatıcı kanalın sunucusudur. Orijinal videonun görüntüsü, sesi, müziği ve metni kullanılmaz.</div>
     <input id="vidFile" type="file" accept="video/*" style="width:100%">
-    <div class="row" style="margin-top:10px"><button class="go" id="btnVid">🎬 Videoyu analiz et ve animasyona çevir</button></div>
+    <div class="row" style="margin-top:10px"><button class="go" id="btnVid"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Videoyu analiz et ve animasyona çevir</button></div>
     <div id="vidInfo" class="small" style="margin-top:8px"></div>
   </div>
 
@@ -143,7 +179,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
       <div><label for="tone">Ton</label><select id="tone"><option>komik ve esprili</option><option>magazin muhabiri gibi heyecanlı</option><option>bilgilendirici</option><option>dramatik</option></select></div>
       <div><label for="nsc">Sahne sayısı</label><select id="nsc"><option>5</option><option selected>7</option><option>9</option></select></div>
     </div>
-    <div class="row" style="margin-top:12px"><button class="go" id="btnMake">✦ Animasyonu üret</button></div>
+    <div class="row" style="margin-top:12px"><button class="go" id="btnMake"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Animasyonu üret</button></div>
     <div id="status"></div>
     <div class="bar"><i id="prog"></i></div>
     <div id="scenes"></div>
@@ -154,8 +190,8 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   <h2>3 · Monitör</h2>
   <canvas id="cv" width="1080" height="1920"></canvas>
   <div class="row">
-    <button id="btnPlay" disabled>▶ Oynat</button>
-    <button id="btnRec" class="ok" disabled>⏺ Sesli videoyu oluştur</button>
+    <button id="btnPlay" disabled><svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg>Oynat</button>
+    <button id="btnRec" class="ok" disabled><svg class="ic f" aria-hidden="true"><use href="#i-rec"/></svg>Sesli videoyu oluştur</button>
   </div>
   <label class="chk"><input type="checkbox" id="music" checked> Arka plan müziği</label>
   <div class="small">Kayıt sırasında ekranı açık ve bu sekmede tut.</div>
@@ -984,7 +1020,7 @@ async function renderSfx(){
   whoosh(segs[segs.length-1].start-.05);
   return await oc.startRendering();
 }
-function stopAll(){cancelAnimationFrame(raf);playing=false;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];$('btnPlay').textContent='▶ Oynat'}
+function stopAll(){cancelAnimationFrame(raf);playing=false;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];$('btnPlay').innerHTML='<svg class="ic f" aria-hidden="true"><use href="#i-play"/></svg>Oynat'}
 function play(onEnd){
   stopAll();const ac=audio();ac.resume();playing=true;
   const out=ac.createGain();out.connect(ac.destination);out.connect(dest);
@@ -996,7 +1032,7 @@ function play(onEnd){
     s.connect(g).connect(out);s.start(startAt);srcs.push(s)}
   const loop=()=>{const t=ac.currentTime-startAt;if(t>=total){frame(total-0.01);stopAll();onEnd&&onEnd();return}frame(Math.max(0,t));raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
 }
-$('btnPlay').onclick=()=>{if(playing){stopAll();return}$('btnPlay').textContent='■ Durdur';play()};
+$('btnPlay').onclick=()=>{if(playing){stopAll();return}$('btnPlay').innerHTML='<svg class="ic f" aria-hidden="true"><use href="#i-stop"/></svg>Durdur';play()};
 
 /* ================= 6. KAYIT / İNDİR / PAYLAŞ ================= */
 function recordVideo(){return new Promise(async(res,rej)=>{
@@ -1078,7 +1114,7 @@ async function analyzeVideo(file){
   status('Yapay zekâ kareleri inceliyor…',10);return ask(frames.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})))}
 $('btnVid').onclick=async()=>{
   const file=$('vidFile').files[0];if(!file){status('Önce bir video seç.');return}
-  if(!$('gmKey').value.trim()){status('Videoyu izleyebilmesi için ⚙ Ayarlar\'a ücretsiz Gemini API anahtarını eklemelisin.');return}
+  if(!$('gmKey').value.trim()){status('Videoyu izleyebilmesi için API ayarlarına ücretsiz Gemini API anahtarını eklemelisin.');return}
   audio();$('btnVid').disabled=$('btnMake').disabled=true;
   try{const a=await analyzeVideo(file);if(!a||!a.konu)throw new Error('Video anlaşılamadı');
     $('vidInfo').innerHTML='<b>Videonun konusu:</b> '+esc(a.konu)+'<br><b>Yeni anlatım açısı:</b> '+esc(a.yeni_aci||'-');
@@ -1122,7 +1158,7 @@ function renderPack(){
     return`<button class="pk${i===selIdx?' sel':''}" data-p="${i}"><div class="th" ${th}></div><div><b>${esc(it.story?.title||it.v.title)}</b><span class="small">🔥 ${fmt(Math.round(it.v.speed))} izlenme/saat</span><br>${st}</div></button>`}).join('');
 }
 async function buildPack(force){
-  if(!$('ytKey').value.trim()){$('packStatus').textContent='Günlük paket için ⚙ ayarlardan YouTube anahtarını gir.';return}
+  if(!$('ytKey').value.trim()){$('packStatus').textContent='Günlük paket için API ayarlarından YouTube anahtarını gir.';return}
   if(!force&&pack&&pack.date===today()&&pack.region===$('region').value&&pack.items.every(it=>it.story)){renderPack();$('packStatus').textContent='Bugünün paketi hazır. Bir karta dokunarak aç.';return}
   $('btnPack').disabled=true;$('packStatus').textContent='YouTube\'un en hızlı yayılan videoları taranıyor…';
   try{
@@ -1152,7 +1188,7 @@ $('themes3d').innerHTML='Örnek konular: '+THEMES3D.map(x=>`<a href="#" data-th3
 $('themes3d').addEventListener('click',e=>{const a=e.target.closest('[data-th3]');if(a){e.preventDefault();$('topic').value=a.dataset.th3}});
 $('style').addEventListener('change',styleUI);styleUI();
 // açılış
-cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H);cx.fillStyle='#262b4a';cx.font='700 40px Inter';cx.fillText('Monitör hazır',220,640);
+cx.setTransform(SC,0,0,SC,0,0);cx.fillStyle='#0d1020';cx.fillRect(0,0,W,H);cx.fillStyle='#3a4070';cx.font='700 40px Inter, sans-serif';cx.textAlign='center';cx.fillText('Monitör hazır',W/2,H/2);cx.textAlign='left';
 renderPack();buildPack(false);
 async function mixWav(){
   const sr=48000,n=Math.ceil(total*sr),oc=new OfflineAudioContext(2,n,sr);
