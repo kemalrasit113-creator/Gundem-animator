@@ -791,7 +791,7 @@ const mouth = (p, kind, mx, my, u, k = 1)=>{
     }
 };
 const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false)=>{
-    const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
+    const u = W / 100, F = typeof expr === "string" ? FACE[expr] : expr, fx = cx + 7 * u * facing;
     const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
     for (const side of [
         -1,

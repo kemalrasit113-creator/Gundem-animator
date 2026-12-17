@@ -152,6 +152,12 @@ export const romanFront = (p, key, opts = {}) => {
     }
   };
   const arms = [arm(-1, L), arm(1, R)];
+  if (opts.aw !== undefined) { // living arms: elbow + hand drift (gesturing / swinging)
+    const A = opts.awA ?? 1;
+    arms.forEach((a, i) => { const ph = opts.aw + i * 2.1, k = (i ? 1 : -1);
+      a.pts = [a.pts[0], [a.pts[1][0] + k * Math.sin(ph) * 4 * u * A, a.pts[1][1] + Math.cos(ph * 1.3) * 3 * u * A],
+        [a.pts[2][0] + k * Math.sin(ph) * 9 * u * A, a.pts[2][1] + Math.cos(ph * 1.1) * 7 * u * A]]; });
+  }
   const drawArm = (a) => {
     p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
     const [hx, hy] = a.pts[2];
@@ -261,7 +267,7 @@ export const romanFront = (p, key, opts = {}) => {
     p.clip(bd, () => { for (let i = -3; i <= 3; i++) p.stroke([[cx + i * 9 * u, hc + 0.45 * H.b], [cx + i * 7 * u, hc + 1.35 * H.b]], 1.2 * u, "#c9c4bb"); });
     p.inkRing(bd, ow * 0.8, thick);
   }
-  faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
+  faceFront(p, cx, hc, W, opts.mouth && FACE[expr] ? { ...FACE[expr], mouth: opts.mouth } : expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
   if (O.brows) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 14 * u, hc - 20 * u, 11 * u, 5 * u, O.brows, 2 * u);
   if (O.glasses) { const fx = cx + 7 * u * facing; for (const sd of [-1, 1]) p.ell(fx + sd * 13 * u, hc, 10 * u, 9 * u, null, 2.6 * u); p.stroke([[fx - 3 * u, hc - u], [fx + 3 * u, hc - u]], 2.4 * u); }
   if (O.hat && !helmet) headwear(p, O, H, cx, hc, light, u, ow);

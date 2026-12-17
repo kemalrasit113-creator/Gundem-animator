@@ -34,7 +34,7 @@ function wallLine(ctx, { x0 = -90, x1 = 90 } = {}) {
     towers.push({ t, flag });
   }
   // moat + gate
-  const moat = add(new THREE.PlaneGeometry(len, 6), toon({ color: '#3d5a62' }), (x0 + x1) / 2, 0.03, 13, g, { cast: false }); moat.rotation.x = -Math.PI / 2;
+  const moat = add(new THREE.PlaneGeometry(len, 6), toon({ color: '#4f8590' }), (x0 + x1) / 2, 0.03, 13, g, { cast: false }); moat.rotation.x = -Math.PI / 2;
   add(tbox(len, 0.6, 0.5, 2), BR, (x0 + x1) / 2, 0.3, 16.2, g);
   const gate = add(tbox(3.2, 5, 0.3, 1), M.door, 0, 2.5, 2.05, g);
   // breach: a block of the inner wall that can crumble (pivot group)
@@ -92,7 +92,7 @@ function galata(ctx, x, z) {
 function makeMap(ctx) {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 2048; const g = c.getContext('2d');
   const tex = ctx.P.tex(c); tex.wrapS = tex.wrapT = ctx.THREE.ClampToEdgeWrapping;
-  const mesh = ctx.add(new ctx.THREE.PlaneGeometry(40, 40), new ctx.THREE.MeshBasicMaterial({ map: tex }), LOC.harita[0], 0.02, 0, ctx.world, { cast: false }); mesh.rotation.x = -Math.PI / 2;
+  const mesh = ctx.add(new ctx.THREE.PlaneGeometry(40, 40), new ctx.THREE.MeshBasicMaterial({ map: tex }), LOC.harita[0], 0.12, 0, ctx.world, { cast: false }); mesh.rotation.x = -Math.PI / 2;
   const land = '#e8d6a8', sea = '#7fb2c8', ink = '#3a2a22';
   const poly = (pts, fill, w = 6) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = fill; g.fill(); g.lineWidth = w; g.strokeStyle = ink; g.stroke(); };
   const line = (pts, col, w, dash = []) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.setLineDash(dash); g.lineWidth = w; g.strokeStyle = col; g.stroke(); g.setLineDash([]); };
@@ -123,8 +123,8 @@ function makeMap(ctx) {
 }
 
 export function buildWorld(ctx) {
-  const { THREE, M, P, add, tbox, toon } = ctx;
-  S.ground(ctx, { size: 6000, mat: 'grass', tile: 7 });
+  const { THREE, M, P, add, tbox, box, toon } = ctx;
+  S.ground(ctx, { size: 6000, mat: 'grass', tile: 7, y: -0.08 });
   // ---------------- SUR (land walls) ----------------
   const WL = wallLine(ctx, {});
   // city behind (z < 0)
@@ -182,11 +182,41 @@ export function buildWorld(ctx) {
   const mapCv = P.paper('KONSTANTİNOPOLİS', { sub: 'surlar ve kapılar' });
   S.textPlane(ctx, mapCv, { x: SA[0], y: 0.79, z: -1.2, w: 1.0, rx: -Math.PI / 2 });
   S.shelf(ctx, SA[0] - 3.4, -3.35, { seed: 3 }); S.shelf(ctx, SA[0] + 3.4, -3.35, { seed: 7 });
+  { // Ottoman study dressing: çini tile band, carpet, cushioned sedir, arched niche
+    const tileA = toon({ color: '#2f6a9a' }), tileB = toon({ color: '#f2efe8' });
+    for (let i = 0; i < 30; i++) add(box(0.3, 0.3, 0.03), i % 2 ? tileA : tileB, SA[0] - 4.35 + i * 0.3, 1.3, -3.39, ctx.world, { cast: false });
+    for (let i = 0; i < 30; i++) add(box(0.3, 0.3, 0.03), i % 2 ? tileB : tileA, SA[0] - 4.35 + i * 0.3, 1.6, -3.39, ctx.world, { cast: false });
+    const carpet = add(new THREE.PlaneGeometry(4.2, 3.2), toon({ color: '#9a2a2a' }), SA[0], 0.045, -0.4, ctx.world, { cast: false }); carpet.rotation.x = -Math.PI / 2;
+    const inner = add(new THREE.PlaneGeometry(3.4, 2.4), toon({ color: '#c8a050' }), SA[0], 0.05, -0.4, ctx.world, { cast: false }); inner.rotation.x = -Math.PI / 2;
+    const inner2 = add(new THREE.PlaneGeometry(3.0, 2.0), toon({ color: '#2a3a6a' }), SA[0], 0.055, -0.4, ctx.world, { cast: false }); inner2.rotation.x = -Math.PI / 2;
+    for (const s of [-1, 1]) { add(tbox(1.8, 0.45, 0.8, 1), toon({ color: '#2f6a4a' }), SA[0] + s * 3.3, 0.23, -0.2, ctx.world); add(tbox(1.8, 0.5, 0.2, 1), toon({ color: '#c0353a' }), SA[0] + s * 3.3, 0.7, -0.55, ctx.world); }
+  }
   S.lamp(ctx, SA[0] - 0.6, 2.2, 0.5, { intensity: 8, dist: 7 }); S.lamp(ctx, SA[0] + 2.5, 2.6, 1.5, { intensity: 5, dist: 8 });
   const BZ = LOC.biz;
   S.room(ctx, { x: BZ[0], z: 0, w: 10, d: 8, h: 5, wall: 'marble', floor: 'tiles' });
-  add(tbox(1.6, 2.2, 1.0, 1), toon({ color: '#d9a845' }), BZ[0], 1.1, -3.2, ctx.world); // throne
-  add(tbox(1.8, 0.4, 1.2, 1), toon({ color: '#6a2a8a' }), BZ[0], 1.2, -3.1, ctx.world);
+  { // Byzantine throne hall: columns, gold mosaic band, purple drapes, raised dais, carved throne
+    const gold = toon({ color: '#d9a845' }), purple = toon({ color: '#5a2a7a', side: THREE.DoubleSide }), porph = toon({ color: '#7a3a4a' }), cush = toon({ color: '#a8322f' });
+    add(tbox(3.6, 0.3, 2.2, 1), M.marble, BZ[0], 0.15, -3.0, ctx.world);                       // dais
+    add(tbox(2.6, 0.2, 1.6, 1), M.marble, BZ[0], 0.4, -3.1, ctx.world);
+    const T0 = [BZ[0], 0.5, -3.25];
+    add(tbox(1.3, 0.12, 0.9, 1), gold, T0[0], T0[1] + 0.55, T0[2] + 0.1, ctx.world);              // seat
+    add(tbox(1.15, 0.1, 0.8, 1), cush, T0[0], T0[1] + 0.66, T0[2] + 0.12, ctx.world);
+    add(tbox(1.3, 1.7, 0.14, 1), gold, T0[0], T0[1] + 1.4, T0[2] - 0.38, ctx.world);              // high back
+    add(new THREE.CylinderGeometry(0.65, 0.65, 0.14, 20, 1, false, -Math.PI / 2, Math.PI), gold, T0[0], T0[1] + 2.25, T0[2] - 0.38, ctx.world).rotation.x = Math.PI / 2;
+    add(tbox(0.9, 1.2, 0.05, 1), cush, T0[0], T0[1] + 1.35, T0[2] - 0.3, ctx.world);              // back cushion
+    for (const s of [-1, 1]) { add(tbox(0.14, 0.5, 0.85, 1), gold, T0[0] + s * 0.62, T0[1] + 0.85, T0[2] + 0.08, ctx.world);   // arms
+      add(new THREE.SphereGeometry(0.1, 10, 8), gold, T0[0] + s * 0.62, T0[1] + 1.12, T0[2] + 0.5, ctx.world);
+      for (const dz of [-0.3, 0.45]) add(new THREE.CylinderGeometry(0.07, 0.09, 0.55, 8), gold, T0[0] + s * 0.55, T0[1] + 0.27, T0[2] + dz, ctx.world); }
+    for (const s of [-1, 1]) for (const zz of [-3.4, -1.2, 1.0]) {                                 // porphyry columns with gold capitals
+      add(new THREE.CylinderGeometry(0.28, 0.3, 4.4, 14), porph, BZ[0] + s * 4.3, 2.2, zz, ctx.world);
+      add(tbox(0.8, 0.3, 0.8, 1), gold, BZ[0] + s * 4.3, 4.55, zz, ctx.world); add(tbox(0.8, 0.25, 0.8, 1), M.marble, BZ[0] + s * 4.3, 0.12, zz, ctx.world); }
+    add(box(10, 0.5, 0.05), gold, BZ[0], 3.9, -3.88, ctx.world, { cast: false });                  // mosaic band
+    for (let i = 0; i < 18; i++) add(box(0.22, 0.22, 0.04), toon({ color: ['#3f6a9a', '#a8322f', '#2f6a4a'][i % 3] }), BZ[0] - 4.6 + i * 0.54, 3.9, -3.85, ctx.world, { cast: false });
+    for (const s of [-1, 1]) { const dr = add(new THREE.PlaneGeometry(1.4, 4.6, 6, 1), purple, BZ[0] + s * 2.2, 2.4, -3.82, ctx.world, { cast: false });
+      const p = dr.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.12 * Math.sin(p.getX(i) * 9)); p.needsUpdate = true; dr.geometry.computeVertexNormals(); }
+    add(new THREE.CircleGeometry(1.2, 32), gold, BZ[0], 3.2, -3.84, ctx.world, { cast: false });       // imperial disc behind throne
+    const rug = add(new THREE.PlaneGeometry(2, 5), toon({ color: '#7a2a3a' }), BZ[0], 0.04, 0.2, ctx.world, { cast: false }); rug.rotation.x = -Math.PI / 2;
+  }
   S.lamp(ctx, BZ[0], 3.5, 0, { intensity: 10, dist: 10 });
   // ---------------- DOKUM (foundry + road to the city) ----------------
   const D0 = LOC.dokum;

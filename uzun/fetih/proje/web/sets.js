@@ -89,14 +89,57 @@ export function forest(ctx, { area = [-80, -20, -60, 60], n = 30, seed = 44, y =
 
 // ---------------------------------------------------------------- buildings
 /** gabled house. mat: plaster | plaster2 | brick | stone | wood colour; roof: material or colour */
-export function house(ctx, x, z, { w = 5, d = 5, h = 4, rot = 0, y = 0, mat = 'plaster', roof = 'roof', door = true, windows = true, chimney = false, lit = false, ...o } = {}) {
+const _hm = {}; const hmat = (ctx, c) => _hm[c] || (_hm[c] = ctx.toon({ color: c }));
+const PLASTER = ['#efe3c8', '#e6cfa4', '#d9a77e', '#c98a6a', '#e9dccb', '#cdbb9a', '#b8c4c2'];
+/** period house (Ottoman/Byzantine town): stone ground floor, plaster upper floor with timber frame and an overhang,
+ *  framed windows with shutters, arched door, eaved tile roof. detail: 0 = simple box, 1 = village, 2 = full */
+export function house(ctx, x, z, { w = 5, d = 5, h = 4, rot = 0, y = 0, mat = 'plaster', roof = 'roof', door = true, windows = true, chimney = false, lit = false, detail = 2, ...o } = {}) {
   const { THREE, M, add, box, tbox } = ctx, g = grp(ctx, o, x, y, z, rot);
-  add(tbox(w, h, d, 2), matOf(ctx, mat), 0, h / 2, 0, g);
-  const rf = add(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.5, 1.8, 4), matOf(ctx, roof), 0, h + 0.9, 0, g); rf.rotation.y = Math.PI / 4;
-  rf.scale.set(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
-  if (door) add(box(0.9, 1.8, 0.1), M.door, 0, 0.9, d / 2 + 0.03, g, { cast: false });
-  if (windows) for (const s of [-1, 1]) add(box(0.6, 0.7, 0.1), lit ? M.glowWarm : M.window, s * w * 0.3, h * 0.62, d / 2 + 0.03, g, { cast: false });
-  if (chimney) add(tbox(0.6, 1.6, 0.6, 1), M.brick, w * 0.25, h + 1.2, 0, g);
+  const sd = Math.abs(Math.round(x * 13.7 + z * 7.3)), pick = (n, k = 0) => (sd * 31 + k * 17) % n;
+  if (detail === 0) {
+    add(tbox(w, h, d, 2), matOf(ctx, mat), 0, h / 2, 0, g);
+    const rf = add(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.5, 1.8, 4), matOf(ctx, roof), 0, h + 0.9, 0, g); rf.rotation.y = Math.PI / 4;
+    rf.scale.set(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
+    return g;
+  }
+  const wood = hmat(ctx, ['#5a3a24', '#6a4630', '#4a3020'][pick(3, 1)]), shutter = hmat(ctx, ['#5d7a4a', '#7a3a2a', '#3f5a6a', '#6a4630'][pick(4, 2)]);
+  const plaster = mat === 'plaster' || mat === 'plaster2' ? hmat(ctx, PLASTER[pick(PLASTER.length, 3)]) : matOf(ctx, mat);
+  const g0 = Math.min(2.6, h * 0.45), oh = detail > 1 ? 0.45 : 0.25, h1 = h - g0;
+  add(tbox(w, g0, d, 2), M.stone, 0, g0 / 2, 0, g);                                        // stone ground floor
+  add(tbox(w, h1, d + oh, 2), plaster, 0, g0 + h1 / 2, oh / 2, g);                           // overhanging upper floor
+  add(box(w + 0.12, 0.22, d + oh + 0.12), wood, 0, g0 + 0.05, oh / 2, g, { cast: false });   // floor beam
+  const fz = d / 2 + oh + 0.03;
+  for (const sx of [-1, 1]) add(box(0.18, h1, 0.18), wood, sx * (w / 2 - 0.02), g0 + h1 / 2, fz - 0.06, g, { cast: false }); // corner posts
+  if (detail > 1) { // brackets under the overhang + timber frame on the front
+    for (let i = 0; i < 4; i++) { const bx = -w / 2 + 0.4 + i * (w - 0.8) / 3, br = add(box(0.14, 0.7, 0.14), wood, bx, g0 - 0.3, d / 2 + oh * 0.45, g, { cast: false }); br.rotation.x = -0.6; }
+    add(box(w, 0.12, 0.06), wood, 0, g0 + h1 * 0.5, fz, g, { cast: false });
+    for (const sx of [-1, 1]) { const dg = add(box(0.1, h1 * 0.62, 0.06), wood, sx * (w / 2 - 0.45), g0 + h1 * 0.26, fz, g, { cast: false }); dg.rotation.z = sx * 0.55; }
+  }
+  // roof with eaves + ridge
+  const ew = w + 1.0, ed = d + oh + 1.0, rh = 1.2 + w * 0.12;
+  const rf = add(new THREE.ConeGeometry(Math.hypot(ew, ed) / 2, rh, 4, 1), matOf(ctx, roof), 0, h + rh / 2, oh / 2, g); rf.rotation.y = Math.PI / 4;
+  rf.scale.set(ew / Math.hypot(ew, ed) * 1.414, 1, ed / Math.hypot(ew, ed) * 1.414);
+  add(box(ew + 0.05, 0.12, ed + 0.05), wood, 0, h + 0.04, oh / 2, g, { cast: false }); // eave board
+  // windows: upper floor row (with shutters), small ground windows
+  if (windows) {
+    const n = Math.max(2, Math.floor(w / 2.1)), glass = lit ? M.glowWarm : M.window;
+    for (let i = 0; i < n; i++) {
+      const wx = -w / 2 + (i + 0.5) * w / n, wy = g0 + h1 * 0.55;
+      add(box(0.78, 1.0, 0.08), glass, wx, wy, fz + 0.01, g, { cast: false });
+      if (detail > 1) {
+        add(box(0.96, 0.1, 0.14), wood, wx, wy + 0.55, fz + 0.03, g, { cast: false }); add(box(1.0, 0.1, 0.2), wood, wx, wy - 0.55, fz + 0.05, g, { cast: false });
+        add(box(0.06, 1.0, 0.1), wood, wx, wy, fz + 0.04, g, { cast: false });
+        for (const sx of [-1, 1]) add(box(0.4, 1.0, 0.05), shutter, wx + sx * 0.62, wy, fz + 0.05, g, { cast: false });
+      }
+    }
+    if (detail > 1) for (const sx of [-1, 1]) add(box(0.5, 0.4, 0.08), glass, sx * w * 0.32, g0 * 0.6, d / 2 + 0.03, g, { cast: false });
+  }
+  if (door) { // arched door in a stone frame + step
+    add(box(1.0, 1.75, 0.1), M.door, 0, 0.88, d / 2 + 0.04, g, { cast: false });
+    const arch = add(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 12, 1, false, 0, Math.PI), M.door, 0, 1.75, d / 2 + 0.04, g, { cast: false }); arch.rotation.set(Math.PI / 2, 0, Math.PI / 2);
+    if (detail > 1) { add(box(1.4, 0.15, 0.5), M.stone, 0, 0.07, d / 2 + 0.25, g, { cast: false }); add(box(1.3, 0.14, 0.14), M.stone, 0, 2.3, d / 2 + 0.06, g, { cast: false }); }
+  }
+  if (chimney || (detail > 1 && pick(3, 5) === 0)) add(tbox(0.6, 1.8, 0.6, 1), M.brick, w * 0.28, h + rh * 0.6, 0, g);
   return g;
 }
 /** cluster of houses around a centre, facing roughly toward it */
@@ -105,7 +148,7 @@ export function village(ctx, { cx = 0, cz = 0, n = 8, radius = [12, 40], seed = 
   for (let i = 0; i < n; i++) {
     const a = r() * Math.PI * 2, d = radius[0] + r() * (radius[1] - radius[0]), x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d;
     if (avoid.some(([ax, az, ar]) => Math.hypot(x - ax, z - az) < ar)) continue;
-    out.push(house(ctx, x, z, { w: 4 + r() * 3, d: 4 + r() * 2.5, h: 3.2 + r() * 2.4, rot: Math.atan2(cx - x, cz - z) + (r() - 0.5) * 0.4, y, mat: mats[i % mats.length], lit, chimney: r() < 0.3, ...o }));
+    out.push(house(ctx, x, z, { detail: 1, w: 4 + r() * 3, d: 4 + r() * 2.5, h: 3.2 + r() * 2.4, rot: Math.atan2(cx - x, cz - z) + (r() - 0.5) * 0.4, y, mat: mats[i % mats.length], lit, chimney: r() < 0.3, ...o }));
   }
   return out;
 }
@@ -156,7 +199,7 @@ export function temple(ctx, { x = 0, y = 0, z = 0, rot = 0, ...o } = {}) {
  *  Put the camera inside (z < d/2). Add lamp() for warm practical light. */
 export function room(ctx, { x = 0, y = 0, z = 0, rot = 0, w = 8, d = 7, h = 3.2, wall = 'wallpaper', floor = 'floorWood', ceiling = true, window: win = true, door = true, skirting = '#5a3a24', ...o } = {}) {
   const { THREE, M, add, tbox, box } = ctx, g = grp(ctx, o, x, y, z, rot), wm = matOf(ctx, wall), out = { group: g };
-  const fl = add(new THREE.PlaneGeometry(w, d), tiled(ctx, matOf(ctx, floor), w / 2, d / 2), 0, 0.001, 0, g, { cast: false }); fl.rotation.x = -P2;
+  const fl = add(new THREE.PlaneGeometry(w, d), tiled(ctx, matOf(ctx, floor), w / 2, d / 2), 0, 0.03, 0, g, { cast: false }); fl.rotation.x = -P2;
   add(tbox(w, h, 0.2, 2), wm, 0, h / 2, -d / 2, g);
   for (const s of [-1, 1]) add(tbox(0.2, h, d, 2), wm, s * w / 2, h / 2, 0, g);
   if (ceiling) add(tbox(w, 0.15, d, 2), M.white, 0, h + 0.07, 0, g, { cast: false });

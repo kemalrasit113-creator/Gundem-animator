@@ -23,7 +23,7 @@ const FOG = { ...LIGHTS.storm, fogNear: 6, fogFar: 90, fog: '#c8ccd4', sky: '#c8
 const army = (c, n, x0, x1, z0, z1, kinds = ['yeniceri', 'yeniceri2'], opt = {}) => {
   for (let i = 0; i < n; i++) {
     const x = lerp(x0, x1, rnd(i, 1)), z = lerp(z0, z1, rnd(i, 2));
-    c.P(kinds[i % kinds.length], { seed: i % 7, expr: opt.expr || (i % 3 ? 'stern' : 'grin'), L: opt.L || (i % 4 === 0 ? 'up' : 'hang'), R: opt.R }, [x + (opt.dx ? opt.dx(i) : 0), opt.y || 0, z + (opt.dz ? opt.dz(i) : 0)], { flip: rnd(i, 3) < 0.5 });
+    c.P(kinds[i % kinds.length], { seed: i % 7, march: !!(opt.dx || opt.dz || opt.march), expr: opt.expr || (i % 3 ? 'stern' : 'grin'), L: opt.L || (i % 4 === 0 ? 'up' : 'hang'), R: opt.R }, [x + (opt.dx ? opt.dx(i) : 0), opt.y || 0, z + (opt.dz ? opt.dz(i) : 0)], { flip: rnd(i, 3) < 0.5 });
   }
 };
 const crowd = (c, n, x0, x1, z0, z1, y = 0, opt = {}) => army(c, n, x0, x1, z0, z1, opt.kinds || ['halk', 'halk2'], { y, expr: opt.expr || 'neutral', L: opt.L || 'hang', ...opt });
@@ -386,9 +386,21 @@ const mkCtx = (S, f, T, out) => {
   const o = off(S), t = tOf(S, f);
   const c = { f, t, T, W: worldAt(f) };
   c.P = (who, opts, pos, extra = {}) => {
-    const sd = opts.seed ?? (pos[0] * 7 + pos[2] * 3) | 0, i = idle(f, sd);
-    const o2 = { seed: sd, blink: blinkAt(f, sd), bob: q(i.bob, 3), tilt: q(i.tilt, 1), headTilt: q(opts.headTilt ?? i.headTilt, 1), ...opts };
-    out.push({ key: who + JSON.stringify(o2), draw: (p) => T.personFront(p, who, o2), x: o[0] + pos[0], y: o[1] + pos[1], z: o[2] + pos[2], ...extra });
+    const sd = opts.seed ?? (pos[0] * 7 + pos[2] * 3) | 0, i = idle(f, sd), k = sd * 1.7;
+    // living idle: bigger breathing/sway, eyes wander, arms gesture, weight shifts side to side
+    const life = { seed: sd, blink: blinkAt(f, sd), bob: q(i.bob * 2.2 + 0.008 * Math.max(0, Math.sin(f * 0.21 + k)), 3), tilt: q(i.tilt * 2.6, 1),
+      headTilt: q(opts.headTilt ?? i.headTilt * 2.2, 1), aw: q(f * 0.11 + k, 2), awA: 1 };
+    if (opts.look === undefined) life.look = q(0.35 * Math.sin(f * 0.023 + k), 2);
+    // the character the shot is about talks: mouth flaps in phrases
+    const near = S.focus && Math.hypot(pos[0] - S.focus[0], pos[2] - S.focus[2]) < 1.6;
+    if ((near || opts.talk) && opts.talk !== false && !['shock', 'snore', 'laugh'].includes(opts.expr)) {
+      const phrase = Math.sin(f * 0.045 + k) > -0.35, m = ['o', 'smile', 'O', 'dash', 'smileWide', 'o'];
+      if (phrase) life.mouth = m[Math.floor((f + sd) / 3) % m.length];
+    }
+    if (opts.march || opts.step) life.step = q(((f * 0.045 + rnd(sd, 9)) % 1), 2);
+    const o2 = { ...life, ...opts };
+    const sway = 0.05 * Math.sin(f * 0.035 + k);
+    out.push({ key: who + JSON.stringify(o2), draw: (p) => T.personFront(p, who, o2), x: o[0] + pos[0] + sway, y: o[1] + pos[1], z: o[2] + pos[2], ...extra });
   };
   c.C = (key, draw, pos, extra = {}) => out.push({ key, draw, x: o[0] + pos[0], y: o[1] + pos[1], z: o[2] + pos[2], ...extra });
   c.FX = (key, draw, pos, s, extra = {}) => out.push({ key, draw, x: o[0] + pos[0], y: o[1] + pos[1], z: o[2] + pos[2], s, blob: false, shadow: false, order: 5, ...extra });

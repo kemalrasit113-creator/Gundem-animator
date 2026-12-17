@@ -17,7 +17,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(40, W / H, 0.08, 1500);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.2, 1500);
 const rx = (a) => a * Math.PI / 180;
 
 // ---------- materials ----------
@@ -167,7 +167,9 @@ const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: `va
       if (card && ds > 0.) continue;            // character cards: never outlined by the world ink
       if (card) ds = 1e4;                        // sky
       vec3 ns = s.rgb*2.-1.;
-      e = max(e, smoothstep(.006, .02, (ds - d)/d));                           // depth jump, near side only
+      vec4 so = texture2D(nd, uv-o); float dso = so.a; if (dot(so.rgb,so.rgb) < .01) dso = dso > 0. ? d : 1e4;
+      float lap = abs(.5*(d/ds + d/dso) - 1.);                                  // 0 on a flat plane (1/depth is linear on screen)
+      e = max(e, smoothstep(.006, .02, (ds - d)/d) * smoothstep(.004, .014, lap)); // depth jump, near side only, not on grazing planes
       if (!card && abs(ds-d)/d < .06) e = max(e, smoothstep(.88, .72, dot(n, ns)) * .9); // crease
     }
     return e * (1. - smoothstep(140., 520., d)*.8);
