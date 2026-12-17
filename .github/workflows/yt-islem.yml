@@ -22,12 +22,11 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          K=$(git diff --name-only HEAD~1 HEAD | grep -m1 'islem.istek' | cut -d/ -f2)
-          node auto/yt-islem.mjs uzun/$K/islem.istek
+          for f in uzun/*/islem.istek; do node auto/yt-islem.mjs "$f"; done
       - name: Kaydet
         if: always()
         run: |
           git config user.name "gundem-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add uzun/*/islem.sonuc
+          git add uzun/*/islem.sonuc; git rm -q --cached uzun/*/islem.istek 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "YouTube işlem sonucu" && (git push || (git pull --rebase && git push)))
