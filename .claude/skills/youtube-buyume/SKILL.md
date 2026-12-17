@@ -1,0 +1,28 @@
+---
+name: youtube-buyume
+description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı) planı. Yeni video konusu seçerken, video formatını değiştirirken, yükleme ayarı yaparken veya izlenme analizi yaparken önce bunu oku.
+---
+
+# YouTube büyüme ve para kazanma kuralları
+
+## Hedef (YPP)
+- 1.000 abone + (12 ayda 4.000 saat uzun video izlenmesi VEYA 90 günde 10 milyon Shorts izlenmesi).
+- Shorts günde ~2.000 izlenme alıyor: 10M Shorts yolu gerçekçi değil. **Ana yol: uzun tarih videoları + Shorts'tan abone.**
+- 4.000 saat ≈ 12 dk'lık videoda ortalama 5 dk izlenmeyle ~48.000 uzun video izlenmesi.
+
+## Kesin kurallar
+1. Uzun videolar **herkese açık** yüklenir (gizli video izlenme saati saymaz). Her uzun videoda: `kapak.jpg` (auto/kapak.py, iki yüz + 2 satır büyük yazı), `soru`, 8 dil `localizations`, bölümler.
+2. Tekrar yasak: aynı konu/yapı/başlık 60 gün içinde tekrar edilmez (run.mjs `benzer()`), öğlen yapısı 10 gün, kazı senaryosu 6 gün, kazı senaryo+mekân hiç.
+3. Akşam psikoloji/sıkıştırma (sim) videosu yok (veri: ortanca 267 izlenme). Akşam: 3D tür (doğa, ne olur, kıyas, tarih).
+4. Her video yorum sorusuyla biter; açıklama soruyla başlar, abone çağrısı içerir.
+5. Telif: sadece kendi çizimimiz, kendi ürettiğimiz müzik/efekt, Gemini TTS sesi. Başkasının videosu, görseli, müziği, marka/karakteri YOK. `containsSyntheticMedia: true`.
+6. YouTube kuralları: yanıltıcı başlık yok (başlıktaki iddia videoda olmalı), tarihte "kaynaklara göre/rivayet" dili, şiddet ve kan gösterilmez, çocuklara yönelik işaretlenmez.
+
+## Konu seçimi (uzun video)
+- Türkiye'de en çok aranan tarih konuları: savaş/fetih, padişah, "okulda anlatılmayan" detay. Başlık kalıbı: "<Olay> <yıl>: Okulda Anlatılmayan İnanılmaz Detaylar".
+- Sıradaki konular (motor varlıklarını yeniden kullanacak sırayla): Preveze 1538 (gemiler), Mohaç 1526, Kanuni'nin Viyana kuşatması, Çanakkale 1915 (Nusret), Osman Bey ve kuruluş, Kurtuluş Savaşı/Sakarya.
+- 2–3 günde bir uzun video. TTS ancak günün 3 Short'u yüklendikten sonra.
+
+## Ölçüm
+- `auto/gecmis.json` views/likes: tür bazında ortanca izlenme haftada bir karşılaştırılır; en kötü tür bırakılır, en iyi tür artırılır.
+- Beğeni oranı hedefi ≥ %2; altındaysa kanca (ilk cümle) ve kapanış sorusu değiştirilir.
