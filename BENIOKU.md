@@ -70,3 +70,12 @@ Yeni şablon (`sablon.js`) eklerken veya değiştirirken her madde kontrol edili
 - **Mekân mantıklı olur:** Köprü iki dağ arasındaki vadide, büyük derenin üstündedir (`vadi`). Dere ufka kadar uzanır, bir anda kesilmez. Su tepelerin içinden geçmez.
 - **Kamera:** Kamera dağın veya yapının içine girmez, görüntüyü kapatan bir şey olmaz. Ölçek doğru olur: dev tepeler, küçük köprü gibi bir hata olmaz.
 - **Yükleme:** Kullanıcı onayı kaldırdı (14 Aralık): videolar doğrudan yüklenir. Önizleme isteğe bağlıdır, repo değişkeni ONAY=1 yapılırsa açılır. Bu yüzden kalite kontrolü şablonda yapılır.
+
+## Uzun tarih videoları: kalite kuralları (Fetih v1–v3 hatalarından)
+Kullanıcı Fetih v3'ü onayladı (17 Aralık): yeni uzun videolar bu düzende yapılır. Her video yüklenmeden önce:
+- **Yeşil titreme yok:** Çim zemini (`y: -0.08`) oda zeminleri (`0.03`) ve harita (`0.12`) altında kalır; kamera `near` 0.2; büyük zemin `PlaneGeometry` bölünmüş olur. Titreme taraması (64x36 gri, kare farkı) çalıştırılır.
+- **Yer kaymaz:** Kamera sahne boyunca neredeyse sabit (`camAt`: oyunculu sahnede `m=0.12`), sadece hafif yaklaşma.
+- **Karakterler canlı:** Kalabalık/ordu dolaşır ve yürür, ana karakterler konuşurken ağız oynatır, el kol hareketi yapar, vurguda zıplar. Hiçbir karakter heykel gibi durmaz.
+- **Binalar gerçekçi:** Taş alt kat, sıvalı üst kat, ahşap kirişler, panjurlu pencereler, saçaklı çatı; saray ve odalar dönemine uygun eşyalı.
+- **Kontrol:** Her bölümden 3 saniyelik kare şeritleri çıkarılıp bakılır (kamera sabit mi, karakterler hareketli mi).
+- **Yükleme:** Gizli yüklenir, yayına alma ve eski sürümleri silme kullanıcıda (API izni sadece yükleme).
