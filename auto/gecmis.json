@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-18",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "neolur",
+  "theme": "Ya okyanusların suyu bir anda tamamen buharlaşsaydı?",
+  "sourceId": "3d-2026-12-18-aksam",
+  "source": "Ya okyanusların suyu bir anda tamamen buharlaşsaydı?",
+  "title": "Okyanuslar Buharlaşırsa Ne Olur?",
+  "hook": "Ya okyanuslar bir anda tamamen buharlaşsaydı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/3fmGibZ8EYw",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-18",
   "slot": "ogle",
   "sablon": "donme_dolap",
   "style": "3d",
