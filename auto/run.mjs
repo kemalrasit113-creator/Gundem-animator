@@ -32,7 +32,7 @@ const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 // Tekrar kontrolü: iki başlık/konu aynı şeyden mi bahsediyor? (anlamlı kelimelerin yarısı ortaksa evet)
 const kelimeler = t => new Set(String(t || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !['nasıl', 'neden', 'nedir', 'yapılır', 'olur', 'olsaydı', 'gerçekten', 'sıfırdan'].includes(w)).map(w => w.slice(0, 5)));
 const benzer = (a, b) => { const x = kelimeler(a), y = kelimeler(b); if (!x.size || !y.size) return false; let o = 0; for (const w of x) if (y.has(w)) o++; return o / Math.min(x.size, y.size) >= 0.5; };
-const yakinBasliklar = (gun = 60) => readJSON(HIST, []).filter(h => h.date && ageDays(h.date) <= gun).flatMap(h => [h.title, h.theme]).filter(Boolean);
+const yakinBasliklar = (gun = 36500) => readJSON(HIST, []).filter(h => h.date && ageDays(h.date) <= gun).flatMap(h => [h.title, h.theme]).filter(Boolean);
 const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 
 /* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
@@ -118,8 +118,8 @@ async function plan3D() {
     log('Akşam türü:', F.ad);
     try { const t = await page.evaluate(([k, r]) => GA.trendFmt(k, r), [fk, recent]); theme = t.theme; src = t.src; log('Trend:', src ? `${src.title} (${src.views} izlenme)` : '-', '→', t.why); }
     catch (e) { log('Trend taraması olmadı, hazır listeden:', e.message); theme = F.hazir.find(x => !recent.includes(x)) || F.hazir[0]; }
-    const eski = yakinBasliklar(60);
-    if (eski.some(t => benzer(t, theme))) { const yeni = F.hazir.find(x => !eski.some(t => benzer(t, x))); log('Konu son 60 günde yapılana benziyor, değiştiriliyor:', theme, '→', yeni || '(hazır listede yeni konu yok)'); if (yeni) theme = yeni; }
+    const eski = yakinBasliklar();
+    if (eski.some(t => benzer(t, theme))) { const yeni = F.hazir.find(x => !eski.some(t => benzer(t, x))); log('Konu daha önce yapılana benziyor, değiştiriliyor:', theme, '→', yeni || '(hazır listede yeni konu yok)'); if (yeni) theme = yeni; }
     log('Konu:', theme);
     let story, err;
     for (let a = 0; a < 3 && !story; a++) {
@@ -138,11 +138,14 @@ async function plan3D() {
     const TANI = { kopru: /asma köprü/i, egik_kopru: /eğik askılı/i, baraj: /baraj/i, gokdelen: /gökdelen/i, ruzgar: /rüzg[aâ]r (santrali|türbini)/i, viyaduk: /viyadü/i, roket: /roket/i, platform: /petrol platform/i, gunes: /güneş (kulesi|santrali)/i, fener: /deniz feneri/i };
     const sablonOf = h => h.sablon || (h.style === '3d' ? Object.keys(TANI).find(k => TANI[k].test(`${h.theme || ''} ${h.title || ''}`)) : undefined);
     const keys = await page.evaluate(() => GA.SABLONLAR()), lastS = k => { const i = hist.findIndex(h => sablonOf(h) === k); return i < 0 ? 1e9 : i; };
-    // Tekrar kuralı: son 10 günde kullanılan yapı seçilmez (hepsi kullanıldıysa en uzun süredir kullanılmayan seçilir)
-    const sinir = new Date(Date.parse(today) - 10 * 864e5).toISOString().slice(0, 10);
-    const yakin = new Set(hist.filter(h => h.date && h.date > sinir && h.date <= today).map(sablonOf).filter(Boolean));
+    // Tekrar kuralı (kesin): bir yapı, bütün yapılar en az bir kez kullanılmadan ASLA tekrar seçilmez.
+    // Hepsi kullanıldıysa yeni tur başlar: en uzun süredir kullanılmayan seçilir (son 30 gündeki hiçbir yapı seçilmez).
+    const kullanilan = new Set(hist.filter(h => h.date && h.date <= today).map(sablonOf).filter(Boolean));
+    const sinir = new Date(Date.parse(today) - 30 * 864e5).toISOString().slice(0, 10);
+    const yakin = keys.every(k => kullanilan.has(k)) ? new Set(hist.filter(h => h.date && h.date > sinir && h.date <= today).map(sablonOf).filter(Boolean)) : kullanilan;
+    if (keys.every(k => kullanilan.has(k))) log('UYARI: bütün inşaat yapıları kullanıldı — yeni şablon eklenmeli (rapor.md)');
     const aday = keys.filter(k => !yakin.has(k));
-    if (!env.SABLON) log('Son 10 günde kullanılan yapılar:', [...yakin].join(', ') || '-', '· seçilebilir:', (aday.length ? aday : keys).join(', '));
+    if (!env.SABLON) log('Kullanılmış yapılar:', [...yakin].join(', ') || '-', '· seçilebilir:', (aday.length ? aday : keys).join(', '));
     const key = env.SABLON ? env.SABLON : [...(aday.length ? aday : keys)].sort((a, b) => lastS(b) - lastS(a))[0], seed = Math.floor(Date.parse(today) / 864e5) + (SLOT === 'aksam' ? 7 : 0);
     log('İnşaat şablonu:', key, '· varyasyon', seed);
     let story, err;
@@ -216,16 +219,15 @@ async function renderSim(p, file) {
 const KAZI_ONCELIK = ['havuz', 'maden', 'sera', 'kutuphane', 'kiler', 'sehir', 'siginak'];
 function kaziSec(SEN, kh, pend) {
   const ids = [...KAZI_ONCELIK.filter(id => SEN.some(x => x.id === id)), ...SEN.map(x => x.id).filter(id => !KAZI_ONCELIK.includes(id))];
-  // Tekrar kuralı: son 6 günde yapılan yapı seçilmez (7 senaryo: her yapı en erken haftada bir, farklı mekânla)
-  const sinir = new Date(Date.parse(today) - 6 * 864e5).toISOString().slice(0, 10);
-  const yakin = new Set(kh.filter(h => h.date && h.date > sinir).map(h => h.sen));
+  // Tekrar kuralı (kesin): bir senaryo, bütün senaryolar yapılmadan ASLA tekrar seçilmez; hepsi yapıldıysa
+  // son 30 günde yapılanlar seçilmez ve en uzun süredir yapılmayan seçilir (mekân da farklı olmak zorunda).
+  const yapilan = new Set(kh.map(h => h.sen)), tumu = ids.every(id => yapilan.has(id));
+  const sinir = new Date(Date.parse(today) - 30 * 864e5).toISOString().slice(0, 10);
+  const yakin = tumu ? new Set(kh.filter(h => h.date && h.date > sinir).map(h => h.sen)) : yapilan;
   let cand = ids.filter(id => !yakin.has(id) && !pend.includes(id));
   if (!cand.length) cand = ids.filter(id => id !== kh[0]?.sen && !pend.includes(id));
   if (!cand.length) return [ids[0], 'varsayılan'];
   const untried = cand.filter(id => !kh.some(h => h.sen === id)); if (untried.length) return [untried[0], 'henüz denenmedi'];
-  const m = measured(30).filter(h => h.style === 'kazi'), sc = id => avg(m.filter(h => h.sen === id).map(h => h.views));
-  const best = [...cand].sort((a, b) => sc(b) - sc(a));
-  if (Math.random() < .75 || !m.length) return [best[0], `en çok izlenen (ortalama ${Math.round(sc(best[0]))})`];
   const last = id => (kh.find(h => h.sen === id) || { date: '0000' }).date;
   return [[...cand].sort((a, b) => last(a).localeCompare(last(b)))[0], 'çeşitlilik (en uzun süredir yapılmayan)'];
 }

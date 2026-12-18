@@ -12,7 +12,7 @@ description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı)
 
 ## Kesin kurallar
 1. Uzun videolar **herkese açık** yüklenir (gizli video izlenme saati saymaz). Her uzun videoda: `kapak.jpg` (auto/kapak.py, iki yüz + 2 satır büyük yazı), `soru`, 8 dil `localizations`, bölümler.
-2. Tekrar yasak: aynı konu/yapı/başlık 60 gün içinde tekrar edilmez (run.mjs `benzer()`), öğlen yapısı 10 gün, kazı senaryosu 6 gün, kazı senaryo+mekân hiç.
+2. Tekrar KESİN yasak (kullanıcı kuralı): paylaşılmış bir videonun konusu, başlığı veya görsel tekniği bir daha kullanılmaz. Konu/başlık benzerliği tüm geçmişe bakar (run.mjs `benzer()`); öğlen inşaat yapısı ve sabah kazı senaryosu, hepsi bir kez kullanılmadan asla tekrar seçilmez (hepsi bitince yeni şablon/senaryo ekle, rapor.md uyarır); kazı senaryo+mekân hiç tekrar edilmez; akşam top-sıkıştırma (sim) kapalı. Uzun videolarda aynı tarih konusu ikinci kez yapılmaz (yeniden yükleme sadece gizli→açık düzeltmesi içindir).
 3. Akşam psikoloji/sıkıştırma (sim) videosu yok (veri: ortanca 267 izlenme). Akşam: 3D tür (doğa, ne olur, kıyas, tarih).
 4. Her video yorum sorusuyla biter; açıklama soruyla başlar, abone çağrısı içerir.
 5. Telif: sadece kendi çizimimiz, kendi ürettiğimiz müzik/efekt, Gemini TTS sesi. Başkasının videosu, görseli, müziği, marka/karakteri YOK. `containsSyntheticMedia: true`.
