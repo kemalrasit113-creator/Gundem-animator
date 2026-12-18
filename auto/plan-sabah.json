@@ -1,43 +1,44 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-17-maden",
-  "title": "Altın madeni · Karlı dağ"
+  "id": "kazi-2026-12-18-sera",
+  "title": "Yeraltı serası · Çöl"
  },
- "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Karlı dağ)",
+ "theme": "Yerin altına güneşsiz çalışan gizli bir sera kurmak (Çöl)",
  "kazi": {
-  "sen": "maden",
-  "mekan": "kar",
-  "tohum": 6907,
+  "sen": "sera",
+  "mekan": "col",
+  "tohum": 9628,
   "metinler": [
-   "Karlı dağdaki kütük evinin altında hazine bulmak için dimdik bir kuyu kazarsın.",
-   "Derinlere indikçe ana kayada galeri adını verdiğin uzun tüneller açarsın.",
-   "Fakat tavanı desteksiz bırakırsan ağır kütleler aniden üzerine çökecektir.",
-   "Bu tehlikeyi önlemek için her adımda sağlam ahşap destekler çakarsın.",
-   "Çıkan tonlarca taşı raylar üzerine oturttuğun vagonlarla hızla taşırsın.",
-   "Oksijensiz kalan karanlıkta zehirli gazı fark etmek için kanarya kullanırsın.",
-   "Yerin altını basan suları güçlü pompalar yardımıyla dışarıya fırlatırsın.",
-   "Ve sonunda en derindeki sert kayanın içinde parlayan altını bulursun!",
-   "Gerçek altın madenleri üç kilometreden derine iner sen ne kadar kazardın?"
+   "Çölün ortasındaki kerpiç evinin ıssız köşesinde derin bir kuyu kazarsın.",
+   "Kuyunun dibinden yana doğru gizli ve geniş bir oda oyarsın.",
+   "Duvarları betonla kaplayarak nem sızıntısını ve toprak çökmesini tamamen engellersin.",
+   "Fakat aşağıda güneş olmadığından tavana pembe renkli bitki lambaları asarsın.",
+   "Özel saksılara yerleştirdiğin ilk fideler yeraltındaki bu yeni dünyaya uyum sağlar.",
+   "Köşeye koyduğun büyük depodan damla sulama sistemiyle her fideye su ulaştırırsın.",
+   "Bitkiler nefes alabilsin diye yüzeye gizli bir havalandırma borusu uzatırsın.",
+   "Yerin altındaki bu serin sıcaklıkta haftalar sonra sera yemyeşil bir bahçeye dönüşür.",
+   "Londrada yerin otuz üç metre altında gerçekten salata yetiştiren böyle bir çiftlik var sen ilk ne yetiştirirdin"
   ],
   "ses": "Charon|onyx",
-  "muzik": "epik"
+  "muzik": "huzur"
  },
  "story": {
   "kind": "kazi",
-  "title": "Kutuk Evin Altinda Altin",
-  "hook": "Karlı dağdaki kütük evinin altında hazine bulmak için dimdik bir kuyu kazarsın.",
-  "yt_title": "Kutuk Evinin Altini Altin Icin Kazarsan Ne Olur",
-  "yt_desc": "Karlar altindaki evin altinda devasa bir maden tulu kurduk. Sen olsan kac metre kazardin?",
+  "title": "Çölün Altına Gizli Sera",
+  "hook": "Çölün ortasındaki kerpiç evinin ıssız köşesinde derin bir kuyu kazarsın.",
+  "metinSon": "Londrada yerin otuz üç metre altında gerçekten salata yetiştiren böyle bir çiftlik var sen ilk ne yetiştirirdin",
+  "yt_title": "Çöl Evinin Altına Gizli Sera Kurarsan Ne Olur?",
+  "yt_desc": "Çölün ortasındaki kerpiç evinin altına güneşsiz çalışan gizli bir sera kurduk. Sence yerin altında en iyi hangi sebze yetişir?",
   "hashtags": [
    "#shorts",
+   "#sera",
+   "#tarim",
    "#kesit",
-   "#altin",
-   "#maden",
-   "#kesfet",
-   "#viral"
+   "#teknoloji",
+   "#kesfet"
   ]
  }
 }
