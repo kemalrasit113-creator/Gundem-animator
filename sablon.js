@@ -508,6 +508,60 @@ export const SABLON = {
       };
     }
   },
+  stadyum: {
+    ad: 'Dev futbol stadyumu',
+    konu: 'Boş bir araziye dev bir futbol stadyumu nasıl yapılır: temeller, beton kolonlar, kat kat tribünler, cephe, asma çatı, çim saha, ışık kuleleri ve ilk maç gecesi',
+    yap(seed = 1) {
+      const r = rng(seed * 7187);
+      const A0 = 68 + Math.round(r() * 2) * 3, B0 = 48 + Math.round(r() * 2) * 2, N = 24, T = 3, DR = 8, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const ring = (dA, fn) => { const out = []; for (let i = 0; i < N; i++) { const th = (i + .5) / N * Math.PI * 2, A = A0 + dA, B = B0 + dA, x = A * Math.cos(th), z = B * Math.sin(th);
+        const tx = -A * Math.sin(th), tz = B * Math.cos(th), L = Math.hypot(tx, tz), seg = L * Math.PI * 2 / N * 1.06, ry = Math.atan2(-tz, tx) * 180 / Math.PI; out.push(fn(i, x, z, ry, seg)); } return out; };
+      const renk = ['#c0392b', '#e8e6e1', '#c0392b'];
+      k('cevre_cadde', 'yol', [0, 0, B0 + 70], [520, .3, 16], 'beton');
+      [[-190, -130, 30, 46], [-120, -150, 26, 34], [-40, -165, 34, 60], [50, -160, 26, 40], [130, -145, 30, 52], [195, -110, 24, 36], [-210, 40, 26, 42], [215, 50, 28, 48]]
+        .forEach(([x, z, w0, hh], i) => k(`cevre_bina_${i + 1}`, 'bina', [x, 0, z], [w0, hh, w0], 'boya', { renk: ['#d8d2c6', '#c9cfd6', '#e3d5c0', '#bfc6c9'][i % 4] }));
+      const saha = k('saha', 'zemin', [0, .02, 0], [2 * (A0 + 40), .1, 2 * (B0 + 40)], 'toprak', { renk: '#7a6248' });
+      const kamyon = [k('kamyon_1', 'kamyon', [A0 + 34, 0, 20], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [-A0 - 30, 0, -30], [10, 4, 3.2], 'boya', { renk: '#d8d8d8' }), k('kamyon_3', 'kamyon', [10, 0, B0 + 30], [10, 4, 3.2], 'boya', { renk: '#3a6ea8' })];
+      const isci = [k('isci_1', 'insan', [6, 0, B0 + 26], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [9, 0, B0 + 24], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [-8, 0, B0 + 27], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const dis = T * DR + 2, H = 4 + 5 * T + 3;
+      const temel = ring(dis, (i, x, z, ry) => k(`temel_${i + 1}`, 'kutu', [x, 0, z], [4, 1.4, 4], 'beton', { renk: '#a9a499', don: [0, ry, 0] }));
+      const kolon = ring(dis, (i, x, z, ry) => k(`kolon_${i + 1}`, 'kutu', [x, 1.4, z], [1.6, H, 1.6], 'beton', { renk: '#bdb8ae', don: [0, ry, 0], giris: 'yuksel' }));
+      const kat = []; for (let t = 0; t < T; t++) kat.push(ring(t * DR + DR / 2, (i, x, z, ry, seg) => k(`tribun_${t + 1}_${i + 1}`, 'kutu', [x, 0, z], [seg, 4 + 5 * t, DR], 'boya', { renk: renk[t], don: [0, ry, 0] })));
+      const cephe = ring(dis + 1.4, (i, x, z, ry, seg) => k(`cephe_${i + 1}`, 'kutu', [x, 1.4, z], [seg, H - 2, .6], 'cam', { renk: '#bfe3ff', don: [0, ry, 0], giris: 'yuksel' }));
+      const cati = ring(dis - 9, (i, x, z, ry, seg) => k(`cati_${i + 1}`, 'kutu', [x, H + 1.4, z], [seg * .9, .7, 20], 'boya', { renk: '#f4f4f2', don: [-8, ry, 0] }));
+      const vinc = k('vinc', 'vinc', [-A0 - 44, 0, -B0 - 30], [A0 + 30, H + 30, 4], 'celik', { renk: '#e2b23a' });
+      const cim = k('cim', 'zemin', [0, .05, 0], [2 * A0 - 4, .1, 2 * B0 - 4], 'bitki', { renk: '#3f9a3f' });
+      const SX = Math.min(52, A0 - 12), SZ = Math.min(34, B0 - 10), cz = '#f4f4f2';
+      const cizgi = [k('cizgi_orta', 'kutu', [0, .1, 0], [.5, .06, SZ * 2], 'boya', { renk: cz }), k('cizgi_ust', 'kutu', [0, .1, -SZ], [SX * 2, .06, .5], 'boya', { renk: cz }), k('cizgi_alt', 'kutu', [0, .1, SZ], [SX * 2, .06, .5], 'boya', { renk: cz }),
+        k('cizgi_sol', 'kutu', [-SX, .1, 0], [.5, .06, SZ * 2], 'boya', { renk: cz }), k('cizgi_sag', 'kutu', [SX, .1, 0], [.5, .06, SZ * 2], 'boya', { renk: cz }), k('orta_yuvarlak', 'halka', [0, .05, 0], [18, .4, .4], 'boya', { renk: cz, don: [90, 0, 0] })];
+      const kale = [k('kale_1', 'kutu', [-SX - 1, 0, 0], [2, 2.4, 7.3], 'metal', { renk: '#ffffff' }), k('kale_2', 'kutu', [SX + 1, 0, 0], [2, 2.4, 7.3], 'metal', { renk: '#ffffff' })];
+      const skor = k('skorbord', 'ekran', [0, H - 6, -B0 - dis + 6], [22, 8, 1], 'karbon', { renk: '#41d3c9' });
+      const isik = [], ekr = [];
+      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const x = sx * (A0 + dis - 2), z = sz * (B0 + dis - 2), ry = Math.atan2(-sz, -sx) * 0;
+        isik.push(k(`isik_kulesi_${isik.length + 1}`, 'kule', [x, 0, z], [5, H + 26, 5], 'celik', { renk: '#9aa3ab' }));
+        ekr.push(k(`projektor_${ekr.length + 1}`, 'ekran', [x - sx * 1.5, H + 25, z - sz * 1.5], [10, 6, 1], 'karbon', { renk: '#fff6d0', don: [20, sx * sz > 0 ? 45 + (sx < 0 ? 180 : 0) : -45 + (sx < 0 ? 180 : 0), 0] })); }
+      const insan = []; const rc = ['#c0392b', '#e8e6e1', '#f2b134', '#3a87c8'];
+      for (let i = 0; i < 36; i++) { const th = i / 36 * Math.PI * 2, t = i % T, A = A0 + t * DR + DR / 2, B = B0 + t * DR + DR / 2; insan.push(k(`taraftar_${i + 1}`, 'insan', [A * Math.cos(th), 4 + 5 * t, B * Math.sin(th)], [1.6, 2.6, 1.6], 'boya', { renk: rc[i % 4] })); }
+      const kap = 40000 + Math.round(r() * 6) * 2000;
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ŞANTİYE', karakter: 'dusun', icerik: `şehrin kenarındaki boş araziye ${kap} kişilik bir stadyum için saha açılır`, varsayilan: `${kap} kişilik stadyum nasıl yapılır? Önce dev bir saha açılır.` },
+        { ekle: [...temel], kamera: 'ust', odak: '*', etiket: 'TEMEL', karakter: 'goster', icerik: 'oval bir çizgi boyunca kolonların basacağı beton temeller dökülür', varsayilan: 'Oval bir çizgi boyunca kolonların temelleri dökülür.' },
+        { ekle: [vinc, ...kolon], kamera: 'dron', odak: '*', etiket: 'KOLONLAR', karakter: 'goster', icerik: 'vinçle dev beton kolonlar tek tek yükseltilir, stadyumun iskeleti belirir', varsayilan: 'Vinçle dev beton kolonlar tek tek yükseltilir.' },
+        { ekle: [...kat[0], ...kat[1]], kamera: 'genis', odak: '*', etiket: 'TRİBÜN', karakter: 'sasir', icerik: 'tribünler basamak basamak, aşağıdan yukarı kat kat dökülür', varsayilan: 'Tribünler basamak basamak, kat kat dökülür.' },
+        { ekle: [...kat[2], ...cephe], kamera: 'yan', odak: '*', etiket: `${kap / 1000} BİN KİŞİ`, karakter: 'sasir', icerik: `en üst tribün eklenir ve dış cephe camla kapatılır, stadyum artık ${kap} kişiyi alır`, varsayilan: `En üst tribün de biter; stadyum artık ${kap} kişiyi alır.` },
+        { ekle: [...cati], kamera: 'dron', odak: '*', etiket: 'ÇATI', karakter: 'goster', icerik: 'tribünlerin üstüne seyirciyi yağmurdan koruyan asma çatı dilim dilim takılır', varsayilan: 'Tribünlerin üstüne asma çatı dilim dilim takılır.' },
+        { ekle: [cim, ...cizgi, ...kale, skor], kaldir: [vinc, saha, ...kamyon, ...isci], kamera: 'ust', odak: '*', etiket: 'ÇİM', karakter: 'dusun', icerik: 'vinç sökülür, sahaya rulo rulo çim serilir, çizgiler çekilir ve kaleler konur', varsayilan: 'Vinç gider; sahaya rulo rulo çim serilir, kaleler konur.' },
+        { ekle: [...isik, ...ekr], kamera: 'yan', odak: '*', etiket: 'IŞIK KULESİ', karakter: 'goster', icerik: 'dört köşeye gece maçları için dev ışık kuleleri dikilir', varsayilan: 'Dört köşeye gece maçları için dev ışık kuleleri dikilir.' },
+        { ekle: [...insan], kamera: 'genis', odak: '*', etiket: 'MAÇ GÜNÜ', karakter: 'basparmak', zaman: 'gece', isik: true, icerik: `ilk maç gecesi ışıklar yanar ve ${kap} taraftar tribünleri doldurur`, varsayilan: `İlk maç gecesi ışıklar yanar, ${kap} taraftar tribünde.` }
+      ];
+      return {
+        ortam: 'sehir', parcalar: P, adim,
+        olcu: { kapasite: kap, uzunluk: 2 * (A0 + dis), yukseklik: H + 26 },
+        varsayilan: { title: 'Dev Stadyum', hook: `${kap} kişilik stadyum nasıl yapılır?`, outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dev Futbol Stadyumu Adım Adım Nasıl Yapılır?', yt_desc: `Boş araziden ilk maç gecesine, ${kap} kişilik bir stadyumun yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#stadyum', '#futbol', '#mühendislik', '#inşaat', '#nasılyapılır'] }
+      };
+    }
+  },
   fener: {
     ad: 'Deniz feneri',
     konu: 'Fırtınalı denizde kayalık bir adaya deniz feneri nasıl yapılır: kayaya oyulan temel, taş taş yükselen kule, balkon, fener odası ve dev mercek',

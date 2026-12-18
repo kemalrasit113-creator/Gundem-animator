@@ -514,12 +514,12 @@ Sadece JSON: {"theme":"tek Türkçe cümle: ne anlatılıyor ve hangi adımlarla
 function prepGen(s){
   const num=(a,lo=-3000,hi=3000)=>Array.isArray(a)&&a.length?[0,1,2].map(i=>clamp(+a[i]||0,lo,hi)):null,ids=new Set();
   s.dunya='genel';s.ortam=String(s.ortam||'studyo');
-  s.parcalar=(Array.isArray(s.parcalar)?s.parcalar:[]).filter(p=>p&&p.id&&p.tip).slice(0,s.sablon?90:40).map(p=>{let id=String(p.id).slice(0,30);while(ids.has(id))id+='_';ids.add(id);
+  s.parcalar=(Array.isArray(s.parcalar)?s.parcalar:[]).filter(p=>p&&p.id&&p.tip).slice(0,s.sablon?260:40).map(p=>{let id=String(p.id).slice(0,30);while(ids.has(id))id+='_';ids.add(id);
     const hr=p.hareket&&typeof p.hareket==='object'&&p.hareket.tip?{tip:String(p.hareket.tip),eksen:String(p.hareket.eksen||'y'),hiz:+p.hareket.hiz||1}:null;
     return{id,tip:String(p.tip),poz:num(p.poz)||[0,0,0],boy:num(p.boy,.02,2000)||[1,1,1],malzeme:p.malzeme?String(p.malzeme):'',renk:/^#[0-9a-f]{3,6}$/i.test(p.renk||'')?p.renk:'',don:num(p.don,-360,360),son:num(p.son),giris:p.giris?String(p.giris):'',hareket:hr,...(p.kabin?{kabin:+p.kabin||0}:{}),...(['iskelet','kabin'].includes(p.sadece)?{sadece:p.sadece}:{})}});
   if(s.parcalar.length<2)throw new Error('3D sahnede parça yok');
   const seen=new Set();
-  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,s.sablon?12:9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,s.sablon?40:5);ekle.forEach(k=>seen.add(k));
+  s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,s.sablon?12:9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,s.sablon?80:5);ekle.forEach(k=>seen.add(k));
     const hareket=(Array.isArray(x.hareket)?x.hareket:[]).filter(m=>m&&ids.has(String(m.id))&&['git','don','calis','dur'].includes(m.tip)).slice(0,4).map(m=>({id:String(m.id),tip:m.tip,hedef:num(m.hedef),eksen:String(m.eksen||'y'),hiz:+m.hiz||1,sure:+m.sure||0}));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).map(String).filter(k=>ids.has(k)),hareket,
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))||x.odak==='*'?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
