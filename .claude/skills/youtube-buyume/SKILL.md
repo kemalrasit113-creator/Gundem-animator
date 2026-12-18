@@ -20,7 +20,7 @@ description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı)
 
 ## Konu seçimi (uzun video)
 - Türkiye'de en çok aranan tarih konuları: savaş/fetih, padişah, "okulda anlatılmayan" detay. Başlık kalıbı: "<Olay> <yıl>: Okulda Anlatılmayan İnanılmaz Detaylar".
-- Sıradaki konular (motor varlıklarını yeniden kullanacak sırayla): Preveze 1538 (gemiler), Mohaç 1526, Kanuni'nin Viyana kuşatması, Çanakkale 1915 (Nusret), Osman Bey ve kuruluş, Kurtuluş Savaşı/Sakarya.
+- Yapılanlar: Fetih 1453, Malazgirt 1071 (ova, hilal taktiği), Preveze 1538 (kadırgalar). Sıradaki: Çanakkale 18 Mart 1915 (Nusret; metin hazır: uzun/nusret), Kanuni'nin Viyana kuşatması (yağmur, çamur, kale), Osman Bey ve kuruluş, Kurtuluş Savaşı/Sakarya, Mohaç 1526. Görsel tekrar yasağı: bir önceki videonun ana sahnesi/taktiği (ör. ovada hilal taktiği, kadırga güvertesi) bir sonrakinde ana görsel olmaz; Mohaç'ta Malazgirt'ten farklı bir anlatı ekseni (top arabaları, bataklık, Tuna köprüsü) seç.
 - 2–3 günde bir uzun video. TTS ancak günün 3 Short'u yüklendikten sonra.
 
 ## Ölçüm
