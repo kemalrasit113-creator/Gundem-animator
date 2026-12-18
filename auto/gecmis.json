@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-18",
+  "slot": "sabah",
+  "sen": "sera",
+  "mekan": "col",
+  "tohum": 9628,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Yerin altına güneşsiz çalışan gizli bir sera kurmak (Çöl)",
+  "sourceId": "kazi-2026-12-18-sera",
+  "source": "Yeraltı serası · Çöl",
+  "title": "Çölün Altına Gizli Sera",
+  "hook": "Çölün ortasındaki kerpiç evinin ıssız köşesinde derin bir kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/NXmHa43QeI8",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-17",
   "slot": "aksam",
   "spec": "pres:kare:buz:2.3:auto:46",
