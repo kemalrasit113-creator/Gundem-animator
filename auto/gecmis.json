@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-19",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "kiyas",
+  "theme": "Dünyanın en derin insan yapımı çukuru ile Mariana Çukuru yan yana gelse hangisi daha korkutucu görünürdü?",
+  "sourceId": "3d-2026-12-19-aksam",
+  "source": "Dünyanın en derin insan yapımı çukuru ile Mariana Çukuru yan yana gelse hangisi daha korkutucu görünürdü?",
+  "title": "Kola Kuyusu Mariana Çukuruna Karşı",
+  "hook": "Dünyanın en derin kuyusu Mariana'dan daha derin!",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/1mYZZYOlOVw",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-19",
   "slot": "ogle",
   "sablon": "viyaduk",
   "style": "3d",

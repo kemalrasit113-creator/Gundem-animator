@@ -1,218 +1,98 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "style": "3d",
- "format": "neolur",
+ "format": "kiyas",
  "source": {
-  "id": "3d-2026-12-18-aksam",
-  "title": "Ya okyanusların suyu bir anda tamamen buharlaşsaydı?",
+  "id": "3d-2026-12-19-aksam",
+  "title": "Dünyanın en derin insan yapımı çukuru ile Mariana Çukuru yan yana gelse hangisi daha korkutucu görünürdü?",
   "trend": {
-   "id": "iUv0TEQHhJU",
-   "title": "¿Cuánto tardarías en convertir todos los océanos en cemento sólido? #shorts",
-   "views": 993840
+   "id": "T8MTsjRQjnQ",
+   "title": "The Dinosaur-Killing Asteroid Looks Tiny Here 💀 | Size Comparison",
+   "views": 2091036
   }
  },
- "theme": "Ya okyanusların suyu bir anda tamamen buharlaşsaydı?",
+ "theme": "Dünyanın en derin insan yapımı çukuru ile Mariana Çukuru yan yana gelse hangisi daha korkutucu görünürdü?",
  "story": {
-  "title": "Okyanuslar Buharlaşırsa Ne Olur?",
-  "hook": "Ya okyanuslar bir anda tamamen buharlaşsaydı?",
-  "outro": "Sen böyle kavurucu bir dünyada kaç gün yaşayabilirdin?",
-  "yt_title": "Okyanusların Suyu Bir Anda Buharlaşsa Ne Olurdu?",
-  "yt_desc": "Dünyadaki tüm okyanuslar bir anda buharlaşırsa gezegenimize ve atmosferimize ne olacağını bilimsel adımlarla inceliyoruz. Kuruyan deniz tabanlarından felaket sıcaklık artışına kadar tüm süreç.",
+  "title": "Kola Kuyusu Mariana Çukuruna Karşı",
+  "hook": "Dünyanın en derin kuyusu Mariana'dan daha derin!",
+  "outro": "Sen hangisine düşmekten daha çok korkardın?",
+  "yt_title": "Mariana Çukuru mu Kola Kuyusu mu? Hangisi Daha Korkunç?",
+  "yt_desc": "İnsan yapımı en derin kuyu olan Kola Superdeep ile Mariana Çukuru'nu karşılaştırdık. 12 bin metrelik bu iki devasa derinlik arasındaki şaşırtıcı farkı izleyin.",
   "hashtags": [
    "#shorts",
    "#bilim",
-   "#dünya",
-   "#animasyon",
-   "#okyanus"
+   "#mühendislik",
+   "#marianatrench",
+   "#kolasuperdeep"
   ],
-  "ortam": "col",
+  "ortam": "studyo",
   "parcalar": [
    {
-    "id": "deniz_tabani",
-    "tip": "zemin",
-    "poz": [
-     0,
-     0,
-     0
-    ],
-    "boy": [
-     100,
-     0.2,
-     100
-    ],
-    "malzeme": "kum",
-    "renk": "#8B5A2B",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "ciz",
-    "hareket": null
-   },
-   {
-    "id": "dev_gemi",
-    "tip": "gemi",
-    "poz": [
-     0,
-     0,
-     0
-    ],
-    "boy": [
-     25,
-     8,
-     8
-    ],
-    "malzeme": "celik",
-    "renk": "#CC3333",
-    "don": [
-     0,
-     5,
-     3
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "kaya_grubu",
-    "tip": "kaya",
-    "poz": [
-     -12,
-     0,
-     6
-    ],
-    "boy": [
-     6,
-     4,
-     5
-    ],
-    "malzeme": "tas",
-    "renk": "#555555",
-    "don": [
-     0,
-     20,
-     0
-    ],
-    "son": null,
-    "giris": "buyu",
-    "hareket": null
-   },
-   {
-    "id": "buhar_bulutu",
-    "tip": "duman",
-    "poz": [
-     0,
-     2,
-     0
-    ],
-    "boy": [
-     20,
-     25,
-     20
-    ],
-    "malzeme": "su",
-    "renk": "#FFFFFF",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "gokdelen_1",
-    "tip": "gokdelen",
-    "poz": [
-     -25,
-     0,
-     -20
-    ],
-    "boy": [
-     12,
-     50,
-     12
-    ],
-    "malzeme": "cam",
-    "renk": "#445566",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "oksijen_paneli",
-    "tip": "ekran",
-    "poz": [
-     0,
-     4,
-     10
-    ],
-    "boy": [
-     6,
-     3,
-     0.5
-    ],
-    "malzeme": "isik",
-    "renk": "#FF2222",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "buyu",
-    "hareket": null
-   },
-   {
-    "id": "kuru_agac",
-    "tip": "agac",
-    "poz": [
-     10,
-     0,
-     12
-    ],
-    "boy": [
-     3,
-     6,
-     3
-    ],
-    "malzeme": "ahsap",
-    "renk": "#3B270C",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "buyu",
-    "hareket": null
-   },
-   {
-    "id": "insan_figur",
+    "id": "insan_ref",
     "tip": "insan",
     "poz": [
-     4,
      0,
-     8
+     0,
+     5
     ],
     "boy": [
      0.6,
      1.8,
-     0.6
+     0.4
     ],
-    "malzeme": "boya",
-    "renk": "#111111",
+    "malzeme": "plastik",
+    "renk": "#ffcc00",
     "don": [
      0,
-     45,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "bina_ref",
+    "tip": "gokdelen",
+    "poz": [
+     -15,
+     0,
+     0
+    ],
+    "boy": [
+     20,
+     150,
+     20
+    ],
+    "malzeme": "cam",
+    "renk": "#4488aa",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "mariana_canyon",
+    "tip": "kutu",
+    "poz": [
+     25,
+     -250,
+     0
+    ],
+    "boy": [
+     60,
+     500,
+     60
+    ],
+    "malzeme": "tas",
+    "renk": "#112233",
+    "don": [
+     0,
+     0,
      0
     ],
     "son": null,
@@ -220,20 +100,92 @@
     "hareket": null
    },
    {
-    "id": "olucu_ates",
-    "tip": "ates",
+    "id": "everest_dag",
+    "tip": "dag",
     "poz": [
-     10,
-     0,
-     12
+     25,
+     -200,
+     0
     ],
     "boy": [
-     4,
-     6,
-     4
+     45,
+     200,
+     45
     ],
-    "malzeme": "isik",
-    "renk": "#FF5500",
+    "malzeme": "tas",
+    "renk": "#8899aa",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kola_kule",
+    "tip": "kule",
+    "poz": [
+     -25,
+     0,
+     0
+    ],
+    "boy": [
+     10,
+     35,
+     10
+    ],
+    "malzeme": "celik",
+    "renk": "#cc3333",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "kola_boru",
+    "tip": "silindir",
+    "poz": [
+     -25,
+     -300,
+     0
+    ],
+    "boy": [
+     1.5,
+     600,
+     1.5
+    ],
+    "malzeme": "celik",
+    "renk": "#ff5500",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "kola_kesit",
+    "tip": "kapsul",
+    "poz": [
+     0,
+     2,
+     0
+    ],
+    "boy": [
+     1.2,
+     3,
+     1.2
+    ],
+    "malzeme": "metal",
+    "renk": "#aaaaaa",
     "don": [
      0,
      0,
@@ -244,20 +196,20 @@
     "hareket": null
    },
    {
-    "id": "kavurucu_dunya",
-    "tip": "gezegen",
+    "id": "magma_isi",
+    "tip": "ates",
     "poz": [
-     0,
-     30,
-     -40
+     -25,
+     -595,
+     0
     ],
     "boy": [
-     35,
-     35,
-     35
+     6,
+     12,
+     6
     ],
-    "malzeme": "toprak",
-    "renk": "#C26928",
+    "malzeme": "isik",
+    "renk": "#ff2200",
     "don": [
      0,
      0,
@@ -265,164 +217,175 @@
     ],
     "son": null,
     "giris": "buyu",
-    "hareket": {
-     "tip": "don",
-     "eksen": "y",
-     "hiz": 0.2
-    }
+    "hareket": null
+   },
+   {
+    "id": "kiyas_plaka",
+    "tip": "ekran",
+    "poz": [
+     0,
+     15,
+     -5
+    ],
+    "boy": [
+     14,
+     8,
+     1
+    ],
+    "malzeme": "isik",
+    "renk": "#00ffff",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
    }
   ],
   "scenes": [
    {
-    "narration": "Okyanuslardaki su anında yok olsaydı dev gemiler kuruyan tabana çakılırdı.",
+    "narration": "Sen 1.8 metrelik boyunla yeryüzünde dururken derinlikleri hayal et.",
     "ekle": [
-     "dev_gemi",
-     "kaya_grubu"
+     "insan_ref",
+     "bina_ref"
     ],
     "kaldir": [],
     "hareket": [],
-    "kamera": "alcak",
-    "odak": "dev_gemi",
-    "etiket": "SUYUN KAYBI",
-    "efekt": "uyari",
+    "kamera": "yakin",
+    "odak": "insan_ref",
+    "etiket": "1.8 METRE",
+    "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
-    "karakter": "sasir",
+    "karakter": "goster",
     "vurgu": [
-     "okyanuslardaki",
-     "çakılırdı"
+     "yeryüzünde",
+     "derinlikleri"
     ]
    },
    {
-    "narration": "Ama asıl yıkım gökyüzünde başlar; trilyonlarca ton buhar atmosferi kaplar.",
-    "ekle": [],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "dron",
-    "odak": "buhar_bulutu",
-    "etiket": "SU BUHARI",
-    "efekt": "basinc",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "dusun",
-    "vurgu": [
-     "yıkım",
-     "buhar"
-    ]
-   },
-   {
-    "narration": "Fakat bu buhar dev bir örtü oluşturup gezegeni hızlıca pişirir.",
+    "narration": "Fakat Mariana Çukuru tam 11 bin metre derinliğinde devasa bir uçurumdur.",
     "ekle": [
-     "gokdelen_1"
+     "mariana_canyon"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "genis",
-    "odak": "gokdelen_1",
-    "etiket": "+60 CENTIGRADE",
+    "odak": "mariana_canyon",
+    "etiket": "11.000 METRE",
     "efekt": "none",
-    "zaman": "aksam",
-    "isik": true,
+    "zaman": "gunduz",
+    "isik": false,
     "karakter": "dusun",
     "vurgu": [
-     "sera",
-     "pişirir"
+     "Mariana",
+     "uçurumdur"
     ]
    },
    {
-    "narration": "Bununla da kalmaz; soluduğun oksijenin yarısını üreten tüm deniz yaşamı ölür.",
+    "narration": "Ama Everest Dağı'nı içine koysan bile zirvesi su altında kalır.",
     "ekle": [
-     "oksijen_paneli"
+     "everest_dag"
     ],
-    "kaldir": [
-     "buhar_bulutu"
-    ],
+    "kaldir": [],
     "hareket": [],
-    "kamera": "yakin",
-    "odak": "oksijen_paneli",
-    "etiket": "OKSİJEN KRİZİ",
-    "efekt": "uyari",
+    "kamera": "dron",
+    "odak": "everest_dag",
+    "etiket": "EVEREST 8.848M",
+    "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "sasir",
     "vurgu": [
-     "oksijenin",
-     "ölür"
+     "Everest",
+     "altında"
     ]
    },
    {
-    "narration": "Buharlaşan su şiddetle yağsa da kızgın zemin yüzünden hemen tekrar buharlaşır.",
+    "narration": "Fakat insanoğlu Kola Kuyusu ile 12 bin 262 metreye kadar indi.",
     "ekle": [
-     "insan_figur",
-     "buhar_bulutu"
+     "kola_boru",
+     "kola_kule"
     ],
-    "kaldir": [
-     "oksijen_paneli"
-    ],
+    "kaldir": [],
     "hareket": [],
     "kamera": "alcak",
-    "odak": "insan_figur",
-    "etiket": "KISIR DÖNGÜ",
-    "efekt": "basinc",
+    "odak": "kola_boru",
+    "etiket": "12.262 METRE",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "Kola Kuyusu",
+     "indi"
+    ]
+   },
+   {
+    "narration": "Ama bu inanılmaz derinlikteki kuyu sadece 23 santimetre genişliğindedir.",
+    "ekle": [
+     "kola_kesit"
+    ],
+    "kaldir": [
+     "bina_ref"
+    ],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "kola_kesit",
+    "etiket": "ÇAP: 23 CM",
+    "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "dusun",
     "vurgu": [
-     "kızgın",
-     "buharlaşır"
+     "23 santimetre",
+     "genişliğindedir"
     ]
    },
    {
-    "narration": "Sonunda su döngüsü tamamen çöker ve karadaki tüm bitkiler kurur.",
+    "narration": "Fakat dibindeki 180 derece sıcaklık ve devasa basınç matkabı eritti.",
     "ekle": [
-     "kuru_agac",
-     "olucu_ates"
+     "magma_isi"
     ],
-    "kaldir": [
-     "gokdelen_1"
-    ],
+    "kaldir": [],
     "hareket": [],
     "kamera": "yakin",
-    "odak": "kuru_agac",
-    "etiket": "GLOBAL KURAKLIK",
+    "odak": "magma_isi",
+    "etiket": "180°C SICAKLIK",
+    "efekt": "basinc",
+    "zaman": "gece",
+    "isik": true,
+    "karakter": "sasir",
+    "vurgu": [
+     "180 derece",
+     "eritti"
+    ]
+   },
+   {
+    "narration": "Mariana karanlık dev bir boşlukken, Kola seni klostrofobik bir tüpe hapseder.",
+    "ekle": [
+     "kiyas_plaka"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "genis",
+    "odak": "kiyas_plaka",
+    "etiket": "SONUÇ",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
-    "karakter": "sasir",
-    "vurgu": [
-     "çöker",
-     "kurur"
-    ]
-   },
-   {
-    "narration": "Dünya tıpkı Venüs gibi yaşamın imkânsız olduğu bir çöle dönüşür.",
-    "ekle": [
-     "kavurucu_dunya"
-    ],
-    "kaldir": [
-     "dev_gemi",
-     "kaya_grubu",
-     "kuru_agac",
-     "olucu_ates",
-     "insan_figur"
-    ],
-    "hareket": [],
-    "kamera": "ust",
-    "odak": "kavurucu_dunya",
-    "etiket": "ÖLÜ GEZEGEN",
-    "efekt": "none",
-    "zaman": "gece",
-    "isik": true,
     "karakter": "basparmak",
     "vurgu": [
-     "Venüs",
-     "çöle"
+     "klostrofobik",
+     "hapseder"
     ]
    }
   ],
   "dunya": "genel",
   "kind": "3d",
   "tone": "belgesel",
-  "fmt": "neolur"
+  "fmt": "kiyas"
  }
 }
