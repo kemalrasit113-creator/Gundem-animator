@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-19",
+  "slot": "sabah",
+  "sen": "kutuphane",
+  "mekan": "ev",
+  "tohum": 3467,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Yerin altına iki katlı, mermer kaplı gizli bir kütüphane kazmak (Bahçeli ev)",
+  "sourceId": "kazi-2026-12-19-kutuphane",
+  "source": "Gizli kütüphane · Bahçeli ev",
+  "title": "Evinin Altına Gizli Kütüphane",
+  "hook": "Evinin bahçesinin altına giden gizli ve dik bir tünel açarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/k_L_nU-Xxdk",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-18",
   "slot": "aksam",
   "style": "3d",
