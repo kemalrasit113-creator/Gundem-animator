@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-19",
+  "slot": "ogle",
+  "sablon": "viyaduk",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Dev Demiryolu Viyadüğü İnşası",
+  "sourceId": "3d-2026-12-19-ogle",
+  "source": "Dev Demiryolu Viyadüğü İnşası",
+  "title": "Dev Demiryolu Viyadüğü İnşası",
+  "hook": "Uçuruma 90 metrelik viyadük nasıl yapılır?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/zIohujhVwZE",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-19",
   "slot": "sabah",
   "sen": "kutuphane",
   "mekan": "ev",
