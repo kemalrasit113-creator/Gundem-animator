@@ -266,7 +266,7 @@ const B = {
       c.castShadow = false; c.position.set((hash(i, 3) - .5) * s * .5, 0, (hash(i, 4) - .5) * s * .5); g.add(c); cones.push(c); }
     const L = new THREE.PointLight(0xff8a3a, 6, s * 12, 1.6); L.position.y = s * .6; g.add(L);
     g.userData.auto = t => cones.forEach((c, i) => { const k = .75 + .35 * Math.sin(t * (9 + i) + i * 2); c.scale.set(1, k, 1); c.position.y = c.geometry.parameters.height * k / 2; L.intensity = 5 + Math.sin(t * 13) * 1.5; }); return g; },
-  duman: (b) => { const s = b[0] || 2, g = new THREE.Group(), puffs = []; const sm = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, transparent: true, opacity: .5, roughness: 1, depthWrite: false });
+  duman: (b, m, p = {}) => { const s = b[0] || 2, g = new THREE.Group(), puffs = []; const sm = new THREE.MeshStandardMaterial({ color: p.renk ? col(p.renk) : 0x9a9a9a, transparent: true, opacity: .5, roughness: 1, depthWrite: false });
     for (let i = 0; i < 12; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(s * .25, 1), sm.clone()); g.add(c); puffs.push(c); }
     g.userData.auto = t => puffs.forEach((c, i) => { const ph = (t * .25 + i / puffs.length) % 1; c.position.set((hash(i) - .5) * s * .6 + ph * s * .6, ph * s * 3, (hash(i, 7) - .5) * s * .6); c.scale.setScalar(.5 + ph * 2); c.material.opacity = .55 * (1 - ph); }); return g; },
   su: (b, m, p) => { const mm = mat('su', p.renk); if (mm.map) { mm.map = mm.map.clone(); mm.map.needsUpdate = true; } const o = mesh(new THREE.BoxGeometry(b[0], b[1], b[2]), mm, 0, b[1] / 2, 0); o.castShadow = false; const g = grp(o); g.userData.auto = t => { if (mm.map) mm.map.offset.set(t * .03, t * .05); }; return g; },

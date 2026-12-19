@@ -567,7 +567,7 @@ export const SABLON = {
     konu: 'Bir enerji santraline dev soğutma kulesi nasıl yapılır: halka temel, çapraz beton ayaklar, kum saati gibi daralıp genişleyen ince beton kabuk, santral binaları ve kuleden yükselen beyaz buhar',
     yap(seed = 1) {
       const r = rng(seed * 4421);
-      const H = 110 + Math.round(r() * 2) * 10, Rb = Math.round(H * .38), Rt = Math.round(H * .23), Rm = Math.round(H * .21), yt = H * .78, y0 = 9, n = 10, P = [];
+      const H = 110 + Math.round(r() * 2) * 10, Rb = Math.round(H * .38), Rt = Math.round(H * .23), Rm = Math.round(H * .21), yt = H * .78, y0 = 9, n = 16, P = [];
       const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
       const rad = y => y < yt ? Rm + (Rb - Rm) * ((yt - y) / (yt - y0)) ** 2 : Rm + (Rt - Rm) * ((y - yt) / (H - yt)) ** 2;
       [[-260, -220, 70, 18], [-120, -260, 90, 22], [60, -270, 80, 16], [230, -230, 70, 20]].forEach(([x, z, w0, hh], i) => k(`cevre_tepe_${i + 1}`, 'kaya', [x, 0, z], [w0, hh, w0], 'tas', { renk: '#7f8a62' }));
@@ -575,10 +575,10 @@ export const SABLON = {
       const kamyon = [k('kamyon_1', 'kamyon', [Rb + 22, 0, 26], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [-Rb - 16, 0, -24], [10, 4, 3.2], 'boya', { renk: '#d8d8d8' })];
       const isci = [k('isci_1', 'insan', [Rb + 8, 0, 20], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [Rb + 10, 0, 18], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [Rb + 6, 0, 23], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
       const temel = k('halka_temel', 'silindir', [0, 0, 0], [Rb * 2 + 8, 1.6, Rb * 2 + 8], 'beton', { renk: '#a9a499' });
-      const havuz = k('su_havuzu', 'su', [0, 1.6, 0], [Rb * 1.6, .5, Rb * 1.6], 'su');
+      const havuz = k('su_havuzu', 'su', [0, 1.6, 0], [Rb * 1.2, .5, Rb * 1.2], 'su');
       const ayak = [], NA = 20;
       for (let i = 0; i < NA; i++) for (const d of [-1, 1]) { const a0 = i / NA * Math.PI * 2, a1 = a0 + d * Math.PI / NA, R0 = Rb + 2, R1 = rad(y0);
-        ayak.push(k(`ayak_${ayak.length + 1}`, 'kablo', [R0 * Math.cos(a0), 1.6, R0 * Math.sin(a0)], [1.4, 1.4, 1.4], 'beton', { son: [R1 * Math.cos(a1), y0, R1 * Math.sin(a1)], renk: '#bdb8ae' })); }
+        ayak.push(k(`ayak_${ayak.length + 1}`, 'kablo', [R0 * Math.cos(a0), 1.6, R0 * Math.sin(a0)], [2.4, 2.4, 2.4], 'beton', { son: [R1 * Math.cos(a1), y0, R1 * Math.sin(a1)], renk: '#bdb8ae' })); }
       const kabuk = []; const sh = (H - y0) / n;
       for (let i = 0; i < n; i++) { const y = y0 + i * sh, d = 2 * rad(y + sh / 2); kabuk.push(k(`kabuk_${i + 1}`, 'silindir', [0, y, 0], [d, sh + .2, d], 'beton', { renk: i === n - 1 ? '#c94a3a' : i === n - 2 ? '#f2f0ea' : '#d9d5cc', giris: 'yuksel' })); }
       const vinc = k('vinc', 'vinc', [-Rb - 26, 0, -14], [Rb + 30, H + 26, 5], 'celik', { renk: '#e2b23a' });
@@ -586,16 +586,16 @@ export const SABLON = {
       const reaktor = [k('reaktor', 'silindir', [X, 0, -10], [36, 34, 36], 'beton', { renk: '#e8e4da' }), k('reaktor_kubbe', 'kubbe', [X, 34, -10], [36, 16, 36], 'beton', { renk: '#e8e4da' }),
         k('turbin_binasi', 'kutu', [X + 2, 0, 34], [44, 22, 26], 'boya', { renk: '#7d97b3' }), k('baca', 'silindir', [X + 26, 0, 52], [5, 60, 5], 'boya', { renk: '#e9e6df' }),
         k('su_borusu_1', 'boru', [Rb / 2 + X / 2, 0, 6], [X - Rb - 4, 4, 4], 'celik', { renk: '#7d858e' }), k('su_borusu_2', 'boru', [Rb / 2 + X / 2, 0, 14], [X - Rb - 4, 4, 4], 'celik', { renk: '#7d858e' })];
-      const buhar = [k('buhar_1', 'duman', [0, H, 0], [Rt * 1.4, Rt * 1.4, Rt * 1.4], 'boya'), k('buhar_2', 'duman', [4, H + Rt * .9, 3], [Rt * 1.8, Rt * 1.8, Rt * 1.8], 'boya'), k('buhar_3', 'duman', [10, H + Rt * 2, 6], [Rt * 2.2, Rt * 2.2, Rt * 2.2], 'boya')];
+      const buhar = [k('buhar_1', 'duman', [0, H, 0], [Rt * 1.4, Rt * 1.4, Rt * 1.4], 'boya', { renk: '#f4f6f8' }), k('buhar_2', 'duman', [4, H + Rt * .9, 3], [Rt * 1.8, Rt * 1.8, Rt * 1.8], 'boya', { renk: '#f4f6f8' }), k('buhar_3', 'duman', [10, H + Rt * 2, 6], [Rt * 2.2, Rt * 2.2, Rt * 2.2], 'boya', { renk: '#f4f6f8' })];
       const hat = [], dir = [];
-      for (let i = 0; i < 3; i++) dir.push(k(`enerji_diregi_${i + 1}`, 'kule', [X + 60 + i * 70, 0, 60 + i * 36], [6, 34, 6], 'celik', { renk: '#9aa3ab' }));
-      for (let i = 0; i < 2; i++) for (const dz of [-2.5, 2.5]) hat.push(k(`hat_${hat.length + 1}`, 'kablo', [X + 60 + i * 70, 33, 60 + i * 36 + dz], [.3, .3, .3], 'metal', { son: [X + 130 + i * 70, 33, 96 + i * 36 + dz], renk: '#2c2f36' }));
+      for (let i = 0; i < 3; i++) dir.push(k(`enerji_diregi_${i + 1}`, 'kule', [X + 30 + i * 40, 0, 50 + i * 22], [6, 34, 6], 'celik', { renk: '#9aa3ab' }));
+      for (let i = 0; i < 2; i++) for (const dz of [-2.5, 2.5]) hat.push(k(`hat_${hat.length + 1}`, 'kablo', [X + 30 + i * 40, 33, 50 + i * 22 + dz], [.3, .3, .3], 'metal', { son: [X + 70 + i * 40, 33, 72 + i * 22 + dz], renk: '#2c2f36' }));
       const adim = [
         { ekle: [saha, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ŞANTİYE', karakter: 'dusun', icerik: `bir enerji santralinin yanına ${H} metrelik soğutma kulesi için dev bir saha açılır`, varsayilan: `${H} metrelik soğutma kulesi nasıl yapılır? Önce saha açılır.` },
         { ekle: [temel, havuz], kamera: 'ust', odak: '*', etiket: 'HALKA TEMEL', karakter: 'goster', icerik: `${Rb * 2} metre çapında halka bir temel dökülür, ortasına soğuyan suyun toplanacağı havuz yapılır`, varsayilan: `${Rb * 2} metre çapında halka temel dökülür, ortası su havuzu olur.` },
         { ekle: [vinc, ...ayak], kamera: 'yan', odak: '*', etiket: 'ÇAPRAZ AYAKLAR', karakter: 'goster', icerik: 'temelin üstüne çapraz beton ayaklar dikilir, alttan hava girebilsin diye arası açık kalır', varsayilan: 'Çapraz beton ayaklar dikilir; arası hava girsin diye açık kalır.' },
-        { ekle: kabuk.slice(0, 5), kamera: 'yan', odak: '*', etiket: 'KABUK', karakter: 'sasir', icerik: 'ince beton kabuk halka halka dökülür ve yükseldikçe daralır', varsayilan: 'İnce beton kabuk halka halka dökülür, yükseldikçe daralır.' },
-        { ekle: kabuk.slice(5), kamera: 'dron', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `kabuk en dar yerden sonra yeniden genişler ve kum saati şeklinde ${H} metreye ulaşır`, varsayilan: `Kabuk yeniden genişler; kum saati şeklinde ${H} metreye ulaşır.` },
+        { ekle: kabuk.slice(0, 8), kamera: 'yan', odak: '*', etiket: 'KABUK', karakter: 'sasir', icerik: 'ince beton kabuk halka halka dökülür ve yükseldikçe daralır', varsayilan: 'İnce beton kabuk halka halka dökülür, yükseldikçe daralır.' },
+        { ekle: kabuk.slice(8), kamera: 'dron', odak: '*', etiket: `${H} M`, karakter: 'sasir', icerik: `kabuk en dar yerden sonra yeniden genişler ve kum saati şeklinde ${H} metreye ulaşır`, varsayilan: `Kabuk yeniden genişler; kum saati şeklinde ${H} metreye ulaşır.` },
         { ekle: [...reaktor], kamera: 'genis', odak: '*', etiket: 'SANTRAL', karakter: 'goster', icerik: 'yanına santral binaları kurulur, sıcak su kalın borularla kuleye taşınır', varsayilan: 'Santral binaları kurulur; sıcak su borularla kuleye gelir.' },
         { ekle: [...buhar], kaldir: [vinc, saha, ...kamyon, ...isci], kamera: 'yan', odak: '*', etiket: 'BUHAR', karakter: 'dusun', icerik: 'vinç sökülür, sıcak su kulede soğurken tepeden beyaz su buharı yükselir; bu duman değil, sadece su buharıdır', varsayilan: 'Tepeden çıkan beyaz bulut duman değil, sadece su buharıdır.' },
         { ekle: [...dir, ...hat], kamera: 'genis', odak: '*', etiket: 'ENERJİ', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'enerji hatları çekilir ve santralin ürettiği elektrik şehirlere akmaya başlar', varsayilan: 'Enerji hatları çekilir; elektrik şehirlere akmaya başlar.' }
