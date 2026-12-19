@@ -1,44 +1,45 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-19-kutuphane",
-  "title": "Gizli kütüphane · Bahçeli ev"
+  "id": "kazi-2026-12-20-kiler",
+  "title": "Gizli kiler · Bahçeli ev"
  },
- "theme": "Yerin altına iki katlı, mermer kaplı gizli bir kütüphane kazmak (Bahçeli ev)",
+ "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Bahçeli ev)",
  "kazi": {
-  "sen": "kutuphane",
+  "sen": "kiler",
   "mekan": "ev",
-  "tohum": 3467,
+  "tohum": 9816,
   "metinler": [
-   "Evinin bahçesinin altına giden gizli ve dik bir tünel açarsın.",
-   "Derinlerde geniş bir salon oyarsın ve kemer tüm toprağı taşır.",
-   "Zemin ve duvarları kusursuz şekilde parlayan mermerlerle kaplarsın.",
-   "Duvarların etrafına tavana kadar uzanan ahşap kitaplıklar yerleştirirsin.",
-   "Kandilleri yaktığında loş ve huzurlu bir atmosfer ortaya çıkar.",
-   "Fakat nem kâğıtlara zarar verir, hemen gizli bir havalandırma açarsın.",
-   "Bir kat daha inip serin ve kuru özel bir okuma odası yaparsın.",
-   "Kuru odadaki masanın hemen yanına kilitli ağır bir sandık bırakırsın.",
-   "Antik İskenderiye Kütüphanesinde yüz binlerce rulo vardı, senin ilk kitabın ne olurdu?"
+   "Evinin bahçesinin altından mutfağın zeminine doğru dik bir merdiven kazarsın.",
+   "Merdivenin dibine oyduğun kemerli kiler sayesinde üstteki tonlarca toprak dengelenir.",
+   "Ördüğün sağlam taş duvarlar hem toprağın dökülmesini engeller hem de nemi azaltır.",
+   "Raflara reçellerle turşuları dizer ve fıçılara taze peynirleri basarsın.",
+   "Toprağın altında sıcaklık yıl boyunca sabit kalır ve yiyeceklerin bozulmadan tazeliğini korur.",
+   "Fakat tam arkada, kimsenin varlığından bile haberdar olmadığı gizli bir oda kazarsın.",
+   "Bu gizli mekanın girişini devasa bir kitaplığın arkasına ustalıkla saklarsın.",
+   "İçeriye ahşap bir masa, eski kitaplar ve gizemli bir kilitli sandık yerleştirirsin.",
+   "Misafirlerin sadece kileri görür ama gizli sığınağı asla bulamaz, peki sen oraya ne saklardın?"
   ],
   "ses": "Charon|onyx",
   "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Evinin Altına Gizli Kütüphane",
-  "hook": "Evinin bahçesinin altına giden gizli ve dik bir tünel açarsın.",
-  "metinSon": "Antik İskenderiye Kütüphanesinde yüz binlerce rulo vardı, senin ilk kitabın ne olurdu?",
-  "yt_title": "Evinin Bahçesinin Altına Gizli Kütüphane Kazarsan Ne Olur?",
-  "yt_desc": "Evinin bahçesinin altına mermer kaplı iki katlı gizli bir kütüphane inşa ettik. Sence ilk okunacak kitap hangisi olmalı?",
+  "title": "Evinin Bahçesine Gizli Kiler",
+  "hook": "Evinin bahçesinin altından mutfağın zeminine doğru dik bir merdiven kazarsın.",
+  "metinSon": "Misafirlerin sadece kileri görür ama gizli sığınağı asla bulamaz, peki sen oraya ne saklardın?",
+  "yt_title": "Evinin Bahçesinin Altına Gizli Kiler Kazarsan Ne Olur?",
+  "yt_desc": "Evinin bahçesinin altına kemerli kiler ve gizli oda inşa ettik. Sence bu gizli bölmede ne saklanıyor?",
   "hashtags": [
    "#shorts",
-   "#kütüphane",
-   "#gizli",
+   "#gizlioda",
+   "#kiler",
+   "#evdekorasyonu",
+   "#kendinyap",
    "#mimari",
-   "#keşfet",
-   "#tasarım"
+   "#3danimation"
   ]
  }
 }

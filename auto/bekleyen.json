@@ -1,1 +1,69 @@
-[]
+[
+ {
+  "date": "2026-12-20",
+  "slot": "sabah",
+  "tag": "onay-2026-12-20-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-20",
+   "slot": "sabah",
+   "sen": "kiler",
+   "mekan": "ev",
+   "tohum": 9816,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Bahçeli ev)",
+   "sourceId": "kazi-2026-12-20-kiler",
+   "source": "Gizli kiler · Bahçeli ev",
+   "title": "Evinin Bahçesine Gizli Kiler",
+   "hook": "Evinin bahçesinin altından mutfağın zeminine doğru dik bir merdiven kazarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-20",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-20-kiler",
+    "title": "Gizli kiler · Bahçeli ev"
+   },
+   "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Bahçeli ev)",
+   "kazi": {
+    "sen": "kiler",
+    "mekan": "ev",
+    "tohum": 9816,
+    "metinler": [
+     "Evinin bahçesinin altından mutfağın zeminine doğru dik bir merdiven kazarsın.",
+     "Merdivenin dibine oyduğun kemerli kiler sayesinde üstteki tonlarca toprak dengelenir.",
+     "Ördüğün sağlam taş duvarlar hem toprağın dökülmesini engeller hem de nemi azaltır.",
+     "Raflara reçellerle turşuları dizer ve fıçılara taze peynirleri basarsın.",
+     "Toprağın altında sıcaklık yıl boyunca sabit kalır ve yiyeceklerin bozulmadan tazeliğini korur.",
+     "Fakat tam arkada, kimsenin varlığından bile haberdar olmadığı gizli bir oda kazarsın.",
+     "Bu gizli mekanın girişini devasa bir kitaplığın arkasına ustalıkla saklarsın.",
+     "İçeriye ahşap bir masa, eski kitaplar ve gizemli bir kilitli sandık yerleştirirsin.",
+     "Misafirlerin sadece kileri görür ama gizli sığınağı asla bulamaz, peki sen oraya ne saklardın?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "gizem"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Evinin Bahçesine Gizli Kiler",
+    "hook": "Evinin bahçesinin altından mutfağın zeminine doğru dik bir merdiven kazarsın.",
+    "metinSon": "Misafirlerin sadece kileri görür ama gizli sığınağı asla bulamaz, peki sen oraya ne saklardın?",
+    "yt_title": "Evinin Bahçesinin Altına Gizli Kiler Kazarsan Ne Olur?",
+    "yt_desc": "Evinin bahçesinin altına kemerli kiler ve gizli oda inşa ettik. Sence bu gizli bölmede ne saklanıyor?",
+    "hashtags": [
+     "#shorts",
+     "#gizlioda",
+     "#kiler",
+     "#evdekorasyonu",
+     "#kendinyap",
+     "#mimari",
+     "#3danimation"
+    ]
+   }
+  }
+ }
+]
