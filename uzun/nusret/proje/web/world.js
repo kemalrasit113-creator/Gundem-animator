@@ -252,7 +252,7 @@ export function buildWorld(ctx) {
   // explosion: orange core + white water column + dark smoke
   const BOOM = new THREE.Group(); ctx.world.add(BOOM);
   const boomCore = add(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffb040', transparent: true }), 0, 0, 0, BOOM, { cast: false }); boomCore.userData.ndSkip = true;
-  const boomCol = add(new THREE.CylinderGeometry(9, 4, 1, 16, 1, true).translate(0, 0.5, 0), toon({ color: '#f4f8fa', transparent: true, opacity: 0.8, side: THREE.DoubleSide }), 0, 0, 0, BOOM, { cast: false });
+  const boomCol = add(new THREE.CylinderGeometry(7, 3, 1, 16, 1, true).translate(0, 0.5, 0), toon({ color: '#f4f8fa', transparent: true, opacity: 0.65, side: THREE.DoubleSide }), 0, 0, 0, BOOM, { cast: false });
   const boomSmoke = add(new THREE.SphereGeometry(1, 14, 10), toon({ color: '#3a3a3c', transparent: true, opacity: 0.85 }), 0, 0, 0, BOOM, { cast: false });
   // searchlight beams (transparent cones, no ink)
   const beamGeo = new THREE.CylinderGeometry(0.5, 16, 320, 20, 1, true).translate(0, -160, 0).rotateX(Math.PI / 2);
@@ -375,7 +375,7 @@ export function buildWorld(ctx) {
       // explosion W.boom = [x, z, k 0..1]
       BOOM.visible = !!W.boom; if (W.boom) { const [bx, bz, k] = W.boom; BOOM.position.set(bx, 0, bz);
         boomCore.scale.setScalar(k < 0.25 ? 2 + k * 60 : Math.max(0.01, 17 * (1 - (k - 0.25) / 0.35))); boomCore.material.opacity = k < 0.6 ? 1 : 0; boomCore.position.y = 6;
-        const col = Math.min(1, k * 3); boomCol.scale.set(1 + k, 2 + col * 46 * (k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3), 1 + k); boomCol.material.opacity = 0.8 * (k < 0.8 ? 1 : (1 - k) / 0.2);
+        const col = Math.min(1, k * 3); boomCol.scale.set(1 + k, 2 + col * 46 * (k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3), 1 + k); boomCol.material.opacity = 0.65 * (k < 0.8 ? 1 : (1 - k) / 0.2);
         boomSmoke.scale.setScalar(4 + k * 26); boomSmoke.position.set(-k * 20, 12 + k * 30, 0); }
       // searchlights W.search = [[x, y, z, yaw, amp, speed, pitch], ...]
       BEAMS.forEach((B, i) => { const s = W.search && W.search[i]; B.piv.visible = !!s; if (!s) return; B.piv.position.set(s[0], s[1], s[2]); B.piv.rotation.set(0, s[3] + (s[4] || 0) * Math.sin(f * (s[5] || 0.01) + i * 1.7), 0); B.m.rotation.x = s[6] ?? -0.05; });

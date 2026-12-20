@@ -131,7 +131,7 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     audio = args[0]; script = open(args[1], encoding="utf8").read() if len(args) > 1 and os.path.exists(args[1]) else (args[1] if len(args) > 1 else None)
     words = None if force_align else whisper_words(audio)
-    segs, D = speech_segments(audio)
+    segs, D = speech_segments(audio, db=float(os.environ.get("SIL_DB", -35)))
     if words and script:
         words, ratio = script_onto_asr(script, words)
         print(f"script words on whisper times: {ratio:.0%} of script words matched")

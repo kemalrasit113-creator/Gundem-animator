@@ -9,6 +9,7 @@ kullanım (proje klasöründe):  python3 zamanla.py ../ses
 import json, os, re, subprocess, sys
 SES = sys.argv[1] if len(sys.argv) > 1 else "../ses"
 GAP = 0.8
+os.environ.setdefault("SIL_DB", "-26")   # this TTS voice barely pauses: -35 dB finds too few gaps
 man = json.load(open(os.path.join(SES, "parcalar.json"), encoding="utf8"))
 run = lambda c: subprocess.run(c, check=True, capture_output=True, text=True)
 dur = lambda p: float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).stdout)
@@ -24,8 +25,8 @@ for i, ch in enumerate(man):
     ph = json.load(open(f"work/p{i}/phrases.json", encoding="utf8"))["phrases"]
     nw = [len(dict(secs)[x].split()) for x in ch["sections"]]; last = -1
     for k, sid in enumerate(ch["sections"]):
-        first = norm(dict(secs)[sid])[:3]
-        hit = next((p for p in ph if norm(p["text"])[:3] == first and p["s"] > last), None)
+        first = norm(dict(secs)[sid])[:2]
+        hit = next((p for p in ph if norm(p["text"])[:2] == first and p["s"] > last), None)
         guess = d * sum(nw[:k]) / sum(nw)            # fallback: share of words
         ts = hit["s"] if hit and abs(hit["s"] - guess) < 25 else guess
         if k == 0: ts = 0
