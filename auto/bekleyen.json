@@ -1,1 +1,69 @@
-[]
+[
+ {
+  "date": "2026-12-21",
+  "slot": "sabah",
+  "tag": "onay-2026-12-21-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-21",
+   "slot": "sabah",
+   "sen": "siginak",
+   "mekan": "orman",
+   "tohum": 4172,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Bahçenin altına gizli bir sığınak kazmak (Orman)",
+   "sourceId": "kazi-2026-12-21-siginak",
+   "source": "Gizli sığınak · Orman",
+   "title": "Kulübenin Altına Gizli Sığınak",
+   "hook": "Ormanın derinliklerindeki kulübenin altında kimseye sezdirmeden dar ve derin bir kuyu kazarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-21",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-21-siginak",
+    "title": "Gizli sığınak · Orman"
+   },
+   "theme": "Bahçenin altına gizli bir sığınak kazmak (Orman)",
+   "kazi": {
+    "sen": "siginak",
+    "mekan": "orman",
+    "tohum": 4172,
+    "metinler": [
+     "Ormanın derinliklerindeki kulübenin altında kimseye sezdirmeden dar ve derin bir kuyu kazarsın.",
+     "Kuyunun dibinden yana doğru, kimsenin bulamayacağı uzun bir gizli oda oyarsın.",
+     "Fakat yumuşak humuslu toprak bir gün çöker ve her yeri demirli betonla kaplarsın.",
+     "Girişine kimsenin açamayacağı, sadece içeriden kilitlenen kalın çelik bir kapak koyarsın.",
+     "Ama içerideki oksijen hızla biter ve hemen filtreli bir havalandırma borusu açarsın.",
+     "Elektrik çekip ranzaları yerleştirirsin ve burası artık yaşanabilir bir yeraltı evi olur.",
+     "Bir kat alta aylarca yetecek konserve ve erzak dolu dev bir depo kazarsın.",
+     "Su tankı ve jeneratör kurarsın, böylece dış dünyada elektrik kesilse bile ışığın yanar.",
+     "İsvicrede neredeyse bütün nüfusa yetecek sığınak var, peki sen ilk ne koyardın?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "epik"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Kulübenin Altına Gizli Sığınak",
+    "hook": "Ormanın derinliklerindeki kulübenin altında kimseye sezdirmeden dar ve derin bir kuyu kazarsın.",
+    "metinSon": "İsvicrede neredeyse bütün nüfusa yetecek sığınak var, peki sen ilk ne koyardın?",
+    "yt_title": "Ormanın Altına Gizli Sığınak Kazarsan Ne Olur?",
+    "yt_desc": "Ormandaki kulübenin altına devasa bir sığınak inşa ettik. Sence burada kaç gün hayatta kalabilirdin?",
+    "hashtags": [
+     "#shorts",
+     "#sığınak",
+     "#hayattağaltma",
+     "#yeraltı",
+     "#orman",
+     "#keşfet",
+     "#mühendislik"
+    ]
+   }
+  }
+ }
+]
