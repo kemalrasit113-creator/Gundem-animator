@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-20",
+  "slot": "sabah",
+  "sen": "kiler",
+  "mekan": "ev",
+  "tohum": 9816,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Bahçeli ev)",
+  "sourceId": "kazi-2026-12-20-kiler",
+  "source": "Gizli kiler · Bahçeli ev",
+  "title": "Evinin Bahçesine Gizli Kiler",
+  "hook": "Evinin bahçesinin altından mutfağın zeminine doğru dik bir merdiven kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/k-i0sltKTwo",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-19",
   "slot": "aksam",
   "style": "3d",
