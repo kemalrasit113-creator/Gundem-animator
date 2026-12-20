@@ -607,6 +607,45 @@ export const SABLON = {
       };
     }
   },
+  piramit: {
+    ad: 'Mısır piramidi',
+    konu: 'Antik Mısır piramidi nasıl yapılmış olabilir: kumun düzlenmesi, dev taş blokların taşınması, rampa teorisi, kat kat yükselen basamaklar, beyaz kaplama taşları ve altın tepe taşı',
+    yap(seed = 1) {
+      const r = rng(seed * 6131);
+      const B = 110 + Math.round(r() * 2) * 10, H = Math.round(B * .64), n = 12, h = H / n, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const nil = k('nil_nehri', 'su', [0, -1.5, B + 70], [2400, 1.6, 50], 'su');
+      [[-260, -200, 90, 22], [-90, -260, 120, 28], [120, -250, 100, 20], [280, -170, 80, 18]].forEach(([x, z, w0, hh], i) => k(`cevre_tepe_${i + 1}`, 'kaya', [x, 0, z], [w0, hh, w0], 'tas', { renk: '#d9b77a' }));
+      const saha = k('saha', 'zemin', [0, .02, 0], [B + 90, .1, B + 90], 'tas', { renk: '#e2c98f' });
+      const isci = []; for (let i = 0; i < 8; i++) isci.push(k(`isci_${i + 1}`, 'insan', [B / 2 + 14 + (i % 4) * 3, 0, B / 2 + 8 + Math.floor(i / 4) * 3], [1, 1.8, 1], 'boya', { renk: '#f1ead8' }));
+      const blok = []; for (let i = 0; i < 6; i++) blok.push(k(`tas_blok_${i + 1}`, 'kasa', [B / 2 + 20 + i * 4, 0, B / 2 + 18], [2.4, 1.6, 1.8], 'tas', { renk: '#c8a86a' }));
+      const kat = []; for (let i = 0; i < n; i++) { const w = B * (1 - i / n); kat.push(k(`kat_${i + 1}`, 'kutu', [0, i * h, 0], [w, h + .05, w], 'tas', { renk: i % 2 ? '#c9a86b' : '#bf9c5f', giris: 'yuksel' })); }
+      const th = 22, L = (H * .62) / Math.sin(th * Math.PI / 180), run = L * Math.cos(th * Math.PI / 180), rx = B / 2 * (1 - .62) + run / 2;
+      const rampa = k('rampa', 'kutu', [rx, H * .31, 0], [L, 3, 12], 'toprak', { renk: '#a8865a', don: [0, 0, th] });
+      const kizak = k('kizakli_blok', 'kasa', [rx + run / 2 - 4, 1.6, 0], [3, 2, 2.4], 'tas', { renk: '#c8a86a' });
+      const cekici = []; for (let i = 0; i < 6; i++) cekici.push(k(`cekici_${i + 1}`, 'insan', [rx + run / 2 - 8 - i * 1.6, 1.6, (i % 2 ? 1 : -1) * 2], [1, 1.8, 1], 'boya', { renk: '#efe6d0' }));
+      const kaplama = k('beyaz_kaplama', 'piramit', [0, 0, 0], [B * 1.03, H * 1.03, B * 1.03], 'tas', { renk: '#f2ead6', giris: 'belir' });
+      const tepe = k('altin_tepe_tasi', 'piramit', [0, H * 1.03 - 4, 0], [5.6, 4.4, 5.6], 'metal', { renk: '#e8b923', giris: 'dus' });
+      const tapinak = [k('tapinak', 'kutu', [B / 2 + 40, 0, 6], [26, 9, 20], 'tas', { renk: '#e3d3ad' }), k('yol', 'yol', [B / 2 + 40, .05, B / 2 + 30], [8, .2, 60], 'tas', { renk: '#d8c08c', don: [0, 90, 0] })];
+      for (let i = 0; i < 5; i++) tapinak.push(k(`sutun_${i + 1}`, 'silindir', [B / 2 + 30 + i * 5, 0, 18], [2, 9, 2], 'tas', { renk: '#efe2c0' }));
+      const palmiye = []; for (const [x, z] of [[-B / 2 - 20, B / 2 + 50], [-20, B / 2 + 56], [30, B / 2 + 52], [B / 2 + 70, B / 2 + 44], [B / 2 + 10, B / 2 + 58]]) palmiye.push(k(`palmiye_${palmiye.length + 1}`, 'agac', [x, 0, z], [5, 11, 5], 'bitki'));
+      const adim = [
+        { ekle: [saha, ...isci], kamera: 'genis', odak: '*', etiket: 'ÇÖL', karakter: 'dusun', icerik: 'Nil nehrinin yanında çöl kumu kaldırılır ve sağlam kaya zemin dümdüz edilir', varsayilan: 'Piramit nasıl yapılmış olabilir? Önce zemin dümdüz edilir.' },
+        { ekle: [...blok, kat[0], kat[1]], kamera: 'yan', odak: '*', etiket: 'TAŞ BLOKLAR', karakter: 'goster', icerik: 'tonlarca ağırlıktaki taş bloklar kızaklarla çekilir ve ilk katlar yan yana dizilir', varsayilan: 'Tonlarca ağırlıktaki taşlar kızaklarla çekilip dizilir.' },
+        { ekle: [rampa, kizak, ...cekici, kat[2], kat[3], kat[4]], kamera: 'yan', odak: '*', etiket: 'RAMPA', karakter: 'sasir', icerik: 'bir teoriye göre taşlar, piramidin yanına yapılan uzun bir rampadan yukarı çekildi', varsayilan: 'Bir teoriye göre taşlar uzun bir rampadan yukarı çekildi.' },
+        { ekle: kat.slice(5, 9), hareket: [{ id: kizak, tip: 'git', hedef: [B / 2 * (1 - .62) + 6, H * .62, 0] }], kamera: 'dron', odak: '*', etiket: 'KAT KAT', karakter: 'goster', icerik: 'piramit her katta biraz daralarak basamak basamak yükselir', varsayilan: 'Piramit her katta biraz daralarak basamak basamak yükselir.' },
+        { ekle: [...kat.slice(9)], kamera: 'yan', odak: '*', etiket: 'ZİRVE', karakter: 'sasir', icerik: 'en üst katlar en zor kısımdır, çünkü taşlar artık çok yükseğe taşınmalıdır', varsayilan: 'En üst katlar en zorudur; taşlar artık çok yükseğe çıkar.' },
+        { ekle: [kaplama, tepe], kaldir: [rampa, kizak, ...cekici], kamera: 'genis', odak: '*', etiket: 'BEYAZ KAPLAMA', karakter: 'sasir', icerik: 'rampa sökülür, piramit parlatılmış beyaz kaplama taşlarıyla örtülür ve tepeye parlayan bir tepe taşı konur', varsayilan: 'Piramit parlak beyaz taşlarla kaplanır, tepeye parlayan taş konur.' },
+        { ekle: [...tapinak, ...palmiye], kaldir: [saha, ...isci, ...blok], kamera: 'genis', odak: '*', etiket: 'TAPINAK', karakter: 'goster', icerik: 'piramidin yanına bir tapınak ve Nil kıyısına uzanan taş bir yol yapılır', varsayilan: 'Yanına bir tapınak ve Nil kıyısına uzanan bir yol yapılır.' },
+        { kamera: 'dron', odak: '*', etiket: '4500 YIL', karakter: 'basparmak', zaman: 'aksam', icerik: 'gün batımında beyaz piramit kilometrelerce öteden parlar; Gize piramitleri yaklaşık dört bin beş yüz yıldır ayakta', varsayilan: 'Gize piramitleri yaklaşık dört bin beş yüz yıldır ayakta.' }
+      ];
+      return {
+        ortam: 'col', parcalar: P, adim,
+        olcu: { taban: B, yukseklik: H },
+        varsayilan: { title: 'Mısır Piramidi', hook: 'Piramitler gerçekten nasıl yapıldı?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Mısır Piramidi Adım Adım Nasıl Yapıldı?', yt_desc: 'Düz zeminden altın tepe taşına, bir Mısır piramidinin nasıl yapılmış olabileceği. Hangi adım seni şaşırttı?', hashtags: ['#shorts', '#piramit', '#mısır', '#tarih', '#mühendislik', '#nasılyapılır'] }
+      };
+    }
+  },
   fener: {
     ad: 'Deniz feneri',
     konu: 'Fırtınalı denizde kayalık bir adaya deniz feneri nasıl yapılır: kayaya oyulan temel, taş taş yükselen kule, balkon, fener odası ve dev mercek',
