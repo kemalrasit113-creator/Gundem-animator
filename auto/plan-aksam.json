@@ -1,71 +1,48 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "style": "3d",
- "format": "kiyas",
+ "format": "doga",
  "source": {
-  "id": "3d-2026-12-19-aksam",
-  "title": "Dünyanın en derin insan yapımı çukuru ile Mariana Çukuru yan yana gelse hangisi daha korkutucu görünürdü?",
+  "id": "3d-2026-12-20-aksam",
+  "title": "Termitler onlarca katlı bu devasa kuleleri içeride hiç klima olmadan nasıl serin tutuyor?",
   "trend": {
-   "id": "T8MTsjRQjnQ",
-   "title": "The Dinosaur-Killing Asteroid Looks Tiny Here 💀 | Size Comparison",
-   "views": 2091036
+   "id": "Jl2ZDUi-4VE",
+   "title": "كيف تصنع النحلة الشمع داخل بطنها، ثم تبني به خليتها؟! 🐝😱",
+   "views": 1497103
   }
  },
- "theme": "Dünyanın en derin insan yapımı çukuru ile Mariana Çukuru yan yana gelse hangisi daha korkutucu görünürdü?",
+ "theme": "Termitler onlarca katlı bu devasa kuleleri içeride hiç klima olmadan nasıl serin tutuyor?",
  "story": {
-  "title": "Kola Kuyusu Mariana Çukuruna Karşı",
-  "hook": "Dünyanın en derin kuyusu Mariana'dan daha derin!",
-  "outro": "Sen hangisine düşmekten daha çok korkardın?",
-  "yt_title": "Mariana Çukuru mu Kola Kuyusu mu? Hangisi Daha Korkunç?",
-  "yt_desc": "İnsan yapımı en derin kuyu olan Kola Superdeep ile Mariana Çukuru'nu karşılaştırdık. 12 bin metrelik bu iki devasa derinlik arasındaki şaşırtıcı farkı izleyin.",
+  "title": "Termit Kulelerinin Doğal Kliması",
+  "hook": "45 derece çölde klimasız nasıl serin kalıyorlar?",
+  "outro": "Gökdelenlerde doğanın bu mimarisini kullanmalı mıyız?",
+  "yt_title": "Termitler Devasa Kuleleri Klimasız Nasıl Serin Tutuyor?",
+  "yt_desc": "Çölün kavurucu sıcağında termitlerin inşa ettiği dev kuleler, hiçbir elektrik enerjisi kullanmadan içeriyi sürekli 30 derecede tutar. Doğanın bu büyüleyici pasif soğutma mühendisliğini adım adım inceliyoruz.",
   "hashtags": [
    "#shorts",
    "#bilim",
    "#mühendislik",
-   "#marianatrench",
-   "#kolasuperdeep"
+   "#doğa",
+   "#biyomimikri",
+   "#teknoloji"
   ],
-  "ortam": "studyo",
+  "ortam": "col",
   "parcalar": [
    {
-    "id": "insan_ref",
+    "id": "insan_olcek",
     "tip": "insan",
     "poz": [
+     6,
      0,
-     0,
-     5
+     0
     ],
     "boy": [
      0.6,
      1.8,
-     0.4
+     0.6
     ],
     "malzeme": "plastik",
-    "renk": "#ffcc00",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "buyu",
-    "hareket": null
-   },
-   {
-    "id": "bina_ref",
-    "tip": "gokdelen",
-    "poz": [
-     -15,
-     0,
-     0
-    ],
-    "boy": [
-     20,
-     150,
-     20
-    ],
-    "malzeme": "cam",
-    "renk": "#4488aa",
+    "renk": "#ffcc99",
     "don": [
      0,
      0,
@@ -76,20 +53,44 @@
     "hareket": null
    },
    {
-    "id": "mariana_canyon",
-    "tip": "kutu",
+    "id": "mound_taban",
+    "tip": "koni",
     "poz": [
-     25,
-     -250,
+     0,
+     0,
      0
     ],
     "boy": [
-     60,
-     500,
-     60
+     10,
+     4,
+     10
+    ],
+    "malzeme": "toprak",
+    "renk": "#b36b32",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "alt_kanallar",
+    "tip": "boru",
+    "poz": [
+     0,
+     0.5,
+     0
+    ],
+    "boy": [
+     12,
+     0.8,
+     0.8
     ],
     "malzeme": "tas",
-    "renk": "#112233",
+    "renk": "#8c4f22",
     "don": [
      0,
      0,
@@ -100,44 +101,20 @@
     "hareket": null
    },
    {
-    "id": "everest_dag",
-    "tip": "dag",
+    "id": "mound_orta",
+    "tip": "koni",
     "poz": [
-     25,
-     -200,
+     0,
+     4,
      0
     ],
     "boy": [
-     45,
-     200,
-     45
+     7,
+     7,
+     7
     ],
-    "malzeme": "tas",
-    "renk": "#8899aa",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "dus",
-    "hareket": null
-   },
-   {
-    "id": "kola_kule",
-    "tip": "kule",
-    "poz": [
-     -25,
-     0,
-     0
-    ],
-    "boy": [
-     10,
-     35,
-     10
-    ],
-    "malzeme": "celik",
-    "renk": "#cc3333",
+    "malzeme": "toprak",
+    "renk": "#a05a28",
     "don": [
      0,
      0,
@@ -148,68 +125,68 @@
     "hareket": null
    },
    {
-    "id": "kola_boru",
+    "id": "merkez_baca",
     "tip": "silindir",
-    "poz": [
-     -25,
-     -300,
-     0
-    ],
-    "boy": [
-     1.5,
-     600,
-     1.5
-    ],
-    "malzeme": "celik",
-    "renk": "#ff5500",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kola_kesit",
-    "tip": "kapsul",
     "poz": [
      0,
      2,
      0
     ],
     "boy": [
-     1.2,
-     3,
-     1.2
+     1.8,
+     11,
+     1.8
     ],
-    "malzeme": "metal",
-    "renk": "#aaaaaa",
+    "malzeme": "tas",
+    "renk": "#5c3a1e",
     "don": [
      0,
      0,
      0
     ],
     "son": null,
-    "giris": "buyu",
+    "giris": "yuksel",
     "hareket": null
    },
    {
-    "id": "magma_isi",
-    "tip": "ates",
+    "id": "mound_tepe",
+    "tip": "koni",
     "poz": [
-     -25,
-     -595,
+     0,
+     11,
      0
     ],
     "boy": [
-     6,
-     12,
-     6
+     3.5,
+     5,
+     3.5
+    ],
+    "malzeme": "toprak",
+    "renk": "#8c4f22",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "duman_sicak",
+    "tip": "duman",
+    "poz": [
+     0,
+     16,
+     0
+    ],
+    "boy": [
+     2.5,
+     5,
+     2.5
     ],
     "malzeme": "isik",
-    "renk": "#ff2200",
+    "renk": "",
     "don": [
      0,
      0,
@@ -220,172 +197,178 @@
     "hareket": null
    },
    {
-    "id": "kiyas_plaka",
-    "tip": "ekran",
+    "id": "bina_biomimikri",
+    "tip": "gokdelen",
     "poz": [
+     -12,
      0,
-     15,
-     -5
+     0
     ],
     "boy": [
-     14,
      8,
-     1
+     22,
+     8
     ],
-    "malzeme": "isik",
-    "renk": "#00ffff",
+    "malzeme": "beton",
+    "renk": "#cccccc",
     "don": [
      0,
      0,
      0
     ],
     "son": null,
-    "giris": "buyu",
+    "giris": "yuksel",
     "hareket": null
    }
   ],
   "scenes": [
    {
-    "narration": "Sen 1.8 metrelik boyunla yeryüzünde dururken derinlikleri hayal et.",
+    "narration": "Çölün 45 derece sıcağında termitler klimasız nasıl hayatta kalır?",
     "ekle": [
-     "insan_ref",
-     "bina_ref"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "yakin",
-    "odak": "insan_ref",
-    "etiket": "1.8 METRE",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "goster",
-    "vurgu": [
-     "yeryüzünde",
-     "derinlikleri"
-    ]
-   },
-   {
-    "narration": "Fakat Mariana Çukuru tam 11 bin metre derinliğinde devasa bir uçurumdur.",
-    "ekle": [
-     "mariana_canyon"
+     "insan_olcek"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "genis",
-    "odak": "mariana_canyon",
-    "etiket": "11.000 METRE",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "dusun",
-    "vurgu": [
-     "Mariana",
-     "uçurumdur"
-    ]
-   },
-   {
-    "narration": "Ama Everest Dağı'nı içine koysan bile zirvesi su altında kalır.",
-    "ekle": [
-     "everest_dag"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "dron",
-    "odak": "everest_dag",
-    "etiket": "EVEREST 8.848M",
+    "odak": "insan_olcek",
+    "etiket": "45°C ÇÖL",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "sasir",
     "vurgu": [
-     "Everest",
-     "altında"
+     "klimasız"
     ]
    },
    {
-    "narration": "Fakat insanoğlu Kola Kuyusu ile 12 bin 262 metreye kadar indi.",
+    "narration": "İlk adımda ıslak toprakla devasa bir ısı kalkanı örerler.",
     "ekle": [
-     "kola_boru",
-     "kola_kule"
+     "mound_taban"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "mound_taban",
+    "etiket": "ISI KALKANI",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "ıslak toprakla"
+    ]
+   },
+   {
+    "narration": "Fakat içerideki milyonlarca canlı yüzünden sıcaklık tehlikeli şekilde birikir.",
+    "ekle": [
+     "mound_orta"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yan",
+    "odak": "mound_orta",
+    "etiket": "SICAKLIK ARTIŞI",
+    "efekt": "uyari",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "dusun",
+    "vurgu": [
+     "milyonlarca canlı"
+    ]
+   },
+   {
+    "narration": "Çözüm için yapının merkezine dev dikey bir baca eklenir.",
+    "ekle": [
+     "merkez_baca"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "ic",
+    "odak": "merkez_baca",
+    "etiket": "MERKEZ BACA",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "dikey baca"
+    ]
+   },
+   {
+    "narration": "Isınan kirli hava yükselip tepe havalandırmasından dışarıya kaçar.",
+    "ekle": [
+     "mound_tepe",
+     "duman_sicak"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "ust",
+    "odak": "mound_tepe",
+    "etiket": "BACA ETKİSİ",
+    "efekt": "basinc",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "yükselip"
+    ]
+   },
+   {
+    "narration": "Ama vakum oluşan tabana taze serin hava nereden girecektir?",
+    "ekle": [
+     "alt_kanallar"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "alcak",
-    "odak": "kola_boru",
-    "etiket": "12.262 METRE",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "goster",
-    "vurgu": [
-     "Kola Kuyusu",
-     "indi"
-    ]
-   },
-   {
-    "narration": "Ama bu inanılmaz derinlikteki kuyu sadece 23 santimetre genişliğindedir.",
-    "ekle": [
-     "kola_kesit"
-    ],
-    "kaldir": [
-     "bina_ref"
-    ],
-    "hareket": [],
-    "kamera": "yakin",
-    "odak": "kola_kesit",
-    "etiket": "ÇAP: 23 CM",
+    "odak": "alt_kanallar",
+    "etiket": "SERİN HAVA GİRİŞİ",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "dusun",
     "vurgu": [
-     "23 santimetre",
-     "genişliğindedir"
+     "taze serin hava"
     ]
    },
    {
-    "narration": "Fakat dibindeki 180 derece sıcaklık ve devasa basınç matkabı eritti.",
-    "ekle": [
-     "magma_isi"
-    ],
+    "narration": "Güneş tepeyi ısıttıkça emiş artar, iç sıcaklık sürekli 30 derecede kalır!",
+    "ekle": [],
     "kaldir": [],
     "hareket": [],
-    "kamera": "yakin",
-    "odak": "magma_isi",
-    "etiket": "180°C SICAKLIK",
-    "efekt": "basinc",
-    "zaman": "gece",
-    "isik": true,
-    "karakter": "sasir",
-    "vurgu": [
-     "180 derece",
-     "eritti"
-    ]
-   },
-   {
-    "narration": "Mariana karanlık dev bir boşlukken, Kola seni klostrofobik bir tüpe hapseder.",
-    "ekle": [
-     "kiyas_plaka"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "genis",
-    "odak": "kiyas_plaka",
-    "etiket": "SONUÇ",
+    "kamera": "dron",
+    "odak": "mound_tepe",
+    "etiket": "SABİT 30°C",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "basparmak",
     "vurgu": [
-     "klostrofobik",
-     "hapseder"
+     "30 derecede"
+    ]
+   },
+   {
+    "narration": "Modern mimarlar bu doğal havalandırmayı artık gökdelenlerde uyguluyor.",
+    "ekle": [
+     "bina_biomimikri"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "genis",
+    "odak": "bina_biomimikri",
+    "etiket": "BİYOMİMİKRİ",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "alkis",
+    "vurgu": [
+     "gökdelenlerde"
     ]
    }
   ],
   "dunya": "genel",
   "kind": "3d",
   "tone": "belgesel",
-  "fmt": "kiyas"
+  "fmt": "doga"
  }
 }

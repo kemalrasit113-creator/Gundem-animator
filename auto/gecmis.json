@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-20",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "doga",
+  "theme": "Termitler onlarca katlı bu devasa kuleleri içeride hiç klima olmadan nasıl serin tutuyor?",
+  "sourceId": "3d-2026-12-20-aksam",
+  "source": "Termitler onlarca katlı bu devasa kuleleri içeride hiç klima olmadan nasıl serin tutuyor?",
+  "title": "Termit Kulelerinin Doğal Kliması",
+  "hook": "45 derece çölde klimasız nasıl serin kalıyorlar?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/FlXzWgYzyBo",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-20",
   "slot": "ogle",
   "sablon": "roket",
   "style": "3d",
