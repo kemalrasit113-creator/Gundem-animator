@@ -236,7 +236,9 @@ const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gi
 function mekanSec(MEK, kh, senId) {
   const sinir = new Date(Date.parse(today) - 3 * 864e5).toISOString().slice(0, 10), mk = h => h.mekan || 'ev';
   // aynı senaryo + aynı mekân hiç tekrar edilmez
-  const yakin = new Set([...kh.filter(h => h.date && h.date > sinir).map(mk), ...kh.filter(h => h.sen === senId).map(mk)]);
+  const son = [...kh].filter(h => h.date).sort((x, y) => y.date.localeCompare(x.date)).slice(0, 2).map(mk); // son iki kazı videosunun mekânı asla tekrar edilmez
+  const yakin = new Set([...son, ...kh.filter(h => h.date && h.date > sinir).map(mk), ...kh.filter(h => h.sen === senId).map(mk)]);
+  log('Mekân tekrar kuralı: kullanılamaz →', [...yakin].join(', ') || '-', '· seçenekler:', MEK.map(m => m.id).join(', '));
   let cand = MEK.map(m => m.id).filter(id => !yakin.has(id)); if (!cand.length) cand = MEK.map(m => m.id).filter(id => id !== mk(kh[0] || {}));
   const last = id => (kh.find(h => mk(h) === id) || { date: '0000' }).date, en = cand.map(last).sort()[0];
   const eski = cand.filter(id => last(id) === en); return eski[Math.floor(Math.random() * eski.length)];
