@@ -1,192 +1,191 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "style": "3d",
- "format": "doga",
+ "format": "tarih",
  "source": {
-  "id": "3d-2026-12-20-aksam",
-  "title": "Termitler onlarca katlı bu devasa kuleleri içeride hiç klima olmadan nasıl serin tutuyor?",
+  "id": "3d-2026-12-21-aksam",
+  "title": "Antik Roma mühendisleri devasa kolezyumları yer sarsıntılarına karşı nasıl koruyordu?",
   "trend": {
-   "id": "Jl2ZDUi-4VE",
-   "title": "كيف تصنع النحلة الشمع داخل بطنها، ثم تبني به خليتها؟! 🐝😱",
-   "views": 1497103
+   "id": "AmzGMw2JHL0",
+   "title": "How Ancient Stone Bridges Were Built Without Cement | 800-Year Engineering Mystery",
+   "views": 388975
   }
  },
- "theme": "Termitler onlarca katlı bu devasa kuleleri içeride hiç klima olmadan nasıl serin tutuyor?",
+ "theme": "Antik Roma mühendisleri devasa kolezyumları yer sarsıntılarına karşı nasıl koruyordu?",
  "story": {
-  "title": "Termit Kulelerinin Doğal Kliması",
-  "hook": "45 derece çölde klimasız nasıl serin kalıyorlar?",
-  "outro": "Gökdelenlerde doğanın bu mimarisini kullanmalı mıyız?",
-  "yt_title": "Termitler Devasa Kuleleri Klimasız Nasıl Serin Tutuyor?",
-  "yt_desc": "Çölün kavurucu sıcağında termitlerin inşa ettiği dev kuleler, hiçbir elektrik enerjisi kullanmadan içeriyi sürekli 30 derecede tutar. Doğanın bu büyüleyici pasif soğutma mühendisliğini adım adım inceliyoruz.",
+  "title": "Kolezyum Depremlere Nasıl Direndi?",
+  "hook": "Kolezyum 2000 yıldır depremlere nasıl meydan okuyor?",
+  "outro": "Sence modern yapılar da 2000 yıl dayanabilir mi?",
+  "yt_title": "Romalılar Kolezyumu Depremlerden Nasıl Korudu?",
+  "yt_desc": "Antik Roma mühendisleri Kolezyum'u inşa ederken inanılmaz deprem sönümleme teknikleri kullandı. İşte 2000 yıllık deprem mühendisliğinin sırrı!",
   "hashtags": [
    "#shorts",
-   "#bilim",
-   "#mühendislik",
-   "#doğa",
-   "#biyomimikri",
-   "#teknoloji"
+   "#tarih",
+   "#muhendislik",
+   "#roma",
+   "#arkeoloji"
   ],
-  "ortam": "col",
+  "ortam": "santiye",
   "parcalar": [
    {
-    "id": "insan_olcek",
+    "id": "isci_1",
     "tip": "insan",
     "poz": [
-     6,
+     -6,
      0,
-     0
+     4
     ],
     "boy": [
      0.6,
      1.8,
      0.6
     ],
-    "malzeme": "plastik",
-    "renk": "#ffcc99",
+    "malzeme": "bitki",
+    "renk": "#d4a373",
     "don": [
      0,
-     0,
+     30,
      0
     ],
     "son": null,
-    "giris": "yuksel",
+    "giris": "",
     "hareket": null
    },
    {
-    "id": "mound_taban",
-    "tip": "koni",
+    "id": "isci_2",
+    "tip": "insan",
     "poz": [
+     6,
      0,
-     0,
-     0
+     4
     ],
     "boy": [
-     10,
-     4,
-     10
+     0.6,
+     1.8,
+     0.6
     ],
-    "malzeme": "toprak",
-    "renk": "#b36b32",
+    "malzeme": "bitki",
+    "renk": "#d4a373",
     "don": [
      0,
-     0,
+     -30,
      0
     ],
     "son": null,
-    "giris": "yuksel",
+    "giris": "",
     "hareket": null
    },
    {
-    "id": "alt_kanallar",
-    "tip": "boru",
-    "poz": [
-     0,
-     0.5,
-     0
-    ],
-    "boy": [
-     12,
-     0.8,
-     0.8
-    ],
-    "malzeme": "tas",
-    "renk": "#8c4f22",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "kay",
-    "hareket": null
-   },
-   {
-    "id": "mound_orta",
-    "tip": "koni",
-    "poz": [
-     0,
-     4,
-     0
-    ],
-    "boy": [
-     7,
-     7,
-     7
-    ],
-    "malzeme": "toprak",
-    "renk": "#a05a28",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "merkez_baca",
+    "id": "temel_beton",
     "tip": "silindir",
     "poz": [
      0,
+     0,
+     0
+    ],
+    "boy": [
+     14,
+     2,
+     14
+    ],
+    "malzeme": "beton",
+    "renk": "#8d99ae",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "kemer_alt_1",
+    "tip": "kemer",
+    "poz": [
+     -3.5,
      2,
      0
     ],
     "boy": [
-     1.8,
-     11,
-     1.8
-    ],
-    "malzeme": "tas",
-    "renk": "#5c3a1e",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "mound_tepe",
-    "tip": "koni",
-    "poz": [
-     0,
-     11,
-     0
-    ],
-    "boy": [
-     3.5,
-     5,
-     3.5
-    ],
-    "malzeme": "toprak",
-    "renk": "#8c4f22",
-    "don": [
-     0,
-     0,
-     0
-    ],
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "duman_sicak",
-    "tip": "duman",
-    "poz": [
-     0,
-     16,
-     0
-    ],
-    "boy": [
-     2.5,
-     5,
+     3.2,
+     4.5,
      2.5
     ],
-    "malzeme": "isik",
-    "renk": "",
+    "malzeme": "tas",
+    "renk": "#d6ccc2",
+    "don": [
+     0,
+     15,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kemer_alt_2",
+    "tip": "kemer",
+    "poz": [
+     0,
+     2,
+     0.8
+    ],
+    "boy": [
+     3.2,
+     4.5,
+     2.5
+    ],
+    "malzeme": "tas",
+    "renk": "#d6ccc2",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kemer_alt_3",
+    "tip": "kemer",
+    "poz": [
+     3.5,
+     2,
+     0
+    ],
+    "boy": [
+     3.2,
+     4.5,
+     2.5
+    ],
+    "malzeme": "tas",
+    "renk": "#d6ccc2",
+    "don": [
+     0,
+     -15,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kenet_demir",
+    "tip": "kutu",
+    "poz": [
+     1.6,
+     6.5,
+     0.8
+    ],
+    "boy": [
+     0.6,
+     0.15,
+     0.3
+    ],
+    "malzeme": "metal",
+    "renk": "#2b2d42",
     "don": [
      0,
      0,
@@ -197,178 +196,259 @@
     "hareket": null
    },
    {
-    "id": "bina_biomimikri",
-    "tip": "gokdelen",
+    "id": "ara_kiris",
+    "tip": "kutu",
     "poz": [
-     -12,
      0,
-     0
+     6.5,
+     0.5
     ],
     "boy": [
-     8,
-     22,
-     8
+     10.5,
+     0.8,
+     3
     ],
-    "malzeme": "beton",
-    "renk": "#cccccc",
+    "malzeme": "tas",
+    "renk": "#e3d5ca",
     "don": [
      0,
      0,
      0
     ],
     "son": null,
-    "giris": "yuksel",
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kemer_ust_1",
+    "tip": "kemer",
+    "poz": [
+     -3.2,
+     7.3,
+     0.3
+    ],
+    "boy": [
+     2.8,
+     3.8,
+     2.2
+    ],
+    "malzeme": "tugla",
+    "renk": "#b07d62",
+    "don": [
+     0,
+     15,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kemer_ust_2",
+    "tip": "kemer",
+    "poz": [
+     0,
+     7.3,
+     1
+    ],
+    "boy": [
+     2.8,
+     3.8,
+     2.2
+    ],
+    "malzeme": "tugla",
+    "renk": "#b07d62",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "kemer_ust_3",
+    "tip": "kemer",
+    "poz": [
+     3.2,
+     7.3,
+     0.3
+    ],
+    "boy": [
+     2.8,
+     3.8,
+     2.2
+    ],
+    "malzeme": "tugla",
+    "renk": "#b07d62",
+    "don": [
+     0,
+     -15,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "ahsap_kasa",
+    "tip": "kasa",
+    "poz": [
+     -5.5,
+     0,
+     3
+    ],
+    "boy": [
+     1,
+     0.8,
+     1
+    ],
+    "malzeme": "ahsap",
+    "renk": "#9c6644",
+    "don": [
+     0,
+     20,
+     0
+    ],
+    "son": null,
+    "giris": "",
     "hareket": null
    }
   ],
   "scenes": [
    {
-    "narration": "Çölün 45 derece sıcağında termitler klimasız nasıl hayatta kalır?",
+    "narration": "Romalılar bataklık zemine tam 13 metre derinliğinde devasa halka temel döktü.",
     "ekle": [
-     "insan_olcek"
+     "temel_beton"
     ],
     "kaldir": [],
     "hareket": [],
-    "kamera": "genis",
-    "odak": "insan_olcek",
-    "etiket": "45°C ÇÖL",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "sasir",
-    "vurgu": [
-     "klimasız"
-    ]
-   },
-   {
-    "narration": "İlk adımda ıslak toprakla devasa bir ısı kalkanı örerler.",
-    "ekle": [
-     "mound_taban"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "yakin",
-    "odak": "mound_taban",
-    "etiket": "ISI KALKANI",
+    "kamera": "alcak",
+    "odak": "temel_beton",
+    "etiket": "ROMA BETONU",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "goster",
     "vurgu": [
-     "ıslak toprakla"
+     "halka temel"
     ]
    },
    {
-    "narration": "Fakat içerideki milyonlarca canlı yüzünden sıcaklık tehlikeli şekilde birikir.",
+    "narration": "Ama düz ve masif duvarlar yanal deprem dalgalarında anında çatlardı.",
     "ekle": [
-     "mound_orta"
+     "kemer_alt_2"
     ],
     "kaldir": [],
     "hareket": [],
-    "kamera": "yan",
-    "odak": "mound_orta",
-    "etiket": "SICAKLIK ARTIŞI",
+    "kamera": "yakin",
+    "odak": "kemer_alt_2",
+    "etiket": "RADYAL KEMER",
     "efekt": "uyari",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "dusun",
     "vurgu": [
-     "milyonlarca canlı"
+     "çatlardı"
     ]
    },
    {
-    "narration": "Çözüm için yapının merkezine dev dikey bir baca eklenir.",
+    "narration": "Bu yüzden cepheyi yan yana birbirine yaslanan esnek kemer dizileriyle ördüler.",
     "ekle": [
-     "merkez_baca"
+     "ahsap_kasa",
+     "kemer_alt_1",
+     "kemer_alt_3"
     ],
     "kaldir": [],
     "hareket": [],
-    "kamera": "ic",
-    "odak": "merkez_baca",
-    "etiket": "MERKEZ BACA",
+    "kamera": "genis",
+    "odak": "kemer_alt_2",
+    "etiket": "YÜK DAĞILIMI",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "goster",
     "vurgu": [
-     "dikey baca"
+     "esnek kemer"
     ]
    },
    {
-    "narration": "Isınan kirli hava yükselip tepe havalandırmasından dışarıya kaçar.",
+    "narration": "Fakat devasa taş bloklar sarsıntıda birbirinden kayıp fırlayabilirdi.",
     "ekle": [
-     "mound_tepe",
-     "duman_sicak"
+     "kenet_demir"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "kenet_demir",
+    "etiket": "DEMİR KENET",
+    "efekt": "uyari",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "kayıp"
+    ]
+   },
+   {
+    "narration": "Harç yerine taşları kurşun eritilmiş demir kelepçelerle kilitleyip sönümleyici yaptılar.",
+    "ekle": [
+     "ara_kiris"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "ust",
-    "odak": "mound_tepe",
-    "etiket": "BACA ETKİSİ",
-    "efekt": "basinc",
+    "odak": "ara_kiris",
+    "etiket": "OYNAK BAĞLANTI",
+    "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "goster",
     "vurgu": [
-     "yükselip"
+     "demir kelepçelerle"
     ]
    },
    {
-    "narration": "Ama vakum oluşan tabana taze serin hava nereden girecektir?",
+    "narration": "Üst katlarda ise ağır traverten yerine hafif volkanik tüf ve tuğla kullandılar.",
     "ekle": [
-     "alt_kanallar"
+     "kemer_ust_1",
+     "kemer_ust_2",
+     "kemer_ust_3"
     ],
     "kaldir": [],
     "hareket": [],
-    "kamera": "alcak",
-    "odak": "alt_kanallar",
-    "etiket": "SERİN HAVA GİRİŞİ",
+    "kamera": "yan",
+    "odak": "kemer_ust_2",
+    "etiket": "HAFİF TUĞLA",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
-    "karakter": "dusun",
+    "karakter": "goster",
     "vurgu": [
-     "taze serin hava"
+     "hafif volkanik"
     ]
    },
    {
-    "narration": "Güneş tepeyi ısıttıkça emiş artar, iç sıcaklık sürekli 30 derecede kalır!",
+    "narration": "Böylece ağırlık merkezi aşağıda kaldı ve Kolezyum asırlarca ayakta kaldı.",
     "ekle": [],
     "kaldir": [],
     "hareket": [],
     "kamera": "dron",
-    "odak": "mound_tepe",
-    "etiket": "SABİT 30°C",
+    "odak": "kemer_ust_2",
+    "etiket": "2000 YILLIK DİRENÇ",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
     "karakter": "basparmak",
     "vurgu": [
-     "30 derecede"
-    ]
-   },
-   {
-    "narration": "Modern mimarlar bu doğal havalandırmayı artık gökdelenlerde uyguluyor.",
-    "ekle": [
-     "bina_biomimikri"
-    ],
-    "kaldir": [],
-    "hareket": [],
-    "kamera": "genis",
-    "odak": "bina_biomimikri",
-    "etiket": "BİYOMİMİKRİ",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "alkis",
-    "vurgu": [
-     "gökdelenlerde"
+     "ayakta kaldı"
     ]
    }
   ],
   "dunya": "genel",
   "kind": "3d",
   "tone": "belgesel",
-  "fmt": "doga"
+  "fmt": "tarih"
  }
 }

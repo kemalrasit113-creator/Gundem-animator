@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-21",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "tarih",
+  "theme": "Antik Roma mühendisleri devasa kolezyumları yer sarsıntılarına karşı nasıl koruyordu?",
+  "sourceId": "3d-2026-12-21-aksam",
+  "source": "Antik Roma mühendisleri devasa kolezyumları yer sarsıntılarına karşı nasıl koruyordu?",
+  "title": "Kolezyum Depremlere Nasıl Direndi?",
+  "hook": "Kolezyum 2000 yıldır depremlere nasıl meydan okuyor?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/2vm2Ouc30i8",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-21",
   "slot": "ogle",
   "sablon": "platform",
   "style": "3d",
