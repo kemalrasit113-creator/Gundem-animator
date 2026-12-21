@@ -683,5 +683,53 @@ export const SABLON = {
         varsayilan: { title: 'Deniz Feneri', hook: 'Kayalığın ortasına fener nasıl yapılır?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Deniz Feneri Adım Adım Nasıl Yapılır?', yt_desc: `Kayalık adadan dev merceğe, ${H} metrelik bir deniz fenerinin yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#denizfeneri', '#deniz', '#mühendislik', '#nasılyapılır', '#inşaat'] }
       };
     }
+  },
+  teleferik: {
+    ad: 'Dağ teleferiği',
+    konu: 'Karlı bir dağın zirvesine teleferik nasıl yapılır: alt istasyon, helikopterle taşınan çelik direkler, zirvedeki üst istasyon, kalın çelik halatlar ve havada süzülen kabinler',
+    yap(seed = 1) {
+      const r = rng(seed * 7717);
+      const Hm = 120 + Math.round(r() * 2) * 10, xm = 150, rm = 100, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const gh = x => Math.max(0, Hm * (1 - Math.abs(x - xm) / rm));
+      k('dag', 'dag', [xm, 0, 0], [rm * 2, Hm, rm * 2], 'tas', { renk: '#a3aeb9' });
+      for (const [x, z] of [[-70, 34], [-82, 14], [-62, 52], [-88, 40]]) k(`dag_evi_${x}_${z}`, 'ev', [x, 0, z], [9, 7, 8], 'ahsap', { renk: '#8a5a3a' });
+      const saha = k('saha', 'zemin', [-34, .02, 0], [56, .1, 44], 'toprak', { renk: '#8a7560' });
+      const kamyon = [k('kamyon_1', 'kamyon', [-24, 0, 20], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [-50, 0, -16], [10, 4, 3.2], 'boya', { renk: '#d8d8d8' })];
+      const isci = [k('isci_1', 'insan', [-20, 0, 12], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-18, 0, 14], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [-22, 0, 15], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const alt = [k('alt_istasyon', 'kutu', [-44, 0, 0], [20, 9, 16], 'beton', { renk: '#cfd3d6' }), k('alt_cati', 'kutu', [-42, 9, 0], [25, 1.2, 20], 'boya', { renk: '#c0392b' }),
+        k('alt_makara', 'silindir', [-33, 10.4, 0], [8, .8, 8], 'celik', { renk: '#5b6269' })];
+      const D = [[10, 24], [75, 28], [115, 26]], dir = [], kol = [], tepe = [];
+      D.forEach(([x, H], i) => { const b = gh(x) - 4, y = b + H; tepe.push([x, y]); dir.push(k(`direk_${i + 1}`, 'kule', [x, b, 0], [4.5, H, 4.5], 'celik', { renk: '#8e979f', giris: 'yuksel' })); kol.push(k(`direk_kolu_${i + 1}`, 'kutu', [x, y, 0], [2.4, 1.2, 9], 'celik', { renk: '#5b6269' })); });
+      const ust = [k('ust_istasyon', 'kutu', [xm - 2, Hm - 10, 0], [18, 16, 16], 'beton', { renk: '#cfd3d6' }), k('ust_cati', 'kutu', [xm - 2, Hm + 6, 0], [22, 1.2, 20], 'boya', { renk: '#c0392b' }),
+        k('seyir_terasi', 'kutu', [xm + 12, Hm + 1, 0], [10, .8, 16], 'ahsap', { renk: '#7a5c3e' })];
+      const pts = [[-33, 11.2], [tepe[0][0], tepe[0][1] + .6], [tepe[1][0], tepe[1][1] + .6], [tepe[2][0], tepe[2][1] + .6], [xm - 11, Hm + 3]];
+      const halat = [];
+      for (const dz of [-3.6, 3.6]) for (let i = 0; i < pts.length - 1; i++) halat.push(k(`halat_${halat.length + 1}`, 'kablo', [pts[i][0], pts[i][1], dz], [.7, .7, .7], 'celik', { son: [pts[i + 1][0], pts[i + 1][1], dz], renk: '#2c2f36', giris: 'ciz' }));
+      const on = (i, t) => [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t];
+      const kabin = [], kmove = [];
+      const kab = (n, i, t0, t1, dz, renk) => { const [x0, y0] = on(i, t0), [x1, y1] = on(i, t1);
+        const a = k(`kabin_kolu_${n}`, 'kutu', [x0, y0 - 3.2, dz], [.35, 3.2, .35], 'celik', { renk: '#3a3f45' }), c = k(`kabin_${n}`, 'kasa', [x0, y0 - 6.6, dz], [4.2, 3.4, 3.2], 'boya', { renk });
+        kabin.push(a, c); kmove.push({ id: a, tip: 'git', hedef: [x1, y1 - 3.2, dz] }, { id: c, tip: 'git', hedef: [x1, y1 - 6.6, dz] }); };
+      kab(1, 3, .08, .72, 3.6, '#d93a2b'); kab(2, 1, .7, .2, -3.6, '#f2c230'); kab(3, 2, .25, .75, 3.6, '#2f6fd0');
+      const heli = k('helikopter', 'helikopter', [tepe[1][0] - 6, tepe[1][1] + 18, 10], [12, 4, 3], 'boya', { renk: '#d65a1e' });
+      const yuk = k('tasinan_direk', 'kule', [tepe[1][0] - 4, tepe[1][1] - 10, 10], [3.5, 20, 3.5], 'celik', { renk: '#8e979f' });
+      const gezgin = []; for (let i = 0; i < 4; i++) gezgin.push(k(`gezgin_${i + 1}`, 'insan', [xm + 9 + i * 2, Hm + 1.8, -5 + i * 3], [1, 1.8, 1], 'boya', { renk: ['#2f6fd0', '#d93a2b', '#3a9b5c', '#f2c230'][i] }));
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ŞANTİYE', karakter: 'dusun', icerik: `${Hm} metre yüksekliğindeki karlı bir dağın eteğinde teleferik için saha açılır`, varsayilan: 'Bu karlı zirveye teleferik nasıl yapılır? Önce dağın eteğinde saha açılır.' },
+        { ekle: [...alt], kamera: 'yan', odak: 'alt_istasyon', etiket: 'ALT İSTASYON', karakter: 'goster', icerik: 'dağın eteğine alt istasyon yapılır; içine halatı çekecek dev motor ve makara konur', varsayilan: 'Alt istasyon yapılır; içine halatı çekecek dev makara konur.' },
+        { ekle: [dir[0], kol[0], dir[1], kol[1], heli, yuk], kamera: 'yan', odak: '*', etiket: 'HELİKOPTER', karakter: 'sasir', icerik: 'yol olmayan yamaçlara çelik direkler parça parça helikopterle taşınır ve dikilir', varsayilan: 'Yol olmayan yamaçlara çelik direkler helikopterle taşınır.' },
+        { ekle: [dir[2], kol[2]], hareket: [{ id: heli, tip: 'git', hedef: [tepe[2][0] - 6, tepe[2][1] + 18, 10] }, { id: yuk, tip: 'git', hedef: [tepe[2][0] - 4, tepe[2][1] - 10, 10] }], kamera: 'dron', odak: '*', etiket: 'DİREKLER', karakter: 'goster', icerik: 'her direk bir öncekinden daha yükseğe, dağın sarp yamacına dikilir', varsayilan: 'Her direk bir öncekinden daha yükseğe, sarp yamaca dikilir.' },
+        { ekle: [...ust], kaldir: [heli, yuk], kamera: 'yan', odak: '*', etiket: 'ZİRVE İSTASYONU', karakter: 'sasir', icerik: `zirveye, ${Hm} metre yükseğe üst istasyon ve bir seyir terası yapılır`, varsayilan: 'Zirveye üst istasyon ve bir seyir terası yapılır.' },
+        { ekle: [...halat], kamera: 'yan', odak: '*', etiket: 'ÇELİK HALAT', karakter: 'goster', icerik: 'iki istasyon arasına direklerin üstünden geçen kalın çelik halatlar çekilir', varsayilan: 'İstasyonlar arasına direklerin üstünden kalın çelik halatlar çekilir.' },
+        { ekle: [...kabin], kaldir: [saha, ...kamyon, ...isci], kamera: 'yan', odak: '*', etiket: 'KABİNLER', karakter: 'goster', icerik: 'halatlara renkli kabinler asılır, iş makineleri sahadan çekilir', varsayilan: 'Halatlara renkli kabinler asılır, iş makineleri sahadan çekilir.' },
+        { ekle: [...gezgin], hareket: kmove, kamera: 'yan', odak: '*', etiket: `${Hm} M`, karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'kabinler havada süzülerek yolcuları birkaç dakikada zirveye taşır', varsayilan: 'Kabinler havada süzülür, yolcuları birkaç dakikada zirveye çıkarır.' }
+      ];
+      return {
+        ortam: 'kar', parcalar: P, adim,
+        olcu: { yukseklik: Hm, uzunluk: xm + 50 },
+        varsayilan: { title: 'Dağ Teleferiği', hook: 'Bu zirveye teleferik nasıl yapılır?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dağ Teleferiği Adım Adım Nasıl Yapılır?', yt_desc: `Dağ eteğinden ${Hm} metrelik zirveye, bir teleferiğin yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#teleferik', '#dağ', '#mühendislik', '#inşaat', '#nasılyapılır'] }
+      };
+    }
   }
 };
