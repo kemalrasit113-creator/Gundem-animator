@@ -42,6 +42,8 @@ function styleFor(slot) {
   if (['cizgi', '3d', 'sim'].includes(env.STYLE)) return env.STYLE;
   // 17 Aralık analizi: akşam sıkıştırma/psikoloji videoları en az izlenenlerdi (ortanca 267). Akşam artık 3D tür videosu (doğa, ne olur, kıyas, tarih).
   if (slot === 'aksam' && env.AKSAM_SIM) return 'sim';
+  // 21 Aralık kullanıcı isteği: top sıkıştırma geri gelsin; akşam gün aşırı sıkıştırma ve 3D tür videosu (son akşam 3D ise bugün sıkıştırma).
+  if (slot === 'aksam') { const son = readJSON(HIST, []).filter(h => h.slot === 'aksam' && h.date !== today).sort((a, b) => b.date < a.date ? -1 : 1)[0]; return son?.style === 'sim' ? '3d' : 'sim'; }
   return '3d'; // kullanıcı isteği: her iki video da 3D adım adım yapım tarzında
 }
 function hookFor() {
