@@ -533,14 +533,14 @@ export function createEngine(width = 1080, height = 1920) {
     const segs = plan.segs; let i = segs.findIndex(e => t >= e.start && t < e.start + e.dur); if (i < 0) i = t < 1 ? 0 : segs.length - 1;
     const e = segs[i], lt = t - e.start;
     const hook = i === 0;
-    for (const k in parts) { const q = parts[k], p = hook ? (q.t0 <= 0 ? 1 : 0) : clamp((t - q.t0) / q.dur), ep = ease(p); // giriş: boş şantiye, yapı sonra adım adım büyür
+    for (const k in parts) { const q = parts[k], p = hook ? (q.t0 <= 0 || q.gone === Infinity ? 1 : 0) : clamp((t - q.t0) / q.dur), ep = ease(p); // giriş: önce BİTMİŞ yapı gösterilir (sonuç önce kancası), sonra sıfırdan adım adım kurulur
       q.holder.visible = p > 0; q.app.position.set(0, 0, 0); q.app.scale.set(1, 1, 1);
       if (q.giris === 'yuksel') q.app.scale.set(1, Math.max(.001, ep), 1);
       else if (q.giris === 'buyu' || q.giris === 'belir') q.app.scale.setScalar(Math.max(.001, p < 1 ? backOut(p) : 1));
       else if (q.giris === 'dus') q.app.position.y = (1 - ep) * Math.max(3, q.size * 2.2);
       else if (q.giris === 'kay') q.app.position.x = -(1 - ep) * Math.max(4, q.size * 3);
       if (q.giris === 'ciz') q.obj.userData.draw?.(ep);
-      const pos = hook ? q.base.clone() : posAt(q, t); q.holder.position.copy(pos);
+      const pos = hook ? posAt(q, 1e9) : posAt(q, t); q.holder.position.copy(pos);
       // tekerlekler gidilen yola göre döner
       const W = q.obj.userData.wheels; if (W) { const dist = pos.distanceTo(q.base) + (q.giris === 'kay' ? -q.app.position.x : 0); W.list.forEach(w => { w.rotation.z = -dist / W.r; }); }
       let ang = 0, ax = 'y'; for (const s of q.spins) if (t > s.st) { ax = s.ax; const ramp = Math.min(t - s.st, 1); ang += s.sp * Math.PI * 2 * (t - s.st - (1 - ramp) * .5 * ramp); }

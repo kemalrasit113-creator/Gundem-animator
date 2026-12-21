@@ -379,7 +379,7 @@ ${Object.entries(KITS3D).map(([k,v])=>k+': '+v).join('\n')}
 
 Yalnızca geçerli JSON döndür:
 {"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","#mühendislik","..."],
- "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["yukarıdaki anahtarlardan 0-2 tane"],"kaldir":[],"su":null,"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
+ "scenes":[{"narration":"5-9 kelime, tek kısa cümle","ekle":["yukarıdaki anahtarlardan 0-2 tane"],"kaldir":[],"su":null,"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"vurgu":["anahtar kelime"]}]}
 
 Alan kuralları:
 - 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). Her yapı en fazla bir kez eklenir. Hikâye mantıklı sırayla kurulsun.
@@ -409,7 +409,7 @@ Yalnızca geçerli JSON döndür:
 {"title":"en fazla 5 kelime","hook":"ilk saniyede durduran soru ya da iddia, EN FAZLA 8 kelime","outro":"izleyiciye yorum yaptıran kısa soru","yt_title":"YouTube başlığı, en fazla 60 karakter, merak uyandıran","yt_desc":"2 cümle açıklama","hashtags":["#shorts","..."],
  "ortam":"studyo",
  "parcalar":[{"id":"kisa_ad","tip":"kutu","poz":[0,0,0],"boy":[2,1,2],"malzeme":"metal","renk":"#rrggbb ya da boş","don":[0,0,0],"son":null,"hareket":null,"giris":"yuksel | dus | kay | ciz | buyu (isteğe bağlı: dikey parça yükselir, vinçle inen parça düşer)"}],
- "scenes":[{"narration":"7-12 kelime, tek kısa cümle","ekle":["parça id, 1-4 tane"],"kaldir":[],"hareket":[],"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"karakter":"goster","vurgu":["anahtar kelime"]}]}
+ "scenes":[{"narration":"5-9 kelime, tek kısa cümle","ekle":["parça id, 1-4 tane"],"kaldir":[],"hareket":[],"kamera":"yakin","odak":"","etiket":"KISA ETİKET","efekt":"none","zaman":"gunduz","isik":false,"karakter":"goster","vurgu":["anahtar kelime"]}]}
 
 Kurallar:
 - 7-8 sahne (video toplam 50-60 saniyeyi geçmesin). 10-25 parça. Her parça en fazla bir kez eklenir; hiçbir sahnede eklenmeyen parça baştan görünür (zemin gibi).
@@ -564,8 +564,8 @@ async function sablon3D(key,seed){
 Konu: ${T.konu}. Önemli ölçüler: ${Object.entries(o.olcu).map(([k,v])=>k+' '+v+' m').join(', ')}.
 Video ${n} adımdan oluşuyor ve ekranda TAM OLARAK şunlar sırayla oluyor (sıra ve içerik değişmez):
 ${o.adim.map((a,i)=>`${i+1}. ${a.icerik}`).join('\n')}
-Görev: her adım için TEK kısa cümle yaz (7-12 kelime). Cümle sadece o adımda ekranda olanı anlatsın, sonraki adımları önceden söyleme. İzleyiciye "sen" diye seslen, bazı cümleler bir sorunu ortaya koysun ("ama…", "fakat…") ve sonraki adım onu çözsün. Gerçek mühendislik bilgisi ver, sayılar yukarıdaki ölçülerle uyumlu olsun. Abartma, uydurma yok.
-Ayrıca: "hook" ilk saniyede durduran, EN FAZLA 8 kelimelik soru; "outro" yorum yaptıran kısa soru; "title" en fazla 5 kelime; "yt_title" en fazla 60 karakter; "yt_desc" 2 cümle; "hashtags" 5-8 Türkçe etiket (#shorts dahil).
+Görev: her adım için TEK çok kısa cümle yaz (5-8 kelime; Shorts izleyicisi hızlı tempoda kalır, uzun cümle kaydırılır). Cümle sadece o adımda ekranda olanı anlatsın, sonraki adımları önceden söyleme. İzleyiciye "sen" diye seslen, bazı cümleler bir sorunu ortaya koysun ("ama…", "fakat…") ve sonraki adım onu çözsün. Gerçek mühendislik bilgisi ver, sayılar yukarıdaki ölçülerle uyumlu olsun. Abartma, uydurma yok.
+Ayrıca: "hook" ilk saniyede durduran, EN FAZLA 7 kelimelik soru (ekranda bu sırada yapının BİTMİŞ hali görünür, sonra sıfırdan kurulur; ör. "Bu dev yapı nasıl yapıldı?"); "outro" yorum yaptıran EN FAZLA 5 kelimelik soru; "title" en fazla 5 kelime; "yt_title" en fazla 60 karakter; "yt_desc" 2 cümle; "hashtags" 5-8 Türkçe etiket (#shorts dahil).
 Sadece JSON: {"title":"","hook":"","outro":"","yt_title":"","yt_desc":"","hashtags":[],"anlatim":["${n} cümle"]}`;
     for(let a=0;a<2&&!t;a++){try{const j=await gemini(($('gmModel').value.trim()||'gemini-3.5-flash').replace(/-lite$/,''),{contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:.8}});
       const x=parseJSON(j.candidates[0].content.parts.map(q=>q.text||'').join(''));if(!Array.isArray(x.anlatim)||x.anlatim.length!==n||x.anlatim.some(c=>!String(c).trim()))throw new Error('anlatım sayısı tutmadı');t=x}catch(e){console.warn('Şablon anlatımı',e)}}}
@@ -995,7 +995,7 @@ function frame3d(t){
   const g=cx.createLinearGradient(0,H*.58,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=g;cx.fillRect(0,H*.58,W,H*.42);
   const vg=cx.createRadialGradient(W/2,H*.45,H*.35,W/2,H*.45,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
   if(PRES){cx.setTransform(1,0,0,1,0,0);cx.drawImage(PRES.render(t,voiceLv(t)),cv.width-PRES.canvas.width,cv.height-PRES.canvas.height);cx.setTransform(SC,0,0,SC,0,0)}
-  if(i===0){cap3(story.hook,k,[],780,50);if(lt<.6){cx.fillStyle=`rgba(0,0,0,${1-lt/.6})`;cx.fillRect(0,0,W,H)}}
+  if(i===0){cap3(story.hook,k,[],780,50)} // siyah açılış kaldırıldı: Shorts akışında ilk kare dolu olmalı
   else if(i>n){cap3(story.outro,k,[],780,44);if(t>total-.8){cx.fillStyle=`rgba(0,0,0,${clamp((t-total+.8)/.8)})`;cx.fillRect(0,0,W,H)}}
   else{const sc=story.scenes[i-1],fk=E3?E3.focusOf(i).k:'vadi',p=E3?E3.project(fk,W,H):{ok:false},a=clamp((lt-.9)/.4)*clamp((e.dur-lt)/.3);
     if(sc.etiket)tag3(sc.etiket,p,a);if(sc.efekt==='uyari')warn3(p,t,clamp((lt-.5)/.3));if(sc.efekt==='basinc')press3(p,t,clamp((lt-.4)/.4));
