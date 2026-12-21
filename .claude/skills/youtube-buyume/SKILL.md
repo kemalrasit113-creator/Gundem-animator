@@ -26,3 +26,8 @@ description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı)
 ## Ölçüm
 - `auto/gecmis.json` views/likes: tür bazında ortanca izlenme haftada bir karşılaştırılır; en kötü tür bırakılır, en iyi tür artırılır.
 - Beğeni oranı hedefi ≥ %2; altındaysa kanca (ilk cümle) ve kapanış sorusu değiştirilir.
+
+## 21 Aralık izleyici analizi (vidIQ, 8-21 Aralık)
+- Videolar ~1000 izlenmede takılıyor: izleyenlerin yalnızca %35-45'i kaydırmadan kalıyor (engagedViews/views), ortalama izlenme oranı %35-55. En iyi video (%73 izlenme oranı, %61 kalma) 4.469 izlendi.
+- Yapılanlar: 3D videolarda açılış artık BİTMİŞ yapıyı gösterir (sonuç önce kancası), sonra sıfırdan kurulur; siyah açılış karesi kaldırıldı; adım cümleleri 5-8 kelime (video ~25 sn hedef).
+- Bir sonraki ölçümde (3-4 gün sonra) bu üç değişikliğin kalma oranına etkisine bak; düşük kalırsa kanca metnini ve ilk 2 saniyenin hareketini değiştir.
