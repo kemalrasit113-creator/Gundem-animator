@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-21",
+  "slot": "sabah",
+  "sen": "siginak",
+  "mekan": "orman",
+  "tohum": 4172,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Bahçenin altına gizli bir sığınak kazmak (Orman)",
+  "sourceId": "kazi-2026-12-21-siginak",
+  "source": "Gizli sığınak · Orman",
+  "title": "Kulübenin Altına Gizli Sığınak",
+  "hook": "Ormanın derinliklerindeki kulübenin altında kimseye sezdirmeden dar ve derin bir kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/egDQvvzMdkg",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-20",
   "slot": "aksam",
   "style": "3d",
