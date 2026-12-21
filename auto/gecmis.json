@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-21",
+  "slot": "ogle",
+  "sablon": "platform",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Dev Petrol Platformu Nasıl Kurulur?",
+  "sourceId": "3d-2026-12-21-ogle",
+  "source": "Dev Petrol Platformu Nasıl Kurulur?",
+  "title": "Dev Petrol Platformu Nasıl Kurulur?",
+  "hook": "Dev petrol platformları denizde nasıl sabit durur?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/1ZwnD0WpL4w",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-21",
   "slot": "sabah",
   "sen": "siginak",
   "mekan": "orman",
