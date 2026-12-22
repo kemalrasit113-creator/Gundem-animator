@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "date": "2026-12-23",
+  "slot": "sabah",
+  "tag": "onay-2026-12-23-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-23",
+   "slot": "sabah",
+   "sen": "metro",
+   "mekan": "kar",
+   "tohum": 5173,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Karlı dağ)",
+   "sourceId": "kazi-2026-12-23-metro",
+   "source": "Gizli metro · Karlı dağ",
+   "title": "Karlı Dağdaki Gizli Metro",
+   "hook": "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-23",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-23-metro",
+    "title": "Gizli metro · Karlı dağ"
+   },
+   "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Karlı dağ)",
+   "kazi": {
+    "sen": "metro",
+    "mekan": "kar",
+    "tohum": 5173,
+    "metinler": [
+     "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
+     "Kuyunun dibini genişleterek devasa ve uzun bir yolcu peronu oyarsın.",
+     "Peronun ucundan karanlığa doğru tünel açarken aniden tavan çöker.",
+     "Bu tehlikeyi önlemek için her iki metrede bir kalın kemer destekler yerleştirirsin.",
+     "Sağlamlaşan tüneli betonla, peronu ise göz alıcı parlak mermerlerle kaplarsın.",
+     "Hemen öbür yöne de bir tünel kazıp baştan sona çelik raylar döşersin.",
+     "Parlak lambaları yakıp banklar yerleştirir ve yüzeye dev bir hava bacası açarsın.",
+     "Ve sonunda karanlık tünelden gelen ilk vagon tam kütük evinin altında durur.",
+     "Dünyanın ilk metrosu 1863te Londra'da açıldı, peki senin gizli metron nereye giderdi?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "epik"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Karlı Dağdaki Gizli Metro",
+    "hook": "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
+    "metinSon": "Dünyanın ilk metrosu 1863te Londra'da açıldı, peki senin gizli metron nereye giderdi?",
+    "yt_title": "Karlı Dağdaki Evinin Altına Gizli Metro Kazarsan Ne Olur?",
+    "yt_desc": "Kütük evinin altına kendi gizli metro istasyonunu ve tünelini inşa ettik. Sence bu tren nereye varıyor?",
+    "hashtags": [
+     "#shorts",
+     "#metro",
+     "#tünel",
+     "#keşfet",
+     "#mühendislik",
+     "#yeraltı"
+    ]
+   }
+  }
+ }
+]
