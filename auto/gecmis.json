@@ -1,5 +1,39 @@
 [
  {
+  "date": "2026-12-22",
+  "slot": "ogle",
+  "sablon": "egik_kopru",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Eğik Askılı Dev Köprü İnşası",
+  "sourceId": "3d-2026-12-22-ogle",
+  "source": "Eğik Askılı Dev Köprü İnşası",
+  "title": "Eğik Askılı Dev Köprü İnşası",
+  "hook": "Deniz üstündeki bu dev köprü nasıl yapıldı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/N7haqYanEGo",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "sabah",
+  "sen": "sehir",
+  "mekan": "ada",
+  "tohum": 7269,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Tropik ada)",
+  "sourceId": "kazi-2026-12-22-sehir",
+  "source": "Yeraltı şehri · Tropik ada",
+  "title": "Kulubenin Altina Yeralti Sehri",
+  "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarak baslarsin.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/mTNgOcjKoy8",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-21",
   "slot": "aksam",
   "style": "3d",
@@ -12,7 +46,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/2vm2Ouc30i8",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 320,
+  "likes": 3,
+  "comments": 0,
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-21",
@@ -28,7 +66,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/1ZwnD0WpL4w",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 192,
+  "likes": 0,
+  "comments": 0,
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-21",
@@ -46,7 +88,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/egDQvvzMdkg",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 871,
+  "likes": 9,
+  "comments": 0,
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-20",
@@ -62,10 +108,10 @@
   "youtube": "https://youtube.com/shorts/FlXzWgYzyBo",
   "privacy": "public",
   "check": "public",
-  "views": 785,
+  "views": 874,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-20",
@@ -82,10 +128,10 @@
   "youtube": "https://youtube.com/shorts/bww8htYBx4w",
   "privacy": "public",
   "check": "public",
-  "views": 7,
+  "views": 9,
   "likes": 0,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-20",
@@ -104,10 +150,10 @@
   "youtube": "https://youtube.com/shorts/k-i0sltKTwo",
   "privacy": "public",
   "check": "public",
-  "views": 1030,
+  "views": 1033,
   "likes": 6,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-19",
@@ -126,7 +172,7 @@
   "views": 369,
   "likes": 0,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-19",
@@ -143,10 +189,10 @@
   "youtube": "https://youtube.com/shorts/zIohujhVwZE",
   "privacy": "public",
   "check": "public",
-  "views": 861,
+  "views": 876,
   "likes": 7,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-19",
@@ -165,10 +211,10 @@
   "youtube": "https://youtube.com/shorts/k_L_nU-Xxdk",
   "privacy": "public",
   "check": "public",
-  "views": 1049,
+  "views": 1050,
   "likes": 6,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-18",
@@ -184,10 +230,10 @@
   "youtube": "https://youtube.com/shorts/3fmGibZ8EYw",
   "privacy": "public",
   "check": "public",
-  "views": 97,
+  "views": 96,
   "likes": 0,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-18",
@@ -207,7 +253,7 @@
   "views": 853,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-18",
@@ -226,10 +272,10 @@
   "youtube": "https://youtube.com/shorts/NXmHa43QeI8",
   "privacy": "public",
   "check": "public",
-  "views": 1021,
+  "views": 1022,
   "likes": 10,
   "comments": 1,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-17",
@@ -251,7 +297,7 @@
   "views": 486,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-17",
@@ -268,10 +314,10 @@
   "youtube": "https://youtube.com/shorts/eDlmLSKBPEc",
   "privacy": "public",
   "check": "public",
-  "views": 988,
+  "views": 991,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-17",
@@ -293,7 +339,7 @@
   "views": 871,
   "likes": 5,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-16",
@@ -315,7 +361,7 @@
   "views": 203,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-16",
@@ -335,7 +381,7 @@
   "views": 1056,
   "likes": 5,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-16",
@@ -353,10 +399,10 @@
   "youtube": "https://youtube.com/shorts/cZ8t7hzgdBo",
   "privacy": "public",
   "check": "public",
-  "views": 1161,
+  "views": 1162,
   "likes": 6,
   "comments": 1,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-15",
@@ -378,7 +424,7 @@
   "views": 277,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-15",
@@ -395,10 +441,10 @@
   "youtube": "https://youtube.com/shorts/f8vBFoaTrs0",
   "privacy": "public",
   "check": "public",
-  "views": 972,
+  "views": 973,
   "likes": 4,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-15",
@@ -416,10 +462,10 @@
   "youtube": "https://youtube.com/shorts/xuJ2mS_zwPA",
   "privacy": "public",
   "check": "public",
-  "views": 1098,
+  "views": 1103,
   "likes": 11,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-14",
@@ -441,7 +487,7 @@
   "views": 360,
   "likes": 0,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-14",
@@ -461,7 +507,7 @@
   "views": 495,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-13",
@@ -483,7 +529,7 @@
   "views": 268,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-13",
@@ -499,10 +545,10 @@
   "youtube": "https://youtube.com/shorts/2x7Eue6Fiwo",
   "privacy": "public",
   "check": "public",
-  "views": 461,
+  "views": 462,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-12",
@@ -517,10 +563,10 @@
   "youtube": "https://youtube.com/shorts/qh9QHkiK3k4",
   "privacy": "public",
   "check": "public",
-  "views": 497,
+  "views": 498,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-11",
@@ -539,7 +585,7 @@
   "views": 1566,
   "likes": 19,
   "comments": 0,
-  "statsAt": "2026-12-21"
+  "statsAt": "2026-12-22"
  },
  {
   "date": "2026-12-10",

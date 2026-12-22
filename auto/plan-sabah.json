@@ -1,45 +1,46 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-21-siginak",
-  "title": "Gizli sığınak · Orman"
+  "id": "kazi-2026-12-22-sehir",
+  "title": "Yeraltı şehri · Tropik ada"
  },
- "theme": "Bahçenin altına gizli bir sığınak kazmak (Orman)",
+ "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Tropik ada)",
  "kazi": {
-  "sen": "siginak",
-  "mekan": "orman",
-  "tohum": 4172,
+  "sen": "sehir",
+  "mekan": "ada",
+  "tohum": 7269,
   "metinler": [
-   "Ormanın derinliklerindeki kulübenin altında kimseye sezdirmeden dar ve derin bir kuyu kazarsın.",
-   "Kuyunun dibinden yana doğru, kimsenin bulamayacağı uzun bir gizli oda oyarsın.",
-   "Fakat yumuşak humuslu toprak bir gün çöker ve her yeri demirli betonla kaplarsın.",
-   "Girişine kimsenin açamayacağı, sadece içeriden kilitlenen kalın çelik bir kapak koyarsın.",
-   "Ama içerideki oksijen hızla biter ve hemen filtreli bir havalandırma borusu açarsın.",
-   "Elektrik çekip ranzaları yerleştirirsin ve burası artık yaşanabilir bir yeraltı evi olur.",
-   "Bir kat alta aylarca yetecek konserve ve erzak dolu dev bir depo kazarsın.",
-   "Su tankı ve jeneratör kurarsın, böylece dış dünyada elektrik kesilse bile ışığın yanar.",
-   "İsvicrede neredeyse bütün nüfusa yetecek sığınak var, peki sen ilk ne koyardın?"
+   "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarak baslarsin.",
+   "Cikan okyanus kumunu gece tasiyorsun, dalgalar tum izleri hemen siliyor.",
+   "Fakat odayi kare seklinde oyarsan tavan agirliga dayanamayip basina coker.",
+   "Bu yuzden volkanik tuflu tuvani kemerli oyar ve tasiyici duvar birakirsin.",
+   "Asagisi zifiri karanlik oldugundan oyuklara koydugun kandillerle yolu aydinlaticisin.",
+   "Ancak kandil havayi hizla tuketince yuzeye ince bir havalandirma bacasi acarsin.",
+   "Daha derine indiginde burasi yaz kis serin kalan mukemmel kilerin olur.",
+   "Tatli su tabanina ulasmak icin kuyuyu indirirsin cunku deniz suyu sizar.",
+   "Disaridan tehlike gelirse devasa yuvarlak tas kapiyi surukleyip gecidi kapatirsin.",
+   "Kat kat inip ahirlar ve yatak odalari ekleyerek devasa bir yeralti sehri kurarsin.",
+   "Kapadokya Derinkuyu seksen bes metre derine iner, sen ilk once neyi yapardin?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "epik"
+  "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Kulübenin Altına Gizli Sığınak",
-  "hook": "Ormanın derinliklerindeki kulübenin altında kimseye sezdirmeden dar ve derin bir kuyu kazarsın.",
-  "metinSon": "İsvicrede neredeyse bütün nüfusa yetecek sığınak var, peki sen ilk ne koyardın?",
-  "yt_title": "Ormanın Altına Gizli Sığınak Kazarsan Ne Olur?",
-  "yt_desc": "Ormandaki kulübenin altına devasa bir sığınak inşa ettik. Sence burada kaç gün hayatta kalabilirdin?",
+  "title": "Kulubenin Altina Yeralti Sehri",
+  "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarak baslarsin.",
+  "metinSon": "Kapadokya Derinkuyu seksen bes metre derine iner, sen ilk once neyi yapardin?",
+  "yt_title": "Issiz Adadaki Kulubenin Altina Yeralti Sehri Kazarsan Ne Olur?",
+  "yt_desc": "Tropik bir adada kulubenin altini kazarak devasa bir yeralti sehri insa ettik. Sen olsan bu sehrin ilk katina ne yapardin?",
   "hashtags": [
    "#shorts",
-   "#sığınak",
-   "#hayattağaltma",
-   "#yeraltı",
-   "#orman",
-   "#keşfet",
-   "#mühendislik"
+   "#yeraltisehri",
+   "#kapadokya",
+   "#derinkuyu",
+   "#hayattaqalma",
+   "#kesfet"
   ]
  }
 }
