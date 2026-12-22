@@ -276,7 +276,102 @@ const KUTUPHANE = {
   varsayilan: { title: 'Yerin Altına Gizli Kütüphane', yt_title: 'Yerin Altına Gizli Kütüphane Kazarsan Ne Olur?', yt_desc: 'Kemerli salon, mermer duvarlar, tavana kadar raflar ve gizli bir okuma odası: yeraltı kütüphanesi adım adım. Senin ilk kitabın ne olurdu?', hashtags: ['#shorts', '#kütüphane', '#gizlioda', '#yeraltı', '#kitap', '#nasılyapılır'] }
 };
 
-export const SENARYOLAR = [SEHIR, SIGINAK, HAVUZ, KILER, MADEN, SERA, KUTUPHANE];
+const METRO = {
+  id: 'metro', ad: 'Gizli metro', konu: 'Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak',
+  bilgi: 'Metro tünelleri kazılırken toprak çökmesin diye tavan çelik ya da ahşap kemerlerle desteklenir, sonra betonla kaplanır. Peronlar karo ile döşenir. Dünyanın ilk metrosu 1863\'te Londra\'da açıldı; İstanbul\'daki Tünel (1875) dünyanın en eski ikinci yeraltı hattıdır.',
+  oyuk: {
+    kuyu: { x0: -8, x1: -6.6, y0: -7, y1: 0, tip: 'kare', d: 2.2, buyu: 'asagi' },
+    peron: { x0: -6.6, x1: 2, y0: -7, y1: -3.6, tip: 'kare', d: 3.4, buyu: 'yatay' },
+    tunel: { x0: 2, x1: 12, y0: -7, y1: -3.8, tip: 'kemer', d: 3, buyu: 'yatay' },
+    tunel2: { x0: -16, x1: -8, y0: -7, y1: -3.8, tip: 'kemer', d: 3, buyu: 'sol' },
+    baca: { x0: -1.6, x1: -1, y0: -3.6, y1: 0, tip: 'kare', d: 1, buyu: 'yukari' }
+  },
+  esya: {
+    merdiven: ['merdiven', { x: -7.3, y0: -7, y1: .6 }], agiz: ['agiz', { x: -7.3, z: -1.1, kare: 1 }], yigin: ['yigin', { x: -3, z: -5.5 }],
+    moloz: ['moloz', { x0: 4, x1: 9, y: -7 }], destek: ['destek', { x0: 2.6, x1: 11.4, y0: -7, y1: -3.8, z: -2.8 }],
+    ray: ['ray', { x0: -16, x1: 12, y: -7, z: -1.6 }], vagon: ['vagon', { x: 11, y: -7, z: -1.6, x1: -2.4 }],
+    L1: ['lamba', { x: -4.8, y: -3.6, z: -1.7 }], L2: ['lamba', { x: -1.6, y: -3.6, z: -1.7 }], L3: ['lamba', { x: 1.2, y: -3.6, z: -1.7 }],
+    L4: ['lamba', { x: 7, y: -5.2, z: -2.9, renk: '#ffd08a', duvar: 1 }], L5: ['lamba', { x: -12, y: -5.2, z: -2.9, renk: '#ffd08a', duvar: 1 }],
+    sira: ['sira', { xs: [-5, -2.6], y: -7, z: -3 }], boru: ['boru', { x: -1.3, y0: -3.8, y1: 1.4, z: -.5 }]
+  },
+  adim: [
+    { metin: 'Bahçende kimse görmeden dik bir giriş kuyusu kazarsın.', kaz: ['kuyu'], ekle: ['merdiven', 'agiz'], kam: [-4, -2, 30] },
+    { metin: 'Dibinde uzun, geniş bir peron oyarsın.', kaz: ['peron'], ekle: ['yigin'], kam: [-2.4, -4.6, 24] },
+    { metin: 'Peronun ucundan karanlığa doğru bir tünel açarsın; ama tavan çöker.', kaz: ['tunel'], ekle: ['moloz'], efekt: 'cokus', kam: [5.6, -5.4, 20] },
+    { metin: 'Bu yüzden her iki metrede bir kalın kemer destekler koyarsın.', kaldir: ['moloz'], ekle: ['destek'], kam: [6.4, -5.4, 19] },
+    { metin: 'Tüneli betonla, peronu parlak mermerle kaplarsın.', kapla: { kuyu: 'beton', peron: 'mermer', tunel: 'beton' }, kam: [1, -5.2, 25] },
+    { metin: 'Öbür yöne de bir tünel kazar, baştan sona raylar döşersin.', kaz: ['tunel2'], kapla: { tunel2: 'beton' }, ekle: ['ray'], kam: [-2, -5, 36] },
+    { metin: 'Lambaları yakar, banklar koyar, yüzeye bir hava bacası açarsın.', kaz: ['baca'], ekle: ['L1', 'L2', 'L3', 'L4', 'L5', 'sira', 'boru'], isik: 1, kam: [-2, -4.4, 26] },
+    { metin: 'Ve karanlık tünelden ilk vagon gelir, tam evinin altında durur!', ekle: ['vagon'], hareket: ['vagon'], isik: 1, kam: [2, -5.4, 22] },
+    { metin: 'Dünyanın ilk metrosu 1863\'te Londra\'da açıldı. Senin metron nereye giderdi?', gece: .8, isik: 1, kam: [-2, -4.4, 40] }
+  ],
+  varsayilan: { title: 'Evinin Altına Gizli Metro', yt_title: 'Evinin Altına Gizli Metro Kazarsan Ne Olur?', yt_desc: 'Giriş kuyusu, peron, kemer destekli tünel, raylar ve ilk vagon: evinin altına metro adım adım. Senin metron nereye giderdi?', hashtags: ['#shorts', '#metro', '#tünel', '#yeraltı', '#mühendislik', '#nasılyapılır'] }
+};
+
+const HAZINE = {
+  id: 'hazine', ad: 'Hazine odası', konu: 'Yerin altına taş kapılı, iki katlı gizli bir hazine odası kazmak',
+  bilgi: 'Eskiden değerli eşyalar yerin altındaki taş odalarda saklanırdı; girişler dar tutulur ve ağır taşlarla kapatılırdı. Kemerli tavan toprağın ağırlığını yanlara dağıtır. Altın paslanmaz ve kararmaz; binlerce yıl toprak altında kalsa da parlaklığını korur.',
+  oyuk: {
+    kuyu: { x0: -7.4, x1: -6.2, y0: -6, y1: 0, tip: 'kare', d: 2, buyu: 'asagi' },
+    gecit: { x0: -6.2, x1: -1.4, y0: -6, y1: -4.1, tip: 'kare', d: 1.8, buyu: 'yatay' },
+    oda: { x0: -1.4, x1: 6.6, y0: -6, y1: -1.8, tip: 'kemer', d: 3.4, buyu: 'olcek' },
+    kuyu2: { x0: 5.4, x1: 6.6, y0: -12, y1: -6, tip: 'kare', d: 2, buyu: 'asagi' },
+    kasa: { x0: -2.6, x1: 5.4, y0: -12, y1: -8.4, tip: 'kemer', d: 3, buyu: 'sol' }
+  },
+  esya: {
+    merdiven: ['merdiven', { x: -6.8, y0: -6, y1: .6 }], agiz: ['agiz', { x: -6.8, z: -1 }], yigin: ['yigin', { x: -3, z: -5.5 }],
+    kapi: ['tasKapi', { x: -3.6, y: -5, z: -.6, x1: -1.9, r: .95 }],
+    k1: ['kandil', { x: .6, y: -3.6, z: -3.25 }], k2: ['kandil', { x: 4.6, y: -3.6, z: -3.25 }], k3: ['kandil', { x: -.4, y: -10, z: -2.85 }], k4: ['kandil', { x: 3.6, y: -10, z: -2.85 }],
+    sandik: ['sandik', { x: 1.2, y: -6, z: -1.8 }], sandik2: ['sandik', { x: 3.8, y: -6, z: -2.4 }], kupler: ['kupler', { xs: [-.6, 5.4], y: -6, z: -1.2 }],
+    merdiven2: ['merdiven', { x: 6, y0: -12, y1: -5.4 }], altin: ['altin', { x0: -2, x1: 4.8, y0: -11.6, y1: -9.2, z: -2.93 }], sandik3: ['sandik', { x: 2, y: -12, z: -1.5 }]
+  },
+  adim: [
+    { metin: 'Bahçende kimsenin bilmediği bir köşeye dar bir kuyu kazarsın.', kaz: ['kuyu'], ekle: ['merdiven', 'agiz'], kam: [-4, -2, 28] },
+    { metin: 'Dibinden yana, eğilerek geçilen dar bir geçit oyarsın.', kaz: ['gecit'], ekle: ['yigin'], kam: [-3.8, -4.6, 18] },
+    { metin: 'Geçidin sonunda kemerli bir oda açarsın; kemer toprağı taşır.', kaz: ['oda'], kam: [1.8, -3.8, 22] },
+    { metin: 'Duvarları kalın taşla örersin.', kapla: { kuyu: 'tas', gecit: 'tas', oda: 'tas' }, kam: [0, -3.8, 22] },
+    { metin: 'Kandilleri yakar, sandıkları ve küpleri dizersin.', ekle: ['k1', 'k2', 'sandik', 'sandik2', 'kupler'], isik: 1, kam: [2.6, -4.2, 15] },
+    { metin: 'Ama hırsız gelirse? Geçide yuvarlanan ağır bir taş kapı koyarsın.', ekle: ['kapi'], hareket: ['kapi'], isik: 1, kam: [-2.8, -4.8, 11] },
+    { metin: 'En değerli şeyler için bir kat daha inersin: gizli kasa odası.', kaz: ['kuyu2', 'kasa'], kapla: { kuyu2: 'tas', kasa: 'tas' }, ekle: ['merdiven2', 'k3', 'k4'], isik: 1, kam: [2, -8.4, 26] },
+    { metin: 'Ve duvarlar boyunca altın parıldar; altın binlerce yıl geçse de kararmaz.', ekle: ['altin', 'sandik3'], isik: 1, kam: [1.4, -10, 15] },
+    { metin: 'Toprak altında bulunan hazineler hâlâ ilk günkü gibi parlıyor. Sen ne saklardın?', gece: .8, isik: 1, kam: [0, -6, 36] }
+  ],
+  varsayilan: { title: 'Yerin Altına Hazine Odası', yt_title: 'Yerin Altına Gizli Hazine Odası Kazarsan Ne Olur?', yt_desc: 'Dar geçit, taş duvarlar, yuvarlanan taş kapı ve altın dolu bir kasa odası: yeraltı hazine odası adım adım. Sen ne saklardın?', hashtags: ['#shorts', '#hazine', '#altın', '#gizlioda', '#yeraltı', '#nasılyapılır'] }
+};
+
+const SARNIC = {
+  id: 'sarnic', ad: 'Sütunlu sarnıç', konu: 'Evinin altına Yerebatan gibi sütunlu bir su sarnıcı kazmak',
+  bilgi: 'Sarnıç yağmur ve kaynak suyunu yerin altında saklayan dev bir su deposudur. Tek büyük tavan çökeceği için aralarda kalın sütunlar bırakılır, tavan kemerlerle örülür. İstanbul\'daki Yerebatan Sarnıcı 6. yüzyılda yapıldı; içinde 336 sütun vardır ve 80 bin metreküp su alabilir.',
+  oyuk: {
+    kuyu: { x0: -9, x1: -7.6, y0: -8, y1: 0, tip: 'kare', d: 2.2, buyu: 'asagi' },
+    g1: { x0: -7.6, x1: -4.4, y0: -8, y1: -2.4, tip: 'kemer', d: 4, buyu: 'olcek' },
+    g2: { x0: -3.6, x1: -.4, y0: -8, y1: -2.4, tip: 'kemer', d: 4, buyu: 'olcek' },
+    g3: { x0: .4, x1: 3.6, y0: -8, y1: -2.4, tip: 'kemer', d: 4, buyu: 'olcek' },
+    g4: { x0: 4.4, x1: 7.6, y0: -8, y1: -2.4, tip: 'kemer', d: 4, buyu: 'olcek' },
+    taban: { x0: -7.6, x1: 7.6, y0: -8, y1: -6, tip: 'kare', d: 4, buyu: 'yatay' },
+    baca: { x0: 6.4, x1: 7, y0: -2.6, y1: 0, tip: 'kare', d: 1, buyu: 'yukari' }
+  },
+  esya: {
+    merdiven: ['merdiven', { x: -8.3, y0: -8, y1: .6 }], agiz: ['agiz', { x: -8.3, z: -1.1 }], yigin: ['yigin', { x: -4, z: -5.5 }],
+    su: ['havuzSu', { x0: -7.6, x1: 7.6, y0: -8, y1: -6.6, d: 4 }],
+    k1: ['kandil', { x: -6, y: -4.6, z: -3.85 }], k2: ['kandil', { x: -2, y: -4.6, z: -3.85 }], k3: ['kandil', { x: 2, y: -4.6, z: -3.85 }], k4: ['kandil', { x: 6, y: -4.6, z: -3.85 }],
+    kova: ['kova', { x: -6.6, y: -5.6, ip: 3, z: -1.6 }], boru: ['boru', { x: 6.7, y0: -2.8, y1: 1.4, z: -.5 }]
+  },
+  adim: [
+    { metin: 'Bahçende yerin derinlerine inen bir kuyu kazarsın.', kaz: ['kuyu'], ekle: ['merdiven', 'agiz'], kam: [-5, -2.4, 32] },
+    { metin: 'Dibinde kemerli ilk bölmeyi oyarsın.', kaz: ['g1'], ekle: ['yigin'], kam: [-5, -5, 20] },
+    { metin: 'Ama tek dev oda çöker; aralarda kalın sütunlar bırakarak yan yana kemerler oyarsın.', kaz: ['g2', 'g3', 'g4'], kam: [0, -5, 30] },
+    { metin: 'Sütunların altını birbirine bağlayan derin bir havuz tabanı kazarsın.', kaz: ['taban'], kam: [0, -6, 28] },
+    { metin: 'Her yeri su geçirmeyen taşla örersin.', kapla: { kuyu: 'tas', g1: 'tas', g2: 'tas', g3: 'tas', g4: 'tas', taban: 'tas' }, kam: [0, -5, 27] },
+    { metin: 'Yağmur suyunu içeri yönlendirirsin; sarnıç yavaş yavaş dolar.', ekle: ['su'], kam: [0, -6.4, 24] },
+    { metin: 'Sütunların arasına kandiller yakarsın; su ışıkta parlar.', ekle: ['k1', 'k2', 'k3', 'k4'], isik: 1, kam: [0, -5, 24] },
+    { metin: 'Kovayla suyu çeker, nem birikmesin diye bir hava bacası açarsın.', kaz: ['baca'], ekle: ['kova', 'boru'], isik: 1, kam: [0, -4.4, 28] },
+    { metin: 'İstanbul\'daki Yerebatan Sarnıcı\'nda tam 336 sütun var. Sen suyunu nerede saklardın?', gece: .8, isik: 1, kam: [0, -4.6, 36] }
+  ],
+  varsayilan: { title: 'Evinin Altına Sarnıç', yt_title: 'Evinin Altına Yerebatan Gibi Sarnıç Kazarsan Ne Olur?', yt_desc: 'Kemerler, kalın sütunlar, taş duvarlar ve dolan su: evinin altına sütunlu sarnıç adım adım. Sen suyunu nerede saklardın?', hashtags: ['#shorts', '#sarnıç', '#yerebatan', '#istanbul', '#yeraltı', '#tarih'] }
+};
+
+export const SENARYOLAR = [SEHIR, SIGINAK, HAVUZ, KILER, MADEN, SERA, KUTUPHANE, METRO, HAZINE, SARNIC];
 export const SENARYO = SEHIR;
 
 /* ---------------- dokular ---------------- */
