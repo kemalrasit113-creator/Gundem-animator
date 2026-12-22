@@ -731,5 +731,51 @@ export const SABLON = {
         varsayilan: { title: 'Dağ Teleferiği', hook: 'Bu zirveye teleferik nasıl yapılır?', outro: 'Sence en zor adım hangisiydi?', yt_title: 'Dağ Teleferiği Adım Adım Nasıl Yapılır?', yt_desc: `Dağ eteğinden ${Hm} metrelik zirveye, bir teleferiğin yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#teleferik', '#dağ', '#mühendislik', '#inşaat', '#nasılyapılır'] }
       };
     }
+  },
+  kale: {
+    ad: 'Ortaçağ kalesi',
+    konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
+    yap(seed = 1) {
+      const r = rng(seed * 5309);
+      const W = 56 + Math.round(r() * 2) * 4, Hs = 11, T = 3, Hb = 17, Rb = 8, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const tas = '#b9b0a0', tas2 = '#a89f8f', cati = '#8e3a2c', h = W / 2, M = 10;
+      const saha = k('saha', 'zemin', [0, .02, 0], [W + 2 * M + 30, .1, W + 2 * M + 30], 'toprak', { renk: '#8c7556' });
+      const hendek = [k('hendek_on', 'su', [0, -1.2, h + M / 2 + 2], [W + 2 * M + 8, 1.4, M], 'su'), k('hendek_arka', 'su', [0, -1.2, -h - M / 2 - 2], [W + 2 * M + 8, 1.4, M], 'su'),
+        k('hendek_sol', 'su', [-h - M / 2 - 2, -1.2, 0], [M, 1.4, W + 4], 'su'), k('hendek_sag', 'su', [h + M / 2 + 2, -1.2, 0], [M, 1.4, W + 4], 'su')];
+      const isci = []; for (let i = 0; i < 6; i++) isci.push(k(`isci_${i + 1}`, 'insan', [h + 22 + (i % 3) * 2.5, 0, 14 + Math.floor(i / 3) * 3], [1, 1.8, 1], 'boya', { renk: '#c9a46a' }));
+      const blok = []; for (let i = 0; i < 6; i++) blok.push(k(`tas_blok_${i + 1}`, 'kasa', [h + 20 + (i % 3) * 3, 0, 24 + Math.floor(i / 3) * 2.6], [2.2, 1.2, 1.6], 'tas', { renk: tas }));
+      const iskele = [k('iskele_1', 'kule', [-h + 10, 0, h + 3.5], [3, Hs + 6, 3], 'ahsap', { renk: '#7a5c3e', giris: 'yuksel' }), k('iskele_2', 'kule', [h - 6, 0, -h - 3.5], [3, Hs + 6, 3], 'ahsap', { renk: '#7a5c3e', giris: 'yuksel' })];
+      const sur = [k('sur_on_sol', 'kutu', [-(h + 6) / 2 - 3, 0, h], [h - 6 - Rb / 2, Hs, T], 'tas', { renk: tas, giris: 'yuksel' }), k('sur_on_sag', 'kutu', [(h + 6) / 2 + 3, 0, h], [h - 6 - Rb / 2, Hs, T], 'tas', { renk: tas, giris: 'yuksel' }),
+        k('sur_arka', 'kutu', [0, 0, -h], [W - Rb, Hs, T], 'tas', { renk: tas, giris: 'yuksel' }), k('sur_sol', 'kutu', [-h, 0, 0], [T, Hs, W - Rb], 'tas', { renk: tas, giris: 'yuksel' }), k('sur_sag', 'kutu', [h, 0, 0], [T, Hs, W - Rb], 'tas', { renk: tas, giris: 'yuksel' })];
+      const burc = [], bcati = [];
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz], i) => { burc.push(k(`burc_${i + 1}`, 'silindir', [sx * h, 0, sz * h], [Rb, Hb, Rb], 'tas', { renk: tas2, giris: 'yuksel' })); bcati.push(k(`burc_cati_${i + 1}`, 'koni', [sx * h, Hb, sz * h], [Rb + 1.4, 7, Rb + 1.4], 'boya', { renk: cati, giris: 'dus' })); });
+      const kapi = [k('kapi_kulesi', 'kutu', [0, 0, h], [12, Hs + 5, T + 3], 'tas', { renk: tas2, giris: 'yuksel' }), k('kapi_kemeri', 'kemer', [0, 0, h + T / 2 + 1.55], [6, 7, .4], 'tas', { renk: '#7d7466' }),
+        k('kapi_kanadi', 'kutu', [0, 0, h + T / 2 + 1.4], [5, 6.4, .3], 'ahsap', { renk: '#4e3622' }), k('asma_kopru', 'kutu', [0, -.2, h + T / 2 + 1.5 + M / 2 + 1], [5, .6, M + 4], 'ahsap', { renk: '#7a5c3e', giris: 'dus' })];
+      const ic = [k('ic_kale', 'kutu', [0, 0, -6], [18, 22, 16], 'tas', { renk: tas2, giris: 'yuksel' })], icCati = [];
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz], i) => { ic.push(k(`ic_kule_${i + 1}`, 'silindir', [sx * 9, 0, -6 + sz * 8], [4.4, 27, 4.4], 'tas', { renk: tas, giris: 'yuksel' })); icCati.push(k(`ic_kule_cati_${i + 1}`, 'koni', [sx * 9, 27, -6 + sz * 8], [5.6, 5, 5.6], 'boya', { renk: cati, giris: 'dus' })); });
+      const mazgal = [], Lm = W - Rb, n = 7;
+      for (let i = 0; i < n; i++) { const t = -Lm / 2 + (i + .5) * Lm / n;
+        mazgal.push(k(`mazgal_a_${i}`, 'kutu', [t, Hs, -h], [2, 1.6, T], 'tas', { renk: tas }), k(`mazgal_s_${i}`, 'kutu', [-h, Hs, t], [T, 1.6, 2], 'tas', { renk: tas }), k(`mazgal_g_${i}`, 'kutu', [h, Hs, t], [T, 1.6, 2], 'tas', { renk: tas }));
+        if (Math.abs(t) > 8) mazgal.push(k(`mazgal_o_${i}`, 'kutu', [t, Hs, h], [2, 1.6, T], 'tas', { renk: tas })); }
+      const bayrak = [k('bayrak_diregi', 'silindir', [0, 22, -6], [.4, 9, .4], 'metal', { renk: '#3a3f45' }), k('bayrak', 'kutu', [2.1, 28, -6], [4, 2.4, .15], 'boya', { renk: '#c0392b' })];
+      const koy = []; for (const [x, z] of [[-h - 28, h + 26], [-h - 38, h + 12], [-h - 20, h + 40], [h + 26, h + 34], [h + 38, h + 20]]) koy.push(k(`koy_evi_${koy.length + 1}`, 'ev', [x, 0, z], [8, 7, 7], 'boya', { renk: '#e6d8bd' }));
+      const yol = k('yol', 'zemin', [0, .05, h + M + 30], [6, .1, 50], 'toprak', { renk: '#a88d66' });
+      const adim = [
+        { ekle: [saha, ...hendek, ...isci, ...blok], kamera: 'genis', odak: '*', etiket: 'HENDEK', karakter: 'dusun', icerik: 'önce kalenin çevresine derin bir hendek kazılır ve içine su doldurulur', varsayilan: 'Ortaçağda kale nasıl yapılırdı? Önce çevresine sulu bir hendek kazılır.' },
+        { ekle: [...iskele, ...sur], kamera: 'yan', odak: '*', etiket: 'SURLAR', karakter: 'goster', icerik: `taş bloklarla ${T} metre kalınlığında, ${Hs} metre yüksekliğinde surlar örülür`, varsayilan: `Taş bloklarla ${T} metre kalınlığında surlar örülür.` },
+        { ekle: [...burc], kamera: 'dron', odak: '*', etiket: 'BURÇLAR', karakter: 'sasir', icerik: 'köşelere yuvarlak burçlar dikilir; yuvarlak duvar gülleye köşeli duvardan daha iyi dayanır', varsayilan: 'Köşelere yuvarlak burçlar dikilir; yuvarlak duvar darbeye daha iyi dayanır.' },
+        { ekle: [...kapi], kamera: 'alcak', odak: 'kapi_kulesi', etiket: 'ASMA KÖPRÜ', karakter: 'goster', icerik: 'tek giriş, hendeğin üstüne uzanan asma köprülü kalın bir kapı kulesidir', varsayilan: 'Tek giriş, hendeğin üstündeki asma köprülü kapı kulesidir.' },
+        { ekle: [...ic], kamera: 'yan', odak: '*', etiket: 'İÇ KALE', karakter: 'goster', icerik: 'ortaya en yüksek ve en sağlam yapı olan iç kale yükselir; surlar düşerse son savunma burasıdır', varsayilan: 'Ortaya iç kale yükselir; surlar düşerse son savunma burasıdır.' },
+        { ekle: [...mazgal, ...bcati, ...icCati], kamera: 'dron', odak: '*', etiket: 'MAZGALLAR', karakter: 'sasir', icerik: 'surların tepesine okçuların arkasına saklanacağı dişli mazgallar, kulelere sivri çatılar yapılır', varsayilan: 'Sur tepesine okçular için dişli mazgallar, kulelere sivri çatılar yapılır.' },
+        { ekle: [...bayrak, ...koy, yol], kaldir: [...iskele, ...isci, ...blok, saha], kamera: 'yan', odak: '*', etiket: 'KÖY', karakter: 'goster', icerik: 'iskeleler sökülür, bayrak çekilir ve kalenin yanında bir köy kurulur', varsayilan: 'İskeleler sökülür, bayrak çekilir, kalenin yanında bir köy kurulur.' },
+        { kamera: 'yan', odak: '*', etiket: 'YILLAR', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'böyle bir kalenin yapımı on yıl ya da daha uzun sürebilirdi; bazıları bugün hâlâ ayakta', varsayilan: 'Böyle bir kale on yılda yapılabilirdi; bazıları bugün hâlâ ayakta.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { sur_uzunlugu: W, sur_yuksekligi: Hs, ic_kale: 22 },
+        varsayilan: { title: 'Ortaçağ Kalesi', hook: 'Bu dev kale nasıl yapıldı?', outro: 'Sen hangi kulede yaşardın?', yt_title: 'Ortaçağ Kalesi Adım Adım Nasıl Yapılırdı?', yt_desc: 'Hendekten mazgallara, taş bir ortaçağ kalesinin yapımı. Hangi adım seni şaşırttı?', hashtags: ['#shorts', '#kale', '#ortaçağ', '#tarih', '#mühendislik', '#nasılyapılır'] }
+      };
+    }
   }
 };
