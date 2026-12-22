@@ -233,7 +233,7 @@ function kaziSec(SEN, kh, pend) {
   const last = id => (kh.find(h => h.sen === id) || { date: '0000' }).date;
   return [[...cand].sort((a, b) => last(a).localeCompare(last(b)))[0], 'çeşitlilik (en uzun süredir yapılmayan)'];
 }
-const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik', sera: 'huzur', kutuphane: 'gizem' };
+const KAZI_MUZIK = { sehir: 'gizem', siginak: 'epik', havuz: 'huzur', kiler: 'gizem', maden: 'epik', sera: 'huzur', kutuphane: 'gizem', metro: 'epik', hazine: 'gizem', sarnic: 'huzur' };
 // Mekân seçimi: son 3 günde kullanılan mekân seçilmez; kalanlardan en uzun süredir kullanılmayan (eşitse rastgele)
 function mekanSec(MEK, kh, senId) {
   const sinir = new Date(Date.parse(today) - 3 * 864e5).toISOString().slice(0, 10), mk = h => h.mekan || 'ev';
