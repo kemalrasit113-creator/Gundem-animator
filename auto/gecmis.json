@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-22",
+  "slot": "aksam",
+  "spec": "disli:altigen:neon:2.5:auto:46",
+  "mek": "disli",
+  "tur": "duygusal",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Unutulmayan Koku",
+  "sourceId": "sim-2026-12-22-aksam",
+  "source": "Unutulmayan Koku",
+  "title": "Unutulmayan Koku",
+  "hook": "Bazı akşamlar evden uzakta, burnuna ansızın o çok tanıdık koku gelir.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/xZmqcIB5zew",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-22",
   "slot": "ogle",
   "sablon": "egik_kopru",
   "style": "3d",
