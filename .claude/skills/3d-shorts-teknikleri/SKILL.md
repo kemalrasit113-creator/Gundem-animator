@@ -1,0 +1,34 @@
+---
+name: 3d-shorts-teknikleri
+description: YouTube'da milyonlarca izlenen 3D animasyon Shorts'larının teknikleri (vidIQ araştırması, 23 Aralık 2026). Yeni 3D şablon, kazı senaryosu, sim/döngü videosu tasarlarken, video süresi, kanca, başlık veya kamera kararı verirken önce bunu oku.
+---
+
+# Viral 3D Shorts teknikleri
+
+Kaynak: vidIQ outliers, son 3 ay, en çok izlenen 3D Shorts (3D animation, 3D explainer/cutaway, satisfying Blender). Sadece fikir ve teknik alınır; görüntü, karakter, isim kopyalanmaz.
+
+## Kanıtlanmış 4 tür
+| Tür | Örnek (izlenme, kanal abonesi) | Süre | Bizdeki karşılığı |
+|---|---|---|---|
+| Kesit "nasıl çalışır" | Rüzgâr türbini 5,7M (9K abone); 2 zamanlı motor 708K (648 abone); hidroelektrik baraj 341K (275 abone); Zack D. Films gizli kitaplık kapısı 4,1M | 9-17 sn (Zack D. ~30 sn) | Öğle 3D yapı videoları |
+| Dönüşüm hikâyesi | "How a Hole in Your Yard Becomes a Bank Vault" 415K; "...Reptile Zoo" 214K (3,5K abone); "Creek Becomes a Secret Hideout" 1,4M | 60-75 sn | Sabah kazı |
+| Mükemmel döngü (satisfying) | Grid Loops dönen küp katmanları 6,7M ve 2,2M; Ask Tofu altıgen katmanlar 1M; "Tiles That Keep Splitting" 426K (1,8K abone) | 5-8 sn | Henüz yok (akşam sim yerine aday) |
+| Yumuşak/sert test | "0% vs 100% Soft Capsule vs Gears" 29K | ~26 sn | Akşam top sıkıştırma; tür zayıf, tavanı düşük |
+
+Karakter/oyun 3D'si (Roblox, Spiderman, Sakura School) en çok izlenen ama telif ve marka riski var: YAPMA.
+
+## Kurallar
+1. **Süre türe göre:** Mekanizma/yapı videosu ne kadar kısaysa o kadar iyi (hedef 15-30 sn). Bizim öğle videolarımız 35-53 sn ve izleyicinin yarısı ilk dörtte birde gidiyor. Dönüşüm hikâyesi ~1 dk kalabilir, çünkü her adım yeni bir şey gösteriyor.
+2. **İlk kare sonucu gösterir:** Bitmiş yapı/iç mekân ya da hareket hâlindeki mekanizma ilk karede. Siyah veya boş açılış yok. (Uygulandı.)
+3. **Kesit görünümü:** İçini göster (cutaway). Dışarıdan bakan sabit kamera yerine kesit ve yakın plan, parçalar renkle ayrılmış.
+4. **Her 2-3 saniyede görsel değişim:** Yeni parça, yeni renk, kamera hareketi. Durağan an = kaydırma.
+5. **Döngü:** Son kare ilk kareye bağlanırsa izleyici farkında olmadan tekrar izler; izlenme oranı %100'ü geçer ve algoritma videoyu iter. Döngü videolarında anlatım yok, sadece ritmik ses.
+6. **Başlık kalıpları:** "How X Works 🤔" / "X Nasıl Çalışır?"; "How a [sıradan şey] Becomes [şaşırtıcı şey]" / "… Nasıl …'e Dönüşür?"; "Wait for the ending/last shape" yalnızca gerçekten sürpriz varsa.
+7. **Emoji:** Başlıkta tek emoji (🤔 😳 ⚙️ 🏗️) yaygın; abartma.
+8. **Seri ama farklı:** Viral kanallar aynı formatı her gün farklı nesneyle üretiyor. Bu YouTube'un "özgün olmayan içerik" sınırına yakın: her videoda konu, renk, kamera ve anlatım gerçekten farklı olmalı (kullanıcının tekrar yasağı da bunu istiyor).
+9. **Küçük kanal da patlar:** 275-3.500 aboneli kanallar yüz binler alıyor; abone sayısı engel değil, ilk saniye ve tekrar izlenme belirleyici.
+
+## Sıradaki uygulamalar
+- Öğle 3D: hedef süreyi 25-30 sn'ye indir (daha az adım, daha hızlı inşa), kamera kesit/yakın.
+- Yeni format "döngü": 6-8 sn, anlatımsız, son kare = ilk kare, pastel/neon geometrik katmanlar. Akşam sim performansı 25 Aralık ölçümünde düşük kalırsa onun yerine dene.
+- Mekanizma kesitleri (motor, saat, kilit, türbin) öğle şablonlarına ek tür olarak.
