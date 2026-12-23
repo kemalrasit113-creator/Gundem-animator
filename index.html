@@ -591,7 +591,7 @@ function prep3D(s){
 }
 let E3=null;const ENG={};
 let PRES=null;
-async function eng3(s){if(!PRES){try{PRES=await (await import('./karakter.js')).createPresenter(620,800)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height);if(ENG[k].ready)await ENG[k].ready}return E3=ENG[k]}
+async function eng3(s){if(!PRES){try{PRES=await (await import('./sunucu3d.js')).createPresenter(1080,800)}catch(e){console.warn('karakter',e);PRES=false}}const k=(s||story)?.dunya==='genel'?'genel':'vadi';if(!ENG[k]){const m=await import(k==='genel'?'./uc2.js':'./uc.js');ENG[k]=m.createEngine(cv.width,cv.height);if(ENG[k].ready)await ENG[k].ready}return E3=ENG[k]}
 
 let AC=null,dest=null;
 function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();dest=AC.createMediaStreamDestination()}return AC}
