@@ -255,8 +255,14 @@ const B = {
     g.add(mesh(new THREE.SphereGeometry(s * .2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), mat('boya', '#eeeeee'), 0, s * .62, 0)); return g; },
   gezegen: (b, m, p) => { const t = tex(256, 128, (g, w, h) => { const r = rng(p.id.length * 5 + 2), base = col(p.renk || '#c98b5a'); for (let y = 0; y < h; y++) { const k = .75 + .25 * Math.sin(y * .18 + r() * .5) + (r() - .5) * .08; g.fillStyle = '#' + base.clone().multiplyScalar(k).getHexString(); g.fillRect(0, y, w, 1); } }, 1, 1);
     return mesh(new THREE.SphereGeometry(b[0] / 2, 48, 32), new THREE.MeshStandardMaterial({ map: t, roughness: .9 }), 0, b[0] / 2, 0); },
-  agac: (b, m, p) => { const H = b[1] || 6, g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(H * .04, H * .06, H * .4, 7), mat('ahsap', '#5a3d27'), 0, H * .2, 0));
-    const lm = mat('bitki', p.renk || '#3f7a35'); g.add(mesh(new THREE.IcosahedronGeometry(H * .3, 1), lm, 0, H * .62, 0), mesh(new THREE.IcosahedronGeometry(H * .22, 1), lm, H * .12, H * .82, H * .05)); return g; },
+  agac: (b, m, p) => { const H = b[1] || 6, g = new THREE.Group(), sd = hash(Math.round(H * 31), (p.poz?.[0] | 0) * 7 + (p.poz?.[2] | 0)); // 23 Ara: oyuncak gibi duran tek küre yerine dallı gövde + düzensiz yaprak kümeleri
+    g.add(mesh(new THREE.CylinderGeometry(H * .035, H * .065, H * .55, 12), mat('ahsap', '#5a3d27'), 0, H * .275, 0));
+    for (let i = 0; i < 3; i++) { const a = sd * 6 + i * 2.1, br = mesh(new THREE.CylinderGeometry(H * .012, H * .022, H * .26, 7), mat('ahsap', '#5a3d27'), Math.cos(a) * H * .07, H * (.5 + i * .06), Math.sin(a) * H * .07); br.rotation.set(Math.sin(a) * .7, 0, -Math.cos(a) * .7); g.add(br); }
+    const base = new THREE.Color(p.renk || '#3f7a35');
+    for (let i = 0; i < 9; i++) { const a = i * 2.4 + sd * 5, rr = i ? H * (.1 + .08 * hash(i, sd * 9)) : 0, y = H * (.62 + .2 * hash(i, 3) + (i ? 0 : .06)), r = H * (i ? .13 + .07 * hash(i, 5) : .22);
+      const c = base.clone().offsetHSL((hash(i, 7) - .5) * .04, 0, (hash(i, 11) - .5) * .1), geo = new THREE.IcosahedronGeometry(r, 2), pa = geo.attributes.position;
+      for (let v = 0; v < pa.count; v++) { const k = 1 + (hash(v, i + 13) - .5) * .22; pa.setXYZ(v, pa.getX(v) * k, pa.getY(v) * k * .85, pa.getZ(v) * k); } geo.computeVertexNormals();
+      g.add(mesh(geo, mat('bitki', '#' + c.getHexString()), Math.cos(a) * rr, y, Math.sin(a) * rr)); } return g; },
   insan: (b, m, p) => { const H = b[1] || 1.8, g = new THREE.Group(), sk = mat('et'), sh = mat('boya', p.renk || '#2f6db5'), pa = mat('boya', '#2b2f3a');
     for (const z of [-.09, .09]) g.add(mesh(new THREE.CapsuleGeometry(H * .045, H * .38, 4, 8), pa, 0, H * .24, z * H / 1.8));
     g.add(mesh(new THREE.CapsuleGeometry(H * .1, H * .22, 4, 12), sh, 0, H * .62, 0), mesh(new THREE.SphereGeometry(H * .07, 16, 12), sk, 0, H * .9, 0));

@@ -793,51 +793,63 @@ export const SABLON = {
       const cam = k('cam', 'silindir', [0, 2.4, 0], [9.4, .3, 9.4], 'cam', { renk: '#cfe8ff' }); ac(cam, 0, 17);
       const kurma = k('kurma_kolu', 'silindir', [5.9, 1.2, 0], [.9, 1.2, .9], 'celik', { renk: '#9aa0a8', don: [0, 0, 90] }); ac(kurma, 0, 1.2, 9.5);
       const hepsi = P.map(p => p.id);
-      const spinD = [{ id: 'disli_1', tip: 'calis', eksen: 'z', hiz: 1.1 }, { id: 'disli_2', tip: 'calis', eksen: 'z', hiz: -2.2 }, { id: 'disli_3', tip: 'calis', eksen: 'z', hiz: 1.7 }, { id: 'disli_4', tip: 'calis', eksen: 'z', hiz: -3.4 }];
+      // vitrin: anlatılan parça yığından öne (z=+9) çıkar, kamera tepeden yalnız ona bakar; sonra yığındaki yerine döner
+      const VY = 8, VZ = 16, at = id => ex.find(m => m.id === id).hedef, git = (id, h) => ({ id, tip: 'git', hedef: h.map(r1) });
+      const Gd = Object.fromEntries(G.map(g => [g[0], g[1]]));
+      const gx = []; { let x = -3.2; G.forEach(([id, d], i) => { if (i) x += G[i - 1][1] / 2 + d / 2 - .18; gx.push([id, x]); }); }
+      const disliVitrin = gx.map(([id, x]) => git(id, [x, VY, VZ - Gd[id] / 2])), disliDon = gx.map(([id], i) => ({ id, tip: 'calis', eksen: 'z', hiz: r1((i % 2 ? -1 : 1) * .9 / Gd[id]) }));
       const adim = [
         { ekle: hepsi, kamera: 'genis', odak: '*', etiket: 'SAAT', karakter: 'dusun', icerik: 'bileğindeki mekanik saat pil olmadan çalışıyor; nasıl?', varsayilan: 'Bu saat pilsiz nasıl çalışıyor? Hadi içine bakalım.' },
         { hareket: ex, kamera: 'genis', odak: '*', etiket: 'PARÇALAR', karakter: 'sasir', icerik: 'saat havada parçalarına ayrılır: kasa, cam, akrep, yelkovan, kadran, dişliler, zemberek, ana plaka', varsayilan: 'Saati parçalarına ayırınca içinden onlarca parça çıkar.' },
-        { hareket: [{ id: zem, tip: 'calis', eksen: 'y', hiz: .4 }], kamera: 'dron', odak: '*', etiket: 'ZEMBEREK', karakter: 'goster', icerik: 'kurma koluyla zemberek denen yay sarılır; saatin bütün enerjisi burada saklanır', varsayilan: 'Kurduğunda zemberek denen yay sarılır, enerji burada saklanır.' },
-        { hareket: spinD, kamera: 'dron', odak: '*', etiket: 'DİŞLİLER', karakter: 'goster', icerik: 'dişliler yayın gücünü farklı hızlarda birbirine aktarır', varsayilan: 'Dişliler bu gücü farklı hızlarda birbirine aktarır.' },
-        { hareket: [{ id: denge, tip: 'calis', eksen: 'z', hiz: 6 }], kamera: 'dron', odak: '*', etiket: 'DENGE ÇARKI', karakter: 'dusun', icerik: 'denge çarkı saniyede birkaç kez gidip gelir ve zamanı eşit parçalara böler', varsayilan: 'Denge çarkı saniyede birkaç kez gidip gelir, zamanı böler.' },
-        { hareket: back, kamera: 'genis', odak: '*', etiket: 'BİRLEŞİR', karakter: 'alkis', icerik: 'bütün parçalar geri yerine oturur', varsayilan: 'Bütün parçalar tek tek yerine oturur.' },
-        { hareket: [{ id: yelkovan, tip: 'calis', eksen: 'y', hiz: 1.2 }, { id: akrep, tip: 'calis', eksen: 'y', hiz: .12 }], kamera: 'ust', odak: 'kadran', etiket: 'TİK TAK', karakter: 'basparmak', icerik: 've saat pilsiz, sadece yayın gücüyle çalışmaya başlar', varsayilan: 'Ve saat pilsiz, sadece bir yayın gücüyle çalışır.' }
+        { hareket: [git(zem, [-1.4, VY, VZ]), git(kurma, [2.2, VY + .4, VZ]), { id: zem, tip: 'calis', eksen: 'y', hiz: .25 }, { id: kurma, tip: 'calis', eksen: 'x', hiz: .6 }], kamera: 'ust', odak: 'zemberek', etiket: 'ZEMBEREK', karakter: 'goster', icerik: 'kurma kolu çevrilince zemberek denen sarmal yay sıkıca sarılır; saatin bütün enerjisi bu yayda saklanır', varsayilan: 'Kolu çevirince zemberek denen yay sarılır. Enerji burada saklanır.' },
+        { hareket: [git(zem, at(zem)), git(kurma, at(kurma)), ...disliVitrin, ...disliDon], kamera: 'ust', odak: 'disli_2', etiket: 'DİŞLİLER', karakter: 'goster', icerik: 'yay gevşerken büyük dişliyi çevirir; her dişli bir sonrakini daha hızlı döndürür, böylece saniye, dakika ve saat ayrı hızlarda ilerler', varsayilan: 'Yay büyük dişliyi çevirir. Her dişli bir sonrakini daha hızlı döndürür.' },
+        { hareket: [...gx.map(([id]) => git(id, at(id))), git(denge, [0, VY, VZ]), { id: denge, tip: 'calis', eksen: 'z', hiz: 1.6 }], kamera: 'ust', odak: 'denge_carki', etiket: 'DENGE ÇARKI', karakter: 'dusun', icerik: 'denge çarkı saniyede tam beş kez sağa sola salınır; her salınımda dişlilerin bir diş ilerlemesine izin verir, tik takı yapan budur', varsayilan: 'Denge çarkı saniyede beş kez salınır. Tik tak sesi bundan gelir.' },
+        { hareket: [git(denge, at(denge)), ...back], kamera: 'genis', odak: '*', etiket: 'BİRLEŞİR', karakter: 'alkis', icerik: 'bütün parçalar geri yerine oturur', varsayilan: 'Bütün parçalar tek tek yerine oturur.' },
+        { hareket: [{ id: yelkovan, tip: 'calis', eksen: 'y', hiz: .5 }, { id: akrep, tip: 'calis', eksen: 'y', hiz: .05 }], kamera: 'ust', odak: 'kadran', etiket: 'TİK TAK', karakter: 'basparmak', icerik: 've saat pilsiz, sadece yayın gücüyle çalışmaya başlar', varsayilan: 'Ve saat pilsiz, sadece bir yayın gücüyle çalışır.' }
       ];
-      return { ortam: 'studyo', parcalar: P, adim, olcu: { cap: 10 },
+      return { ortam: 'studyo', ayrintili: true, parcalar: P, adim, olcu: { cap: 10 },
         varsayilan: { title: 'Mekanik Saat', hook: 'Bu saat pilsiz nasıl çalışıyor?', outro: 'Sence en akıllıca parça hangisi?', yt_title: 'Pilsiz Saat Nasıl Çalışır? İçini Açtık ⚙️', yt_desc: 'Mekanik bir saati parçalarına ayırıp zemberek, dişliler ve denge çarkının nasıl çalıştığını gösterdik. Hangi parça seni şaşırttı?', hashtags: ['#shorts', '#nasılçalışır', '#saat', '#mekanik', '#mühendislik', '#3danimasyon'] } };
     }
   },
   agac_ev: {
     ad: 'Ormanda hayatta kalma ağaç evi', deneme: true,
-    konu: 'Ormanda tek başına hayatta kalmak için dev bir ağacın üstüne ağaç ev nasıl yapılır: kütükler, platform, merdiven, duvarlar, çatı ve gece ateşi',
+    konu: 'Ormanda hayatta kalmak için dev bir ağacın tepesi kesilir, kalın gövdenin üstüne kirişler, çapraz destekler, döşeme, duvarlar ve çatı kurularak ağaç ev yapılır',
     yap(seed = 1) {
       const P = [];
       const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
-      const agac = k('dev_agac', 'agac', [0, 0, 0], [6, 24, 6], 'bitki', { renk: '#3f7a35', giris: 'belir' });
-      for (const [x, z, h] of [[-16, -8, 16], [14, -14, 18], [-12, 14, 15], [18, 10, 14], [-22, 2, 17], [6, -22, 16]]) k(`cevre_agac_${x}_${z}`, 'agac', [x, 0, z], [4, h, 4], 'bitki', { renk: '#456f3a', giris: 'belir' });
-      const ins = k('kasif', 'insan', [7, 0, 6], [1, 1.8, 1], 'boya', { renk: '#6b7d3a' }), canta = k('canta', 'kutu', [7.8, 0, 6.4], [.6, .8, .4], 'boya', { renk: '#8a5a2b' });
-      const kutuk = []; for (let i = 0; i < 6; i++) kutuk.push(k(`kutuk_${i + 1}`, 'silindir', [9 + (i % 3) * .5, .25 + Math.floor(i / 3) * .5, 2 + (i % 3) * .2], [.5, 5, .5], 'ahsap', { renk: '#7a5634', don: [90, 0, 0], giris: 'dus' }));
-      const HX = 4.5, PY = 4;
-      const ayak = [[HX - 2.4, -2.4], [HX + 2.4, -2.4], [HX - 2.4, 2.4], [HX + 2.4, 2.4]].map(([x, z], i) => k(`destek_${i + 1}`, 'silindir', [x, 0, z], [.45, PY, .45], 'ahsap', { renk: '#6a4a2c', giris: 'yuksel' }));
-      const platform = k('platform', 'kutu', [HX, PY, 0], [6.4, .35, 6.4], 'ahsap', { renk: '#9a7148' });
-      const merdiven = k('ip_merdiven', 'merdiven', [HX + 1.2, 0, 4.4], [1.4, PY, 2.4], 'ahsap', { renk: '#7a5634', don: [0, 180, 0] });
-      const duvar = [k('duvar_arka', 'kutu', [HX, PY + .35, -2.9], [5.6, 2.8, .25], 'ahsap', { renk: '#8a6440', giris: 'yuksel' }), k('duvar_sol', 'kutu', [HX - 2.9, PY + .35, 0], [.25, 2.8, 5.6], 'ahsap', { renk: '#8a6440', giris: 'yuksel' }),
-        k('duvar_sag', 'kutu', [HX + 2.9, PY + .35, 0], [.25, 2.8, 5.6], 'ahsap', { renk: '#8a6440', giris: 'yuksel' }), k('duvar_on_sol', 'kutu', [HX - 1.9, PY + .35, 2.9], [2, 2.8, .25], 'ahsap', { renk: '#8a6440', giris: 'yuksel' }),
-        k('duvar_on_sag', 'kutu', [HX + 1.9, PY + .35, 2.9], [2, 2.8, .25], 'ahsap', { renk: '#8a6440', giris: 'yuksel' })];
-      const cati = k('cati', 'piramit', [HX, PY + 3.15, 0], [7.4, 2.4, 7.4], 'ahsap', { renk: '#6e5a2e' });
-      const pencere = k('pencere', 'kutu', [HX + 3.05, PY + 1.8, 0], [.1, 1, 1.4], 'cam', { renk: '#ffd27a' });
-      const ates = k('kamp_atesi', 'ates', [9, 0, 7], [1.2, 1.2, 1.2], 'boya'), tas = k('ates_taslari', 'halka', [9, .15, 7], [2, 2, .35], 'tas', { renk: '#77736c', don: [90, 0, 0] });
-      const fener = k('fener', 'lamba', [HX + 2.4, PY + .35, 3.1], [.4, 1.2, .4], 'metal');
+      const PY = 5, R = 1.1, AH = '#7d5a37', AC = '#a07a4e';
+      for (const [x, z, h] of [[-15, -8, 17], [13, -13, 19], [-11, 13, 15], [17, 9, 14], [-21, 1, 18], [5, -21, 16], [22, -4, 15], [-6, -17, 17]]) k(`cevre_agac_${x}_${z}`, 'agac', [x, 0, z], [4, h, 4], 'bitki', { renk: '#3d6b34', giris: 'belir' });
+      for (const [x, z] of [[-5, 6], [6, 7], [-7, -3], [8, -5]]) k(`cevre_kaya_${x}`, 'kaya', [x, 0, z], [1.4, .8, 1.2], 'tas', { giris: 'belir' });
+      const govde = k('govde', 'silindir', [0, 0, 0], [R * 2, PY, R * 2], 'ahsap', { renk: '#5a3d27', giris: 'belir' });
+      const tepe = k('agac_tepesi', 'agac', [0, PY - 3.2, 0], [5, 17, 5], 'bitki', { renk: '#3f7a35', giris: 'belir' });
+      const ins = k('kasif', 'insan', [5, 0, 5], [1, 1.8, 1], 'boya', { renk: '#6b7d3a' });
+      const balta = k('balta', 'kutu', [5.6, 0, 4.6], [.12, 1.1, .12], 'ahsap', { renk: '#6a4a2c' });
+      const kesik = k('kesik_yuzey', 'silindir', [0, PY, 0], [R * 2, .06, R * 2], 'ahsap', { renk: '#d9b07a' });
+      // ana kirişler gövdenin iki yanına cıvatalanır; altta 45° çapraz destekler gövdeye bağlanır
+      const kiris = [k('ana_kiris_on', 'kutu', [0, PY - .45, 1.25], [8, .45, .35], 'ahsap', { renk: AH }), k('ana_kiris_arka', 'kutu', [0, PY - .45, -1.25], [8, .45, .35], 'ahsap', { renk: AH })];
+      const civata = [-1, 1].flatMap(z => [-.5, .5].map(x => k(`civata_${z}_${x}`, 'silindir', [x, PY - .3, z * 1.45], [.16, .16, .16], 'celik', { renk: '#888', don: [90, 0, 0] })));
+      const destek = []; for (const z of [1.25, -1.25]) for (const sx of [1, -1]) destek.push(k(`destek_${sx}_${z}`, 'kutu', [sx * 2.35, PY - 2.55, z], [3.4, .3, .3], 'ahsap', { renk: AH, don: [0, 0, sx * 45], giris: 'kay' }));
+      const dos = []; for (let i = 0; i < 6; i++) dos.push(k(`dosem_kirisi_${i + 1}`, 'kutu', [-3.5 + i * 1.4, PY, 0], [.25, .3, 6.4], 'ahsap', { renk: AH, giris: 'dus' }));
+      const tahta = k('doseme', 'kutu', [0, PY + .3, 0], [8, .18, 6.6], 'ahsap', { renk: AC });
+      const W = '#8a6440', duvar = [k('duvar_arka', 'kutu', [0, PY + .48, -3], [7, 2.6, .22], 'ahsap', { renk: W, giris: 'yuksel' }), k('duvar_sol', 'kutu', [-3.5, PY + .48, 0], [.22, 2.6, 6], 'ahsap', { renk: W, giris: 'yuksel' }),
+        k('duvar_sag', 'kutu', [3.5, PY + .48, 0], [.22, 2.6, 6], 'ahsap', { renk: W, giris: 'yuksel' }), k('duvar_on_sol', 'kutu', [-2.3, PY + .48, 3], [2.4, 2.6, .22], 'ahsap', { renk: W, giris: 'yuksel' }), k('duvar_on_sag', 'kutu', [2.3, PY + .48, 3], [2.4, 2.6, .22], 'ahsap', { renk: W, giris: 'yuksel' })];
+      const balkon = k('balkon_korkuluk', 'cit', [0, PY + .48, 3.25], [8, .9, .1], 'ahsap', { renk: '#6a4a2c' });
+      const merdiven = k('merdiven', 'merdiven', [2.4, 0, 4.4], [1.2, PY + .4, 2.6], 'ahsap', { renk: '#6a4a2c', don: [0, 180, 0] });
+      const cati = [k('cati_sol', 'kutu', [-1.95, PY + 3.0, 0], [4.6, .2, 7.2], 'ahsap', { renk: '#5e4a2a', don: [0, 0, 32] }), k('cati_sag', 'kutu', [1.95, PY + 3.0, 0], [4.6, .2, 7.2], 'ahsap', { renk: '#5e4a2a', don: [0, 0, -32] })];
+      const pencere = k('pencere', 'kutu', [3.62, PY + 1.6, 0], [.08, 1, 1.3], 'cam', { renk: '#ffd27a' });
+      const fener = k('fener', 'lamba', [1.2, PY + .48, 3.2], [.3, 1.1, .3], 'metal');
+      const ates = k('kamp_atesi', 'ates', [5, 0, 7], [1.1, 1.1, 1.1], 'boya'), tas = k('ates_taslari', 'halka', [5, .12, 7], [1.9, 1.9, .3], 'tas', { renk: '#77736c', don: [90, 0, 0] });
       const adim = [
-        { ekle: [ins, canta], kamera: 'genis', odak: '*', etiket: 'ORMAN', karakter: 'dusun', icerik: 'ıssız ormanda tek başınasın; hayatta kalmak için dev ağacın üstü en güvenli yer', varsayilan: 'Ormanda tek başına kaldın. En güvenli yer, dev ağacın üstü.' },
-        { ekle: kutuk, kamera: 'alcak', odak: 'kutuk_2', etiket: 'KÜTÜKLER', karakter: 'goster', icerik: 'devrilmiş ağaçlardan sağlam kütükler toplanır', varsayilan: 'Önce devrilmiş ağaçlardan sağlam kütükler toplarsın.' },
-        { ekle: [...ayak, platform], kaldir: kutuk, kamera: 'yan', odak: 'platform', etiket: 'PLATFORM', karakter: 'goster', icerik: `kütükler direk olur, yerden ${PY} metre yukarıda ağaca yaslanan bir platform kurulur`, varsayilan: `Kütüklerle yerden ${PY} metre yukarıda bir platform kurarsın.` },
-        { ekle: [merdiven, ...duvar], kamera: 'yan', odak: 'platform', etiket: 'DUVARLAR', karakter: 'sasir', icerik: 'merdiven çakılır, platformun üstüne tahta duvarlar yükselir', varsayilan: 'Merdiven çakılır, üstüne tahta duvarlar yükselir.' },
-        { ekle: [cati, pencere], kamera: 'alcak', odak: 'cati', etiket: 'ÇATI', karakter: 'goster', icerik: 'yağmuru geçirmeyen çatı ve küçük bir pencere eklenir', varsayilan: 'Yağmuru geçirmeyen çatı ve küçük bir pencere eklenir.' },
-        { ekle: [tas, ates, fener], kaldir: [canta], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam olur, aşağıda kamp ateşi yanar, ağaç evin feneri yakılır; vahşi hayvanlardan uzakta güvendesin', varsayilan: 'Akşam ateşi yakarsın; yukarıda, hayvanlardan uzakta güvendesin.' }
+        { ekle: [govde, tepe, ins, balta], kamera: 'genis', odak: '*', etiket: 'DEV AĞAÇ', karakter: 'dusun', icerik: 'ıssız ormanda tek başınasın; yerde vahşi hayvanlar var, güvenli yer yukarıda', varsayilan: 'Ormanda tek başınasın. Güvenli yer yukarıda.' },
+        { hareket: [{ id: tepe, tip: 'git', hedef: [9, -6, 0] }], kaldir: [balta], ekle: [kesik], kamera: 'genis', odak: '*', etiket: 'KESİLİR', karakter: 'sasir', icerik: `kalın bir ağacın tepesi ${PY} metreden kesilir; geriye sapasağlam bir gövde kalır`, varsayilan: `Önce ağacın tepesi ${PY} metreden kesilir.` },
+        { ekle: [...kiris, ...civata, ...destek], kaldir: [tepe], kamera: 'yakin', odak: 'ana_kiris_on', etiket: 'KİRİŞLER', karakter: 'goster', icerik: 'gövdenin iki yanına kalın kirişler cıvatalanır, altına çapraz destekler takılır', varsayilan: 'Gövdeye kirişler cıvatalanır, altına çapraz destek takılır.' },
+        { ekle: [...dos, tahta], kamera: 'alcak', odak: 'doseme', etiket: 'DÖŞEME', karakter: 'goster', icerik: 'kirişlerin üstüne döşeme kirişleri dizilir, üstüne tahtalar çakılır', varsayilan: 'Üstüne döşeme kirişleri ve tahtalar çakılır.' },
+        { ekle: [...duvar, balkon, merdiven], kamera: 'yan', odak: 'doseme', etiket: 'DUVARLAR', karakter: 'alkis', icerik: 'tahta duvarlar yükselir, önde küçük bir balkon ve yere inen merdiven yapılır', varsayilan: 'Duvarlar yükselir, merdiven ve balkon eklenir.' },
+        { ekle: [...cati, pencere], kamera: 'alcak', odak: '*', etiket: 'ÇATI', karakter: 'goster', icerik: 'yağmuru akıtan eğimli çatı ve bir pencere eklenir', varsayilan: 'Yağmuru akıtan eğimli çatı kapanır.' },
+        { ekle: [tas, ates, fener], kaldir: [ins], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam aşağıda kamp ateşi yanar, yukarıda fener yakılır; hayvanlardan uzakta güvendesin', varsayilan: 'Akşam ateş yanar. Yukarıda, hayvanlardan uzakta güvendesin.' }
       ];
-      return { ortam: 'kirsal', parcalar: P, adim, olcu: { yukseklik: PY + 5.5 },
-        varsayilan: { title: 'Hayatta Kalma Ağaç Evi', hook: 'Ormanda tek başına kalsan ne yapardın?', outro: 'Sen bu evde bir gece kalır mıydın?', yt_title: 'Ormanda Tek Başına Ağaç Ev Yapsan Ne Olur? 🌲', yt_desc: 'Issız bir ormanda hayatta kalmak için dev bir ağacın üstüne ağaç ev yaptık. Sen bu evde bir gece kalır mıydın?', hashtags: ['#shorts', '#ağaçev', '#hayattakalma', '#doğa', '#bushcraft', '#nasılyapılır'] } };
+      return { ortam: 'kirsal', ayrintili: true, parcalar: P, adim, olcu: { yukseklik: PY + 4.5 },
+        varsayilan: { title: 'Hayatta Kalma Ağaç Evi', hook: 'Ormanda tek başına kalsan ne yapardın?', outro: 'Sen bu evde bir gece kalır mıydın?', yt_title: 'Ağacın Tepesini Kesip Üstüne Ev Yaptık 🌲', yt_desc: 'Issız bir ormanda hayatta kalmak için dev bir ağacın tepesini kesip gövdesinin üstüne ağaç ev yaptık. Sen bu evde bir gece kalır mıydın?', hashtags: ['#shorts', '#ağaçev', '#hayattakalma', '#doğa', '#bushcraft', '#nasılyapılır'] } };
     }
   },
   kale: {

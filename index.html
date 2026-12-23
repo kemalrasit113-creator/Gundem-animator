@@ -560,7 +560,7 @@ async function sablon3D(key,seed){
   const T=(await import('./sablon.js')).SABLON[key];if(!T)throw new Error('şablon yok: '+key);
   const o=T.yap(seed),V=o.varsayilan;let t=null;
   // 23 Aralık: viral 3D Shorts 15-30 sn; uzun videoda izleyicinin yarısı ilk çeyrekte gidiyordu. En fazla 6 adım: kaldırma/hareket içermeyen ardışık adımlar birleştirilir.
-  const ADIM_MAX=6,sade=x=>!(x.kaldir||[]).length&&!(x.hareket||[]).length;
+  const ADIM_MAX=o.ayrintili?8:6,sade=x=>!(x.kaldir||[]).length&&!(x.hareket||[]).length;
   for(let pass=0;pass<3&&o.adim.length>ADIM_MAX;pass++)for(let i=0;i<o.adim.length-2&&o.adim.length>ADIM_MAX;i++){const a=o.adim[i],b=o.adim[i+1];
     if(sade(a)&&sade(b))o.adim.splice(i,2,{...b,ekle:[...(a.ekle||[]),...(b.ekle||[])],icerik:a.icerik+'; '+b.icerik,varsayilan:a.varsayilan,etiket:a.etiket||b.etiket,isik:!!(a.isik||b.isik)})}
   const n=o.adim.length;
