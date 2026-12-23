@@ -732,6 +732,46 @@ export const SABLON = {
       };
     }
   },
+  havalimani: {
+    ad: 'Havalimanı',
+    konu: 'Boş bir araziye havalimanı nasıl yapılır: kilometrelerce düzlenen arazi, kalın katmanlı pist, cam terminal, kontrol kulesi, pist ışıkları ve ilk inen uçak',
+    yap(seed = 1) {
+      const r = rng(seed * 6343);
+      const L = 240 + Math.round(r() * 2) * 20, W = 26, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const saha = k('saha', 'zemin', [0, .02, 40], [L + 20, .1, 110], 'toprak', { renk: '#8a7560' });
+      const kamyon = [k('kamyon_1', 'kamyon', [-60, 0, 18], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [20, 0, -14], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('silindir_araci', 'kamyon', [70, 0, 8], [8, 3.4, 3], 'boya', { renk: '#d8d8d8' })];
+      const isci = [k('isci_1', 'insan', [-40, 0, 14], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-37, 0, 16], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [40, 0, 60], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const altlik = k('pist_altligi', 'zemin', [0, .1, 0], [L, .1, W + 6], 'beton', { renk: '#b9b4a8' });
+      const pist = k('pist', 'zemin', [0, .2, 0], [L, .1, W], 'boya', { renk: '#3a3d42' });
+      const cizgi = []; for (let x = -L / 2 + 16; x < L / 2 - 10; x += 16) cizgi.push(k(`orta_cizgi_${cizgi.length + 1}`, 'kutu', [x, .27, 0], [8, .05, .8], 'boya', { renk: '#f4f2ee' }));
+      for (const sx of [-1, 1]) for (let i = 0; i < 6; i++) cizgi.push(k(`esik_${sx}_${i}`, 'kutu', [sx * (L / 2 - 6), .27, -W / 2 + 3 + i * 4], [9, .05, 1.6], 'boya', { renk: '#f4f2ee' }));
+      const taksi = k('taksi_yolu', 'zemin', [0, .15, 34], [L * .7, .1, 12], 'boya', { renk: '#4a4d52' }), apron = k('apron', 'zemin', [10, .15, 58], [90, .1, 28], 'beton', { renk: '#a9a499' });
+      const term = [k('terminal', 'kutu', [10, 0, 82], [80, 12, 18], 'cam', { renk: '#8fc3e6' }), k('terminal_cati', 'kutu', [10, 12, 82], [86, 1.4, 24], 'metal', { renk: '#d8dde2' }),
+        k('korukler_1', 'kutu', [-10, 4, 68], [3, 3, 12], 'metal', { renk: '#c9cdd2' }), k('korukler_2', 'kutu', [30, 4, 68], [3, 3, 12], 'metal', { renk: '#c9cdd2' })];
+      const vinc = k('vinc', 'vinc', [50, 0, 94], [26, 40, 3], 'celik', { renk: '#e2b23a' });
+      const kule = [k('kule_govdesi', 'silindir', [-70, 0, 74], [7, 34, 7], 'beton', { renk: '#e6e2da', giris: 'yuksel' }), k('kule_kabini', 'silindir', [-70, 34, 74], [13, 6, 13], 'cam', { renk: '#5aa0d8' }),
+        k('kule_catisi', 'silindir', [-70, 40, 74], [14, 1, 14], 'metal', { renk: '#3a3f45' }), k('radar', 'silindir', [-70, 41, 74], [5, .6, 5], 'metal', { renk: '#d93a2b' })];
+      const tank = [k('yakit_tanki_1', 'tank', [80, 0, 92], [10, 12, 10], 'metal', { renk: '#e8e8e8' }), k('yakit_tanki_2', 'tank', [94, 0, 92], [10, 12, 10], 'metal', { renk: '#e8e8e8' })];
+      const lamba = []; for (let x = -L / 2 + 8; x <= L / 2 - 8; x += 24) for (const z of [-W / 2 - 1.5, W / 2 + 1.5]) lamba.push(k(`pist_lambasi_${lamba.length + 1}`, 'lamba', [x, 0, z], [.6, 1.2, .6], 'metal'));
+      const park = [k('park_ucagi_1', 'ucak', [-10, .2, 56], [30, 8, 30], 'boya', { renk: '#f3f4f6', don: [0, 90, 0] }), k('park_ucagi_2', 'ucak', [30, .2, 56], [30, 8, 30], 'boya', { renk: '#f3f4f6', don: [0, 90, 0] })];
+      const ucak = k('inen_ucak', 'ucak', [-L / 2 - 30, 26, 0], [34, 9, 34], 'boya', { renk: '#f3f4f6' });
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci], kamera: 'genis', odak: '*', etiket: 'ARAZİ', karakter: 'dusun', icerik: `boş arazide ${L} metrelik pist için toprak dümdüz edilir`, varsayilan: 'Bu boş araziye havalimanı nasıl yapılır? Önce toprak dümdüz edilir.' },
+        { ekle: [altlik, pist], kamera: 'alcak', odak: 'pist', etiket: 'PİST', karakter: 'goster', icerik: 'onlarca tonluk uçağı taşıyacak kalın beton altlık ve üstüne asfalt pist serilir', varsayilan: 'Uçağın ağırlığını taşıyacak kalın katmanlı bir pist serilir.' },
+        { ekle: [...cizgi, taksi], kamera: 'ust', odak: 'pist', etiket: 'ÇİZGİLER', karakter: 'goster', icerik: 'pilotun yerini bulması için orta çizgiler, eşik işaretleri ve taksi yolu çizilir', varsayilan: 'Pilot için orta çizgiler, eşik işaretleri ve taksi yolu çizilir.' },
+        { ekle: [apron, vinc, ...term], kamera: 'yan', odak: 'terminal', etiket: 'TERMİNAL', karakter: 'sasir', icerik: 'yolcular için dev cam terminal, kavisli çatı ve uçağa uzanan körükler yapılır', varsayilan: 'Yolcular için dev cam terminal ve uçağa uzanan körükler yapılır.' },
+        { ekle: [...kule, ...tank], kamera: 'alcak', odak: 'kule_kabini', etiket: 'KONTROL KULESİ', karakter: 'goster', icerik: 'her uçağı izleyen kontrol kulesi ve yakıt tankları yükselir', varsayilan: 'Her uçağı izleyen kontrol kulesi ve yakıt tankları yükselir.' },
+        { ekle: [...lamba, ...park], kaldir: [vinc, ...kamyon, ...isci], kamera: 'yan', odak: 'apron', etiket: 'IŞIKLAR', karakter: 'dusun', icerik: 'pist kenarına ışıklar dizilir, makineler gider, ilk uçaklar apronda bekler', varsayilan: 'Pist ışıkları dizilir ve ilk uçaklar apronda bekler.' },
+        { ekle: [ucak], hareket: [{ id: ucak, tip: 'git', hedef: [L / 2 - 40, .2, 0] }], kamera: 'alcak', odak: 'pist', etiket: 'İNİŞ', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam pist ışıkları yanar ve ilk uçak piste süzülerek iner', varsayilan: 'Akşam ışıklar yanar ve ilk uçak piste süzülerek iner.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { pist: L, kule: 42 },
+        varsayilan: { title: 'Havalimanı', hook: 'Boş araziye havalimanı nasıl yapılır?', outro: 'Sence en zor adım hangisi?', yt_title: 'Boş Arazi Nasıl Havalimanına Dönüşür? ✈️', yt_desc: `${L} metrelik pistten kontrol kulesine, bir havalimanının yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#havalimanı', '#uçak', '#mühendislik', '#nasılyapılır', '#inşaat'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
