@@ -268,7 +268,7 @@ function buildShots() {
   // ---- savas
   sh(I('savas', 'Yirmi') - .1, 'field', [[12, 1.2, -18], [0, 1.4, -34], 44], (t) => army(t, { knightsZ: -36 + 6 * ramp(t, I('savas', 'Yirmi'), I('savas', 'Ön') - .2), charge: lin(t, I('savas', 'hücuma') - .3, I('savas', 'hücuma') + .4) }), { weather: 'rain' });
   sh(I('savas', 'Ön') - .1, 'field', [[34, 8, 0], [0, 1, 16], 46], (t) => army(t, { knightsZ: -30 + 22 * lin(t, I('savas', 'Ön'), I('savas', 'Şövalyeler', 1)), charge: 1, retreat: ramp(t, I('savas', 'Ön'), I('savas', 'Şövalyeler', 1)) * .5 }), { weather: 'rain' });
-  sh(I('savas', 'Şövalyeler', 1) - .1, 'field', [[1.5, 3.0, -1], [0, 2.4, -10], 40], (t) => army(t, { knightsZ: -8 + 8 * lin(t, I('savas', 'Şövalyeler', 1), I('savas', 'Tam') - .1), charge: 1, retreat: .5, hero: 1, shout: 1 }), { weather: 'rain' });
+  sh(I('savas', 'Şövalyeler', 1) - .1, 'field', [[3.2, 2.8, -3.5], [0, 2.3, -10], 40], (t) => army(t, { knightsZ: -8 + 8 * lin(t, I('savas', 'Şövalyeler', 1), I('savas', 'Tam') - .1), charge: 1, retreat: .5, hero: 1, shout: 1 }), { weather: 'rain' });
   sh(I('savas', 'Tam') - .1, 'field', [[0, 40, -12], [0, 0, 16], 50], (t) => army(t, { knightsZ: 0 + 6 * lin(t, I('savas', 'Tam'), I('savas', 'Ve', 1) + .4), charge: 1, retreat: lerpN(.5, 1, ramp(t, I('savas', 'iki', 1) - .3, I('savas', 'açıldı.') + .3)) }), { weather: 'rain' });
   sh(I('savas', 'Ve', 1) - .1, 'field', [[2, 2.6, 10], [0, 1, 26], 46], (t) => army(t, { knightsZ: 6, charge: .4, retreat: 1 }), { to: [[1.6, 2.4, 12], [0, 1, 26], 42], weather: 'rain' });
   sh(I('savas', 'Toplar') - .1, 'field', [[-38, 2.4, 28.5], [-10, 1, 21], 46], (t) => army(t, { knightsZ: 6, retreat: 1, fire: 1 }), { weather: 'rain' });
@@ -279,7 +279,7 @@ function buildShots() {
   // ---- layos
   const SX = X.stream;
   sh(I('layos', 'Peki') - .1, 'field', [[-44, 2.4, -63], [-50, 1.6, -73], 46], (t) => army(t, { gone: 1, flee: lin(t, I('layos', 'Peki'), I('layos', 'Yolu') + .2) }), { weather: 'rain' });
-  sh(I('layos', 'Yolu') - .1, 'stream', [[SX + 8, 1.4, 6], [SX, -.6, -2], 46], (t) => streamScene(t, { ride: lin(t, I('layos', 'Yolu'), I('layos', 'Atı') + .2) }), { weather: 'rain' });
+  sh(I('layos', 'Yolu') - .1, 'stream', [[SX + 7, 1.8, 4], [SX, .2, -7], 46], (t) => streamScene(t, { ride: lin(t, I('layos', 'Yolu'), I('layos', 'Atı') + .2) }), { weather: 'rain' });
   sh(I('layos', 'Atı') - .1, 'stream', [[SX + 5, .4, 3.5], [SX, -.4, -3.2], 44], (t) => streamScene(t, { ride: 1, slip: lin(t, I('layos', 'kaydı'), I('layos', 'suya') + .1) }), { weather: 'rain' });
   sh(I('layos', 'Üstündeki') - .1, 'stream', [[SX - 3, .4, 5.5], [SX, -1.2, 0], 42], (t) => crownFloat(t, I('layos', 'Üstündeki') - .1, 1), { to: [[SX - 1, .3, 4.8], [SX + 2.5, -1.3, 0], 40], weather: 'rain' });
   sh(I('layos', 'Haber') - .1, 'tent', [[X.tent + 2.2, 1.8, 2.2], [X.tent - .6, 1.6, -2.2], 44], (t) => tentScene(t, { kExpr: 'neutral', messenger: 1, iShow: true }));
@@ -451,7 +451,7 @@ function streamScene(t, o) {
   put(cast.layos, x, dyn.horse1.position.y + .78 - s * .2, z + s * .4, { expr: s > .2 ? 'surprised' : 'worried', look: .2, armR: [40 + s * 100, 30], armL: [30 + s * 90, 60], sweat: 1, lean: s * 20 }, .86);
   // the splash as he goes in
   const st = W.in('layos', 'suya');
-  dyn.splash.wisps = [{ n: 120, size: .5, alpha: .9, speed: .9, on: tt => tt > st - .1 && tt < st + 1.2, fade: tt => 1 - lin(tt, st, st + 1.2),
+  dyn.splash.wisps = [{ n: 120, size: .35, alpha: .3, speed: .9, on: tt => tt > st - .1 && tt < st + 1.2, fade: tt => 1 - lin(tt, st, st + 1.2),
     path: (u, tt, k) => { const a = k * 2.39, rr = u * 1.6; return [x0 - 1 + Math.cos(a) * rr, -1.5 + Math.sin(Math.PI * u) * 1.4, -1.2 + Math.sin(a) * rr * .6]; } }];
 }
 function crownFloat(t, t0, sad) {
