@@ -1,0 +1,37 @@
+name: Yumurta stili - ses ve kelime saatleri
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['yumurta/stories/*/voice/istek.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yumurta-ses
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers librosa numpy accelerate
+      - name: Ses + kelime saatleri
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          for r in yumurta/stories/*/voice/istek.txt; do
+            d=$(dirname $r); s=$(basename $(dirname $d)); v=$(tr -d '[:space:]' < $r); [ -n "$v" ] || v=Charon
+            node yumurta/ses.mjs "$s" "$v"
+            python yumurta/tools/kelime_saat.py $d/voice_raw.wav $d/script.txt $d/words_raw.json
+            python yumurta/tools/bosluk_kes.py $d/voice_raw.wav $d/words_raw.json $d/voice.wav 1.06
+            python yumurta/tools/kelime_saat.py $d/voice.wav $d/script.txt $d/words.json
+            python yumurta/tools/zarf.py $d/voice.wav $d/env.json
+            git rm -q --cached $r || true; rm -f $r $d/words_raw.json
+          done
+      - run: |
+          git config user.name "gundem-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A yumurta/stories && git commit -m "Yumurta stili: ses" && (git push || (git pull --rebase && git push))
