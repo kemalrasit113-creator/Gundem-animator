@@ -18,7 +18,7 @@ const REPORT = path.join(ROOT, 'auto/rapor.md');
 const OUT = path.join(ROOT, 'out');
 const env = process.env;
 const mode = process.argv[2] || 'all';
-const SLOT = ['aksam', 'sabah'].includes(process.argv[3]) ? process.argv[3] : 'ogle';
+const SLOT = ['aksam', 'sabah', 'dongu'].includes(process.argv[3]) ? process.argv[3] : 'ogle';
 const PLAN = path.join(ROOT, `auto/plan-${SLOT}.json`);
 const today = /^\d{4}-\d\d-\d\d$/.test(env.TARIH || '') ? env.TARIH : new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date()); // TARIH: ileri tarihli video önceden hazırlanıp onaya gönderilebilir
 const HOOK_ORDER = ['merak', 'sok', 'sondakika', 'geri_sayim', 'sondan_basla', 'kim_hakli', 'soru', 'mit', 'sir', 'tepki'];
@@ -38,6 +38,7 @@ const ageDays = d => (Date.parse(today) - Date.parse(d)) / 864e5;
 /* ---- Kendi kendine öğrenme: izlenme verisine göre tarz ve kanca seçimi ---- */
 function measured(days = 30) { return readJSON(HIST, []).filter(h => h.views != null && ageDays(h.date) <= days && ageDays(h.date) >= 1); }
 function styleFor(slot) {
+  if (slot === 'dongu') return 'dongu'; // 23 Aralık: 6-8 sn anlatımsız mükemmel döngü 3D (viral satisfying türü), her akşam ayrı video
   if (slot === 'sabah') return 'kazi'; // kullanıcı isteği: sabahları "evinin altını kazarsan" 3D kesit videosu (akşamdan hazırlanır)
   if (['cizgi', '3d', 'sim'].includes(env.STYLE)) return env.STYLE;
   // 17 Aralık analizi: akşam sıkıştırma/psikoloji videoları en az izlenenlerdi (ortanca 267). Akşam artık 3D tür videosu (doğa, ne olur, kıyas, tarih).
@@ -82,6 +83,7 @@ await page.evaluate(k => {
 async function plan() {
   if (STYLE === 'kazi') return planKazi();
   if (STYLE === 'sim') return planSim();
+  if (STYLE === 'dongu') return planDongu();
   if (STYLE === '3d') return plan3D();
   const hist = readJSON(HIST, []);
   const used = new Set(hist.map(h => h.sourceId));
@@ -216,6 +218,26 @@ async function renderSim(p, file) {
   log('Sıkıştırma videosu hazır · en çok top:', r.maxN, '· anlatım sesi:', r.ses ? 'var' : 'YOK'); return r.ses;
 }
 
+/* ---- Döngü: anlatımsız, dikişsiz tekrar eden 3D animasyon (dongu/). Tekrar kuralı: şekil son 2 döngüden, renk son 4 döngüden farklı; aynı şekil+renk+yön asla tekrar edilmez. ---- */
+async function planDongu() {
+  const { PALET, SEKIL, YON, SEKIL_AD, HAREKET, EMOJI } = await import('../dongu/secenek.js');
+  const ds = readJSON(HIST, []).filter(h => h.style === 'dongu' && h.spec).sort((a, b) => b.date < a.date ? -1 : 1), used = new Set(ds.map(h => h.spec.split(':').slice(0, 3).join(':')));
+  const sonS = ds.slice(0, 2).map(h => h.spec.split(':')[0]), sonP = ds.slice(0, 4).map(h => h.spec.split(':')[1]);
+  const aday = []; for (const s of SEKIL) for (const p of Object.keys(PALET)) for (const y of YON) if (!used.has(`${s}:${p}:${y}`)) aday.push([s, p, y, (sonS.includes(s) ? 2 : 0) + (sonP.includes(p) ? 1 : 0)]);
+  if (!aday.length) throw new Error('Döngü kombinasyonları bitti: dongu/secenek.js içine yeni şekil/renk ekle');
+  const enIyi = Math.min(...aday.map(a => a[3])), sec = aday.filter(a => a[3] === enIyi), [sekil, palet, yon] = sec[Math.floor(Math.random() * sec.length)];
+  const sure = [7, 8][ds.length % 2], aksan = Math.floor(Math.random() * 49), aci = +((Math.random() - .5) * .5).toFixed(2), spec = `${sekil}:${palet}:${yon}:${sure}:${aksan}:${aci}`;
+  const baslik = `${PALET[palet].ad} ${SEKIL_AD[sekil]} ${HAREKET[sekil][yon]}`;
+  const story = { kind: 'dongu', title: baslik, hook: baslik, yt_title: `${baslik} ${EMOJI[sekil]}`.slice(0, 90),
+    yt_desc: 'Sonuna kadar izle: video başa döndüğünde fark edecek misin? Kaç kez izledin?', hashtags: ['#shorts', '#satisfying', '#döngü', '#3danimasyon', '#rahatlatıcı', '#oddlysatisfying', '#loop'] };
+  log('Döngü videosu:', spec, '·', baslik);
+  fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'dongu', format: 'dongu', spec, source: { id: `dongu-${today}`, title: baslik }, theme: baslik, story }, null, 1));
+}
+async function renderDongu(p, file) {
+  await new Promise((ok, no) => spawn(process.execPath, [path.join(ROOT, 'auto/dongu.mjs'), file, p.spec], { cwd: ROOT, stdio: 'inherit', env }).on('close', c => c ? no(new Error('dongu.mjs hata kodu ' + c)) : ok()));
+  fs.rmSync(file + '.json', { force: true }); log('Döngü videosu hazır:', p.spec);
+}
+
 /* ---- Sabah: "Evinin altını kazarsan" 3D kesit videosu (kazi.html) ---- */
 // En çok izlenmesi beklenenden aza (ilk tahmin). Hepsi denendikten sonra gerçek izlenmelere göre seçilir.
 const KAZI_ONCELIK = ['havuz', 'maden', 'sera', 'kutuphane', 'kiler', 'sehir', 'siginak'];
@@ -330,7 +352,7 @@ async function stats() {
     `- Yüklenen video: ${up.length} (son 90 gün: ${d90.length})${priv ? ` · ⚠️ ${priv} video herkese açık değil` : ''}`,
     `- Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.`, '',
     '## Hangi tarz daha çok tutuyor? (son 30 gün)', '| Tarz | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
-    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Sıkıştırma (akşam)', m.filter(h => h.style === 'sim')), row('3D kesit (sabah)', m.filter(h => h.style === 'kazi')), '',
+    row('Çizgi film (gündem)', m.filter(h => (h.style || 'cizgi') === 'cizgi')), row('3D adım adım', m.filter(h => h.style === '3d')), row('Sıkıştırma (akşam)', m.filter(h => h.style === 'sim')), row('Döngü (gece)', m.filter(h => h.style === 'dongu')), row('3D kesit (sabah)', m.filter(h => h.style === 'kazi')), '',
     '## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)', '| Kanca | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
     ...HOOK_ORDER.map(k => row(k, measured(45).filter(h => h.hookType === k))), '',
     '## Hangi 3D kesit senaryosu daha çok tutuyor? (sabah, son 30 gün)', '| Senaryo | Video | Ortalama izlenme | Beğeni oranı |', '|---|---|---|---|',
@@ -355,12 +377,12 @@ async function upload(buf, type, s) {
   const tags = (s.hashtags || []).map(h => String(h).replace(/^#/, '')).filter(Boolean).slice(0, 15);
   let title = String(s.yt_title || s.title).trim();
   if (!/#shorts/i.test(title)) title = (title.slice(0, 90) + ' #shorts');
-  const is3d = s.kind === '3d' || s.kind === 'kazi', isSim = s.kind === 'sim';
+  const is3d = s.kind === '3d' || s.kind === 'kazi', isSim = s.kind === 'sim', isDongu = s.kind === 'dongu';
   const soru = [s.outro, s.metinSon].find(x => x && /\?\s*$/.test(String(x).trim()));
-  const description = `${soru ? soru + ' 👇 Yorumlara yaz!\n\n' : ''}${s.yt_desc || s.hook}\n\n🔔 Her gün yeni video için abone ol!\n\n${(s.hashtags || []).join(' ')}\n\n${isSim ? 'Bu fizik simülasyonu kanalımıza özeldir; anlatım ve ses yapay zekâ yardımıyla hazırlanmıştır.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
+  const description = `${soru ? soru + ' 👇 Yorumlara yaz!\n\n' : ''}${s.yt_desc || s.hook}\n\n🔔 Her gün yeni video için abone ol!\n\n${(s.hashtags || []).join(' ')}\n\n${isDongu ? 'Bu 3D döngü animasyonu kanalımıza özel olarak kodla üretilmiştir; anlatım yoktur.' : isSim ? 'Bu fizik simülasyonu kanalımıza özeldir; anlatım ve ses yapay zekâ yardımıyla hazırlanmıştır.' : is3d ? 'Bu 3D animasyon yapay zekâ yardımıyla hazırlanmış temsili bir anlatımdır.' : 'Bu animasyon yapay zekâ yardımıyla hazırlanmıştır; karakterler kurgusaldır.'}`;
   const meta = {
     snippet: { title: title.slice(0, 100), description: description.slice(0, 4900), tags, categoryId: is3d ? '27' : isSim ? '22' : '24', defaultLanguage: 'tr', defaultAudioLanguage: 'tr' },
-    status: { privacyStatus: env.PRIVACY || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true }
+    status: { privacyStatus: env.PRIVACY || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: !isDongu }
   };
   // Yabancı izleyici: başlık ve açıklama YouTube'un en büyük pazarlarının dillerine çevrilir (izleyici kendi dilinde görür; ses Türkçe kalır)
   if (!env.CEVIRI_OFF) try {
@@ -407,6 +429,7 @@ async function make() {
   if (p.style === 'kazi') { hasVoice = await renderKazi(p, file);
     if (!hasVoice && mode === 'hazirla') throw new Error('Anlatım sesi alınamadı (Gemini); video sabah yeniden denenecek.');
     if (!hasVoice) alert(`Sabah videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama anlatımsız yüklendi: "${p.story.title}"`); }
+  else if (p.style === 'dongu') { await renderDongu(p, file); hasVoice = false; }
   else if (p.style === 'sim') { hasVoice = await renderSim(p, file); if (!hasVoice) alert(`Akşam videosunun anlatım sesi alınamadı (Gemini). Video altyazılı ama anlatımsız hazırlandı: "${p.story.title}"`); }
   else {
     await page.evaluate(s => GA.openStory(s), p.story);
@@ -420,7 +443,7 @@ async function make() {
   fs.writeFileSync(path.join(OUT, 'aciklama.txt'), `${s0.yt_title || s0.title}\n\n${s0.yt_desc || s0.hook}\n\n${(s0.hashtags || []).join(' ')}`);
   log(`Video kaydedildi: ${file} (${(buf.length / 1e6).toFixed(1)} MB)`);
 
-  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), ...(p.style === 'kazi' ? { sen: p.kazi.sen, mekan: p.kazi.mekan || 'ev', tohum: p.kazi.tohum } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
+  const entry0 = { date: today, slot: SLOT, ...(p.sablon ? { sablon: p.sablon } : {}), ...(p.style === 'sim' ? { spec: p.spec, mek: p.mek, tur: p.tur } : {}), ...(p.style === 'dongu' ? { spec: p.spec } : {}), ...(p.style === 'kazi' ? { sen: p.kazi.sen, mekan: p.kazi.mekan || 'ev', tohum: p.kazi.tohum } : {}), style: p.style || 'cizgi', format: p.format || (p.style === '3d' ? 'muhendislik' : undefined), theme: p.theme, sourceId: p.source.id, source: p.source.title, title: p.story.title, hookType: p.story.hookType, hook: p.story.hook, voice: hasVoice };
   if ((ONAY || mode === 'hazirla') && !old && !(duzelt && pend.onay)) return review(file, p, entry0);
   await publish(file, p, entry0, old);
   if (duzelt) { fs.writeFileSync(BEK, JSON.stringify(readJSON(BEK, []).filter(x => !(x.date === pend.date && x.slot === pend.slot)), null, 1)); if (pend.onizleme) fs.rmSync(path.join(ROOT, pend.onizleme), { force: true });

@@ -5,6 +5,7 @@ on:
     - cron: '13 5 * * *'   # her sabah ~08:13 (TR): akşamdan hazırlanan 3D kesit videosunu (evinin altını kazarsan) YouTube'a yükle
     - cron: '17 18 * * *'  # her akşam ~21:17 (TR): ertesi sabahın 3D kesit videosunu hazırla (yüklemez, bekletir)
     - cron: '23 8 * * *'   # her gün ~11:23 (TR): öğlen videosu (3D adım adım yapım, trend konu)
+    - cron: '53 17 * * *'  # her akşam ~20:53 (TR): 6-8 sn anlatımsız 3D döngü videosu
     - cron: '41 14 * * *'  # her gün ~17:41 (TR): akşam videosu (sıkıştır-çoğalsın + duygusal/psikolojik anlatım)
   workflow_dispatch:
     inputs:
@@ -71,6 +72,7 @@ jobs:
             "7 4 * * *") MODE=plan ;;
             "23 8 * * *") MODE=make; SLOT=ogle ;;
             "41 14 * * *") MODE=make; SLOT=aksam ;;
+            "53 17 * * *") MODE=make; SLOT=dongu ;;
             "13 5 * * *") MODE=make; SLOT=sabah ;;
             "17 18 * * *") MODE=hazirla; SLOT=sabah ;;
           esac
