@@ -31,3 +31,8 @@ description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı)
 - Videolar ~1000 izlenmede takılıyor: izleyenlerin yalnızca %35-45'i kaydırmadan kalıyor (engagedViews/views), ortalama izlenme oranı %35-55. En iyi video (%73 izlenme oranı, %61 kalma) 4.469 izlendi.
 - Yapılanlar: 3D videolarda açılış artık BİTMİŞ yapıyı gösterir (sonuç önce kancası), sonra sıfırdan kurulur; siyah açılış karesi kaldırıldı; adım cümleleri 5-8 kelime (video ~25 sn hedef).
 - Bir sonraki ölçümde (3-4 gün sonra) bu üç değişikliğin kalma oranına etkisine bak; düşük kalırsa kanca metnini ve ilk 2 saniyenin hareketini değiştir.
+
+## YPP eşiği değişiyor (23 Aralık kontrolü)
+- 1 Şubat 2027'den itibaren yeni başvuru: 1.000 abone + 365 günde 8.000 saat izlenme ya da 90 günde 20 milyon Shorts izlenmesi. 31 Ocak 2027'ye kadar eski eşik geçerli: 4.000 saat ya da 10 milyon Shorts izlenmesi.
+- Kanal (24 Eylül-22 Aralık): Shorts 37.925 izlenme, uzun video yaklaşık 6 saat izlenme süresi, 861 abone. 31 Ocak'a kadar eşiğe yetişmek gerçekçi değil.
+- Strateji: Shorts tek başına 20 milyona yetişemez. İzlenme saatini uzun videolar getirir, bu yüzden uzun videoların izlenme süresi ve sıklığı öncelikli.
