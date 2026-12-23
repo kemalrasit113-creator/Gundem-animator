@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-23",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "neolur",
+  "theme": "Ya Dünya bir anda dönmeyi bıraksaydı?",
+  "sourceId": "3d-2026-12-23-aksam",
+  "source": "Ya Dünya bir anda dönmeyi bıraksaydı?",
+  "title": "Dünya Dönmeyi Bırakırsa Ne Olur?",
+  "hook": "Ya Dünya bir anda dönmeyi bıraksaydı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/ZNHEiIBLDC4",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-23",
   "slot": "ogle",
   "sablon": "stadyum",
   "style": "3d",
