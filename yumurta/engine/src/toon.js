@@ -103,6 +103,15 @@ const PROPS = {
     g.beginPath(); g.roundRect(-14, -60, 28, 120, 12); g.fill(); g.stroke(); g.fillStyle = '#b8323a'; g.fillRect(-14, -4, 28, 9); g.restore(); },
   pen(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.7 * s); g.strokeStyle = PLUM; g.lineWidth = 5; g.fillStyle = '#c99a5a';
     g.beginPath(); g.moveTo(-5, -60); g.lineTo(5, -60); g.lineTo(3, 24); g.lineTo(0, 34); g.lineTo(-3, 24); g.closePath(); g.fill(); g.stroke(); g.restore(); },
+  torch(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.25 * s); g.fillStyle = '#7a4a2a'; g.strokeStyle = PLUM; g.lineWidth = 6;
+    g.beginPath(); g.roundRect(-7, -90, 14, 120, 6); g.fill(); g.stroke(); g.fillStyle = '#5a3a28'; g.beginPath(); g.roundRect(-12, -98, 24, 22, 6); g.fill(); g.stroke();
+    const gr = g.createRadialGradient(0, -128, 2, 0, -128, 40); gr.addColorStop(0, '#fff8d0'); gr.addColorStop(.5, '#ffc040'); gr.addColorStop(1, '#ff6a20');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(-18, -100); g.quadraticCurveTo(-24, -140, 0, -172); g.quadraticCurveTo(22, -140, 18, -100); g.closePath(); g.fill(); g.restore(); },
+  bucket(g, x, y) { g.save(); g.translate(x, y); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#8a5a34';
+    g.beginPath(); g.arc(0, 18, 30, Math.PI, 0); g.stroke(); g.beginPath(); g.moveTo(-34, 18); g.lineTo(34, 18); g.lineTo(26, 84); g.lineTo(-26, 84); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#e8b030'; g.beginPath(); g.ellipse(0, 20, 32, 8, 0, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
+  rope(g, x, y, s) { g.save(); g.translate(x, y); g.strokeStyle = PLUM; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(-s * 10, 0); g.lineTo(s * 90, -40); g.stroke();
+    g.strokeStyle = '#d8b878'; g.lineWidth = 8; g.stroke(); g.restore(); },
   spoon(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#a8763e';
     g.beginPath(); g.roundRect(-5, -10, 10, 80, 5); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, 84, 16, 22, 0, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
 };
@@ -132,6 +141,23 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; cap(); g.stroke();
     g.fillStyle = shade(col, .62); g.beginPath(); g.roundRect(-w * .48, -h * .47, w * .96, h * .11, 12); g.fill(); g.stroke();
     g.strokeStyle = shade(col, 1.35); g.lineWidth = 3; g.setLineDash([9, 9]); g.beginPath(); g.moveTo(-w * .42, -h * .415); g.lineTo(w * .42, -h * .415); g.stroke(); g.setLineDash([]);
+  } else if (kind === 'bork') {                       // a janissary's tall white felt cap: the top folds back and hangs behind, a gold plate in front
+    const o = -h * .36, col = '#ffffff';
+    const flap = () => { g.beginPath(); g.moveTo(-w * .05, o - h * 1.12); g.quadraticCurveTo(w * .42, o - h * 1.2, w * .52, o - h * .62); g.quadraticCurveTo(w * .56, o - h * .3, w * .5, o + h * .05); g.lineTo(w * .36, o + h * .02); g.quadraticCurveTo(w * .34, o - h * .7, -w * .05, o - h * .9); g.closePath(); };
+    shaded(g, flap, { cx: w * .25, cy: o - h * .6, w: w * .6, h: h * 1.2 }, '#f4f0ea', '#c7bfd6', { lit, blur: 12, push: .1, lift: .1 });
+    g.strokeStyle = PLUM; flap(); g.stroke();
+    const cap = () => { g.beginPath(); g.moveTo(-w * .34, o); g.lineTo(-w * .2, o - h * 1.08); g.quadraticCurveTo(0, o - h * 1.18, w * .16, o - h * 1.08); g.lineTo(w * .34, o); g.closePath(); };
+    shaded(g, cap, { cx: 0, cy: o - h * .55, w: w * .7, h: h * 1.1 }, col, '#cfc8dc', { lit, blur: 14, push: .12, lift: .08 });
+    g.strokeStyle = PLUM; cap(); g.stroke();
+    g.fillStyle = '#e8b23e'; g.beginPath(); g.moveTo(-w * .07, o - h * .02); g.lineTo(-w * .05, o - h * .5); g.quadraticCurveTo(0, o - h * .58, w * .05, o - h * .5); g.lineTo(w * .07, o - h * .02); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#c8a030'; g.beginPath(); g.roundRect(-w * .38, o - h * .06, w * .76, h * .12, 10); g.fill(); g.stroke();
+  } else if (kind === 'kask') {                        // a Byzantine soldier's iron helmet: a pointed dome, a nose guard, a red plume
+    const col = look.hatColor || '#9aa2b4', o = -h * .3;
+    g.fillStyle = '#c8323a'; g.beginPath(); g.moveTo(0, o - h * .62); g.quadraticCurveTo(-w * .1, o - h * .95, -w * .02, o - h * 1.02); g.quadraticCurveTo(w * .2, o - h * .9, w * .05, o - h * .6); g.closePath(); g.fill(); g.stroke();
+    const dome = () => { g.beginPath(); g.moveTo(-w * .5, o + h * .02); g.quadraticCurveTo(-w * .5, o - h * .5, 0, o - h * .66); g.quadraticCurveTo(w * .5, o - h * .5, w * .5, o + h * .02); g.closePath(); };
+    shaded(g, dome, { cx: 0, cy: o - h * .3, w: w, h: h * .7 }, shade(col, 1.15), shade(col, .62), { lit, blur: 12, push: .16, lift: .14 });
+    g.strokeStyle = PLUM; dome(); g.stroke();
+    g.fillStyle = shade(col, .7); g.beginPath(); g.roundRect(-w * .52, o - h * .04, w * 1.04, h * .1, 8); g.fill(); g.stroke();
   } else if (kind === 'cook') {                        // a toque: puffy top, straight band
     const o = -h * .1;
     const puff = () => { g.beginPath(); g.moveTo(-w * .3, o - h * .5); g.bezierCurveTo(-w * .62, o - h * .62, -w * .46, o - h * 1.12, -w * .12, o - h * .98);
