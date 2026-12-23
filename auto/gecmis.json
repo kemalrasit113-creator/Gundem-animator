@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-23",
+  "slot": "sabah",
+  "sen": "metro",
+  "mekan": "kar",
+  "tohum": 5173,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Karlı dağ)",
+  "sourceId": "kazi-2026-12-23-metro",
+  "source": "Gizli metro · Karlı dağ",
+  "title": "Karlı Dağdaki Gizli Metro",
+  "hook": "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/XH83NglKBB8",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-22",
   "slot": "aksam",
   "spec": "disli:altigen:neon:2.5:auto:46",
