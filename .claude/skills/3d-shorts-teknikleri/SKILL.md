@@ -36,3 +36,11 @@ Karakter/oyun 3D'si (Roblox, Spiderman, Sakura School) en çok izlenen ama telif
 ## Sıradaki
 - 25 Aralık ölçümü: döngü ve kısa öğle videolarının izlenme oranını eskilerle kıyasla.
 - Mekanizma kesitleri (motor, saat, kilit, türbin) öğle şablonlarına ek tür olarak.
+
+## Örnek analiz: konuşmasız "gündelik kahraman" Reel'i (Instagram DfHqbrotHC5, 46 sn)
+- Yapı: 0-3 sn kanca (rögar kapağını tam zamanında kapatır) → 11 adet 2-4 sn'lik mini şaka, hepsi aynı yürüyüş ritminde → 42-46 sn ödül (ünlü kulübün kapısından geçer), sert kesme.
+- Görsel: elle çizilmiş 2D, suluboya arka plan, gri şehir + sıcak vurgular (sarı taksi, kırmızı halı); yazı/altyazı yok.
+- Karakter: uzun ince, gözlüklü, trençkotlu; elinde kahve + şemsiye, hiç acele etmez, kahveyi hiç dökmez. Yan karakterler abartılı şekiller.
+- Ses: lo-fi ritim yürüyüş temposunu belirler, her şaka bir efekt sesine oturur; konuşma yok → dil engeli yok, dünya çapında izlenir.
+- Neden tutuyor: tahmin edilebilir ritim + her vuruşta yeni sürpriz → "sıradaki ne?" merakı.
+- Bizim için: aynı TEKNİK (ritmik şaka dizisi, konuşmasız, tek motif nesne) özgün karakter ve nesneyle yapılır; karakter tasarımı, şemsiye motifi ve şakalar KOPYALANMAZ.
