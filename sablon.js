@@ -835,7 +835,7 @@ export const SABLON = {
         k('duvar_sag', 'kutu', [3.5, PY + .48, 0], [.22, 2.6, 6], 'ahsap', { renk: W, giris: 'yuksel' }), k('duvar_on_sol', 'kutu', [-2.3, PY + .48, 3], [2.4, 2.6, .22], 'ahsap', { renk: W, giris: 'yuksel' }), k('duvar_on_sag', 'kutu', [2.3, PY + .48, 3], [2.4, 2.6, .22], 'ahsap', { renk: W, giris: 'yuksel' })];
       const balkon = k('balkon_korkuluk', 'cit', [0, PY + .48, 3.25], [8, .9, .1], 'ahsap', { renk: '#6a4a2c' });
       const merdiven = k('merdiven', 'merdiven', [2.4, 0, 4.4], [1.2, PY + .4, 2.6], 'ahsap', { renk: '#6a4a2c', don: [0, 180, 0] });
-      const cati = [k('cati_sol', 'kutu', [-1.95, PY + 3.0, 0], [4.6, .2, 7.2], 'ahsap', { renk: '#5e4a2a', don: [0, 0, 32] }), k('cati_sag', 'kutu', [1.95, PY + 3.0, 0], [4.6, .2, 7.2], 'ahsap', { renk: '#5e4a2a', don: [0, 0, -32] })];
+      const cati = [k('cati', 'piramit', [0, PY + 3.08, 0], [8.4, 2.6, 8.4], 'ahsap', { renk: '#5e4a2a' })]; // duvar üstü PY+3.08'e oturur; eski iki levha duvarların içine giriyordu
       const pencere = k('pencere', 'kutu', [3.62, PY + 1.6, 0], [.08, 1, 1.3], 'cam', { renk: '#ffd27a' });
       const fener = k('fener', 'lamba', [1.2, PY + .48, 3.2], [.3, 1.1, .3], 'metal');
       const ates = k('kamp_atesi', 'ates', [5, 0, 7], [1.1, 1.1, 1.1], 'boya'), tas = k('ates_taslari', 'halka', [5, .12, 7], [1.9, 1.9, .3], 'tas', { renk: '#77736c', don: [90, 0, 0] });
@@ -846,7 +846,7 @@ export const SABLON = {
         { ekle: [...dos, tahta], kamera: 'alcak', odak: 'doseme', etiket: 'DÖŞEME', karakter: 'goster', icerik: 'kirişlerin üstüne döşeme kirişleri dizilir, üstüne tahtalar çakılır', varsayilan: 'Üstüne döşeme kirişleri ve tahtalar çakılır.' },
         { ekle: [...duvar, balkon, merdiven], kamera: 'yan', odak: 'doseme', etiket: 'DUVARLAR', karakter: 'alkis', icerik: 'tahta duvarlar yükselir, önde küçük bir balkon ve yere inen merdiven yapılır', varsayilan: 'Duvarlar yükselir, merdiven ve balkon eklenir.' },
         { ekle: [...cati, pencere], kamera: 'alcak', odak: '*', etiket: 'ÇATI', karakter: 'goster', icerik: 'yağmuru akıtan eğimli çatı ve bir pencere eklenir', varsayilan: 'Yağmuru akıtan eğimli çatı kapanır.' },
-        { ekle: [tas, ates, fener], kaldir: [ins], kamera: 'alcak', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam aşağıda kamp ateşi yanar, yukarıda fener yakılır; hayvanlardan uzakta güvendesin', varsayilan: 'Akşam ateş yanar. Yukarıda, hayvanlardan uzakta güvendesin.' }
+        { ekle: [tas, ates, fener], kaldir: [ins], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam aşağıda kamp ateşi yanar, yukarıda fener yakılır; hayvanlardan uzakta güvendesin', varsayilan: 'Akşam ateş yanar. Yukarıda, hayvanlardan uzakta güvendesin.' }
       ];
       return { ortam: 'kirsal', ayrintili: true, parcalar: P, adim, olcu: { yukseklik: PY + 4.5 },
         varsayilan: { title: 'Hayatta Kalma Ağaç Evi', hook: 'Ormanda tek başına kalsan ne yapardın?', outro: 'Sen bu evde bir gece kalır mıydın?', yt_title: 'Ağacın Tepesini Kesip Üstüne Ev Yaptık 🌲', yt_desc: 'Issız bir ormanda hayatta kalmak için dev bir ağacın tepesini kesip gövdesinin üstüne ağaç ev yaptık. Sen bu evde bir gece kalır mıydın?', hashtags: ['#shorts', '#ağaçev', '#hayattakalma', '#doğa', '#bushcraft', '#nasılyapılır'] } };

@@ -395,7 +395,7 @@ export function createEngine(width = 1080, height = 1920) {
         // deniz tabanı: su yüzeyinin altında kalan kazıklar/temeller görünsün
         const D = Math.max(12, -allBox.min.y + 3), sb = dunes(R0 * 6, S * 2, Math.min(S * .3, D * .5), '#5d6b5a', 6); sb.position.y = -D; add(sb);
         scene.fog = new THREE.Fog(0xcfdde4, R0 * 1.4, R0 * 7); }
-      else { const g = dunes(R0 * 7, S * 1.4, S * .45 + 6, '#6f8f45', 5); g.material = (() => { const m = mat('boya', '#6f8a44', { roughness: 1, map: texFor('noise'), normalMap: normalTex('rough') }); m.userData.tile = true; return tileM(m, R0 * 14); })(); add(g, trees(300, R0 * .8, R0 * 3.5, false, 4)); }
+      else { const g = dunes(R0 * 7, S * 1.4, S * .45 + 6, '#6f8f45', 5); g.material = (() => { const m = mat('boya', '#6f8a44', { roughness: 1, map: texFor('noise'), normalMap: normalTex('rough') }); m.userData.tile = true; return tileM(m, R0 * 14); })(); add(g, trees(300, R0 * 1.6, R0 * 4, false, 4)); } // ağaçlar kameranın önüne düşmesin (yakın çekimde dev yeşil küre)
     }
     if (useSky) scene.background = null; sunAt(ELEV.gunduz, sunDir); lightDir.copy(sunDir);
   }
