@@ -520,7 +520,7 @@ function prepGen(s){
   if(s.parcalar.length<2)throw new Error('3D sahnede parça yok');
   const seen=new Set();
   s.scenes=(s.scenes||[]).filter(x=>x&&x.narration).slice(0,s.sablon?12:9).map(x=>{const ekle=(Array.isArray(x.ekle)?x.ekle:[]).map(String).filter(k=>ids.has(k)&&!seen.has(k)).slice(0,s.sablon?80:5);ekle.forEach(k=>seen.add(k));
-    const hareket=(Array.isArray(x.hareket)?x.hareket:[]).filter(m=>m&&ids.has(String(m.id))&&['git','don','calis','dur'].includes(m.tip)).slice(0,4).map(m=>({id:String(m.id),tip:m.tip,hedef:num(m.hedef),eksen:String(m.eksen||'y'),hiz:+m.hiz||1,sure:+m.sure||0}));
+    const hareket=(Array.isArray(x.hareket)?x.hareket:[]).filter(m=>m&&ids.has(String(m.id))&&['git','don','calis','dur'].includes(m.tip)).slice(0,s.sablon?40:4).map(m=>({id:String(m.id),tip:m.tip,hedef:num(m.hedef),eksen:String(m.eksen||'y'),hiz:+m.hiz||1,sure:+m.sure||0}));
     return{narration:String(x.narration),ekle,kaldir:(Array.isArray(x.kaldir)?x.kaldir:[]).map(String).filter(k=>ids.has(k)),hareket,
       kamera:pick(x.kamera,['yakin','genis','alcak','ust','yan','dron','ic'],'yakin'),odak:ids.has(String(x.odak))||x.odak==='*'?String(x.odak):'',etiket:String(x.etiket||'').toLocaleUpperCase('tr').slice(0,22),
       efekt:pick(x.efekt,['none','basinc','uyari'],'none'),zaman:pick(x.zaman,['gunduz','aksam','gece'],'gunduz'),isik:!!x.isik,karakter:String(x.karakter||''),vurgu:(Array.isArray(x.vurgu)?x.vurgu:[]).map(String).slice(0,3)}});
