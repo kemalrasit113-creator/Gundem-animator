@@ -1,1 +1,69 @@
-[]
+[
+ {
+  "date": "2026-12-24",
+  "slot": "sabah",
+  "tag": "onay-2026-12-24-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-24",
+   "slot": "sabah",
+   "sen": "hazine",
+   "mekan": "col",
+   "tohum": 9176,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Yerin altına taş kapılı, iki katlı gizli bir hazine odası kazmak (Çöl)",
+   "sourceId": "kazi-2026-12-24-hazine",
+   "source": "Hazine odası · Çöl",
+   "title": "Çölün Altına Hazine Odası",
+   "hook": "çölün ortasındaki kerpiç evinin altında gizli bir kuyu kazarsın",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-24",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-24-hazine",
+    "title": "Hazine odası · Çöl"
+   },
+   "theme": "Yerin altına taş kapılı, iki katlı gizli bir hazine odası kazmak (Çöl)",
+   "kazi": {
+    "sen": "hazine",
+    "mekan": "col",
+    "tohum": 9176,
+    "metinler": [
+     "çölün ortasındaki kerpiç evinin altında gizli bir kuyu kazarsın",
+     "kimse bilmiyor ki bu dar tünel derinliklere iniyor",
+     "mühendislik harikası kemerli tavan tonlarca toprağı taşıyor",
+     "duvarları sağlam taş bloklarıyla örüp güvenliği sağlarsın",
+     "antik kandilleri yakıp sandıkları ve küpleri dizersin",
+     "ama hırsız gelirse tüneli kapatan devasa taş kapı var",
+     "en değerli sırlar için gizli merdivenle bir kat daha inersin",
+     "altın paslanmaz ve binlerce yıl geçse de asla kararmaz",
+     "toprak altındaki hazineler ilk günkü gibi parlıyor sen ne saklardın"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "gizem"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Çölün Altına Hazine Odası",
+    "hook": "çölün ortasındaki kerpiç evinin altında gizli bir kuyu kazarsın",
+    "metinSon": "toprak altındaki hazineler ilk günkü gibi parlıyor sen ne saklardın",
+    "yt_title": "Çöldeki Kerpiç Evin Altı Nasıl Hazine Odasına Dönüşür?",
+    "yt_desc": "Kızgın çöl güneşinin altında yerin metrelerce derinine gizli bir hazine odası inşa ettik. Sence buraya en çok ne saklanırdı?",
+    "hashtags": [
+     "#shorts",
+     "#çöl",
+     "#hazine",
+     "#tünel",
+     "#mimari",
+     "#gizlioda",
+     "#altın"
+    ]
+   }
+  }
+ }
+]
