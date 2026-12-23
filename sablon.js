@@ -818,7 +818,7 @@ export const SABLON = {
       const P = [];
       const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
       const PY = 5, R = 1.1, AH = '#7d5a37', AC = '#a07a4e';
-      for (const [x, z, h] of [[-15, -8, 17], [13, -13, 19], [-11, 13, 15], [17, 9, 14], [-21, 1, 18], [5, -21, 16], [22, -4, 15], [-6, -17, 17]]) k(`cevre_agac_${x}_${z}`, 'agac', [x, 0, z], [4, h, 4], 'bitki', { renk: '#3d6b34', giris: 'belir' });
+      for (const [x, z, h] of [[-18, -14, 17], [16, -16, 19], [-26, -4, 15], [25, -6, 14], [-12, -26, 18], [10, -28, 16], [28, -20, 15], [-30, -18, 17]]) // hepsi arkada: evin önünü/üstünü kapatmasın k(`cevre_agac_${x}_${z}`, 'agac', [x, 0, z], [4, h, 4], 'bitki', { renk: '#3d6b34', giris: 'belir' });
       for (const [x, z] of [[-5, 6], [6, 7], [-7, -3], [8, -5]]) k(`cevre_kaya_${x}`, 'kaya', [x, 0, z], [1.4, .8, 1.2], 'tas', { giris: 'belir' });
       const govde = k('govde', 'silindir', [0, 0, 0], [R * 2, PY, R * 2], 'ahsap', { renk: '#5a3d27', giris: 'belir' });
       const tepe = k('agac_tepesi', 'agac', [0, PY - 3.2, 0], [5, 17, 5], 'bitki', { renk: '#3f7a35', giris: 'belir' });
@@ -828,7 +828,7 @@ export const SABLON = {
       // ana kirişler gövdenin iki yanına cıvatalanır; altta 45° çapraz destekler gövdeye bağlanır
       const kiris = [k('ana_kiris_on', 'kutu', [0, PY - .45, 1.25], [8, .45, .35], 'ahsap', { renk: AH }), k('ana_kiris_arka', 'kutu', [0, PY - .45, -1.25], [8, .45, .35], 'ahsap', { renk: AH })];
       const civata = [-1, 1].flatMap(z => [-.5, .5].map(x => k(`civata_${z}_${x}`, 'silindir', [x, PY - .3, z * 1.45], [.16, .16, .16], 'celik', { renk: '#888', don: [90, 0, 0] })));
-      const destek = []; for (const z of [1.25, -1.25]) for (const sx of [1, -1]) destek.push(k(`destek_${sx}_${z}`, 'kutu', [sx * 2.35, PY - 2.55, z], [3.4, .3, .3], 'ahsap', { renk: AH, don: [0, 0, sx * 45], giris: 'kay' }));
+      const destek = []; for (const z of [1.25, -1.25]) for (const sx of [1, -1]) destek.push(k(`destek_${sx}_${z}`, 'kutu', [sx * 2.35, PY - 1.8, z], [3.4, .3, .3], 'ahsap', { renk: AH, don: [0, 0, sx * 45], giris: 'belir' })); // alt uç gövdeye (x=R), üst uç kirişin altına (y=PY-.45) tam oturur
       const dos = []; for (let i = 0; i < 6; i++) dos.push(k(`dosem_kirisi_${i + 1}`, 'kutu', [-3.5 + i * 1.4, PY, 0], [.25, .3, 6.4], 'ahsap', { renk: AH, giris: 'dus' }));
       const tahta = k('doseme', 'kutu', [0, PY + .3, 0], [8, .18, 6.6], 'ahsap', { renk: AC });
       const W = '#8a6440', duvar = [k('duvar_arka', 'kutu', [0, PY + .48, -3], [7, 2.6, .22], 'ahsap', { renk: W, giris: 'yuksel' }), k('duvar_sol', 'kutu', [-3.5, PY + .48, 0], [.22, 2.6, 6], 'ahsap', { renk: W, giris: 'yuksel' }),
@@ -846,7 +846,7 @@ export const SABLON = {
         { ekle: [...dos, tahta], kamera: 'alcak', odak: 'doseme', etiket: 'DÖŞEME', karakter: 'goster', icerik: 'kirişlerin üstüne döşeme kirişleri dizilir, üstüne tahtalar çakılır', varsayilan: 'Üstüne döşeme kirişleri ve tahtalar çakılır.' },
         { ekle: [...duvar, balkon, merdiven], kamera: 'yan', odak: 'doseme', etiket: 'DUVARLAR', karakter: 'alkis', icerik: 'tahta duvarlar yükselir, önde küçük bir balkon ve yere inen merdiven yapılır', varsayilan: 'Duvarlar yükselir, merdiven ve balkon eklenir.' },
         { ekle: [...cati, pencere], kamera: 'alcak', odak: '*', etiket: 'ÇATI', karakter: 'goster', icerik: 'yağmuru akıtan eğimli çatı ve bir pencere eklenir', varsayilan: 'Yağmuru akıtan eğimli çatı kapanır.' },
-        { ekle: [tas, ates, fener], kaldir: [ins], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam aşağıda kamp ateşi yanar, yukarıda fener yakılır; hayvanlardan uzakta güvendesin', varsayilan: 'Akşam ateş yanar. Yukarıda, hayvanlardan uzakta güvendesin.' }
+        { ekle: [tas, ates, fener], kaldir: [ins], kamera: 'alcak', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam aşağıda kamp ateşi yanar, yukarıda fener yakılır; hayvanlardan uzakta güvendesin', varsayilan: 'Akşam ateş yanar. Yukarıda, hayvanlardan uzakta güvendesin.' }
       ];
       return { ortam: 'kirsal', ayrintili: true, parcalar: P, adim, olcu: { yukseklik: PY + 4.5 },
         varsayilan: { title: 'Hayatta Kalma Ağaç Evi', hook: 'Ormanda tek başına kalsan ne yapardın?', outro: 'Sen bu evde bir gece kalır mıydın?', yt_title: 'Ağacın Tepesini Kesip Üstüne Ev Yaptık 🌲', yt_desc: 'Issız bir ormanda hayatta kalmak için dev bir ağacın tepesini kesip gövdesinin üstüne ağaç ev yaptık. Sen bu evde bir gece kalır mıydın?', hashtags: ['#shorts', '#ağaçev', '#hayattakalma', '#doğa', '#bushcraft', '#nasılyapılır'] } };
