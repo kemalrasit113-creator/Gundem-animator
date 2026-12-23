@@ -28,7 +28,11 @@ Karakter/oyun 3D'si (Roblox, Spiderman, Sakura School) en çok izlenen ama telif
 8. **Seri ama farklı:** Viral kanallar aynı formatı her gün farklı nesneyle üretiyor. Bu YouTube'un "özgün olmayan içerik" sınırına yakın: her videoda konu, renk, kamera ve anlatım gerçekten farklı olmalı (kullanıcının tekrar yasağı da bunu istiyor).
 9. **Küçük kanal da patlar:** 275-3.500 aboneli kanallar yüz binler alıyor; abone sayısı engel değil, ilk saniye ve tekrar izlenme belirleyici.
 
-## Sıradaki uygulamalar
-- Öğle 3D: hedef süreyi 25-30 sn'ye indir (daha az adım, daha hızlı inşa), kamera kesit/yakın.
-- Yeni format "döngü": 6-8 sn, anlatımsız, son kare = ilk kare, pastel/neon geometrik katmanlar. Akşam sim performansı 25 Aralık ölçümünde düşük kalırsa onun yerine dene.
+## Uygulananlar (23 Aralık)
+- Öğle 3D: şablon adımları en fazla 6'ya birleştiriliyor (kaldırma/hareket içermeyen ardışık adımlar), anlatım 4-7 kelime, ses 1.18x hızlı. Test: köprü 30,8 sn (önceden 35-53 sn).
+- Döngü formatı: `dongu/` (dongu.js motor, secenek.js şekil/renk/hareket listeleri), `auto/dongu.mjs` kaydedici, run.mjs `dongu` yuvası, her akşam ~20:53 (TR) 4. video. 7-8 sn, anlatımsız, son kare = ilk kare, ses de döngüsel.
+- Döngü tekrar kuralı: şekil son 2 döngüden, renk son 4'ten farklı; şekil+renk+yön üçlüsü asla tekrar edilmez (5x8x3 = 120 kombinasyon). Bitince secenek.js'e yeni şekil/renk ekle.
+
+## Sıradaki
+- 25 Aralık ölçümü: döngü ve kısa öğle videolarının izlenme oranını eskilerle kıyasla.
 - Mekanizma kesitleri (motor, saat, kilit, türbin) öğle şablonlarına ek tür olarak.
