@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-23",
+  "slot": "dongu",
+  "spec": "halka:gok:kose:7:46:-0.19",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Gök Mavisi Halkalar Sırayla Takla Atıyor",
+  "sourceId": "dongu-2026-12-23",
+  "source": "Gök Mavisi Halkalar Sırayla Takla Atıyor",
+  "title": "Gök Mavisi Halkalar Sırayla Takla Atıyor",
+  "hook": "Gök Mavisi Halkalar Sırayla Takla Atıyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/v3S18IWbqes",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-23",
   "slot": "aksam",
   "style": "3d",
   "format": "neolur",
