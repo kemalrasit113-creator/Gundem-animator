@@ -7,7 +7,8 @@ import { groupWords, drawCaption } from './captions.js';
 const q = new URLSearchParams(location.search);
 const STORY = q.get('story') || 'is-odasi';
 const SCALE = parseFloat(q.get('scale') || '1');
-const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
+const LAND = q.has('land');                        // landscape 16:9 for long videos
+const W = Math.round((LAND ? 1920 : 1080) * SCALE), H = Math.round((LAND ? 1080 : 1920) * SCALE);
 
 const glc = document.getElementById('gl'), out = document.getElementById('out');
 glc.width = W; glc.height = H; out.width = W; out.height = H;
@@ -26,7 +27,7 @@ const env = await (await fetch(base + (story.ENV || 'voice/env.json'))).json().c
 const groups = groupWords(words.words);
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(50, W / H, .1, 400);
-const ctx = { THREE, scene, cam, renderer, W, H, words: words.words, env, fps: story.FPS || 30 };
+const ctx = { THREE, scene, cam, renderer, W, H, land: LAND, words: words.words, env, fps: story.FPS || 30 };
 await story.setup(ctx);
 const post = new Post(renderer, W, H);
 

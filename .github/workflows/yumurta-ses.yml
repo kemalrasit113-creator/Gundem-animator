@@ -11,7 +11,7 @@ concurrency:
 jobs:
   ses:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,9 +26,10 @@ jobs:
           for r in yumurta/stories/*/voice/istek.txt; do
             d=$(dirname $r); s=$(basename $(dirname $d)); v=$(tr -d '[:space:]' < $r); [ -n "$v" ] || v=Charon
             node yumurta/ses.mjs "$s" "$v"
-            python yumurta/tools/kelime_saat.py $d/voice_raw.wav $d/script.txt $d/words_raw.json
+            S=$d/script.txt; [ -f $d/script_plain.txt ] && S=$d/script_plain.txt
+            python yumurta/tools/kelime_saat.py $d/voice_raw.wav $S $d/words_raw.json
             python yumurta/tools/bosluk_kes.py $d/voice_raw.wav $d/words_raw.json $d/voice.wav 1.06
-            python yumurta/tools/kelime_saat.py $d/voice.wav $d/script.txt $d/words.json
+            python yumurta/tools/kelime_saat.py $d/voice.wav $S $d/words.json
             python yumurta/tools/zarf.py $d/voice.wav $d/env.json
             git rm -q --cached $r || true; rm -f $r $d/words_raw.json
           done
