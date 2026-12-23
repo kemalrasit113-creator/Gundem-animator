@@ -1,46 +1,44 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-22-sehir",
-  "title": "Yeraltı şehri · Tropik ada"
+  "id": "kazi-2026-12-23-metro",
+  "title": "Gizli metro · Karlı dağ"
  },
- "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Tropik ada)",
+ "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Karlı dağ)",
  "kazi": {
-  "sen": "sehir",
-  "mekan": "ada",
-  "tohum": 7269,
+  "sen": "metro",
+  "mekan": "kar",
+  "tohum": 5173,
   "metinler": [
-   "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarak baslarsin.",
-   "Cikan okyanus kumunu gece tasiyorsun, dalgalar tum izleri hemen siliyor.",
-   "Fakat odayi kare seklinde oyarsan tavan agirliga dayanamayip basina coker.",
-   "Bu yuzden volkanik tuflu tuvani kemerli oyar ve tasiyici duvar birakirsin.",
-   "Asagisi zifiri karanlik oldugundan oyuklara koydugun kandillerle yolu aydinlaticisin.",
-   "Ancak kandil havayi hizla tuketince yuzeye ince bir havalandirma bacasi acarsin.",
-   "Daha derine indiginde burasi yaz kis serin kalan mukemmel kilerin olur.",
-   "Tatli su tabanina ulasmak icin kuyuyu indirirsin cunku deniz suyu sizar.",
-   "Disaridan tehlike gelirse devasa yuvarlak tas kapiyi surukleyip gecidi kapatirsin.",
-   "Kat kat inip ahirlar ve yatak odalari ekleyerek devasa bir yeralti sehri kurarsin.",
-   "Kapadokya Derinkuyu seksen bes metre derine iner, sen ilk once neyi yapardin?"
+   "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
+   "Kuyunun dibini genişleterek devasa ve uzun bir yolcu peronu oyarsın.",
+   "Peronun ucundan karanlığa doğru tünel açarken aniden tavan çöker.",
+   "Bu tehlikeyi önlemek için her iki metrede bir kalın kemer destekler yerleştirirsin.",
+   "Sağlamlaşan tüneli betonla, peronu ise göz alıcı parlak mermerlerle kaplarsın.",
+   "Hemen öbür yöne de bir tünel kazıp baştan sona çelik raylar döşersin.",
+   "Parlak lambaları yakıp banklar yerleştirir ve yüzeye dev bir hava bacası açarsın.",
+   "Ve sonunda karanlık tünelden gelen ilk vagon tam kütük evinin altında durur.",
+   "Dünyanın ilk metrosu 1863te Londra'da açıldı, peki senin gizli metron nereye giderdi?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "gizem"
+  "muzik": "epik"
  },
  "story": {
   "kind": "kazi",
-  "title": "Kulubenin Altina Yeralti Sehri",
-  "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarak baslarsin.",
-  "metinSon": "Kapadokya Derinkuyu seksen bes metre derine iner, sen ilk once neyi yapardin?",
-  "yt_title": "Issiz Adadaki Kulubenin Altina Yeralti Sehri Kazarsan Ne Olur?",
-  "yt_desc": "Tropik bir adada kulubenin altini kazarak devasa bir yeralti sehri insa ettik. Sen olsan bu sehrin ilk katina ne yapardin?",
+  "title": "Karlı Dağdaki Gizli Metro",
+  "hook": "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
+  "metinSon": "Dünyanın ilk metrosu 1863te Londra'da açıldı, peki senin gizli metron nereye giderdi?",
+  "yt_title": "Karlı Dağdaki Evinin Altına Gizli Metro Kazarsan Ne Olur?",
+  "yt_desc": "Kütük evinin altına kendi gizli metro istasyonunu ve tünelini inşa ettik. Sence bu tren nereye varıyor?",
   "hashtags": [
    "#shorts",
-   "#yeraltisehri",
-   "#kapadokya",
-   "#derinkuyu",
-   "#hayattaqalma",
-   "#kesfet"
+   "#metro",
+   "#tünel",
+   "#keşfet",
+   "#mühendislik",
+   "#yeraltı"
   ]
  }
 }
