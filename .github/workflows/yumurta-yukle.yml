@@ -1,0 +1,37 @@
+name: Yumurta stili - render ve YouTube
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['yumurta/stories/*/yukle.istek']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yumurta-yukle
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy
+      - run: cd yumurta/engine && npm ci --silent
+      - name: Render + ses + yükle
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for r in yumurta/stories/*/yukle.istek; do
+            d=$(dirname $r); s=$(basename $d)
+            (cd yumurta/engine && node render.mjs $s --cues=1)
+            /usr/bin/python3 $d/mix.py $d
+            (cd yumurta/engine && node render.mjs $s)
+            node yumurta/yukle.mjs $s
+            git rm -q --cached $r || true; rm -f $r
+          done
+      - run: |
+          git config user.name "gundem-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A yumurta/stories && git commit -m "Yumurta stili: YouTube'a yüklendi" && (git push || (git pull --rebase && git push))

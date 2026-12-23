@@ -175,7 +175,7 @@ function buildChain(g) {
 function buildLogs(g) {
   const lg = new THREE.CylinderGeometry(.2, .2, 3.4, 10); lg.rotateZ(Math.PI / 2);
   const step = 1.5, n = Math.floor(dyn.roadLen / step);
-  dyn.logMat = painted(woodTex({ base: '#a8743e', plank: 128, rep: [1, 1] }), { emissive: new THREE.Color('#000000') });
+  dyn.logMat = painted(woodTex({ base: '#d09a5a', plank: 128, rep: [1, 1] }), { emissive: new THREE.Color('#000000') });
   dyn.logs = new THREE.InstancedMesh(lg, dyn.logMat, n); dyn.logs.castShadow = dyn.logs.receiveShadow = true;
   dyn.logInfo = [];
   for (let i = 0; i < n; i++) {
@@ -397,11 +397,11 @@ function cameraPath() {
     { t: t('Ama') + .1, dur: .32, move: 'whip', pos: at(FU - .028, .8, 1.5), look: [F.x, F.y + 1.25, F.z], fov: 46, creep: .28 },
     { t: t('karadan') - .2, dur: 1.4, pos: at(FU - .03, -5.6, 1.7), look: at(FU + .04, -2, 1.5), fov: 54, creep: .26 },
     // logs laid up the hill, then oiled
-    { t: t('Galatanın') + .2, dur: 1.4, pos: at(.2, 10, 4), look: at(.28, 0, 0), fov: 55, creep: .2, drift: .08 },
+    { t: t('Galatanın') + .2, dur: .8, pos: at(.42, 5, 3.4), look: at(.3, 0, .2), fov: 52, creep: .2, drift: .08 },
     { t: t('yağla') - .2, dur: 1.1, pos: at(.33, 1.2, 2.6), look: at(.303, -2.1, .8), fov: 50, creep: .28 },
     // the ship hauled up: oxen and men on the ropes
     { t: t('Gemiler') - .1, dur: .6, pos: at(.2, -10, 3.5), look: at(.17, 0, 2), fov: 52, creep: .24, drift: .1 },
-    { t: t('öküzler') - .1, dur: 1.3, pos: at(.3, 5.5, 2.2), look: at(.25, 0, 1.4), fov: 50, creep: .26 },
+    { t: t('öküzler') - .1, dur: .8, pos: at(.3, 14, 6), look: at(.28, 0, 1.2), fov: 50, creep: .26 },
     // analogy
     { t: t('Tıpkı'), move: 'cut', pos: [299.0, 1.5, 5.6], look: [298.7, 1, -.6], fov: 48, creep: .26 },
     { t: t('oklava') - .15, dur: .9, pos: [299.0, .6, 2.6], look: [298.9, .3, -.5], fov: 50, creep: .3 },
@@ -428,12 +428,12 @@ export function frame(t, ctx) {
   // ---- time of day: night until the whip to "Sabah"
   const dawn = t >= T('Sabah') - .02 ? 1 : 0;
   dyn.skyN.visible = !dawn; dyn.skyD.visible = !!dawn; dyn.moon.visible = dyn.stars.visible = !dawn; dyn.sun.visible = !!dawn;
-  dyn.hemi.color.set(dawn ? '#ffe0d0' : '#6a7ae0'); dyn.hemi.groundColor.set(dawn ? '#7a6a9a' : '#2a2450'); dyn.hemi.intensity = dawn ? 2.0 : 2.1;
-  dyn.key.color.set(dawn ? '#ffc48a' : '#a8baff'); dyn.key.intensity = dawn ? 2.8 : 2.3;
+  dyn.hemi.color.set(dawn ? '#ffe0d0' : '#8090ec'); dyn.hemi.groundColor.set(dawn ? '#7a6a9a' : '#4a4078'); dyn.hemi.intensity = dawn ? 2.0 : 3.2;
+  dyn.key.color.set(dawn ? '#ffc48a' : '#a8baff'); dyn.key.intensity = dawn ? 2.8 : 3.4;
   const kd = dawn ? V(-1, -.42, .25).normalize() : V(-.45, -.7, -.55).normalize();
   const lk = new THREE.Vector3(); cam.getWorldDirection(lk); const focusP = cam.position.clone().addScaledVector(lk, 18);
   dyn.key.target.position.copy(focusP); dyn.key.position.copy(focusP).addScaledVector(kd, -70); dyn.key.target.updateMatrixWorld();
-  dyn.water.material.color.set(dawn ? '#5a86d0' : '#2c3e74');
+  dyn.water.material.color.set(dawn ? '#5a86d0' : '#4a5c94');
   ctx.scene.fog.color.set(dawn ? '#e8c8b8' : '#141a40');
   dyn.windows.visible = !dawn;
   dyn.lanterns.forEach(l => l.visible = !dawn);
@@ -443,7 +443,7 @@ export function frame(t, ctx) {
   // ---- logs: laid one by one up the hill ("diziliyor"), already there in the hook and after
   const layT0 = T('kütükler') - .2, layT1 = T('hepsi') + .1, oil = ramp(t, T('yağla') - .1, T('Gemiler') - .2);
   const inLay = t >= layT0 - .5 && t < T('Gemiler');
-  const appear = s => !inLay && t >= T('Ama') - .2 && t < layT0 ? 0 : inLay ? (t - lerpN(layT0, layT1, Math.min(1, s / .5))) / .25 : 1;
+  const appear = s => !inLay && t >= T('Ama') - .2 && t < layT0 ? 0 : inLay ? (t - lerpN(layT0, layT1, Math.min(1, Math.max(0, (s - .17) / .2)))) / .25 : 1;
   // the hero ship's place on the road
   let shipU = -1;
   if (t < T('Bakın')) shipU = CREST - .06 + .05 * lin(t, 0, T('Bakın'));
@@ -481,7 +481,7 @@ export function frame(t, ctx) {
   }
   dyn.flames.forEach((f, i) => {
     const p = torchPos[i], on = !!p; f.core.visible = f.halo.visible = on; dyn.torchLights[i].visible = on;
-    if (on) { const fl = 1 + .18 * Math.sin(t * 23 + i * 3) * Math.sin(t * 13 + i); f.core.position.copy(p); f.core.scale.set(1, fl, 1); f.halo.position.copy(p); f.halo.scale.setScalar(1.5 * fl); dyn.torchLights[i].position.copy(p).add(V(0, .3, 0)); dyn.torchLights[i].intensity = 14 * fl; }
+    if (on) { const fl = 1 + .18 * Math.sin(t * 23 + i * 3) * Math.sin(t * 13 + i); f.core.position.copy(p); f.core.scale.set(1, fl, 1); f.halo.position.copy(p); f.halo.scale.setScalar(1.5 * fl); dyn.torchLights[i].position.copy(p).add(V(0, .3, 0)); dyn.torchLights[i].intensity = 10 * fl; f.halo.scale.setScalar(1.1 * fl); }
   });
   // ---- the route ribbon at the end
   dyn.route.material.uniforms.uT.value = t; dyn.route.material.uniforms.uOn.value = ramp(t, T('Sadece') - .3, T('dolaşıldı.') + .3); dyn.route.visible = where === 'world' && t > T('Yani');
@@ -526,7 +526,7 @@ export function frame(t, ctx) {
       cast.fatih.draw({ expr: point > .5 ? 'proud' : 'focused', look: .6, lookY: -.4, blink: bl(1, A('karadan')), armR: [lerpN(20, 140, point), lerpN(10, -30, point)], armL: [22, 70], propL: 'scroll', lit: -1, shade, rim: { color: WARM, a: .45 } });
       const lay = t >= T('Galatanın') - .2;
       if (lay) {
-        const tl = lin(t, layT0, layT1), uL = .5 * tl;
+        const tl = lin(t, layT0, layT1), uL = .17 + .2 * tl;
         [cast.yen1, cast.yen2].forEach((c, i) => { const q = roadSide(Math.max(.02, uL - .02 - i * .025), i ? 2.2 : -2.2, 0); q.y = H(q.x, q.z); c.show(); c.place(q.x, q.y, q.z, cam, tint);
           c.draw({ expr: 'focused', look: i ? -.4 : .4, armL: [60, 70 + Math.sin(t * 8 + i) * 10], armR: [60, 70 + Math.sin(t * 8 + i) * 10], bob: Math.abs(Math.sin(t * 9 + i)) * -8, blink: bl(4 + i), lit: -1, shade, rim: { color: WARM, a: .4 } }); });
         const oq = roadSide(.303, -2.4, 0); oq.y = H(oq.x, oq.z);
@@ -561,7 +561,7 @@ export function frame(t, ctx) {
   let look;
   if (where === 'room') look = { ...focusOn(V(299.4, 1, -.6), 5, 2.5), sat: 1.4, lift: [.098, .09, .15], bloom: .6, vignette: .2 };
   else if (dawn) look = { focus: 30, coc: 0, range: 30, sat: 1.25, lift: [.11, .095, .14], bloom: .8, vignette: .16 };
-  else look = { focus: 12, coc: 2, range: 14, sat: 1.25, lift: [.1, .09, .19], bloom: .95, vignette: .24 };
+  else look = { focus: 12, coc: 2, range: 14, sat: 1.2, lift: [.15, .14, .23], bloom: .8, vignette: .16 };
   if (t > T('Yani') - .1) Object.assign(look, { coc: 0 });
   look.tint = where === 'room' ? [1.03, 1, .95] : dawn ? [1.04, 1, .96] : [.97, .97, 1.06];
   look.blur = cp.moving > .15 ? 16 : 0;
