@@ -36,3 +36,9 @@ description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı)
 - 1 Şubat 2027'den itibaren yeni başvuru: 1.000 abone + 365 günde 8.000 saat izlenme ya da 90 günde 20 milyon Shorts izlenmesi. 31 Ocak 2027'ye kadar eski eşik geçerli: 4.000 saat ya da 10 milyon Shorts izlenmesi.
 - Kanal (24 Eylül-22 Aralık): Shorts 37.925 izlenme, uzun video yaklaşık 6 saat izlenme süresi, 861 abone. 31 Ocak'a kadar eşiğe yetişmek gerçekçi değil.
 - Strateji: Shorts tek başına 20 milyona yetişemez. İzlenme saatini uzun videolar getirir, bu yüzden uzun videoların izlenme süresi ve sıklığı öncelikli.
+
+## 23 Aralık viral araştırması (vidIQ)
+- Sabah kazı formatının İngilizce karşılığı dünyada patlıyor: "How a Hole in Your Yard Becomes a Bank Vault" (415 bin), "...a Reptile Zoo" (214 bin, 3,5 bin aboneli kanal), "How a Creek in Your Backyard Becomes a Secret Hideout" (1,4 milyon). Ortak nokta: DÖNÜŞÜM başlığı ve ~1 dk süre. Kazı başlıkları artık bu kalıpta.
+- Türkçe Shorts'ta en hızlı yükselenler: komedi skeçleri, çocuk/aile anları, futbol, animasyonlu dini kıssalar (1 bin aboneli kanal 10 milyon), Roblox hikâyeleri. Kanalın nişine en yakın olanı animasyonlu tarih/kıssa hikâyesi.
+- En büyük kaldıraç: İngilizce. Aynı videoların İngilizce sürümü ayrı bir kanalda (dilleri aynı kanalda karıştırmak algoritmayı bozar). Bunun için kullanıcının ikinci kanal açıp yetki vermesi gerekir.
+- YouTube "inauthentic content" kuralı (Temmuz 2026 açıklaması): yapay zekâ serbest, ama şablonla seri üretilmiş, birbirinin neredeyse aynısı videolar kanal düzeyinde para kazanmadan çıkarılır. Her videoda farklı konu, farklı anlatım, gerçek bilgi şart. Gerçekçi (insan/olay sanılabilecek) yapay görüntülerde "değiştirilmiş içerik" etiketi işaretlenir; çizgi/3D animasyonda gerekmez.

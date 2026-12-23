@@ -191,7 +191,7 @@ ANLATIM görüntüden BAĞIMSIZ olsun: top, makine, arena, sıkıştırma, çoğ
 TÜR: ${tur}. ${tur === 'duygusal' ? 'Sevgi, özlem, iyilik, aile, dostluk, yalnızlık, umut, affetmek gibi kalbe dokunan bir konu.' : 'Zihnin iyi bilinen bir özelliği: örneğin beyaz ayı etkisi, felaketleştirme, sosyal kıyaslama, erteleme, Zeigarnik etkisi, olumsuzluk yanlılığı, sahtekârlık sendromu, öğrenilmiş çaresizlik gibi.'}
 KURALLAR: 8 ya da 9 kısa cümle, toplam 65-85 kelime. Her cümle en fazla 12 kelime. Bilgi verirsen sadece iyi bilinen ve doğru bilgiler. Tıbbi tavsiye, teşhis, ilaç, intihar ya da kendine zarar konusu YOK. Emoji yok, tırnak işareti yok.
 Son videoların başlıkları (bunlardan FARKLI bir konu seç): ${recent.length ? recent.join(' | ') : '-'}
-Sadece şu JSON'u döndür: {"baslik":"kısa konu başlığı","tur":"${tur}","cumleler":["...","..."],"yt_title":"merak uyandıran YouTube başlığı, en fazla 70 karakter","yt_desc":"2-3 cümlelik içten açıklama","hashtags":["#shorts","...","5-8 tane Türkçe etiket"]}`;
+Sadece şu JSON'u döndür: {"baslik":"kısa konu başlığı","tur":"${tur}","cumleler":["...","..."],"yt_title":"DÖNÜŞÜM kalıbında YouTube başlığı, en fazla 70 karakter: sıradan bir yerin şaşırtıcı bir şeye dönüşmesi (ör. Bahçendeki Çukur Nasıl Banka Kasasına Dönüşür? / Kulübenin Altı Nasıl Gizli Metroya Dönüşür?); dünyada bu kalıp milyonlarca izleniyor","yt_desc":"2-3 cümlelik içten açıklama","hashtags":["#shorts","...","5-8 tane Türkçe etiket"]}`;
   let m = null, err;
   for (let a = 0; a < 3 && !m; a++) {
     try { const t = await page.evaluate(p => GA.gem(p), prompt), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
@@ -259,11 +259,11 @@ Konu: ${sen.konu}.
 MEKÂN: ${mek.ad}. Her şey ${mek.yer} altında oluyor. Konudaki ve adımlardaki ev/bahçe ifadelerini bu mekâna uyarla (örnek: "${mek.yer} altına"); başlıkta da bu mekânı kullan.
 Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (görüntü değişmez, sen sadece anlatımı yazarsın). Buradaki cümleler sadece ekranda ne olduğunu anlatır; bunları KOPYALAMA, her adım için tamamen YENİ ve farklı kelimelerle cümle kur:
 ${sen.adim.map((m, i) => `${i + 1}. ${m}`).join('\n')}
-Her adım için TEK cümle yaz (7-14 kelime). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
+Her adım için TEK kısa cümle yaz (6-10 kelime; hızlı tempo, kaydırılmasın). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
 Bilgiler DOĞRU olsun; sadece şu bilgileri kullan: ${sen.bilgi}${mek.bilgi ? ' Mekân hakkında (istersen bir cümlede kullan): ' + mek.bilgi : ''}
 Emoji ve çift tırnak kullanma (kesme işareti serbest: Kapadokya'da).
 Son videoların başlıkları (başlığın bunlardan farklı olsun): ${recent.length ? recent.join(' | ') : '-'}
-Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu başlığı (en fazla 5 kelime)","yt_title":"merak uyandıran YouTube başlığı, en fazla 70 karakter","yt_desc":"2 cümlelik açıklama, sonunda soru","hashtags":["#shorts","5-7 Türkçe etiket"]}`;
+Sadece şu JSON'u döndür: {"anlatim":["${N} cümle"],"baslik":"kısa konu başlığı (en fazla 5 kelime)","yt_title":"DÖNÜŞÜM kalıbında YouTube başlığı, en fazla 70 karakter: sıradan bir yerin şaşırtıcı bir şeye dönüşmesi (ör. Bahçendeki Çukur Nasıl Banka Kasasına Dönüşür? / Kulübenin Altı Nasıl Gizli Metroya Dönüşür?); dünyada bu kalıp milyonlarca izleniyor","yt_desc":"2 cümlelik açıklama, sonunda soru","hashtags":["#shorts","5-7 Türkçe etiket"]}`;
   let m = null, err;
   for (let a = 0; a < 3 && !m; a++) {
     try { const t = await page.evaluate(p => GA.gem(p), prompt), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
