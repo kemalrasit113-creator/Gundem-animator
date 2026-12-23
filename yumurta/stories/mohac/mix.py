@@ -132,8 +132,10 @@ sfx += rain
 
 # ------------------------------------------------------------------ mix: voice on top, music ducked under it
 voice = load(story / 'voice' / 'voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-win = int(.05 * SR); ve = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
-active = np.convolve((ve > .02).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), mode='same')
+def movavg(x, w):                 # moving average via cumulative sum (np.convolve is O(N*w): far too slow on minutes of audio)
+    c = np.cumsum(np.concatenate([np.zeros(w // 2 + 1), x, np.zeros(w // 2 + 1)])); return ((c[w:] - c[:-w]) / w)[:len(x)]
+win = int(.05 * SR); ve = np.sqrt(np.maximum(movavg(voice ** 2, win), 0))
+active = movavg((ve > .02).astype(float), int(.25 * SR))
 duck = 1 - .45 * np.clip(active, 0, 1)
 def rms(x): return np.sqrt(np.mean(x[np.abs(x) > 1e-5] ** 2)) if np.any(np.abs(x) > 1e-5) else 1
 vr = rms(voice)
