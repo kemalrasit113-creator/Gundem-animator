@@ -259,7 +259,7 @@ Konu: ${sen.konu}.
 MEKÂN: ${mek.ad}. Her şey ${mek.yer} altında oluyor. Konudaki ve adımlardaki ev/bahçe ifadelerini bu mekâna uyarla (örnek: "${mek.yer} altına"); başlıkta da bu mekânı kullan.
 Ekranda TAM OLARAK şu ${N} adım sırayla oluyor (görüntü değişmez, sen sadece anlatımı yazarsın). Buradaki cümleler sadece ekranda ne olduğunu anlatır; bunları KOPYALAMA, her adım için tamamen YENİ ve farklı kelimelerle cümle kur:
 ${sen.adim.map((m, i) => `${i + 1}. ${m}`).join('\n')}
-Her adım için TEK kısa cümle yaz (6-10 kelime; hızlı tempo, kaydırılmasın). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
+Her adım için TEK kısa cümle yaz (6-10 kelime; hızlı tempo, kaydırılmasın). İzleyiciye "sen" diye seslen ("kazarsın", "koyarsın"). Merak ve gerilim olsun ("ama…", "fakat…", "ve sonunda…"). Sadece o adımda ekranda olanı anlat, sırayı bozma. İlk cümle güçlü bir kanca olsun. İzleyiciler 5.-12. saniyede kaçıyor: 2. ve 3. cümle bir sorun ya da sır açsın ("ama…", "kimse bilmiyor ki…"), merak sona kadar sürsün. Son cümle doğru bir bilgiyle bitip yorum yaptıran bir soru olsun.
 Bilgiler DOĞRU olsun; sadece şu bilgileri kullan: ${sen.bilgi}${mek.bilgi ? ' Mekân hakkında (istersen bir cümlede kullan): ' + mek.bilgi : ''}
 Emoji ve çift tırnak kullanma (kesme işareti serbest: Kapadokya'da).
 Son videoların başlıkları (başlığın bunlardan farklı olsun): ${recent.length ? recent.join(' | ') : '-'}
