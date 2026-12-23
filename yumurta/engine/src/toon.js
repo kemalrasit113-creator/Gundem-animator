@@ -158,6 +158,38 @@ function hat(g, kind, w, h, look, lit) {
     shaded(g, dome, { cx: 0, cy: o - h * .3, w: w, h: h * .7 }, shade(col, 1.15), shade(col, .62), { lit, blur: 12, push: .16, lift: .14 });
     g.strokeStyle = PLUM; dome(); g.stroke();
     g.fillStyle = shade(col, .7); g.beginPath(); g.roundRect(-w * .52, o - h * .04, w * 1.04, h * .1, 8); g.fill(); g.stroke();
+  } else if (kind === 'kavuk') {                      // a sultan's great white turban: a tall swelling onion, a jewelled aigrette
+    const o = -h * .34, tw = w * 1.18;
+    const body = () => { g.beginPath(); g.moveTo(-tw * .42, o); g.bezierCurveTo(-tw * .62, o - h * .5, -tw * .5, o - h * 1.25, 0, o - h * 1.3); g.bezierCurveTo(tw * .5, o - h * 1.25, tw * .62, o - h * .5, tw * .42, o); g.closePath(); };
+    shaded(g, body, { cx: 0, cy: o - h * .62, w: tw, h: h * 1.3 }, '#ffffff', look.hatShade || '#cfc8dc', { lit, blur: 18, push: .12, lift: .1 });
+    g.save(); body(); g.clip(); g.strokeStyle = '#8a80a6'; g.lineWidth = 4;
+    for (let k = 0; k < 6; k++) { const yy = o - h * (.1 + k * .2); g.beginPath(); g.moveTo(-tw * .6, yy + h * .08); g.quadraticCurveTo(0, yy - h * .1, tw * .6, yy + h * .08); g.stroke(); }
+    g.restore(); g.strokeStyle = PLUM; g.lineWidth = OUT - 1; body(); g.stroke();
+    g.fillStyle = '#c23a40'; g.beginPath(); g.roundRect(-tw * .44, o - h * .08, tw * .88, h * .12, 10); g.fill(); g.stroke();
+    g.fillStyle = '#e8b23e'; g.beginPath(); g.ellipse(lit * tw * .05, o - h * .5, w * .07, h * .08, 0, 0, 6.29); g.fill(); g.stroke();
+    g.fillStyle = '#2f7a5a'; g.beginPath(); g.ellipse(lit * tw * .05, o - h * .5, w * .03, h * .035, 0, 0, 6.29); g.fill();
+    g.fillStyle = '#1a1424'; g.beginPath(); g.moveTo(lit * tw * .05 - 5, o - h * .56); g.quadraticCurveTo(lit * tw * .05 + w * .12, o - h * .95, lit * tw * .05 + w * .2, o - h * 1.05); g.quadraticCurveTo(lit * tw * .05 + w * .06, o - h * .8, lit * tw * .05 + 5, o - h * .56); g.fill();
+  } else if (kind === 'tac') {                         // a king's gold crown with red stones, over short hair
+    const col = '#f0c048', o = -h * .36;
+    const cr = () => { g.beginPath(); g.moveTo(-w * .36, o); for (let k = 0; k <= 4; k++) { const x = -w * .36 + k * w * .18; g.lineTo(x, o - h * (k % 2 ? .28 : .42)); if (k < 4) g.lineTo(x + w * .09, o - h * .2); } g.lineTo(w * .36, o); g.closePath(); };
+    shaded(g, cr, { cx: 0, cy: o - h * .2, w: w * .72, h: h * .42 }, col, shade(col, .72), { lit, blur: 8, push: .12, lift: .1 });
+    g.strokeStyle = PLUM; cr(); g.stroke();
+    g.fillStyle = shade(col, .8); g.beginPath(); g.roundRect(-w * .38, o - h * .08, w * .76, h * .1, 6); g.fill(); g.stroke();
+    for (const x of [-.18, 0, .18]) { g.fillStyle = '#c8282e'; g.beginPath(); g.arc(w * x, o - h * .03, w * .025, 0, 6.29); g.fill(); }
+  } else if (kind === 'migfer') {                      // a knight's closed great helm: steel, a visor slit is left open for the eyes, a plume
+    const col = look.hatColor || '#b4bccc', o = -h * .16;
+    g.fillStyle = look.plume || '#e8e2d8'; g.beginPath(); g.moveTo(0, o - h * .7); g.bezierCurveTo(-w * .25, o - h * 1.1, w * .25, o - h * 1.25, w * .35, o - h * 1.0); g.bezierCurveTo(w * .15, o - h * .9, w * .1, o - h * .8, w * .05, o - h * .7); g.closePath(); g.fill(); g.stroke();
+    const dome = () => { g.beginPath(); g.moveTo(-w * .52, o + h * .02); g.quadraticCurveTo(-w * .54, o - h * .72, 0, o - h * .76); g.quadraticCurveTo(w * .54, o - h * .72, w * .52, o + h * .02); g.closePath(); };
+    shaded(g, dome, { cx: 0, cy: o - h * .36, w: w * 1.04, h: h * .78 }, shade(col, 1.18), shade(col, .6), { lit, blur: 12, push: .16, lift: .14 });
+    g.strokeStyle = PLUM; dome(); g.stroke();
+    g.strokeStyle = shade(col, .55); g.lineWidth = 5; g.beginPath(); g.moveTo(0, o - h * .74); g.lineTo(0, o - h * .05); g.stroke();
+    g.fillStyle = shade(col, .7); g.strokeStyle = PLUM; g.lineWidth = OUT - 1; g.beginPath(); g.roundRect(-w * .54, o - h * .03, w * 1.08, h * .09, 8); g.fill(); g.stroke();
+  } else if (kind === 'sapka') {                       // a European noble's wide beret with a feather
+    const col = look.hatColor || '#2a2a3a', o = -h * .38;
+    g.fillStyle = look.plume || '#f2ead8'; g.beginPath(); g.moveTo(w * .1, o - h * .2); g.bezierCurveTo(w * .4, o - h * .7, w * .7, o - h * .6, w * .62, o - h * .42); g.bezierCurveTo(w * .5, o - h * .45, w * .35, o - h * .3, w * .18, o - h * .14); g.closePath(); g.fill(); g.stroke();
+    const b = () => { g.beginPath(); g.ellipse(-w * .04, o - h * .14, w * .58, h * .2, -.08, 0, 6.29); };
+    shaded(g, b, { cx: 0, cy: o - h * .14, w: w * 1.16, h: h * .4 }, shade(col, 1.25), shade(col, .7), { lit, blur: 10, push: .12, lift: .1 });
+    g.strokeStyle = PLUM; b(); g.stroke();
   } else if (kind === 'cook') {                        // a toque: puffy top, straight band
     const o = -h * .1;
     const puff = () => { g.beginPath(); g.moveTo(-w * .3, o - h * .5); g.bezierCurveTo(-w * .62, o - h * .62, -w * .46, o - h * 1.12, -w * .12, o - h * .98);
