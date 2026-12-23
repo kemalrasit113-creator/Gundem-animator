@@ -1,0 +1,16 @@
+{
+ "title": "Mohaç 1526: İki Saatte Biten Savaşın İnanılmaz Detayları",
+ "description": "1526'da Kanuni Sultan Süleyman'ın ordusu, Avrupa'nın en güçlü zırhlı şövalyelerini Mohaç Ovası'nda iki saatten kısa sürede yendi. Bataklığa dönen ova, zincirlerle birbirine bağlanan toplar, bilerek geri çekilen Rumeli askerleri, Drava'da kurulup yıkılan köprü ve derede boğulan genç kral Layoş. Mohaç Meydan Muharebesi'ni çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "soru": "Sence Mohaç'ı kazandıran asıl şey neydi: toplar mı, plan mı, yoksa yağmur mu?",
+ "tags": ["Mohaç", "Mohaç Meydan Muharebesi", "1526", "Kanuni Sultan Süleyman", "Osmanlı", "Macaristan", "tarih", "animasyon", "Osmanlı tarihi", "İbrahim Paşa"],
+ "chapters": { "giris": "Giriş", "kanuni": "Kanuni Sultan Süleyman", "macar": "Yalnız kalan kral", "yol": "Drava Köprüsü", "ova": "Bataklığa dönen ova", "plan": "Zincirli toplar planı", "savas": "İki saatlik savaş", "layos": "Kral Layoş'un sonu", "sonra": "Mohaç'tan sonra", "final": "Final" },
+ "kapak": ["giris", "Hazırsan", 1.4],
+ "privacy": "public",
+ "shorts": [
+  { "sec": "savas", "title": "Şövalyeler Zafer Sandı, Karşılarına Yüzlerce Top Çıktı 💥", "description": "Mohaç 1526: Osmanlı'nın ön safları bilerek geri çekildi ve Macar şövalyeleri zincirli topların tam önüne geldi." },
+  { "sec": "layos", "title": "Kral Zırhını Çıkaramadan Dereye Düştü 👑", "description": "Mohaç'tan kaçan genç kral Layoş'un sonu ve Kanuni'nin söylediği o söz." },
+  { "sec": "yol", "title": "Kanuni Köprüyü Neden Kendi Eliyle Yıktı? 🌉", "description": "Drava Nehri'ne birkaç günde kurulan köprü ve geri dönüşü olmayan bir ordu." },
+  { "sec": "plan", "title": "Osmanlı'nın Balıkçı Taktiği: Zincirli Toplar 🎣", "description": "Mohaç'ta Osmanlı'nın planı: öndekiler geri çekilecek, şövalyeler topların önüne gelecekti." }
+ ],
+ "ilkShort": "2026-12-26T14:30:00Z"
+}

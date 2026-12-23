@@ -1,0 +1,132 @@
+name: Yumurta stili - uzun video + Short'lar
+# yumurta/stories/<hikaye>/uzun.istek itilince: uzun videoyu (16:9) PARCA iş parçasında aynı anda çizer, birleştirir,
+# müzik + efekt + sesle karıştırır, YouTube'a yükler; bilgi.json'daki bölümlerden dikey Short'lar çizip günde birer yayına zamanlar.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['yumurta/stories/*/uzun.istek']
+  workflow_dispatch:
+    inputs:
+      hikaye: { description: 'yumurta/stories altındaki klasör', required: true }
+permissions:
+  contents: write
+concurrency:
+  group: yumurta-uzun
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      hikaye: ${{ steps.p.outputs.hikaye }}
+      parts: ${{ steps.p.outputs.parts }}
+      shorts: ${{ steps.p.outputs.shorts }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy > /dev/null
+      - id: p
+        run: |
+          K="${{ github.event.inputs.hikaye }}"
+          if [ -z "$K" ]; then K=$(git diff --name-only HEAD~1 HEAD | grep -m1 'uzun.istek' | cut -d/ -f3); fi
+          N=$(tr -dc '0-9' < yumurta/stories/$K/uzun.istek); N=${N:-16}
+          P=$(node yumurta/plan.mjs $K $N)
+          echo "hikaye=$K" >> $GITHUB_OUTPUT
+          echo "parts=$(echo "$P" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.stringify(JSON.parse(s).parts)))")" >> $GITHUB_OUTPUT
+          echo "shorts=$(echo "$P" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s).shorts;console.log(JSON.stringify(a.length?a:[{i:-1}]))})")" >> $GITHUB_OUTPUT
+          echo "$P"
+      - name: Ses miksi
+        run: |
+          K=${{ steps.p.outputs.hikaye }}
+          cd yumurta/engine && npm ci --silent && node render.mjs $K --land --cues && cd ..
+          /usr/bin/python3 stories/$K/mix.py stories/$K
+      - uses: actions/upload-artifact@v4
+        with: { name: mix, path: 'yumurta/stories/${{ steps.p.outputs.hikaye }}/audio/mix.wav', retention-days: 3 }
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && cd yumurta/engine && npm ci --silent
+      - name: Kareleri çiz
+        run: |
+          K=${{ needs.plan.outputs.hikaye }}; cd yumurta/engine
+          node render.mjs $K --land --from=${{ matrix.part.from }} --to=${{ matrix.part.to }} --crf=18 --name=p$(printf %03d ${{ matrix.part.i }})
+          mkdir -p ../../parca && mv ../stories/$K/out/p*.mp4 ../../parca/
+      - uses: actions/upload-artifact@v4
+        with: { name: 'parca-${{ matrix.part.i }}', path: parca/, retention-days: 3 }
+  short:
+    needs: plan
+    if: ${{ !contains(needs.plan.outputs.shorts, '-1') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        s: ${{ fromJson(needs.plan.outputs.shorts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && cd yumurta/engine && npm ci --silent
+      - uses: actions/download-artifact@v4
+        with: { name: mix, path: 'yumurta/stories/${{ needs.plan.outputs.hikaye }}/audio' }
+      - name: Dikey Short çiz
+        run: |
+          K=${{ needs.plan.outputs.hikaye }}; cd yumurta/engine
+          node render.mjs $K --from=${{ matrix.s.from }} --to=${{ matrix.s.to }} --crf=18 --name=short${{ matrix.s.i }}
+          mkdir -p ../../sh && mv ../stories/$K/out/short*.mp4 ../../sh/
+      - uses: actions/upload-artifact@v4
+        with: { name: 'short-${{ matrix.s.i }}', path: sh/, retention-days: 7 }
+  birlestir:
+    needs: [plan, render, short]
+    if: ${{ !cancelled() && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { path: parca, pattern: parca-*, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: mix, path: mix }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: sh, pattern: short-*, merge-multiple: true }
+      - name: Birleştir, sesi ekle, kapak
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          K=${{ needs.plan.outputs.hikaye }}; D=yumurta/stories/$K
+          cd parca && ls p*.mp4 | sort | sed "s#^#file '#; s#\$#'#" > list.txt && ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4 && cd ..
+          ffmpeg -v error -y -i parca/video.mp4 -i mix/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
+          KT=$(node yumurta/plan.mjs $K 1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).kapak))")
+          ffmpeg -v error -y -ss $KT -i final.mp4 -frames:v 1 -q:v 2 kapak.jpg
+          mkdir -p $D/onizleme && ffmpeg -v error -y -i final.mp4 -vf "fps=1/15,scale=320:-1,tile=6x5" -frames:v 1 $D/onizleme/kare.jpg
+          ffmpeg -v error -y -i final.mp4 -vf scale=-2:360 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k $D/onizleme/uzun.mp4
+          for f in sh/short*.mp4; do [ -f "$f" ] && ffmpeg -v error -y -i $f -vf scale=360:-2 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k $D/onizleme/$(basename $f); done; true
+      - name: YouTube
+        if: ${{ !contains(github.event.head_commit.message, 'test') }}
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          K=${{ needs.plan.outputs.hikaye }}
+          node yumurta/uzun-yukle.mjs $K uzun final.mp4
+          for f in $(ls sh/short*.mp4 2>/dev/null | sort); do i=$(basename $f .mp4 | tr -dc '0-9'); node yumurta/uzun-yukle.mjs $K short $i $f || true; done
+      - name: Kaydet
+        run: |
+          K=${{ needs.plan.outputs.hikaye }}
+          git config user.name "gundem-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --cached yumurta/stories/$K/uzun.istek || true; rm -f yumurta/stories/$K/uzun.istek
+          git add -A yumurta/stories/$K
+          git diff --cached --quiet || (git commit -q -m "Yumurta stili: $K uzun video + Short'lar" && (git push || (git pull --rebase && git push)))

@@ -25,6 +25,8 @@ export function wordTimes(words, sections = []) {
   W.sec = id => { const s = sections.find(s => s.id === id); if (!s) throw new Error('section ' + id); return words[s.word].start; };
   W.secEnd = id => { const i = sections.findIndex(s => s.id === id); return i + 1 < sections.length ? words[sections[i + 1].word].start : words[words.length - 1].end + .5; };
   // n-th word of a section (0-based): unambiguous cues inside long scripts
+  // first match of a word inside a section (from the section's start)
+  W.in = (id, w, n = 1) => { const s = sections.findIndex(x => x.id === id), a = sections[s].word, b = s + 1 < sections.length ? sections[s + 1].word : words.length; let k = 0; for (let i = a; i < b; i++) if (norm(words[i].word) === norm(w) && ++k === n) return words[i].start; throw new Error('word ' + w + ' not in ' + id); };
   W.at = (id, k) => { const s = sections.find(s => s.id === id); return words[s.word + k].start; };
   return W;
 }
@@ -209,7 +211,7 @@ export function tent({ r = 3, h = 2.4, roof = 2.2, a = '#c8282e', b = '#f2e6c8',
 export function tentInterior(scene, x0, { wall = '#b8323a', motif = '#e8b23e' } = {}) {
   const g = new THREE.Group(); g.position.x = x0; scene.add(g);
   const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const cg = c.getContext('2d');
-  cg.fillStyle = wall; cg.fillRect(0, 0, 2048, 512);
+  cg.fillStyle = wall; cg.fillRect(0, 0, 2048, 512); cg.fillStyle = 'rgba(40,10,30,.25)'; cg.fillRect(0, 0, 2048, 512);
   for (let i = 0; i < 16; i++) { const x = i * 128 + 64; cg.fillStyle = motif; cg.beginPath(); cg.moveTo(x, 90); cg.quadraticCurveTo(x + 52, 200, x, 420); cg.quadraticCurveTo(x - 52, 200, x, 90); cg.fill();
     cg.fillStyle = '#f2e6c8'; cg.beginPath(); cg.moveTo(x, 150); cg.quadraticCurveTo(x + 26, 230, x, 360); cg.quadraticCurveTo(x - 26, 230, x, 150); cg.fill(); }
   cg.fillStyle = '#2f5aa8'; cg.fillRect(0, 0, 2048, 40); cg.fillRect(0, 470, 2048, 42); cg.fillStyle = motif; cg.fillRect(0, 40, 2048, 10); cg.fillRect(0, 462, 2048, 8);
@@ -224,8 +226,8 @@ export function tentInterior(scene, x0, { wall = '#b8323a', motif = '#e8b23e' } 
   const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .7), new THREE.MeshBasicMaterial({ color: '#efe0b8' })); paper.rotation.x = -Math.PI / 2; paper.rotation.z = .2; paper.position.set(0, .56, -1.2); g.add(paper);
   for (const x of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 4.5, 8), flat('#e8b23e')); st.position.set(x * 3.4, 2.25, -3.9); g.add(st); }
   const L = new THREE.Group(); g.add(L);
-  L.add(new THREE.HemisphereLight('#ffe2c8', '#6a3a4a', 1.6));
-  const lamp = new THREE.PointLight('#ffb860', 30, 14, 1.4); lamp.position.set(0, 3.2, -1); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.003; L.add(lamp);
+  L.add(new THREE.HemisphereLight('#fff0e0', '#7a5a5a', 2.2));
+  const lamp = new THREE.PointLight('#ffc080', 12, 14, 1.4); lamp.position.set(0, 3.2, -1); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.003; L.add(lamp);
   const glass = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), new THREE.MeshBasicMaterial({ color: HDR(2.6, 1.8, .7) })); glass.position.copy(lamp.position); g.add(glass);
   const sun = new THREE.DirectionalLight('#ffd8a0', 1.2); sun.position.set(x0 + 4, 8, 6); sun.target.position.set(x0, 0, -1); L.add(sun); L.add(sun.target);
   shadows(g); w.receiveShadow = true;
@@ -257,7 +259,7 @@ export function throneRoom(scene, x0, { banner = '#c8282e', emblem = '#f2e6c8' }
   const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
   for (const x of [-3.2, 3.2]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.8), new THREE.MeshLambertMaterial({ map: bt, side: THREE.DoubleSide })); b.position.set(x, 5.5, -8.95); g.add(b); }
   const L = new THREE.Group(); g.add(L);
-  L.add(new THREE.HemisphereLight('#d8dcff', '#5a5070', 1.9));
+  L.add(new THREE.HemisphereLight('#e4e6ff', '#7a7090', 3.0));
   const sun = new THREE.DirectionalLight('#fff0d0', 2.6); sun.position.set(x0 - 20, 14, 2); sun.target.position.set(x0, 0, -2); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 60 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
   L.add(sun); L.add(sun.target);
