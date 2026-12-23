@@ -185,7 +185,7 @@ const SIM_MEK = { makas: 'makas', pres: 'hidrolik pres', disli: 'iki dişli çar
 async function planSim() {
   const hist = readJSON(HIST, []), sims = hist.filter(h => h.style === 'sim'), n = sims.length, keys = Object.keys(SIM_MEK);
   const mek = keys[n % 3], arena = SIM_AREN[(n + Math.floor(n / 3)) % 3], palet = SIM_PAL[n % 5];
-  const tur = env.SIM_TUR || (sims[0]?.tur === 'psikolojik' ? 'duygusal' : 'psikolojik'), recent = sims.slice(0, 40).map(h => h.title).filter(Boolean);
+  const tur = 'psikolojik' /* 23 Aralık kullanıcı isteği: duygusal içerik yok */, recent = sims.slice(0, 40).map(h => h.title).filter(Boolean);
   log('Akşam sıkıştırma videosu:', mek, arena, palet, '· tür:', tur);
   const prompt = `YouTube Shorts için Türkçe, yumuşak bir kadın sesinin okuyacağı bir "iç ses" anlatımı yaz.
 GÖRÜNTÜ: Karanlık, parlak çizgili bir arenada TEK bir top var. Ortadaki makine (${SIM_MEK[mek]}) topu sıkıştırdıkça top çoğalıyor; her sıkışmada daha çok top oluyor, sonunda yüzlerce top arenayı dolduruyor ve arena patlıyor. Görüntüde hiç yazı yok, sadece senin cümlelerin altyazı olarak görünecek.
@@ -204,8 +204,8 @@ Sadece şu JSON'u döndür: {"baslik":"kısa konu başlığı","tur":"${tur}","c
     catch (e) { err = e; log('Anlatım denemesi başarısız:', e.message); await page.waitForTimeout(5000); }
   }
   if (!m) { log('Gemini anlatım yazamadı, hazır metinlerden:', err?.message);
-    const ready = readJSON(path.join(ROOT, 'sim/metinler.json'), []); m = ready.find(x => !recent.includes(x.baslik)) || ready[n % ready.length];
-    m = { ...m, yt_title: m.baslik, yt_desc: m.cumleler.slice(0, 2).join(' '), hashtags: ['#shorts', '#psikoloji', '#duygusal', '#motivasyon', '#simülasyon'] }; }
+    const ready = readJSON(path.join(ROOT, 'sim/metinler.json'), []); const rp = ready.filter(x => x.tur !== 'duygusal'); m = rp.find(x => !recent.includes(x.baslik)) || rp[n % rp.length];
+    m = { ...m, yt_title: m.baslik, yt_desc: m.cumleler.slice(0, 2).join(' '), hashtags: ['#shorts', '#psikoloji', '#zihin', '#motivasyon', '#simülasyon'] }; }
   const story = { kind: 'sim', title: m.baslik, hook: m.cumleler[0], yt_title: m.yt_title || m.baslik, yt_desc: m.yt_desc, hashtags: m.hashtags || ['#shorts'] };
   fs.writeFileSync(PLAN, JSON.stringify({ date: today, style: 'sim', format: 'sim', spec: `${mek}:${arena}:${palet}:${SIM_MULT[mek]}:auto:46`, mek, tur: m.tur || tur, source: { id: `sim-${today}-${SLOT}`, title: m.baslik }, theme: m.baslik, metin: { baslik: m.baslik, tur: m.tur || tur, cumleler: m.cumleler }, story }, null, 1));
   log('Anlatım hazır:', m.baslik, '·', m.cumleler.length, 'cümle');
@@ -316,6 +316,8 @@ async function renderMp4(file) {
   const wav = path.join(OUT, 'ses.wav');
   fs.writeFileSync(wav, Buffer.from(await page.evaluate(() => GA.mixWav()), 'base64'));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-i', wav,
+    // 23 Aralık: boyalı film görünümü (yüzeyler yumuşar, kenarlar korunur, hafif gren ve vinyet): bilgisayar çizimi hissini azaltır. Kapatmak için GORUNUM=duz
+    ...(env.GORUNUM === 'duz' ? [] : ['-vf', 'bilateral=sigmaS=5:sigmaR=0.07,eq=saturation=1.07:contrast=1.04:gamma=0.98,vignette=PI/5,noise=alls=5:allf=t']),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', String(fps), '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg hata kodu ' + c)) : res()));
   const t0 = Date.now();
