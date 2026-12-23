@@ -42,3 +42,9 @@ description: Kanalın izlenme, abone ve para kazanma (YouTube Partner Programı)
 - Türkçe Shorts'ta en hızlı yükselenler: komedi skeçleri, çocuk/aile anları, futbol, animasyonlu dini kıssalar (1 bin aboneli kanal 10 milyon), Roblox hikâyeleri. Kanalın nişine en yakın olanı animasyonlu tarih/kıssa hikâyesi.
 - En büyük kaldıraç: İngilizce. Aynı videoların İngilizce sürümü ayrı bir kanalda (dilleri aynı kanalda karıştırmak algoritmayı bozar). Bunun için kullanıcının ikinci kanal açıp yetki vermesi gerekir.
 - YouTube "inauthentic content" kuralı (Temmuz 2026 açıklaması): yapay zekâ serbest, ama şablonla seri üretilmiş, birbirinin neredeyse aynısı videolar kanal düzeyinde para kazanmadan çıkarılır. Her videoda farklı konu, farklı anlatım, gerçek bilgi şart. Gerçekçi (insan/olay sanılabilecek) yapay görüntülerde "değiştirilmiş içerik" etiketi işaretlenir; çizgi/3D animasyonda gerekmez.
+
+## 23 Aralık kanal denetimi (vidIQ audit)
+- Kimlik karmaşası: kanal adı "DÜŞÜNCE EVİ" ve eski videolar psikoloji/motivasyon; YouTube kanalı hâlâ o nişte sınıflandırıyor, ama yüklemeler 3D yapım/kazı. Algoritma doğru izleyiciyi bulamıyor, abonelik oranı ~0 (1.000 izlenmede 0-1 abone). Çözüm: kanal adı/açıklaması/banner 3D yapım-kazı nişine göre değişmeli (upload yetkisiyle yapılamaz, kullanıcı Studio'dan yapar) ve psikoloji (sim) videoları bu kimliği bulandırıyor (son sim: 90 izlenme, 0,2x).
+- Tutma eğrisi (gökdelen): %10'da %98, %25'te %41, %50'de %24. Kayıp 5.-12. saniyede, kancadan hemen sonra. 2.-3. adımlarda merak boşluğu kuralı anlatım istemlerine eklendi.
+- Trafik: Shorts akışı %96. Arama %2,5. İzleyici: 25-44 yaş %56, 13-17 %21.
+- En iyi örnek: "Çöl Evinin Altına Gizli Sera" %73 izlenme oranı, 40 sn ortalama. Kazı formatı kanalın en güçlü formatı.
