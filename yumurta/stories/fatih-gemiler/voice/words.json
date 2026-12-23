@@ -1,0 +1,435 @@
+{
+ "words": [
+  {
+   "word": "Fatih,",
+   "start": 0.0,
+   "end": 0.86
+  },
+  {
+   "word": "Haliç'e",
+   "start": 0.86,
+   "end": 1.2
+  },
+  {
+   "word": "giremeyen",
+   "start": 1.2,
+   "end": 1.72
+  },
+  {
+   "word": "gemilerini",
+   "start": 1.72,
+   "end": 2.26
+  },
+  {
+   "word": "bir",
+   "start": 2.26,
+   "end": 2.54
+  },
+  {
+   "word": "gecede",
+   "start": 2.54,
+   "end": 2.86
+  },
+  {
+   "word": "tepenin",
+   "start": 2.86,
+   "end": 3.34
+  },
+  {
+   "word": "üstünden",
+   "start": 3.34,
+   "end": 3.76
+  },
+  {
+   "word": "yürüttü.",
+   "start": 3.76,
+   "end": 4.28
+  },
+  {
+   "word": "Bakın,",
+   "start": 4.68,
+   "end": 5.12
+  },
+  {
+   "word": "Bizans",
+   "start": 5.12,
+   "end": 5.54
+  },
+  {
+   "word": "Haliç'in",
+   "start": 5.54,
+   "end": 5.85
+  },
+  {
+   "word": "ağzına",
+   "start": 5.85,
+   "end": 6.16
+  },
+  {
+   "word": "kalın",
+   "start": 6.16,
+   "end": 6.5
+  },
+  {
+   "word": "bir",
+   "start": 6.5,
+   "end": 6.64
+  },
+  {
+   "word": "demir",
+   "start": 6.64,
+   "end": 6.92
+  },
+  {
+   "word": "zincir",
+   "start": 6.92,
+   "end": 7.26
+  },
+  {
+   "word": "germişti",
+   "start": 7.26,
+   "end": 7.76
+  },
+  {
+   "word": "ve",
+   "start": 7.76,
+   "end": 8.04
+  },
+  {
+   "word": "hiçbir",
+   "start": 8.04,
+   "end": 8.4
+  },
+  {
+   "word": "gemi",
+   "start": 8.4,
+   "end": 8.7
+  },
+  {
+   "word": "içeri",
+   "start": 8.7,
+   "end": 8.98
+  },
+  {
+   "word": "giremiyordu.",
+   "start": 8.98,
+   "end": 9.74
+  },
+  {
+   "word": "Surlardaki",
+   "start": 10.06,
+   "end": 10.64
+  },
+  {
+   "word": "askerler",
+   "start": 10.64,
+   "end": 11.18
+  },
+  {
+   "word": "gülüyor:",
+   "start": 11.18,
+   "end": 11.88
+  },
+  {
+   "word": "\"Zincir",
+   "start": 11.88,
+   "end": 12.34
+  },
+  {
+   "word": "yerinde",
+   "start": 12.34,
+   "end": 12.68
+  },
+  {
+   "word": "durdukça,",
+   "start": 12.68,
+   "end": 13.2
+  },
+  {
+   "word": "Haliç",
+   "start": 13.2,
+   "end": 13.64
+  },
+  {
+   "word": "bizim.\"",
+   "start": 13.64,
+   "end": 14.06
+  },
+  {
+   "word": "Ama",
+   "start": 14.32,
+   "end": 14.48
+  },
+  {
+   "word": "Fatih",
+   "start": 14.48,
+   "end": 14.94
+  },
+  {
+   "word": "denizden",
+   "start": 14.94,
+   "end": 15.44
+  },
+  {
+   "word": "değil,",
+   "start": 15.44,
+   "end": 15.88
+  },
+  {
+   "word": "karadan",
+   "start": 15.88,
+   "end": 16.24
+  },
+  {
+   "word": "gidiyor.",
+   "start": 16.24,
+   "end": 16.76
+  },
+  {
+   "word": "Galata'nın",
+   "start": 17.08,
+   "end": 17.46
+  },
+  {
+   "word": "arkasındaki",
+   "start": 17.46,
+   "end": 18.06
+  },
+  {
+   "word": "tepeye",
+   "start": 18.06,
+   "end": 18.42
+  },
+  {
+   "word": "kalın",
+   "start": 18.42,
+   "end": 18.76
+  },
+  {
+   "word": "kütükler",
+   "start": 18.76,
+   "end": 19.22
+  },
+  {
+   "word": "diziliyor",
+   "start": 19.22,
+   "end": 19.62
+  },
+  {
+   "word": "ve",
+   "start": 19.62,
+   "end": 19.98
+  },
+  {
+   "word": "hepsi",
+   "start": 19.98,
+   "end": 20.44
+  },
+  {
+   "word": "yağla",
+   "start": 20.44,
+   "end": 20.76
+  },
+  {
+   "word": "kayganlaştırılıyor.",
+   "start": 20.76,
+   "end": 21.96
+  },
+  {
+   "word": "Gemiler",
+   "start": 22.18,
+   "end": 22.52
+  },
+  {
+   "word": "bu",
+   "start": 22.52,
+   "end": 22.68
+  },
+  {
+   "word": "kütüklerin",
+   "start": 22.68,
+   "end": 23.1
+  },
+  {
+   "word": "üstüne",
+   "start": 23.1,
+   "end": 23.44
+  },
+  {
+   "word": "çekiliyor,",
+   "start": 23.44,
+   "end": 24.18
+  },
+  {
+   "word": "öküzler",
+   "start": 24.18,
+   "end": 24.72
+  },
+  {
+   "word": "ve",
+   "start": 24.72,
+   "end": 24.84
+  },
+  {
+   "word": "askerler",
+   "start": 24.84,
+   "end": 25.38
+  },
+  {
+   "word": "halatlara",
+   "start": 25.38,
+   "end": 25.86
+  },
+  {
+   "word": "asılıyor.",
+   "start": 25.86,
+   "end": 26.46
+  },
+  {
+   "word": "Tıpkı",
+   "start": 26.68,
+   "end": 27.02
+  },
+  {
+   "word": "ağır",
+   "start": 27.02,
+   "end": 27.32
+  },
+  {
+   "word": "bir",
+   "start": 27.32,
+   "end": 27.46
+  },
+  {
+   "word": "dolabı",
+   "start": 27.46,
+   "end": 27.8
+  },
+  {
+   "word": "altına",
+   "start": 27.8,
+   "end": 28.24
+  },
+  {
+   "word": "oklava",
+   "start": 28.3,
+   "end": 28.62
+  },
+  {
+   "word": "koyup",
+   "start": 28.62,
+   "end": 28.92
+  },
+  {
+   "word": "yuvarlamak",
+   "start": 28.92,
+   "end": 29.46
+  },
+  {
+   "word": "gibi.",
+   "start": 29.46,
+   "end": 29.8
+  },
+  {
+   "word": "Sabah",
+   "start": 30.12,
+   "end": 30.38
+  },
+  {
+   "word": "olunca",
+   "start": 30.38,
+   "end": 30.72
+  },
+  {
+   "word": "Bizanslılar",
+   "start": 30.72,
+   "end": 31.4
+  },
+  {
+   "word": "gözlerine",
+   "start": 31.4,
+   "end": 31.94
+  },
+  {
+   "word": "inanamıyor.",
+   "start": 32.08,
+   "end": 32.86
+  },
+  {
+   "word": "Yetmişe",
+   "start": 32.86,
+   "end": 33.38
+  },
+  {
+   "word": "yakın",
+   "start": 33.38,
+   "end": 33.68
+  },
+  {
+   "word": "gemi",
+   "start": 33.68,
+   "end": 33.96
+  },
+  {
+   "word": "Haliç'in",
+   "start": 34.02,
+   "end": 34.4
+  },
+  {
+   "word": "içinde,",
+   "start": 34.4,
+   "end": 34.92
+  },
+  {
+   "word": "zincirin",
+   "start": 34.92,
+   "end": 35.34
+  },
+  {
+   "word": "arkasında",
+   "start": 35.34,
+   "end": 35.82
+  },
+  {
+   "word": "duruyor.",
+   "start": 35.96,
+   "end": 36.38
+  },
+  {
+   "word": "Yani",
+   "start": 36.38,
+   "end": 36.84
+  },
+  {
+   "word": "zincir",
+   "start": 36.84,
+   "end": 37.3
+  },
+  {
+   "word": "hiç",
+   "start": 37.3,
+   "end": 37.5
+  },
+  {
+   "word": "kırılmadı.",
+   "start": 37.5,
+   "end": 38.14
+  },
+  {
+   "word": "Sadece",
+   "start": 38.3,
+   "end": 38.68
+  },
+  {
+   "word": "etrafından",
+   "start": 38.68,
+   "end": 39.32
+  },
+  {
+   "word": "dolaşıldı.",
+   "start": 39.32,
+   "end": 40.04
+  }
+ ],
+ "duration": 40.054
+}
