@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "date": "2026-12-25",
+  "slot": "sabah",
+  "tag": "onay-2026-12-25-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-25",
+   "slot": "sabah",
+   "sen": "sarnic",
+   "mekan": "ev",
+   "tohum": 132,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Evinin altına Yerebatan gibi sütunlu bir su sarnıcı kazmak (Bahçeli ev)",
+   "sourceId": "kazi-2026-12-25-sarnic",
+   "source": "Sütunlu sarnıç · Bahçeli ev",
+   "title": "Evinin Altına Su Sarnıcı",
+   "hook": "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-25",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-25-sarnic",
+    "title": "Sütunlu sarnıç · Bahçeli ev"
+   },
+   "theme": "Evinin altına Yerebatan gibi sütunlu bir su sarnıcı kazmak (Bahçeli ev)",
+   "kazi": {
+    "sen": "sarnic",
+    "mekan": "ev",
+    "tohum": 132,
+    "metinler": [
+     "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
+     "Dibinde geniş bir oda oyarsın ama tavan tehlikelidir.",
+     "Tek parça tavan çöker, bu yüzden sağlam sütunlar bırakırsın.",
+     "Sütunların etrafını kazıp devasa bir havuz tabanı oluşturursun.",
+     "Bütün yapıyı su sızdırmaz özel taşlarla örersin.",
+     "Gizli kanallardan akan yağmur suyu sarnıcı yavaşça doldurur.",
+     "Sütunlar arasına yaktığın kandiller suyu büyüleyici şekilde parlatır.",
+     "Hava bacası açıp serin suları kovayla yukarı çekersin.",
+     "Yerebatan Sarnıcında 336 sütun var, senin sarnıcın kaç metreküp su alır?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "huzur"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Evinin Altına Su Sarnıcı",
+    "hook": "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
+    "metinSon": "Yerebatan Sarnıcında 336 sütun var, senin sarnıcın kaç metreküp su alır?",
+    "yt_title": "Bahçendeki Çukur Nasıl Yerebatan Sarnıcına Dönüşür?",
+    "yt_desc": "Evinin bahçesinin altına devasa bir su sarnıcı kazarak gizli bir yeraltı dünyası inşa ettik. Sen suyunu nerede saklardın?",
+    "hashtags": [
+     "#shorts",
+     "#sarnıç",
+     "#yerebatan",
+     "#mimar",
+     "#tarih",
+     "#keşfet"
+    ]
+   }
+  }
+ }
+]
