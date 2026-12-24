@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-24",
+  "slot": "dongu",
+  "spec": "kule:turkuaz_amber:merkez:8:27:-0.13",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "sourceId": "dongu-2026-12-24",
+  "source": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "title": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "hook": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/LxnetDaA7Ww",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-24",
   "slot": "aksam",
   "spec": "makas:kare:lav:3:auto:46",
   "mek": "makas",
