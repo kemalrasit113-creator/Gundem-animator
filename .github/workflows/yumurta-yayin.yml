@@ -1,0 +1,32 @@
+name: Yumurta stili - onaylanan uzun videoyu yayınla
+# Onaydan sonra: yumurta-uzun çalışmasının "teslim" çıktısını (uzun video, kapak, Short'lar) indirip YouTube'a yükler.
+on:
+  workflow_dispatch:
+    inputs:
+      hikaye: { description: 'yumurta/stories altındaki klasör', required: true }
+      run_id: { description: 'yumurta-uzun çalışmasının numarası', required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: teslim, path: teslim, run-id: '${{ github.event.inputs.run_id }}', github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: YouTube
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          K=${{ github.event.inputs.hikaye }}
+          node yumurta/uzun-yukle.mjs $K uzun teslim/final.mp4
+          for f in $(ls teslim/short*.mp4 2>/dev/null | sort); do i=$(basename $f .mp4 | tr -dc '0-9'); node yumurta/uzun-yukle.mjs $K short $i $f || true; done
+      - run: |
+          git config user.name "gundem-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A yumurta/stories/${{ github.event.inputs.hikaye }}
+          git diff --cached --quiet || (git commit -q -m "Yumurta stili: ${{ github.event.inputs.hikaye }} yayınlandı" && (git push || (git pull --rebase && git push)))

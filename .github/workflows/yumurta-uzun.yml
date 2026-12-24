@@ -111,16 +111,18 @@ jobs:
           KT=$(node yumurta/plan.mjs $K 1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).kapak))")
           ffmpeg -v error -y -ss $KT -i final.mp4 -frames:v 1 -q:v 2 kapak.jpg
           mkdir -p $D/onizleme && ffmpeg -v error -y -i final.mp4 -vf "fps=1/15,scale=320:-1,tile=6x5" -frames:v 1 $D/onizleme/kare.jpg
-          ffmpeg -v error -y -i final.mp4 -vf scale=-2:360 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k $D/onizleme/uzun.mp4
-          for f in sh/short*.mp4; do [ -f "$f" ] && ffmpeg -v error -y -i $f -vf scale=360:-2 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k $D/onizleme/$(basename $f); done; true
-      - name: YouTube
-        if: ${{ !contains(github.event.head_commit.message, 'test') }}
+          mkdir -p teslim && cp final.mp4 kapak.jpg teslim/ && cp sh/short*.mp4 teslim/ 2>/dev/null; true
+          ffmpeg -v error -y -i final.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 128k teslim/onizleme-uzun.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: teslim, path: teslim/, retention-days: 14 }
+      - name: YouTube (yalnızca uzun.istek 'yukle' içeriyorsa; yoksa onay bekler, yumurta-yayin.yml ile yüklenir)
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           K=${{ needs.plan.outputs.hikaye }}
+          grep -qi yukle yumurta/stories/$K/uzun.istek || { echo "Onay bekleniyor: yükleme atlandı"; exit 0; }
           node yumurta/uzun-yukle.mjs $K uzun final.mp4
           for f in $(ls sh/short*.mp4 2>/dev/null | sort); do i=$(basename $f .mp4 | tr -dc '0-9'); node yumurta/uzun-yukle.mjs $K short $i $f || true; done
       - name: Kaydet
