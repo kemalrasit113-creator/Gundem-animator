@@ -224,7 +224,7 @@ function buildShots() {
   sh(I('giris', 'zincirlerle') - .1, 'field', [[-8, 1.0, 23.8], [4, .7, 26.3], 42], (t) => army(t, {}), { to: [[-4, 1.0, 23.8], [8, .7, 26.3], 42], weather: 'rain' });
   sh(I('giris', 'bilerek') - .1, 'field', [[20, 14, -14], [0, 0, 18], 50], (t) => army(t, { retreat: lin(t, I('giris', 'bilerek'), I('giris', 'kazanan')) }), { weather: 'rain' });
   sh(I('giris', 'kazanan') - .1, 'tent', [[X.tent - .2, 1.9, 1.6], [X.tent - .9, 1.9, -2.4], 40], (t) => tentScene(t, { kExpr: 'focused', iShow: false }), { to: [[X.tent - .5, 2.0, .8], [X.tent - 1.0, 2.0, -2.4], 36] });
-  sh(I('giris', 'Hazırsan') - .1, 'field', [[0, 8, 90], [0, 1, 20], 50], (t) => army(t, {}), { to: [[0, 14, 96], [0, 0, 10], 50], weather: 'rain', title: 1 });
+  sh(I('giris', 'Hazırsan') - .1, 'field', [[0, 24, 100], [0, 0, 12], 50], (t) => army(t, {}), { to: [[0, 28, 104], [0, 0, 8], 50], weather: 'rain', title: 1 });
   // ---- kanuni
   sh(I('kanuni', 'Önce') - .1, 'tent', [[X.tent + 2.6, 1.7, 2.6], [X.tent - .5, 1.6, -2.2], 46], (t) => tentScene(t, { kExpr: 'proud', iShow: false }), { to: [[X.tent + 1.4, 1.8, 1.4], [X.tent - .9, 1.9, -2.4], 40] });
   sh(I('kanuni', 'Biz') - .1, 'tent', [[X.tent - .9, 2.0, .2], [X.tent - 1.0, 2.0, -2.4], 34], (t) => tentScene(t, { kExpr: 'smile', iShow: false }));
@@ -249,7 +249,7 @@ function buildShots() {
   sh(I('yol', 'Osmanlı', 2) - .1, 'bridge', [[BX + 18, 7, 14], [BX, 0, -2], 46], (t) => bridgeScene(t, { built: ramp(t, I('yol', 'Osmanlı', 2), I('yol', 'Ordu') - .3) }), { to: [[BX + 14, 6, 6], [BX, 0, -2], 44], weather: 'day' });
   sh(I('yol', 'Ordu') - .1, 'bridge', [[BX - 9, 2.4, 24], [BX, 1.2, 8], 48], (t) => bridgeScene(t, { built: 1, cross: lin(t, I('yol', 'Ordu') - .5, I('yol', 'ardından') + .2) }), { weather: 'day' });
   sh(I('yol', 'ardından') - .1, 'bridge', [[BX + 30, 9, 26], [BX, 0, 0], 46], (t) => bridgeScene(t, { built: 1, cross: 1, broken: ramp(t, I('yol', 'yıkıldı.') - .4, I('yol', 'Yani') + .3) }), { weather: 'day' });
-  sh(I('yol', 'Yani') - .1, 'bridge', [[BX - 2, 3.4, 31.5], [BX, 2.8, 26], 38], (t) => bridgeScene(t, { built: 1, cross: 1, broken: 1, hero: 1 }), { to: [[BX - 1.4, 3.3, 30.5], [BX, 2.9, 26], 34], weather: 'day' });
+  sh(I('yol', 'Yani') - .1, 'bridge', [[BX - 2, 3.4, 43], [BX, 2.9, 37.4], 40], (t) => bridgeScene(t, { built: 1, cross: 1, broken: 1, hero: 1 }), { to: [[BX - 1.4, 3.3, 42], [BX, 3.0, 37.4], 36], weather: 'day' });
   // ---- ova
   sh(I('ova', 'Ve') - .1, 'field', [[-42, 13, 38], [0, 0, -14], 50], (t) => army(t, {}), { to: [[-30, 15, 44], [0, 0, -14], 50], weather: 'rain' });
   sh(I('ova', 'Ama') - .1, 'field', [[-20, 3.5, -8], [-24, 0, -16], 46], (t) => army(t, {}), { to: [[-21, 2.6, -10], [-24, 0, -16], 44], weather: 'rain' });
@@ -278,16 +278,16 @@ function buildShots() {
   sh(I('savas', 'Ve', 2) - .1, 'field', [[kan[0] + 4, kan[1] + 3.5, kan[2] - 6], [0, 0, 10], 48], (t) => army(t, { knightsZ: 6, retreat: 1, stuck: 1, kanuni: 1, fire: 1 }), { to: [[kan[0] + 6, kan[1] + 6, kan[2] - 4], [0, 0, 6], 48], weather: 'rain' });
   // ---- layos
   const SX = X.stream;
-  sh(I('layos', 'Peki') - .1, 'field', [[-44, 2.4, -63], [-50, 1.6, -73], 46], (t) => army(t, { gone: 1, flee: lin(t, I('layos', 'Peki'), I('layos', 'Yolu') + .2) }), { weather: 'rain' });
+  sh(I('layos', 'Peki') - .1, 'field', [[-14, 7, -48], [-28, 1, -70], 50], (t) => army(t, { gone: 1, flee: lin(t, I('layos', 'Peki'), I('layos', 'Yolu') + .2) }), { weather: 'rain' });
   sh(I('layos', 'Yolu') - .1, 'stream', [[SX + 7, 1.8, 4], [SX, .2, -7], 46], (t) => streamScene(t, { ride: lin(t, I('layos', 'Yolu'), I('layos', 'Atı') + .2) }), { weather: 'rain' });
   sh(I('layos', 'Atı') - .1, 'stream', [[SX + 5, .4, 3.5], [SX, -.4, -3.2], 44], (t) => streamScene(t, { ride: 1, slip: lin(t, I('layos', 'kaydı'), I('layos', 'suya') + .1) }), { weather: 'rain' });
   sh(I('layos', 'Üstündeki') - .1, 'stream', [[SX - 3, .4, 5.5], [SX, -1.2, 0], 42], (t) => crownFloat(t, I('layos', 'Üstündeki') - .1, 1), { to: [[SX - 1, .3, 4.8], [SX + 2.5, -1.3, 0], 40], weather: 'rain' });
   sh(I('layos', 'Haber') - .1, 'tent', [[X.tent + 2.2, 1.8, 2.2], [X.tent - .6, 1.6, -2.2], 44], (t) => tentScene(t, { kExpr: 'neutral', messenger: 1, iShow: true }));
-  sh(I('layos', 'Ona') - .1, 'tent', [[X.tent - .9, 2.0, .3], [X.tent - 1.0, 2.0, -2.4], 34], (t) => tentScene(t, { kExpr: 'worried', talk: 1, iShow: false }), { to: [[X.tent - .95, 2.0, -.2], [X.tent - 1.0, 2.0, -2.4], 30] });
+  sh(I('layos', 'Ona') - .1, 'tent', [[X.tent - .9, 1.75, .4], [X.tent - 1.0, 1.65, -2.4], 38], (t) => tentScene(t, { kExpr: 'worried', talk: 1, iShow: false }), { to: [[X.tent - .95, 1.75, -.1], [X.tent - 1.0, 1.65, -2.4], 34] });
   // ---- sonra
   sh(I('sonra', 'Mohaç\'tan') - .1, 'map', mapCam([19, 46.8], 3.6), (t) => mapDraw(t, { routes: [{ pts: ['Mohaç', 'Budin'], p: ramp(t, I('sonra', 'Mohaç\'tan') + .3, I('sonra', 'girdi.')) }], pulse: t > I('sonra', 'girdi.') - .3 ? 'Budin' : null }));
   sh(I('sonra', 'Krallık') - .1, 'map', mapCam([19, 47], 5.5), (t) => mapDraw(t, { routes: [{ pts: ['Mohaç', 'Budin'], p: 1 }], regions: [{ pts: HUN_E, color: '#2f7a5a', a: .45 * ramp(t, I('sonra', 'ikiye') - .2, I('sonra', 'ikiye') + .5) }, { pts: HUN_W, color: '#c8a040', a: .45 * ramp(t, I('sonra', 'ikiye') - .2, I('sonra', 'ikiye') + .5) }] }));
-  sh(I('sonra', 'Bu') - .1, 'field', [[-30, 10, 120], [0, 4, 60], 48], (t) => army(t, { kanuni: 1, march: 1 }), { to: [[-20, 12, 130], [0, 4, 60], 48], weather: 'dusk' });
+  sh(I('sonra', 'Bu') - .1, 'field', [[16, 4, -34], [0, 1.2, -8], 48], (t) => army(t, { gone: 1, march: I('sonra', 'Bu') }), { to: [[14, 5, -40], [0, 1.2, -12], 48], weather: 'dusk' });
   sh(I('sonra', 'Üç') - .1, 'map', mapCam([17.5, 47.8], 4), (t) => mapDraw(t, { routes: [{ pts: ['Mohaç', 'Budin', 'Viyana'], p: lerpN(.5, 1, ramp(t, I('sonra', 'Üç'), I('sonra', 'Viyana') + .3)) }], pulse: t > I('sonra', 'Viyana') - .2 ? 'Viyana' : null }));
   // ---- final
   sh(I('final', 'Yani') - .1, 'field', [[kan[0] - 6, kan[1] + 2.6, kan[2] - 7], [kan[0], kan[1] + 1.4, kan[2]], 44], (t) => army(t, { kanuni: 1, gone: 1 }), { to: [[kan[0] - 4, kan[1] + 2.2, kan[2] - 4.6], [kan[0], kan[1] + 1.6, kan[2]], 40], weather: 'dusk' });
@@ -336,7 +336,7 @@ function army(t, o) {
   }
   if (o.march) {                                                    // marching north-west into the dusk (after the battle)
     const R = rng(8);
-    for (let r = 0; r < 8; r++) for (let q = 0; q < 12; q++) { const x = -10 + q * 1.4 - t * .9 + (R() - .5) * .3, z = 52 - r * 1.6 - t * .5; dyn.ott.set(k++, x, G(x, z), z, { v: R() < .1 ? 4 : R() < .5 ? 0 : 1 }); }
+    const tm = t - o.march; for (let r = 0; r < 24; r++) for (let q = 0; q < 6; q++) { const x = -4 + q * 1.3 + (R() - .5) * .3, z = 14 - r * 1.6 - tm * 1.3; dyn.ott.set(k++, x, G(x, z), z, { v: R() < .1 ? 4 : R() < .5 ? 0 : 1 }); }
   }
   dyn.ott.hideFrom(k); dyn.ott.commit(); dyn.ott.show(k > 0); dyn.ott.mat.color.setRGB(...tint); dyn.ott.update(t);
   // Hungarians: knights on horses (3 rows) + infantry behind
@@ -381,7 +381,7 @@ function army(t, o) {
   // cannon fire: all at once on "ateşlendi"; muskets after
   const fT = W.in('savas', 'ateşlendi.'), hook = W.in('giris', 'sürmedi.');
   const fireAt = t < W.sec('kanuni') ? hook : fT;
-  dyn.fireT = fireAt - .05; dyn.fireEnd = fireAt + 14;
+  dyn.fireT = fireAt - .05; dyn.fireEnd = fireAt + (fireAt === hook ? 5 : 14);
   if (o.fire) dyn.flashes.forEach((f, i) => { const d = t - fireAt - (i % 5) * .03; f.visible = d > 0 && d < .25; f.scale.setScalar(3.4 * (1 - d / .3)); });
   if (o.muskets) { const mt = W.in('savas', 'patladı.'); /* the janissaries' volley: flashes along their front rank */
     dyn.flashes.forEach((f, i) => { const d = t - mt - (i % 7) * .025; if (d > 0 && d < .18) { f.visible = true; f.position.set(dyn.cannonX[i] + .6, G(dyn.cannonX[i], 30.4) + 1.3, 30.2); f.scale.setScalar(1.3); } }); }
@@ -425,13 +425,13 @@ function bridgeScene(t, o) {
   if (o.built >= 1) for (let i = 0; i < 180; i++) {
     const lane = (i % 3 - 1) * 1.0, s = -40 + (i / 3) * 1.3 + cr * 70 + (R() - .5) * .2;
     let x = lane, z = s, y;
-    if (z > 26) { x = lane + ((i * 7) % 15 - 7) * 1.4; z = 26 + ((i * 13) % 9) * 1.2 + (s - 26) * .1; }
+    if (z > 26) { x = lane + ((i * 7) % 15 - 7) * 1.4; z = 24 + ((i * 13) % 9) * 1.2; }
     if (o.broken && Math.abs(z) < 17) continue;
     y = Math.abs(z) < 16.5 ? .5 : dyn.bh(x, z);
     dyn.march.set(k++, x0 + x, y, z, { v: i % 11 === 0 ? 3 : i % 5 === 0 ? 2 : i % 2 });
   }
   dyn.march.hideFrom(k); dyn.march.commit(); dyn.march.show(k > 0); dyn.march.update(t); dyn.march.mat.color.setRGB(...tint);
-  if (o.hero) { put(cast.yen1, x0 - .3, dyn.bh(0, 26.2), 26.2, { expr: 'focused', look: -.2, lookY: .1, propR: 'musket', armR: [60, 40], armL: [40, 90] }); put(cast.yen2, x0 + 1.0, dyn.bh(1, 26.6), 26.6, { expr: 'angry', look: -.4, propR: 'musket', armR: [60, 40], armL: [40, 90] }); }
+  if (o.hero) { put(cast.yen1, x0 - .3, dyn.bh(0, 37.4), 37.4, { expr: 'focused', look: -.2, lookY: .1, propR: 'musket', armR: [60, 40], armL: [40, 90] }); put(cast.yen2, x0 + 1.0, dyn.bh(1, 37.8), 37.8, { expr: 'angry', look: -.4, propR: 'musket', armR: [60, 40], armL: [40, 90] }); }
 }
 function fishScene(t, a, b) {
   const x0 = X.fish, k = S(lin(t, a + .2, b - .1));
@@ -503,7 +503,7 @@ export function frame(t, ctx) {
   look.blur = cp.moving > .15 ? 12 : 0;
   look.flash = (dyn.flashes.some(f => f.visible) && where === 'field') ? .18 : 0;
   look.captions = !shot.title;
-  dyn.titleA = shot.title ? lin(t, shot.t + .1, shot.t + .6) : 0;
+  dyn.titleA = shot.title ? lin(t, shot.t + .05, shot.t + .3) : 0;
   dyn.endA = shot.end ? lin(t, DUR - 4, DUR - 3.4) : 0;
   return look;
 }
