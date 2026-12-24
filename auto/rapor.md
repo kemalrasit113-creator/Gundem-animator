@@ -1,18 +1,19 @@
-# 📊 Kanal raporu — 2026-12-23
+# 📊 Kanal raporu — 2026-12-24
 
 ## Para kazanma hedefi (YouTube Partner Programı)
 - Abone: **862 / 1.000** ▓▓▓▓▓▓▓▓▓░ %86.2
-- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **20.603 / 10.000.000** ░░░░░░░░░░ %0.21
-- Yüklenen video: 30 (son 90 gün: 30)
+- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **22.589 / 10.000.000** ░░░░░░░░░░ %0.23
+- Yüklenen video: 34 (son 90 gün: 34) · ⚠️ 1 video herkese açık değil
 - Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.
 
 ## Hangi tarz daha çok tutuyor? (son 30 gün)
 | Tarz | Video | Ortalama izlenme | Beğeni oranı |
 |---|---|---|---|
 | Çizgi film (gündem) | 0 | 0 | - |
-| 3D adım adım | 16 | 671 | 1.2% |
-| Sıkıştırma (akşam) | 6 | 281 | 0.7% |
-| 3D kesit (sabah) | 8 | 1.023 | 0.9% |
+| 3D adım adım | 17 | 685 | 1.1% |
+| Sıkıştırma (akşam) | 6 | 283 | 0.6% |
+| Döngü (gece) | 1 | 144 | 0.7% |
+| 3D kesit (sabah) | 9 | 1.011 | 0.9% |
 
 ## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)
 | Kanca | Video | Ortalama izlenme | Beğeni oranı |
@@ -31,21 +32,21 @@
 ## Hangi 3D kesit senaryosu daha çok tutuyor? (sabah, son 30 gün)
 | Senaryo | Video | Ortalama izlenme | Beğeni oranı |
 |---|---|---|---|
-| havuz | 1 | 1.165 | 0.6% |
-| maden | 1 | 873 | 0.7% |
-| sera | 1 | 1.023 | 1.1% |
-| kutuphane | 1 | 1.061 | 0.7% |
-| kiler | 1 | 1.047 | 0.7% |
-| sehir | 2 | 1.070 | 1.1% |
-| siginak | 1 | 878 | 1.1% |
+| havuz | 1 | 1.167 | 0.6% |
+| maden | 1 | 874 | 0.7% |
+| sera | 1 | 1.028 | 1.2% |
+| kutuphane | 1 | 1.063 | 0.7% |
+| kiler | 1 | 1.067 | 0.7% |
+| sehir | 2 | 1.081 | 1.2% |
+| siginak | 1 | 891 | 1.1% |
 
 ## En çok izlenen 5 video
-1. [Dereden Elektriğe](https://youtube.com/shorts/JdE-CxxUF38) — 1.567 izlenme · 3d
-2. [Evinin Altına Gizli Havuz](https://youtube.com/shorts/cZ8t7hzgdBo) — 1.165 izlenme · kazi
-3. [Evinin Altına Yeraltı Şehri](https://youtube.com/shorts/xuJ2mS_zwPA) — 1.107 izlenme · kazi
-4. [Evinin Altına Gizli Kütüphane](https://youtube.com/shorts/k_L_nU-Xxdk) — 1.061 izlenme · kazi
-5. [Dev Asma Köprü İnşaatı](https://youtube.com/shorts/UGqxq7SWxbo) — 1.057 izlenme · 3d
+1. [Dereden Elektriğe](https://youtube.com/shorts/JdE-CxxUF38) — 1.568 izlenme · 3d
+2. [Evinin Altına Gizli Havuz](https://youtube.com/shorts/cZ8t7hzgdBo) — 1.167 izlenme · kazi
+3. [Evinin Altına Yeraltı Şehri](https://youtube.com/shorts/xuJ2mS_zwPA) — 1.108 izlenme · kazi
+4. [Evinin Bahçesine Gizli Kiler](https://youtube.com/shorts/k-i0sltKTwo) — 1.067 izlenme · kazi
+5. [Evinin Altına Gizli Kütüphane](https://youtube.com/shorts/k_L_nU-Xxdk) — 1.063 izlenme · kazi
 
 ## Sistemin yarınki kararı
-- Sabah: **kazi (3D kesit)** · Öğlen: **3d** · Akşam: **3d** · Sıradaki kanca: **merak**
+- Sabah: **kazi (3D kesit)** · Öğlen: **3d** · Akşam: **sim** · Sıradaki kanca: **merak**
 - Kural: bir tarz 6+ videoda diğerinin 2,5 katı izlenirse iki saatte de o tarz yapılır. Kancalar önce hepsi denenir, sonra en iyi 3 kanca ağırlıklı kullanılır.

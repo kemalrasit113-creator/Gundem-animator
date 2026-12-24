@@ -1,44 +1,45 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-23-metro",
-  "title": "Gizli metro · Karlı dağ"
+  "id": "kazi-2026-12-24-hazine",
+  "title": "Hazine odası · Çöl"
  },
- "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Karlı dağ)",
+ "theme": "Yerin altına taş kapılı, iki katlı gizli bir hazine odası kazmak (Çöl)",
  "kazi": {
-  "sen": "metro",
-  "mekan": "kar",
-  "tohum": 5173,
+  "sen": "hazine",
+  "mekan": "col",
+  "tohum": 9176,
   "metinler": [
-   "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
-   "Kuyunun dibini genişleterek devasa ve uzun bir yolcu peronu oyarsın.",
-   "Peronun ucundan karanlığa doğru tünel açarken aniden tavan çöker.",
-   "Bu tehlikeyi önlemek için her iki metrede bir kalın kemer destekler yerleştirirsin.",
-   "Sağlamlaşan tüneli betonla, peronu ise göz alıcı parlak mermerlerle kaplarsın.",
-   "Hemen öbür yöne de bir tünel kazıp baştan sona çelik raylar döşersin.",
-   "Parlak lambaları yakıp banklar yerleştirir ve yüzeye dev bir hava bacası açarsın.",
-   "Ve sonunda karanlık tünelden gelen ilk vagon tam kütük evinin altında durur.",
-   "Dünyanın ilk metrosu 1863te Londra'da açıldı, peki senin gizli metron nereye giderdi?"
+   "çölün ortasındaki kerpiç evinin altında gizli bir kuyu kazarsın",
+   "kimse bilmiyor ki bu dar tünel derinliklere iniyor",
+   "mühendislik harikası kemerli tavan tonlarca toprağı taşıyor",
+   "duvarları sağlam taş bloklarıyla örüp güvenliği sağlarsın",
+   "antik kandilleri yakıp sandıkları ve küpleri dizersin",
+   "ama hırsız gelirse tüneli kapatan devasa taş kapı var",
+   "en değerli sırlar için gizli merdivenle bir kat daha inersin",
+   "altın paslanmaz ve binlerce yıl geçse de asla kararmaz",
+   "toprak altındaki hazineler ilk günkü gibi parlıyor sen ne saklardın"
   ],
   "ses": "Charon|onyx",
-  "muzik": "epik"
+  "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Karlı Dağdaki Gizli Metro",
-  "hook": "Karlı dağdaki kütük evinin altına kimse fark etmeden gizli bir dikey kuyu kazarsın.",
-  "metinSon": "Dünyanın ilk metrosu 1863te Londra'da açıldı, peki senin gizli metron nereye giderdi?",
-  "yt_title": "Karlı Dağdaki Evinin Altına Gizli Metro Kazarsan Ne Olur?",
-  "yt_desc": "Kütük evinin altına kendi gizli metro istasyonunu ve tünelini inşa ettik. Sence bu tren nereye varıyor?",
+  "title": "Çölün Altına Hazine Odası",
+  "hook": "çölün ortasındaki kerpiç evinin altında gizli bir kuyu kazarsın",
+  "metinSon": "toprak altındaki hazineler ilk günkü gibi parlıyor sen ne saklardın",
+  "yt_title": "Çöldeki Kerpiç Evin Altı Nasıl Hazine Odasına Dönüşür?",
+  "yt_desc": "Kızgın çöl güneşinin altında yerin metrelerce derinine gizli bir hazine odası inşa ettik. Sence buraya en çok ne saklanırdı?",
   "hashtags": [
    "#shorts",
-   "#metro",
+   "#çöl",
+   "#hazine",
    "#tünel",
-   "#keşfet",
-   "#mühendislik",
-   "#yeraltı"
+   "#mimari",
+   "#gizlioda",
+   "#altın"
   ]
  }
 }

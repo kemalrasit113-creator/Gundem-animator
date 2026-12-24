@@ -1,44 +1,503 @@
 {
- "date": "2026-12-22",
- "style": "sim",
- "format": "sim",
- "spec": "disli:altigen:neon:2.5:auto:46",
- "mek": "disli",
- "tur": "duygusal",
+ "date": "2026-12-23",
+ "style": "3d",
+ "format": "neolur",
  "source": {
-  "id": "sim-2026-12-22-aksam",
-  "title": "Unutulmayan Koku"
+  "id": "3d-2026-12-23-aksam",
+  "title": "Ya Dünya bir anda dönmeyi bıraksaydı?",
+  "trend": {
+   "id": "BoQJ7-Y1sS4",
+   "title": "What If You Dropped a Blue Whale in the Desert?",
+   "views": 11230622
+  }
  },
- "theme": "Unutulmayan Koku",
- "metin": {
-  "baslik": "Unutulmayan Koku",
-  "tur": "duygusal",
-  "cumleler": [
-   "Bazı akşamlar evden uzakta, burnuna ansızın o çok tanıdık koku gelir.",
-   "Çocukluğunun en güvenli odası, annenin omuz başı canlanır birden.",
-   "Dünyanın öbür ucunda olsan bile, o an içinde bir yer sızlar.",
-   "Çünkü bazı insanlar sadece insan değildir, bir yuvadır.",
-   "Gözlerini kapatır ve o eski mutfağın sesini duyarsın.",
-   "Zaman araya mesafeler koysa da, gerçek sevgi asla eksilmez.",
-   "Özlemek bazen insanın içindeki en sadık dostudur.",
-   "Yarın güneş yine aynı sıcaklıkla doğacak, unutma."
-  ]
- },
+ "theme": "Ya Dünya bir anda dönmeyi bıraksaydı?",
  "story": {
-  "kind": "sim",
-  "title": "Unutulmayan Koku",
-  "hook": "Bazı akşamlar evden uzakta, burnuna ansızın o çok tanıdık koku gelir.",
-  "yt_title": "Burnunuza gelen o koku...",
-  "yt_desc": "Uzaklardayken birden hissedilen o özlem hissi üzerine kısa ve içten bir yolculuk. Kalbinize dokunacak.",
+  "title": "Dünya Dönmeyi Bırakırsa Ne Olur?",
+  "hook": "Ya Dünya bir anda dönmeyi bıraksaydı?",
+  "outro": "Sen bu alacakaranlık kuşakta yaşayabilir miydin?",
+  "yt_title": "Ya Dünya Bir Anda Dönmeyi Bıraksaydı? (Bilimsel İnceleme)",
+  "yt_desc": "Dünya'nın aniden dönmeyi bırakması durumunda yaşanacak felaketler zincirini bilimsel gerçeklerle adım adım 3D olarak inceliyoruz.",
   "hashtags": [
    "#shorts",
-   "#özlem",
-   "#aile",
-   "#duygusal",
-   "#hüzün",
-   "#hayat",
-   "#anılar",
-   "#sevgi"
-  ]
+   "#bilim",
+   "#dünya",
+   "#uzay",
+   "#fizik",
+   "#ilginçbilgiler"
+  ],
+  "ortam": "uzay",
+  "parcalar": [
+   {
+    "id": "dunya",
+    "tip": "gezegen",
+    "poz": [
+     0,
+     0,
+     0
+    ],
+    "boy": [
+     20,
+     20,
+     20
+    ],
+    "malzeme": "bitki",
+    "renk": "#2b82c5",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": {
+     "tip": "don",
+     "eksen": "y",
+     "hiz": 0.2
+    }
+   },
+   {
+    "id": "gunes",
+    "tip": "yildiz",
+    "poz": [
+     50,
+     15,
+     -30
+    ],
+    "boy": [
+     12,
+     12,
+     12
+    ],
+    "malzeme": "isik",
+    "renk": "#ffaa00",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "uydu_iss",
+    "tip": "uydu",
+    "poz": [
+     -14,
+     10,
+     4
+    ],
+    "boy": [
+     2,
+     1.5,
+     2
+    ],
+    "malzeme": "celik",
+    "renk": "",
+    "don": [
+     0,
+     25,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   },
+   {
+    "id": "bina_savrulma",
+    "tip": "gokdelen",
+    "poz": [
+     4,
+     10.2,
+     2
+    ],
+    "boy": [
+     2,
+     6,
+     2
+    ],
+    "malzeme": "cam",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     45
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "ucak_ruzgar",
+    "tip": "ucak",
+    "poz": [
+     6,
+     12,
+     0
+    ],
+    "boy": [
+     3,
+     1,
+     3
+    ],
+    "malzeme": "metal",
+    "renk": "#ffffff",
+    "don": [
+     15,
+     0,
+     30
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   },
+   {
+    "id": "duman_firtina",
+    "tip": "duman",
+    "poz": [
+     0,
+     11,
+     0
+    ],
+    "boy": [
+     10,
+     6,
+     10
+    ],
+    "malzeme": "toprak",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "ates_atmosfer",
+    "tip": "ates",
+    "poz": [
+     8,
+     8,
+     2
+    ],
+    "boy": [
+     5,
+     5,
+     5
+    ],
+    "malzeme": "isik",
+    "renk": "#ff4400",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "okyanus_kutuplar",
+    "tip": "kure",
+    "poz": [
+     0,
+     0,
+     0
+    ],
+    "boy": [
+     21.5,
+     24,
+     21.5
+    ],
+    "malzeme": "su",
+    "renk": "#004488",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "manyetik_kalkan",
+    "tip": "kubbe",
+    "poz": [
+     0,
+     0,
+     0
+    ],
+    "boy": [
+     28,
+     28,
+     28
+    ],
+    "malzeme": "isik",
+    "renk": "#00ffff",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "col_tarafi",
+    "tip": "kubbe",
+    "poz": [
+     5,
+     0,
+     0
+    ],
+    "boy": [
+     20.2,
+     20.2,
+     10
+    ],
+    "malzeme": "kum",
+    "renk": "#e6a15c",
+    "don": [
+     0,
+     -90,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "buz_kutbu",
+    "tip": "kubbe",
+    "poz": [
+     -5,
+     0,
+     0
+    ],
+    "boy": [
+     20.2,
+     20.2,
+     10
+    ],
+    "malzeme": "kar",
+    "renk": "#ffffff",
+    "don": [
+     0,
+     90,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "yeni_sehir",
+    "tip": "ev",
+    "poz": [
+     0,
+     10.3,
+     0
+    ],
+    "boy": [
+     2,
+     2,
+     2
+    ],
+    "malzeme": "beton",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "siginak_insan",
+    "tip": "insan",
+    "poz": [
+     0.5,
+     11.3,
+     0.5
+    ],
+    "boy": [
+     0.8,
+     1.8,
+     0.8
+    ],
+    "malzeme": "plastik",
+    "renk": "#ff0000",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   }
+  ],
+  "scenes": [
+   {
+    "narration": "Şu an saatte 1670 kilometre hızla dönüyorsun.",
+    "ekle": [
+     "dunya",
+     "uydu_iss",
+     "gunes"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "genis",
+    "odak": "dunya",
+    "etiket": "1670 KM/S",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "dönüyorsun"
+    ]
+   },
+   {
+    "narration": "Fakat Dünya aniden dursaydı, sen durmazdın.",
+    "ekle": [
+     "bina_savrulma",
+     "ucak_ruzgar"
+    ],
+    "kaldir": [],
+    "hareket": [
+     {
+      "id": "ucak_ruzgar",
+      "tip": "git",
+      "hedef": [
+       -20,
+       15,
+       -5
+      ],
+      "eksen": "y",
+      "hiz": 1,
+      "sure": 0
+     }
+    ],
+    "kamera": "yakin",
+    "odak": "bina_savrulma",
+    "etiket": "EYLEMSİZLİK",
+    "efekt": "uyari",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "durmazdın"
+    ]
+   },
+   {
+    "narration": "Atmosfer dönmeye devam eder, dev fırtınalar kopardı.",
+    "ekle": [
+     "ates_atmosfer",
+     "duman_firtina"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "alcak",
+    "odak": "duman_firtina",
+    "etiket": "DEV FIRTINA",
+    "efekt": "basinc",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "dusun",
+    "vurgu": [
+     "fırtınalar"
+    ]
+   },
+   {
+    "narration": "Ama daha kötüsü var; okyanuslar kutuplara akardı.",
+    "ekle": [
+     "okyanus_kutuplar"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "ust",
+    "odak": "okyanus_kutuplar",
+    "etiket": "SU KAYMASI",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "okyanuslar"
+    ]
+   },
+   {
+    "narration": "Çekirdek durunca koruyucu manyetik kalkan çökerdi.",
+    "ekle": [
+     "manyetik_kalkan"
+    ],
+    "kaldir": [
+     "manyetik_kalkan"
+    ],
+    "hareket": [],
+    "kamera": "dron",
+    "odak": "dunya",
+    "etiket": "MANYETİK ÇÖKÜŞ",
+    "efekt": "uyari",
+    "zaman": "gece",
+    "isik": true,
+    "karakter": "dusun",
+    "vurgu": [
+     "manyetik"
+    ]
+   },
+   {
+    "narration": "Gündüz tarafı kavrulurken, gece tarafı buz tutardı.",
+    "ekle": [
+     "col_tarafi",
+     "buz_kutbu"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yan",
+    "odak": "dunya",
+    "etiket": "AŞIRI SICAK VE SOĞUK",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "dusun",
+    "vurgu": [
+     "kavrulurken",
+     "buz"
+    ]
+   },
+   {
+    "narration": "İnsanlık sadece iki bölge arasındaki çizgide yaşayabilirdi.",
+    "ekle": [
+     "yeni_sehir",
+     "siginak_insan"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "ic",
+    "odak": "yeni_sehir",
+    "etiket": "ALACAKARANLIK KUŞAĞI",
+    "efekt": "none",
+    "zaman": "aksam",
+    "isik": true,
+    "karakter": "basparmak",
+    "vurgu": [
+     "çizgide"
+    ]
+   }
+  ],
+  "dunya": "genel",
+  "kind": "3d",
+  "tone": "belgesel",
+  "fmt": "neolur"
  }
 }
