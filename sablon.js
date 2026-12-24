@@ -772,6 +772,62 @@ export const SABLON = {
       };
     }
   },
+  liman: {
+    ad: 'Konteyner limanı',
+    konu: 'Denizin kenarına dev bir konteyner limanı nasıl yapılır: denize çakılan beton kazıklar, üstüne dökülen rıhtım, raylar üstünde yürüyen dev gemi vinçleri, renk renk konteyner yığınları ve yüklenen ilk gemi',
+    yap(seed = 1) {
+      const r = rng(seed * 7121);
+      const L = 140 + Math.round(r() * 2) * 20, H = 34, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const kazik = []; for (let x = -L / 2 + 8; x <= L / 2 - 8; x += 16) for (const z of [3, 14, 25, 36, 47]) kazik.push(k(`kazik_${kazik.length + 1}`, 'silindir', [x, -4, z], [3, 7, 3], 'beton', { renk: '#d6d1c4', giris: 'yuksel' }));
+      const duba = k('malzeme_dubasi', 'gemi', [-L / 2 - 8, -1.5, -16], [34, 6, 11], 'boya', { renk: '#7d858e' });
+      const rihtim = k('rihtim', 'kutu', [0, -1, 26], [L, 4, 52], 'beton', { renk: '#a9a499' });
+      const kenar = k('rihtim_kenari', 'kutu', [0, 3, .8], [L, .3, 1.6], 'boya', { renk: '#e2b23a' });
+      const baba = []; for (let x = -L / 2 + 10; x <= L / 2 - 10; x += 20) baba.push(k(`baba_${baba.length + 1}`, 'silindir', [x, 3, 2.4], [.9, 1, .9], 'metal', { renk: '#2c2f36' }));
+      const kamyon = [k('kamyon_1', 'kamyon', [-30, 3, 24], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [25, 3, 30], [10, 4, 3.2], 'boya', { renk: '#d8d8d8', don: [0, 180, 0] })];
+      const isci = [k('isci_1', 'insan', [-10, 3, 8], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-7, 3, 9], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [12, 3, 10], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const ray = [k('ray_on', 'kutu', [0, 3, 5], [L, .25, .7], 'metal', { renk: '#5a6068' }), k('ray_arka', 'kutu', [0, 3, 21], [L, .25, .7], 'metal', { renk: '#5a6068' })];
+      const yardim = k('kule_vinc', 'vinc', [L / 2 - 12, 3, 40], [30, H + 16, 3], 'celik', { renk: '#e2b23a' });
+      const VX = L > 150 ? [-48, 0, 48] : [-36, 18], VR = ['#c9472f', '#2f6fb0', '#c9472f'];
+      const ayak = [], kiris = [], bom = [], kabin = [], halat = [];
+      VX.forEach((x, i) => {
+        const c = VR[i];
+        for (const dx of [-7, 7]) for (const z of [5, 21]) ayak.push(k(`vinc${i + 1}_ayak_${ayak.length % 4 + 1}`, 'kutu', [x + dx, 3.25, z], [1.8, H, 1.8], 'boya', { renk: c, giris: 'yuksel' }));
+        for (const z of [5, 21]) ayak.push(k(`vinc${i + 1}_capraz_${z}`, 'kutu', [x, 14, z], [14, 1.2, 1.2], 'boya', { renk: c }));
+        kiris.push(k(`vinc${i + 1}_kiris`, 'kutu', [x, H + 3.25, 13], [16, 2.4, 18.4], 'boya', { renk: c }));
+        bom.push(k(`vinc${i + 1}_bom`, 'kutu', [x, H + 5.65, -8], [3, 2, 66], 'boya', { renk: c }));
+        kabin.push(k(`vinc${i + 1}_makine`, 'kutu', [x, H + 7.65, 18], [6, 4, 8], 'boya', { renk: '#eef0f2' }));
+        halat.push(k(`vinc${i + 1}_halat`, 'kablo', [x, H + 5.6, -12], [.4, .4, .4], 'celik', { son: [x, 12, -12], renk: '#2c2f36' }));
+      });
+      const RENK = ['#c9472f', '#2f6fb0', '#e0a020', '#3c8f5a', '#8a8f96', '#e07a2f', '#7a3f8f', '#2a9d9a'];
+      const kont1 = [], kont2 = [], ust = [];
+      const cols = []; for (let x = -L / 2 + 12; x <= L / 2 - 30; x += 14) cols.push(x);
+      [31, 34, 37, 40, 44, 47].forEach((z, ri) => cols.forEach((x, ci) => {
+        const n = 1 + Math.floor(r() * 3);
+        for (let h = 0; h < n; h++) { const id = k(`konteyner_${ri + 1}_${ci + 1}_${h + 1}`, 'kutu', [x, 3 + h * 2.6, z], [12, 2.6, 2.5], 'boya', { renk: RENK[Math.floor(r() * RENK.length)] });
+          (ri < 3 ? kont1 : kont2).push(id); if (ri === 0 && h === n - 1) ust.push([id, x, 3 + h * 2.6]); }
+      }));
+      const ofis = k('liman_ofisi', 'bina', [L / 2 - 10, 3, 46], [12, 9, 9], 'boya', { renk: '#e9dfcc' });
+      const lamba = []; for (const x of [-L / 2 + 4, 0, L / 2 - 4]) lamba.push(k(`projektor_${lamba.length + 1}`, 'lamba', [x, 3, 28], [1, 20, 1], 'metal'));
+      const gemi = k('konteyner_gemisi', 'gemi', [0, -1.5, -12], [110, 12, 18], 'celik', { renk: '#2f5d8a' });
+      const gy = 12 * .795 - 12 * .28 + .05, hedef = [[-11, -16], [1.1, -12], [13.2, -8], [25.3, -14]];
+      const yukle = ust.slice(0, 4).map(([id], i) => ({ id, tip: 'git', hedef: [hedef[i][0], r1(gy), hedef[i][1]] }));
+      const adim = [
+        { ekle: [...kazik, duba], kamera: 'alcak', odak: 'kazik_13', etiket: 'KAZIKLAR', karakter: 'dusun', icerik: 'deniz kenarında limanın yükünü taşıyacak yüzlerce beton kazık deniz dibine çakılır', varsayilan: 'Denize liman nasıl yapılır? Önce dibe beton kazıklar çakılır.' },
+        { ekle: [rihtim, kenar, ...baba, ...kamyon, ...isci], kaldir: [duba], kamera: 'alcak', odak: 'rihtim', etiket: 'RIHTIM', karakter: 'goster', icerik: `kazıkların üstüne ${L} metre uzunluğunda kalın beton rıhtım dökülür, gemiler için babalar takılır`, varsayilan: `Kazıkların üstüne ${L} metrelik kalın beton rıhtım dökülür.` },
+        { ekle: [...ray, yardim, ...ayak], kamera: 'yan', odak: '*', etiket: 'RAYLAR', karakter: 'goster', icerik: 'rıhtıma çelik raylar döşenir, dev gemi vinçlerinin ayakları rayların üstünde yükselir', varsayilan: 'Raylar döşenir, dev vinçlerin ayakları yükselir.' },
+        { ekle: [...kiris, ...bom, ...kabin, ...halat], kamera: 'alcak', odak: bom[0], etiket: `${H + 8} M`, karakter: 'sasir', icerik: `ayakların üstüne kiriş, denize uzanan ${66} metrelik bom ve makine dairesi takılır, vinçler ${H + 8} metreye ulaşır`, varsayilan: `Denize uzanan bomlarla vinçler ${H + 8} metreye ulaşır.` },
+        { ekle: [...kont1, ofis, ...lamba], kaldir: [yardim, ...isci], kamera: 'ust', odak: '*', etiket: 'KONTEYNERLER', karakter: 'goster', icerik: 'arka sahaya renk renk konteynerler üst üste dizilir, liman ofisi ve projektörler kurulur', varsayilan: 'Arka sahaya renk renk konteynerler üst üste dizilir.' },
+        { ekle: [gemi, ...kont2], kamera: 'genis', odak: '*', etiket: 'GEMİ', karakter: 'sasir', icerik: 'saha konteynerlerle dolarken ilk dev konteyner gemisi rıhtıma yanaşır ve babalara bağlanır', varsayilan: 'İlk dev konteyner gemisi rıhtıma yanaşır.' },
+        { hareket: [...yukle, { id: kamyon[0], tip: 'git', hedef: [L / 2 - 20, 3, 12] }], kamera: 'alcak', odak: 'konteyner_gemisi', etiket: 'YÜKLEME', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam projektörler yanar, vinçler konteynerleri tek tek gemiye yükler', varsayilan: 'Akşam vinçler konteynerleri tek tek gemiye yükler.' }
+      ];
+      return {
+        ortam: 'deniz', parcalar: P, adim,
+        olcu: { rihtim: L, vinc: H + 8, konteyner: kont1.length + kont2.length },
+        varsayilan: { title: 'Konteyner Limanı', hook: 'Denize liman nasıl yapılır?', outro: 'Sence en zor adım hangisi?', yt_title: 'Deniz Nasıl Dev Bir Limana Dönüşür? 🚢', yt_desc: `Denize çakılan kazıklardan dev gemi vinçlerine, ${L} metrelik bir konteyner limanının yapımı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#liman', '#gemi', '#mühendislik', '#nasılyapılır', '#inşaat'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
