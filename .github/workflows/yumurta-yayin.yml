@@ -1,6 +1,8 @@
 name: Yumurta stili - onaylanan uzun videoyu yayınla
 # Onaydan sonra: yumurta-uzun çalışmasının "teslim" çıktısını (uzun video, kapak, Short'lar) indirip YouTube'a yükler.
 on:
+  push:
+    paths: ['yumurta/stories/*/yayin.istek']
   workflow_dispatch:
     inputs:
       hikaye: { description: 'yumurta/stories altındaki klasör', required: true }
@@ -13,20 +15,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Hikaye ve çalışma numarası
+        id: g
+        run: |
+          if [ -n "${{ github.event.inputs.hikaye }}" ]; then echo "k=${{ github.event.inputs.hikaye }}" >> $GITHUB_OUTPUT; echo "r=${{ github.event.inputs.run_id }}" >> $GITHUB_OUTPUT; exit 0; fi
+          f=$(git diff --name-only HEAD~1 HEAD | grep 'yayin.istek$' | head -1); [ -n "$f" ] || f=$(ls yumurta/stories/*/yayin.istek | head -1)
+          echo "k=$(basename $(dirname $f))" >> $GITHUB_OUTPUT; echo "r=$(tr -dc '0-9' < $f)" >> $GITHUB_OUTPUT
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
-        with: { name: teslim, path: teslim, run-id: '${{ github.event.inputs.run_id }}', github-token: '${{ secrets.GITHUB_TOKEN }}' }
+        with: { name: teslim, path: teslim, run-id: '${{ steps.g.outputs.r }}', github-token: '${{ secrets.GITHUB_TOKEN }}' }
       - name: YouTube
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          K=${{ github.event.inputs.hikaye }}
+          K=${{ steps.g.outputs.k }}
           node yumurta/uzun-yukle.mjs $K uzun teslim/final.mp4
           for f in $(ls teslim/short*.mp4 2>/dev/null | sort); do i=$(basename $f .mp4 | tr -dc '0-9'); node yumurta/uzun-yukle.mjs $K short $i $f || true; done
       - run: |
           git config user.name "gundem-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A yumurta/stories/${{ github.event.inputs.hikaye }}
-          git diff --cached --quiet || (git commit -q -m "Yumurta stili: ${{ github.event.inputs.hikaye }} yayınlandı" && (git push || (git pull --rebase && git push)))
+          rm -f yumurta/stories/${{ steps.g.outputs.k }}/yayin.istek; git add -A yumurta/stories/${{ steps.g.outputs.k }}
+          git diff --cached --quiet || (git commit -q -m "Yumurta stili: ${{ steps.g.outputs.k }} yayınlandı" && (git push || (git pull --rebase && git push)))
