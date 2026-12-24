@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-24",
+  "slot": "sabah",
+  "sen": "hazine",
+  "mekan": "col",
+  "tohum": 9176,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Yerin altına taş kapılı, iki katlı gizli bir hazine odası kazmak (Çöl)",
+  "sourceId": "kazi-2026-12-24-hazine",
+  "source": "Hazine odası · Çöl",
+  "title": "Çölün Altına Hazine Odası",
+  "hook": "çölün ortasındaki kerpiç evinin altında gizli bir kuyu kazarsın",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/r2TfgnGL760",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-23",
   "slot": "dongu",
   "spec": "halka:gok:kose:7:46:-0.19",
