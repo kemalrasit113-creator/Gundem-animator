@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-25",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "kiyas",
+  "theme": "En büyük uçak bir futbol sahasına sığar mı?",
+  "sourceId": "3d-2026-12-25-aksam",
+  "source": "En büyük uçak bir futbol sahasına sığar mı?",
+  "title": "Dev Uçak Futbol Sahasında",
+  "hook": "En büyük uçak futbol sahasına sığar mı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/cDlWV5AudLc",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-25",
   "slot": "ogle",
   "sablon": "piramit",
   "style": "3d",
