@@ -1,5 +1,81 @@
 [
  {
+  "date": "2026-12-25",
+  "slot": "ogle",
+  "sablon": "piramit",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Piramitler Nasıl İnşa Edildi?",
+  "sourceId": "3d-2026-12-25-ogle",
+  "source": "Piramitler Nasıl İnşa Edildi?",
+  "title": "Piramitler Nasıl İnşa Edildi?",
+  "hook": "Bu devasa yapıyı nasıl kurdular?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/pfq7t2-F6TQ",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "sabah",
+  "sen": "sarnic",
+  "mekan": "ev",
+  "tohum": 132,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına Yerebatan gibi sütunlu bir su sarnıcı kazmak (Bahçeli ev)",
+  "sourceId": "kazi-2026-12-25-sarnic",
+  "source": "Sütunlu sarnıç · Bahçeli ev",
+  "title": "Evinin Altına Su Sarnıcı",
+  "hook": "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/_WM5_oufYcw",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "dongu",
+  "spec": "kule:turkuaz_amber:merkez:8:27:-0.13",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "sourceId": "dongu-2026-12-24",
+  "source": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "title": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "hook": "Turkuaz ve Amber Sütunlar Merkezden Halka Halka Yükseliyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/LxnetDaA7Ww",
+  "privacy": "public",
+  "check": "public",
+  "views": 91,
+  "likes": 0,
+  "comments": 0,
+  "statsAt": "2026-12-25"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "aksam",
+  "spec": "makas:kare:lav:3:auto:46",
+  "mek": "makas",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Olumsuzluk Yanlılığı",
+  "sourceId": "sim-2026-12-24-aksam",
+  "source": "Olumsuzluk Yanlılığı",
+  "title": "Olumsuzluk Yanlılığı",
+  "hook": "Zihnin seni korumak için kötüyü hafızaya kazır.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/Q-qpY-hOdrc",
+  "privacy": "public",
+  "check": "public",
+  "views": 763,
+  "likes": 3,
+  "comments": 0,
+  "statsAt": "2026-12-25"
+ },
+ {
   "date": "2026-12-24",
   "slot": "ogle",
   "sablon": "sogutma",
@@ -13,7 +89,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/5myHsg0c8Nk",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 570,
+  "likes": 3,
+  "comments": 0,
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-24",
@@ -31,7 +111,11 @@
   "voice": true,
   "youtube": "https://youtube.com/shorts/r2TfgnGL760",
   "privacy": "public",
-  "check": "public"
+  "check": "public",
+  "views": 1029,
+  "likes": 11,
+  "comments": 0,
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-23",
@@ -48,10 +132,10 @@
   "youtube": "https://youtube.com/shorts/v3S18IWbqes",
   "privacy": "public",
   "check": "public",
-  "views": 144,
+  "views": 142,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-23",
@@ -83,10 +167,10 @@
   "youtube": "https://youtube.com/shorts/r2B3jgg0h0E",
   "privacy": "public",
   "check": "public",
-  "views": 858,
+  "views": 863,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-23",
@@ -108,7 +192,7 @@
   "views": 848,
   "likes": 9,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-22",
@@ -127,10 +211,10 @@
   "youtube": "https://youtube.com/shorts/xZmqcIB5zew",
   "privacy": "public",
   "check": "public",
-  "views": 93,
+  "views": 107,
   "likes": 0,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-22",
@@ -147,10 +231,10 @@
   "youtube": "https://youtube.com/shorts/N7haqYanEGo",
   "privacy": "public",
   "check": "public",
-  "views": 881,
+  "views": 927,
   "likes": 4,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-22",
@@ -169,10 +253,10 @@
   "youtube": "https://youtube.com/shorts/mTNgOcjKoy8",
   "privacy": "public",
   "check": "public",
-  "views": 1054,
+  "views": 1061,
   "likes": 13,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-21",
@@ -188,10 +272,10 @@
   "youtube": "https://youtube.com/shorts/2vm2Ouc30i8",
   "privacy": "public",
   "check": "public",
-  "views": 431,
+  "views": 430,
   "likes": 4,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-21",
@@ -211,7 +295,7 @@
   "views": 294,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-21",
@@ -230,10 +314,10 @@
   "youtube": "https://youtube.com/shorts/egDQvvzMdkg",
   "privacy": "public",
   "check": "public",
-  "views": 891,
+  "views": 899,
   "likes": 10,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-20",
@@ -252,7 +336,7 @@
   "views": 905,
   "likes": 5,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-20",
@@ -272,7 +356,7 @@
   "views": 12,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-20",
@@ -294,7 +378,7 @@
   "views": 1067,
   "likes": 7,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-19",
@@ -310,10 +394,10 @@
   "youtube": "https://youtube.com/shorts/1mYZZYOlOVw",
   "privacy": "public",
   "check": "public",
-  "views": 372,
+  "views": 371,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-19",
@@ -330,10 +414,10 @@
   "youtube": "https://youtube.com/shorts/zIohujhVwZE",
   "privacy": "public",
   "check": "public",
-  "views": 878,
+  "views": 879,
   "likes": 8,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-19",
@@ -355,7 +439,7 @@
   "views": 1063,
   "likes": 7,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-18",
@@ -371,10 +455,10 @@
   "youtube": "https://youtube.com/shorts/3fmGibZ8EYw",
   "privacy": "public",
   "check": "public",
-  "views": 99,
+  "views": 100,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-18",
@@ -394,7 +478,7 @@
   "views": 855,
   "likes": 4,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-18",
@@ -415,8 +499,8 @@
   "check": "public",
   "views": 1028,
   "likes": 12,
-  "comments": 2,
-  "statsAt": "2026-12-24"
+  "comments": 3,
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-17",
@@ -438,7 +522,7 @@
   "views": 488,
   "likes": 4,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-17",
@@ -458,7 +542,7 @@
   "views": 999,
   "likes": 4,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-17",
@@ -480,7 +564,7 @@
   "views": 874,
   "likes": 6,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-16",
@@ -502,7 +586,7 @@
   "views": 205,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-16",
@@ -522,7 +606,7 @@
   "views": 1059,
   "likes": 6,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-16",
@@ -543,7 +627,7 @@
   "views": 1167,
   "likes": 7,
   "comments": 1,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-15",
@@ -565,7 +649,7 @@
   "views": 280,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-15",
@@ -585,7 +669,7 @@
   "views": 978,
   "likes": 5,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-15",
@@ -606,7 +690,7 @@
   "views": 1108,
   "likes": 12,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-14",
@@ -628,7 +712,7 @@
   "views": 361,
   "likes": 1,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-14",
@@ -648,7 +732,7 @@
   "views": 498,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-13",
@@ -670,7 +754,7 @@
   "views": 269,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-13",
@@ -689,7 +773,7 @@
   "views": 463,
   "likes": 3,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-12",
@@ -704,10 +788,10 @@
   "youtube": "https://youtube.com/shorts/qh9QHkiK3k4",
   "privacy": "public",
   "check": "public",
-  "views": 499,
+  "views": 500,
   "likes": 2,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-11",
@@ -726,7 +810,7 @@
   "views": 1568,
   "likes": 20,
   "comments": 0,
-  "statsAt": "2026-12-24"
+  "statsAt": "2026-12-25"
  },
  {
   "date": "2026-12-10",

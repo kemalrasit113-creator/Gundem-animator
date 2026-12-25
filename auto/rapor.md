@@ -1,19 +1,19 @@
-# 📊 Kanal raporu — 2026-12-24
+# 📊 Kanal raporu — 2026-12-25
 
 ## Para kazanma hedefi (YouTube Partner Programı)
-- Abone: **862 / 1.000** ▓▓▓▓▓▓▓▓▓░ %86.2
-- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **22.589 / 10.000.000** ░░░░░░░░░░ %0.23
-- Yüklenen video: 34 (son 90 gün: 34) · ⚠️ 1 video herkese açık değil
+- Abone: **864 / 1.000** ▓▓▓▓▓▓▓▓▓░ %86.4
+- Son 90 günde bizim Shorts izlenmemiz (yaklaşık): **25.121 / 10.000.000** ░░░░░░░░░░ %0.25
+- Yüklenen video: 38 (son 90 gün: 38) · ⚠️ 1 video herkese açık değil
 - Not: YouTube yeni başvurularda eşiği yükseltebilir; güncel şartlar için YouTube Studio → Para kazanma sayfasına bak.
 
 ## Hangi tarz daha çok tutuyor? (son 30 gün)
 | Tarz | Video | Ortalama izlenme | Beğeni oranı |
 |---|---|---|---|
 | Çizgi film (gündem) | 0 | 0 | - |
-| 3D adım adım | 17 | 685 | 1.1% |
-| Sıkıştırma (akşam) | 6 | 283 | 0.6% |
-| Döngü (gece) | 1 | 144 | 0.7% |
-| 3D kesit (sabah) | 9 | 1.011 | 0.9% |
+| 3D adım adım | 18 | 682 | 1.0% |
+| Sıkıştırma (akşam) | 7 | 353 | 0.6% |
+| Döngü (gece) | 2 | 117 | 0.4% |
+| 3D kesit (sabah) | 10 | 1.014 | 0.9% |
 
 ## Hangi kanca daha çok tutuyor? (çizgi film, son 45 gün)
 | Kanca | Video | Ortalama izlenme | Beğeni oranı |
@@ -37,8 +37,8 @@
 | sera | 1 | 1.028 | 1.2% |
 | kutuphane | 1 | 1.063 | 0.7% |
 | kiler | 1 | 1.067 | 0.7% |
-| sehir | 2 | 1.081 | 1.2% |
-| siginak | 1 | 891 | 1.1% |
+| sehir | 2 | 1.085 | 1.2% |
+| siginak | 1 | 899 | 1.1% |
 
 ## En çok izlenen 5 video
 1. [Dereden Elektriğe](https://youtube.com/shorts/JdE-CxxUF38) — 1.568 izlenme · 3d
@@ -48,5 +48,5 @@
 5. [Evinin Altına Gizli Kütüphane](https://youtube.com/shorts/k_L_nU-Xxdk) — 1.063 izlenme · kazi
 
 ## Sistemin yarınki kararı
-- Sabah: **kazi (3D kesit)** · Öğlen: **3d** · Akşam: **sim** · Sıradaki kanca: **merak**
+- Sabah: **kazi (3D kesit)** · Öğlen: **3d** · Akşam: **3d** · Sıradaki kanca: **merak**
 - Kural: bir tarz 6+ videoda diğerinin 2,5 katı izlenirse iki saatte de o tarz yapılır. Kancalar önce hepsi denenir, sonra en iyi 3 kanca ağırlıklı kullanılır.
