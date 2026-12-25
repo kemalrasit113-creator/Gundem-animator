@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-25",
+  "slot": "sabah",
+  "sen": "sarnic",
+  "mekan": "ev",
+  "tohum": 132,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına Yerebatan gibi sütunlu bir su sarnıcı kazmak (Bahçeli ev)",
+  "sourceId": "kazi-2026-12-25-sarnic",
+  "source": "Sütunlu sarnıç · Bahçeli ev",
+  "title": "Evinin Altına Su Sarnıcı",
+  "hook": "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/_WM5_oufYcw",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-24",
   "slot": "dongu",
   "spec": "kule:turkuaz_amber:merkez:8:27:-0.13",
