@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-25",
+  "slot": "dongu",
+  "spec": "karo:mercan:kose:7:42:0.16",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Mercan Karolar Köşeden Köşeye Ters Dönüyor",
+  "sourceId": "dongu-2026-12-25",
+  "source": "Mercan Karolar Köşeden Köşeye Ters Dönüyor",
+  "title": "Mercan Karolar Köşeden Köşeye Ters Dönüyor",
+  "hook": "Mercan Karolar Köşeden Köşeye Ters Dönüyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/IEjtcREFqfM",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-25",
   "slot": "aksam",
   "style": "3d",
   "format": "kiyas",
