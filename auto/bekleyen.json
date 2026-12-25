@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "date": "2026-12-26",
+  "slot": "sabah",
+  "tag": "onay-2026-12-26-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-26",
+   "slot": "sabah",
+   "sen": "havuz",
+   "mekan": "orman",
+   "tohum": 8302,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Evinin altına gizli bir yeraltı havuzu yapmak (Orman)",
+   "sourceId": "kazi-2026-12-26-havuz",
+   "source": "Gizli havuz · Orman",
+   "title": "Kulübenin Altına Yeraltı Havuzu",
+   "hook": "Ormanın derinliklerindeki kulübenin altına gizli merdiven kazarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-26",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-26-havuz",
+    "title": "Gizli havuz · Orman"
+   },
+   "theme": "Evinin altına gizli bir yeraltı havuzu yapmak (Orman)",
+   "kazi": {
+    "sen": "havuz",
+    "mekan": "orman",
+    "tohum": 8302,
+    "metinler": [
+     "Ormanın derinliklerindeki kulübenin altına gizli merdiven kazarsın.",
+     "Ağaç köklerini aşarak karanlıkta dev bir salon oyarsın.",
+     "Toprağın en derinine havuz çukurunu gizlice kazarsın.",
+     "Fakat su sızar ve her yeri betonla kaplarsın.",
+     "Parlak fayanslar döşeyerek kusursuz bir havuza çevirirsin.",
+     "Onlarca ton suyu tam kulübenin altına doldurursun.",
+     "Mavi su altı lambalarıyla bütün salonu parlatırsın.",
+     "Fakat nem küf yapar, güçlü havalandırma bacası şart.",
+     "Gece havuz tamamen senin, ilk kimi çağırırdın?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "huzur"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Kulübenin Altına Yeraltı Havuzu",
+    "hook": "Ormanın derinliklerindeki kulübenin altına gizli merdiven kazarsın.",
+    "metinSon": "Gece havuz tamamen senin, ilk kimi çağırırdın?",
+    "yt_title": "Kulübenin Altı Nasıl Gizli Havuza Dönüşür?",
+    "yt_desc": "Ormanın ortasında kulübenin altına dev bir yeraltı havuzu inşa ettik. Sence ilk kim yüzmeli?",
+    "hashtags": [
+     "#shorts",
+     "#havuz",
+     "#gizli",
+     "#macera",
+     "#kendinyap",
+     "#orman"
+    ]
+   }
+  }
+ }
+]
