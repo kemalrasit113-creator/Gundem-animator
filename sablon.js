@@ -828,6 +828,55 @@ export const SABLON = {
       };
     }
   },
+  su_kulesi: {
+    ad: 'Su kulesi',
+    konu: 'Bir kasabaya su kulesi nasıl yapılır: beton temeller, dört çelik ayak, çapraz bağlantılar, binlerce ton suyu taşıyan dev hazne ve evlere uzanan borular; su yerçekimiyle akar, pompa gerekmez',
+    yap(seed = 1) {
+      const r = rng(seed * 8317);
+      const H = 28 + Math.round(r() * 2) * 4, D = 16, HZ = 10, ton = Math.round(Math.PI * (D / 2) ** 2 * HZ / 100) * 100, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const EV = [[-36, -8], [-34, 10], [-16, -34], [12, -36], [34, 8], [36, -14]];
+      EV.forEach(([x, z], i) => k(`cevre_ev_${i + 1}`, 'ev', [x, 0, z], [9, 7, 8], 'boya', { renk: ['#e9dfcc', '#d9c2a5', '#f0e6d6', '#cfd8dc'][i % 4], don: [0, Math.round(Math.atan2(-x, -z) * 57.3), 0] }));
+      const saha = k('saha', 'zemin', [0, .02, 0], [34, .1, 34], 'toprak', { renk: '#8a7158' });
+      const kamyon = [k('beton_mikseri', 'kamyon', [16, 0, 8], [9, 4, 3], 'boya', { renk: '#e0a020' }), k('kamyon', 'kamyon', [-15, 0, -10], [9, 4, 3], 'boya', { renk: '#d8d8d8' })];
+      const isci = [k('isci_1', 'insan', [4, 0, 12], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [6, 0, 13], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [-6, 0, 12], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const A = 8, B = 5, Y0 = 1.5, C = '#4a7fb5';
+      const temel = [k('orta_temel', 'silindir', [0, 0, 0], [6, Y0, 6], 'beton', { renk: '#a9a499' })];
+      const KO = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+      KO.forEach(([sx, sz], i) => temel.push(k(`temel_${i + 1}`, 'kutu', [sx * A, 0, sz * A], [4, Y0, 4], 'beton', { renk: '#a9a499' })));
+      const ayak = KO.map(([sx, sz], i) => k(`ayak_${i + 1}`, 'kablo', [sx * A, Y0, sz * A], [1.3, 1.3, 1.3], 'boya', { son: [sx * B, H, sz * B], renk: C }));
+      const at = (sx, sz, y) => { const t = (y - Y0) / (H - Y0), w = A + (B - A) * t; return [sx * w, y, sz * w]; };
+      const boru = k('yukselen_boru', 'silindir', [0, Y0, 0], [1.6, H - Y0, 1.6], 'metal', { renk: '#8a939c' });
+      const vinc = k('vinc', 'vinc', [-20, 0, -20], [28, H + 22, 3], 'celik', { renk: '#e2b23a' });
+      const capraz = [], L = [Y0 + (H - Y0) * .36, Y0 + (H - Y0) * .7];
+      L.forEach((y, li) => KO.forEach(([sx, sz], i) => { const [tx, tz] = KO[(i + 1) % 4]; capraz.push(k(`kusak_${li + 1}_${i + 1}`, 'kablo', at(sx, sz, y), [.8, .8, .8], 'boya', { son: at(tx, tz, y), renk: C })); }));
+      const ys = [Y0, ...L, H];
+      for (let s = 0; s < 3; s++) KO.forEach(([sx, sz], i) => { const [tx, tz] = KO[(i + 1) % 4]; capraz.push(k(`capraz_${s + 1}_${i + 1}`, 'kablo', at(sx, sz, ys[s]), [.5, .5, .5], 'celik', { son: at(tx, tz, ys[s + 1]), renk: '#c9cdd2' })); });
+      const merdiven = k('merdiven', 'kablo', [A + 1, 0, 0], [.4, .4, .4], 'metal', { son: [B + .8, H, 0], renk: '#2c2f36' });
+      const taban = k('hazne_tabani', 'silindir', [0, H, 0], [D - 2, 1, D - 2], 'boya', { renk: '#e8ecef' });
+      const hazne = k('hazne', 'silindir', [0, H + 1, 0], [D, HZ, D], 'boya', { renk: '#e8ecef', giris: 'yuksel' });
+      const balkon = k('balkon', 'silindir', [0, H + .6, 0], [D + 3, .4, D + 3], 'metal', { renk: '#2c2f36' });
+      const korkuluk = k('korkuluk', 'halka', [0, H + 1, 0], [D + 3, 1.2, .2], 'metal', { renk: '#2c2f36', don: [90, 0, 0] });
+      const serit = k('serit', 'silindir', [0, H + 1 + HZ * .55, 0], [D + .3, 2, D + .3], 'boya', { renk: '#2f6fb0' });
+      const kubbe = k('kubbe', 'kubbe', [0, H + 1 + HZ, 0], [D, D / 2, D], 'boya', { renk: '#e8ecef' });
+      const isik = k('ikaz_lambasi', 'lamba', [0, H + 1 + HZ + D / 2, 0], [.6, 1.4, .6], 'metal');
+      const hat = [k('ana_boru', 'boru', [0, 0, 0], [3, .9, .9], 'metal', { renk: '#5a6068' })];
+      EV.forEach(([x, z], i) => { const m = Math.hypot(x, z); hat.push(k(`su_hatti_${i + 1}`, 'kablo', [0, .3, 0], [.6, .6, .6], 'metal', { son: [x * (m - 5) / m, .3, z * (m - 5) / m], renk: '#3a87c8' })); });
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci, ...temel], kamera: 'alcak', odak: '*', etiket: 'TEMEL', karakter: 'dusun', icerik: 'kasabanın en yüksek tepesine dört köşe ve ortada beton temel dökülür', varsayilan: 'Kasabaya su kulesi nasıl yapılır? Önce dört temel dökülür.' },
+        { ekle: [vinc, ...ayak, boru], kamera: 'yan', odak: '*', etiket: 'AYAKLAR', karakter: 'goster', icerik: `dört çelik ayak içe doğru eğilerek ${H} metreye yükselir, ortadan su borusu çıkar`, varsayilan: `Dört çelik ayak içe eğilerek ${H} metreye yükselir.` },
+        { ekle: [...capraz, merdiven], kamera: 'alcak', odak: '*', etiket: 'ÇAPRAZLAR', karakter: 'sasir', icerik: 'ayaklar rüzgâra karşı yatay kuşaklar ve çapraz çeliklerle birbirine bağlanır', varsayilan: 'Rüzgâra dayanması için ayaklar çaprazlarla bağlanır.' },
+        { ekle: [taban, balkon, korkuluk, hazne], kamera: 'alcak', odak: 'hazne', etiket: `${ton} TON`, karakter: 'sasir', icerik: `tepeye ${ton} ton suyu taşıyacak dev çelik hazne ve bakım balkonu kurulur`, varsayilan: `Tepeye ${ton} ton su alan dev hazne kurulur.` },
+        { ekle: [serit, kubbe, isik], kaldir: [vinc, ...kamyon, ...isci, saha], kamera: 'genis', odak: '*', etiket: 'KUBBE', karakter: 'goster', icerik: 'hazne yuvarlak kubbeyle kapanır, uçaklar için ikaz lambası takılır, vinç sökülür', varsayilan: 'Hazne kubbeyle kapanır, vinç sökülür.' },
+        { ekle: hat, kamera: 'genis', odak: '*', etiket: 'POMPASIZ', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'borular evlere uzanır; su yüksekten aktığı için pompa olmadan her musluğa ulaşır', varsayilan: 'Su yüksekten akar, pompasız her eve ulaşır.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { yukseklik: H + 1 + HZ + D / 2, hazne_ton: ton },
+        varsayilan: { title: 'Su Kulesi', hook: 'Su kuleleri neden bu kadar yüksek?', outro: 'Sence en zor adım hangisi?', yt_title: 'Su Kulesi Pompasız Nasıl Çalışır? 🤔', yt_desc: `Beton temelden ${ton} tonluk hazneye, bir su kulesinin yapımı ve suyun pompasız evlere akışı. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#sukulesi', '#mühendislik', '#nasılyapılır', '#inşaat', '#su'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
