@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-25",
+  "slot": "ogle",
+  "sablon": "piramit",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Piramitler Nasıl İnşa Edildi?",
+  "sourceId": "3d-2026-12-25-ogle",
+  "source": "Piramitler Nasıl İnşa Edildi?",
+  "title": "Piramitler Nasıl İnşa Edildi?",
+  "hook": "Bu devasa yapıyı nasıl kurdular?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/pfq7t2-F6TQ",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-25",
   "slot": "sabah",
   "sen": "sarnic",
   "mekan": "ev",
