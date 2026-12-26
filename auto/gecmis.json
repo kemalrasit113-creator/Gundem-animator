@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-26",
+  "slot": "dongu",
+  "spec": "halka:teal_mor:merkez:8:18:0.23",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Turkuaz ve Mor Halkalar İçten Dışa Takla Atıyor",
+  "sourceId": "dongu-2026-12-26",
+  "source": "Turkuaz ve Mor Halkalar İçten Dışa Takla Atıyor",
+  "title": "Turkuaz ve Mor Halkalar İçten Dışa Takla Atıyor",
+  "hook": "Turkuaz ve Mor Halkalar İçten Dışa Takla Atıyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/U-Fz98Gx9dQ",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-26",
   "slot": "aksam",
   "spec": "pres:altigen:zehir:2.3:auto:46",
   "mek": "pres",
