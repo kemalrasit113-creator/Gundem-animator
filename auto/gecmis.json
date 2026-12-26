@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-26",
+  "slot": "aksam",
+  "spec": "pres:altigen:zehir:2.3:auto:46",
+  "mek": "pres",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Sosyal Kıyaslama",
+  "sourceId": "sim-2026-12-26-aksam",
+  "source": "Sosyal Kıyaslama",
+  "title": "Sosyal Kıyaslama",
+  "hook": "Herkesin hayatı dışarıdan kusursuz görünür.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/R_cHHRFngx0",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-26",
   "slot": "ogle",
   "sablon": "fener",
   "style": "3d",
