@@ -1,44 +1,44 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-25-sarnic",
-  "title": "Sütunlu sarnıç · Bahçeli ev"
+  "id": "kazi-2026-12-26-havuz",
+  "title": "Gizli havuz · Orman"
  },
- "theme": "Evinin altına Yerebatan gibi sütunlu bir su sarnıcı kazmak (Bahçeli ev)",
+ "theme": "Evinin altına gizli bir yeraltı havuzu yapmak (Orman)",
  "kazi": {
-  "sen": "sarnic",
-  "mekan": "ev",
-  "tohum": 132,
+  "sen": "havuz",
+  "mekan": "orman",
+  "tohum": 8302,
   "metinler": [
-   "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
-   "Dibinde geniş bir oda oyarsın ama tavan tehlikelidir.",
-   "Tek parça tavan çöker, bu yüzden sağlam sütunlar bırakırsın.",
-   "Sütunların etrafını kazıp devasa bir havuz tabanı oluşturursun.",
-   "Bütün yapıyı su sızdırmaz özel taşlarla örersin.",
-   "Gizli kanallardan akan yağmur suyu sarnıcı yavaşça doldurur.",
-   "Sütunlar arasına yaktığın kandiller suyu büyüleyici şekilde parlatır.",
-   "Hava bacası açıp serin suları kovayla yukarı çekersin.",
-   "Yerebatan Sarnıcında 336 sütun var, senin sarnıcın kaç metreküp su alır?"
+   "Ormanın derinliklerindeki kulübenin altına gizli merdiven kazarsın.",
+   "Ağaç köklerini aşarak karanlıkta dev bir salon oyarsın.",
+   "Toprağın en derinine havuz çukurunu gizlice kazarsın.",
+   "Fakat su sızar ve her yeri betonla kaplarsın.",
+   "Parlak fayanslar döşeyerek kusursuz bir havuza çevirirsin.",
+   "Onlarca ton suyu tam kulübenin altına doldurursun.",
+   "Mavi su altı lambalarıyla bütün salonu parlatırsın.",
+   "Fakat nem küf yapar, güçlü havalandırma bacası şart.",
+   "Gece havuz tamamen senin, ilk kimi çağırırdın?"
   ],
   "ses": "Charon|onyx",
   "muzik": "huzur"
  },
  "story": {
   "kind": "kazi",
-  "title": "Evinin Altına Su Sarnıcı",
-  "hook": "Evinin bahçesinin altında karanlık ve gizemli bir kuyu açarsın.",
-  "metinSon": "Yerebatan Sarnıcında 336 sütun var, senin sarnıcın kaç metreküp su alır?",
-  "yt_title": "Bahçendeki Çukur Nasıl Yerebatan Sarnıcına Dönüşür?",
-  "yt_desc": "Evinin bahçesinin altına devasa bir su sarnıcı kazarak gizli bir yeraltı dünyası inşa ettik. Sen suyunu nerede saklardın?",
+  "title": "Kulübenin Altına Yeraltı Havuzu",
+  "hook": "Ormanın derinliklerindeki kulübenin altına gizli merdiven kazarsın.",
+  "metinSon": "Gece havuz tamamen senin, ilk kimi çağırırdın?",
+  "yt_title": "Kulübenin Altı Nasıl Gizli Havuza Dönüşür?",
+  "yt_desc": "Ormanın ortasında kulübenin altına dev bir yeraltı havuzu inşa ettik. Sence ilk kim yüzmeli?",
   "hashtags": [
    "#shorts",
-   "#sarnıç",
-   "#yerebatan",
-   "#mimar",
-   "#tarih",
-   "#keşfet"
+   "#havuz",
+   "#gizli",
+   "#macera",
+   "#kendinyap",
+   "#orman"
   ]
  }
 }
