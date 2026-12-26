@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-26",
+  "slot": "sabah",
+  "sen": "havuz",
+  "mekan": "orman",
+  "tohum": 8302,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına gizli bir yeraltı havuzu yapmak (Orman)",
+  "sourceId": "kazi-2026-12-26-havuz",
+  "source": "Gizli havuz · Orman",
+  "title": "Kulübenin Altına Yeraltı Havuzu",
+  "hook": "Ormanın derinliklerindeki kulübenin altına gizli merdiven kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/kcN815vuBVI",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-25",
   "slot": "dongu",
   "spec": "karo:mercan:kose:7:42:0.16",
