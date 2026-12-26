@@ -877,6 +877,43 @@ export const SABLON = {
       };
     }
   },
+  uzay_istasyonu: {
+    ad: 'Uzay istasyonu',
+    konu: 'Dünyanın 400 kilometre üstünde uzay istasyonu nasıl kurulur: roketlerle parça parça taşınan modüller, uzayda birleştirilen kafes, açılan dev güneş panelleri, robot kol, uzay yürüyüşü ve kenetlenen ikmal kapsülü',
+    yap(seed = 1) {
+      const r = rng(seed * 9173);
+      const W = 64 + Math.round(r() * 2) * 8, Y = 6, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const D = 4.4, BEYAZ = '#eef0f2';
+      const m1 = k('modul_1', 'kapsul', [-8, 0, 0], [12, D, D], 'metal', { renk: BEYAZ });
+      const dug = k('dugum', 'silindir', [0, -.3, 0], [5.4, 5, 5.4], 'metal', { renk: '#d9dde2' });
+      const m2 = k('modul_2', 'kapsul', [8, 0, 0], [12, D, D], 'metal', { renk: BEYAZ });
+      const m3 = k('modul_3', 'kapsul', [20, 0, 0], [10, D * .9, D * .9], 'metal', { renk: '#e6e2da' });
+      const lab = k('laboratuvar', 'silindir', [0, -9, 0], [4, 9, 4], 'metal', { renk: '#e6e2da' });
+      const kubbe = k('gozlem_kubbesi', 'kubbe', [8, D - .2, 0], [2.4, 1.2, 2.4], 'cam', { renk: '#9fd0f5' });
+      const ayak = [k('kafes_baglanti_1', 'kutu', [-4, D, 0], [1.2, Y - D, 1.2], 'metal', { renk: '#8a939c' }), k('kafes_baglanti_2', 'kutu', [4, D, 0], [1.2, Y - D, 1.2], 'metal', { renk: '#8a939c' })];
+      const kafes = k('kafes', 'kutu', [0, Y, 0], [W, 1.6, 1.6], 'metal', { renk: '#a9b0b8' });
+      const rad = [-1, 1].map(s => k(`radyator_${s > 0 ? 2 : 1}`, 'kutu', [s * 14, Y + 1.6, 0], [6, .12, 9], 'boya', { renk: '#f4f4f2' }));
+      const panel = []; for (const x of [-W / 2 + 4, -W / 2 + 12, W / 2 - 12, W / 2 - 4]) for (const s of [-1, 1]) panel.push(k(`gunes_paneli_${panel.length + 1}`, 'kutu', [x, Y + .6, s * 10.5], [6.4, .15, 18], 'boya', { renk: '#3a6fc4', giris: 'buyu' }));
+      const pdirek = []; for (const x of [-W / 2 + 4, -W / 2 + 12, W / 2 - 12, W / 2 - 4]) pdirek.push(k(`panel_mili_${pdirek.length + 1}`, 'kutu', [x, Y + .4, 0], [.5, .5, 39], 'metal', { renk: '#8a939c' }));
+      const kol = [k('robot_kol_1', 'kablo', [12, Y + 1.6, 0], [.7, .7, .7], 'boya', { son: [16, Y + 8, 3], renk: BEYAZ }), k('robot_kol_2', 'kablo', [16, Y + 8, 3], [.6, .6, .6], 'boya', { son: [22, Y + 4, 5], renk: BEYAZ })];
+      const ast = [k('astronot_1', 'insan', [21.5, Y + 3.2, 5], [1, 1.8, 1], 'boya', { renk: '#f4f4f2' }), k('astronot_2', 'insan', [-6, D, 1.4], [1, 1.8, 1], 'boya', { renk: '#f4f4f2' })];
+      const kapsul = k('ikmal_kapsulu', 'kapsul', [-70, .4, 0], [6, 3.6, 3.6], 'metal', { renk: '#d9d2c2' });
+      const adim = [
+        { ekle: [m1, dug], kamera: 'yan', odak: '*', etiket: 'ÇEKİRDEK', karakter: 'dusun', icerik: 'roketle fırlatılan ilk modül ve bağlantı düğümü dünyanın 400 kilometre üstünde birleşir', varsayilan: 'Uzay istasyonu nasıl kurulur? İlk modül roketle gelir.' },
+        { ekle: [m2, m3, lab, kubbe], kamera: 'alcak', odak: '*', etiket: 'MODÜLLER', karakter: 'goster', icerik: 'her biri ayrı roketle gelen yaşam, laboratuvar ve gözlem modülleri uç uca kenetlenir', varsayilan: 'Her modül ayrı roketle gelip uç uca kenetlenir.' },
+        { ekle: [...ayak, kafes, ...rad], kamera: 'genis', odak: '*', etiket: `${W} M KAFES`, karakter: 'sasir', icerik: `modüllerin üstüne ${W} metrelik çelik kafes kurulur, ısıyı uzaya atan radyatörler takılır`, varsayilan: `Üstüne ${W} metrelik kafes ve radyatörler takılır.` },
+        { ekle: [...pdirek, ...panel], kamera: 'genis', odak: '*', etiket: 'GÜNEŞ PANELLERİ', karakter: 'sasir', icerik: 'kafesin iki ucunda dev güneş panelleri akordeon gibi açılır, istasyonun tüm elektriği buradan gelir', varsayilan: 'Dev güneş panelleri akordeon gibi açılır.' },
+        { ekle: [...kol, ...ast], kamera: 'alcak', odak: 'robot_kol_2', etiket: 'UZAY YÜRÜYÜŞÜ', karakter: 'goster', icerik: 'robot kol takılır, astronotlar dışarı çıkıp son bağlantıları elle yapar', varsayilan: 'Astronotlar dışarı çıkıp son bağlantıları yapar.' },
+        { ekle: [kapsul], hareket: [{ id: kapsul, tip: 'git', hedef: [-17, .4, 0] }], kamera: 'yan', odak: '*', etiket: 'KENETLENME', karakter: 'basparmak', icerik: 'saatte 28 bin kilometre hızla dönen istasyona ikmal kapsülü yaklaşır ve kenetlenir', varsayilan: 'İkmal kapsülü yaklaşır ve istasyona kenetlenir.' }
+      ];
+      return {
+        ortam: 'uzay', parcalar: P, adim,
+        olcu: { kafes: W, yukseklik_km: 400 },
+        varsayilan: { title: 'Uzay İstasyonu', hook: 'Uzayda bina nasıl kurulur?', outro: 'Sence en zor adım hangisi?', yt_title: 'Uzay İstasyonu Parça Parça Nasıl Kuruldu? 🚀', yt_desc: `Roketlerle taşınan modüllerden dev güneş panellerine, ${W} metrelik bir uzay istasyonunun kurulumu. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#uzay', '#uzayistasyonu', '#mühendislik', '#nasılyapılır', '#bilim'] }
+      };
+    }
+  },
   saat: {
     ad: 'Mekanik saat (nasıl çalışır)', deneme: true,
     konu: 'Pilsiz mekanik kol saati nasıl çalışır: saat parçalarına ayrılır, zemberek, dişliler ve denge çarkı tek tek gösterilir, sonra yeniden birleşip çalışır',
