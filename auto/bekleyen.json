@@ -1,1 +1,69 @@
-[]
+[
+ {
+  "date": "2026-12-27",
+  "slot": "sabah",
+  "tag": "onay-2026-12-27-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-27",
+   "slot": "sabah",
+   "sen": "maden",
+   "mekan": "ada",
+   "tohum": 867,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Tropik ada)",
+   "sourceId": "kazi-2026-12-27-maden",
+   "source": "Altın madeni · Tropik ada",
+   "title": "Kutuk Evin Altinda Altin Madeni",
+   "hook": "Issiz adadaki kulubenin altinda altin bulmak icin devasa bir kuyu kazarsin.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-27",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-27-maden",
+    "title": "Altın madeni · Tropik ada"
+   },
+   "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Tropik ada)",
+   "kazi": {
+    "sen": "maden",
+    "mekan": "ada",
+    "tohum": 867,
+    "metinler": [
+     "Issiz adadaki kulubenin altinda altin bulmak icin devasa bir kuyu kazarsin.",
+     "Tam bu noktada kimsenin bilmedigi gizli bir galeri tuneli acarsin.",
+     "Fakat tavani desteksiz birakirsan tonsuz toprak ani bir sekilde ustune coker.",
+     "Iste bu yuzden hemen saglam ahsap sutunlar ve destekler cakarsin.",
+     "Topraklari disari tasimak icin derhal rayli vagon sistemi dosersin.",
+     "Karanlikta olumcul gaz birikebilir diye kafese zavalli bir kanarya koyarsin.",
+     "Deniz kenarinda kazdikca iceri su sizar ve hemen pompayla disari atarsin.",
+     "Ve sonunda kapkaranlik kayanin icinde paril paril parlayan altin damarini bulursun.",
+     "Dunyanin en derin madenleri uc kilometreyi gecer, sen kac metre kazardin?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "epik"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Kutuk Evin Altinda Altin Madeni",
+    "hook": "Issiz adadaki kulubenin altinda altin bulmak icin devasa bir kuyu kazarsin.",
+    "metinSon": "Dunyanin en derin madenleri uc kilometreyi gecer, sen kac metre kazardin?",
+    "yt_title": "Issiz Adadaki Kulubenin Alti Nasil Altin Madenine Donusur?",
+    "yt_desc": "Tropik adadaki kulubenin altini kazarak devasa bir altin madeni insa ettik. Sence sen bu isi kac metreye kadar surdururdun?",
+    "hashtags": [
+     "#shorts",
+     "#altın",
+     "#maden",
+     "#3d",
+     "#kesit",
+     "#hazine",
+     "#keşfet"
+    ]
+   }
+  }
+ }
+]
