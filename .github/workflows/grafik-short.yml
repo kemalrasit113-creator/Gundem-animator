@@ -1,0 +1,56 @@
+name: Grafik Short - kodla çizilen sahne (seviye seviye)
+# grafik/<sahne>/yap.istek eklenince: sahneyi çizer, müzik + Gemini anlatım sesi ekler, Short olarak yükler.
+on:
+  push:
+    paths: ['grafik/*/yap.istek']
+  workflow_dispatch:
+    inputs:
+      sahne: { description: 'grafik altındaki klasör', required: true }
+permissions:
+  contents: write
+jobs:
+  yap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Sahne
+        id: g
+        run: |
+          if [ -n "${{ github.event.inputs.sahne }}" ]; then echo "k=${{ github.event.inputs.sahne }}" >> $GITHUB_OUTPUT; exit 0; fi
+          f=$(git diff --name-only HEAD~1 HEAD | grep 'yap.istek$' | head -1); [ -n "$f" ] || f=$(ls grafik/*/yap.istek | head -1)
+          echo "k=$(basename $(dirname $f))" >> $GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-noto-color-emoji > /dev/null
+          npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Ses
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: node grafik/ses.mjs ${{ steps.g.outputs.k }}
+      - name: Çizim
+        run: node grafik/cek.mjs ${{ steps.g.outputs.k }}
+      - name: Kurgu
+        run: |
+          D=grafik/${{ steps.g.outputs.k }}
+          python3 grafik/muzik.py $D/muzik.wav
+          V=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $D/ses.wav); M=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $D/muzik.wav)
+          EK=$(python3 -c "print(max(0, $V + 0.5 - $M))"); echo "ses $V müzik $M ek $EK"
+          ffmpeg -v error -y -framerate 30 -i $D/kare/%04d.jpg -i $D/ses.wav -i $D/muzik.wav -filter_complex \
+            "[0:v]tpad=stop_mode=clone:stop_duration=$EK,scale=1080:1920:flags=lanczos,format=yuv420p[v];[1:a]adelay=300|300,volume=1.6,aresample=44100,pan=stereo|c0=c0|c1=c0[s];[2:a]apad,volume=0.35[m];[s][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]" \
+            -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 160k -shortest -movflags +faststart $D/final.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 $D/final.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: grafik-short, path: 'grafik/${{ steps.g.outputs.k }}/final.mp4', retention-days: 14 }
+      - name: YouTube
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node grafik/yukle.mjs ${{ steps.g.outputs.k }}
+      - run: |
+          K=${{ steps.g.outputs.k }}
+          git config user.name "gundem-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f grafik/$K/yap.istek; git add grafik/$K/youtube.json grafik/$K/yap.istek
+          git diff --cached --quiet || (git commit -q -m "Grafik Short: $K yayınlandı" && (git push || (git pull --rebase && git push)))

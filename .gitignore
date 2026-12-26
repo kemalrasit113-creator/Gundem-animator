@@ -4,3 +4,6 @@ node_modules/
 # yumurta stili: yerel çıktı ve bağımlılıklar
 yumurta/engine/node_modules
 yumurta/stories/*/audio/
+grafik/*/kare/
+grafik/*/*.wav
+grafik/*/*.mp4
