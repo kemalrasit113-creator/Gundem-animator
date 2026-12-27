@@ -1,43 +1,578 @@
 {
- "date": "2026-12-26",
- "style": "sim",
- "format": "sim",
- "spec": "pres:altigen:zehir:2.3:auto:46",
- "mek": "pres",
- "tur": "psikolojik",
+ "date": "2026-12-27",
+ "style": "3d",
+ "format": "doga",
  "source": {
-  "id": "sim-2026-12-26-aksam",
-  "title": "Sosyal Kıyaslama"
+  "id": "3d-2026-12-27-aksam",
+  "title": "Arılar neden peteği altıgen yapar?",
+  "trend": {
+   "id": "U-BGmVkp4Og",
+   "title": "Koyunların sırtındaki kar neden erimez? (Doğanın Mucizesi!)",
+   "views": 1402
+  }
  },
- "theme": "Sosyal Kıyaslama",
- "metin": {
-  "baslik": "Sosyal Kıyaslama",
-  "tur": "psikolojik",
-  "cumleler": [
-   "Herkesin hayatı dışarıdan kusursuz görünür.",
-   "Sen kendi arka bahçendeki yabani otlarla uğraşırsın.",
-   "Başkalarının ise sadece parlatılmış vitrinlerini görürsün.",
-   "Bu kıyaslama zihnini sessizce kemiren bir zehirdir.",
-   "Sosyal medya gerçek hayatın sadece en iyi karesidir.",
-   "Kendi kitabının henüz başındayken başkasının sonuna bakarsın.",
-   "Başkasının masalıyla kendi gerçeğini asla kıyaslama.",
-   "Sen kendi yolunda yürümeye devam etmelisin."
-  ]
- },
+ "theme": "Arılar neden peteği altıgen yapar?",
  "story": {
-  "kind": "sim",
-  "title": "Sosyal Kıyaslama",
-  "hook": "Herkesin hayatı dışarıdan kusursuz görünür.",
-  "yt_title": "Neden sürekli başkalarıyla kıyaslıyorsun?",
-  "yt_desc": "Zihnimizin bize oynadığı en büyük oyunlardan biri sosyal kıyaslamadır. Kendi hayatını başkasının vitriniyle kıyaslamaktan vazgeç ve kendi hikayene odaklan.",
+  "title": "Arılar Neden Altıgen Yapar?",
+  "hook": "Arılar neden yuvarlak değil de altıgen örer?",
+  "outro": "Sen olsaydın hangi geometrik şekli seçerdin?",
+  "yt_title": "Arılar Neden Sadece Altıgen Petek Yapar? (Doğa Sırrı)",
+  "yt_desc": "Arıların peteklerini altıgen yapmasının arkasında muazzam bir matematik ve fizik yatıyor. Balmumu tasarrufundan yüzey gerilimine doğanın mühendisliği.",
   "hashtags": [
    "#shorts",
-   "#psikoloji",
-   "#icses",
-   "#kisiselgelisim",
-   "#mutluluk",
-   "#farkindalik",
-   "#hayat"
-  ]
+   "#bilim",
+   "#arılar",
+   "#mühendislik",
+   "#doğa",
+   "#matematik"
+  ],
+  "ortam": "kirsal",
+  "parcalar": [
+   {
+    "id": "hive_frame",
+    "tip": "kutu",
+    "poz": [
+     0,
+     1,
+     0
+    ],
+    "boy": [
+     2.5,
+     2,
+     0.3
+    ],
+    "malzeme": "ahsap",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "bee_body",
+    "tip": "kapsul",
+    "poz": [
+     0.8,
+     1.6,
+     0.3
+    ],
+    "boy": [
+     0.4,
+     0.25,
+     0.25
+    ],
+    "malzeme": "plastik",
+    "renk": "#F1C40F",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "circle_cell_1",
+    "tip": "silindir",
+    "poz": [
+     -0.4,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.3,
+     0.3,
+     0.2
+    ],
+    "malzeme": "plastik",
+    "renk": "#E67E22",
+    "don": [
+     90,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "circle_cell_2",
+    "tip": "silindir",
+    "poz": [
+     0,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.3,
+     0.3,
+     0.2
+    ],
+    "malzeme": "plastik",
+    "renk": "#E67E22",
+    "don": [
+     90,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "gap_indicator",
+    "tip": "kutu",
+    "poz": [
+     -0.2,
+     1.25,
+     0.1
+    ],
+    "boy": [
+     0.1,
+     0.1,
+     0.2
+    ],
+    "malzeme": "isik",
+    "renk": "#FF0000",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "square_cell_1",
+    "tip": "kutu",
+    "poz": [
+     -0.4,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.3,
+     0.3,
+     0.2
+    ],
+    "malzeme": "plastik",
+    "renk": "#D35400",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "square_cell_2",
+    "tip": "kutu",
+    "poz": [
+     -0.1,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.3,
+     0.3,
+     0.2
+    ],
+    "malzeme": "plastik",
+    "renk": "#D35400",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "triangle_cell",
+    "tip": "piramit",
+    "poz": [
+     0.2,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.35,
+     0.35,
+     0.2
+    ],
+    "malzeme": "plastik",
+    "renk": "#D35400",
+    "don": [
+     90,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "honey_barrel",
+    "tip": "varil",
+    "poz": [
+     -1.2,
+     0.45,
+     0.5
+    ],
+    "boy": [
+     0.6,
+     0.9,
+     0.6
+    ],
+    "malzeme": "ahsap",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "wax_block",
+    "tip": "kutu",
+    "poz": [
+     -1.2,
+     1.05,
+     0.5
+    ],
+    "boy": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "malzeme": "altin",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "hex_grid_1",
+    "tip": "silindir",
+    "poz": [
+     -0.3,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.35,
+     0.35,
+     0.25
+    ],
+    "malzeme": "altin",
+    "renk": "",
+    "don": [
+     90,
+     0,
+     30
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "hex_grid_2",
+    "tip": "silindir",
+    "poz": [
+     0,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.35,
+     0.35,
+     0.25
+    ],
+    "malzeme": "altin",
+    "renk": "",
+    "don": [
+     90,
+     0,
+     30
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "hex_grid_3",
+    "tip": "silindir",
+    "poz": [
+     0.3,
+     1.4,
+     0.1
+    ],
+    "boy": [
+     0.35,
+     0.35,
+     0.25
+    ],
+    "malzeme": "altin",
+    "renk": "",
+    "don": [
+     90,
+     0,
+     30
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "hex_grid_4",
+    "tip": "silindir",
+    "poz": [
+     -0.15,
+     1.1,
+     0.1
+    ],
+    "boy": [
+     0.35,
+     0.35,
+     0.25
+    ],
+    "malzeme": "altin",
+    "renk": "",
+    "don": [
+     90,
+     0,
+     30
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "heat_light",
+    "tip": "yildiz",
+    "poz": [
+     0,
+     1.4,
+     0.4
+    ],
+    "boy": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "malzeme": "isik",
+    "renk": "#FF4500",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": {
+     "tip": "don",
+     "eksen": "z",
+     "hiz": 1
+    }
+   },
+   {
+    "id": "honey_fill",
+    "tip": "su",
+    "poz": [
+     0,
+     1.3,
+     0.05
+    ],
+    "boy": [
+     2,
+     1.5,
+     0.15
+    ],
+    "malzeme": "su",
+    "renk": "#FF9900",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   }
+  ],
+  "scenes": [
+   {
+    "narration": "Balı saklamak için bir yuva yapman gerektiğini düşün.",
+    "ekle": [
+     "hive_frame",
+     "bee_body"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "genis",
+    "odak": "hive_frame",
+    "etiket": "PETEK ÇERÇEVESİ",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "bekle",
+    "vurgu": [
+     "saklamak",
+     "yuva"
+    ]
+   },
+   {
+    "narration": "Daire şeklinde hücreler yapsaydın arada boşluklar kalırdı.",
+    "ekle": [],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "gap_indicator",
+    "etiket": "BOŞ ALAN",
+    "efekt": "uyari",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "dusun",
+    "vurgu": [
+     "daire",
+     "boşluklar"
+    ]
+   },
+   {
+    "narration": "Fakat üçgen veya kare hücreler çok daha fazla malzeme ister.",
+    "ekle": [
+     "triangle_cell"
+    ],
+    "kaldir": [
+     "circle_cell_1",
+     "circle_cell_2",
+     "gap_indicator"
+    ],
+    "hareket": [],
+    "kamera": "yan",
+    "odak": "square_cell_1",
+    "etiket": "KÖŞE KAYBI",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "üçgen",
+     "malzeme"
+    ]
+   },
+   {
+    "narration": "Ama arılar için bir gram balmumu üretmek sekiz gram bal demek!",
+    "ekle": [
+     "honey_barrel",
+     "wax_block"
+    ],
+    "kaldir": [
+     "square_cell_1",
+     "square_cell_2",
+     "triangle_cell"
+    ],
+    "hareket": [],
+    "kamera": "alcak",
+    "odak": "honey_barrel",
+    "etiket": "1 GR WAX = 8 GR BAL",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "balmumu",
+     "bal"
+    ]
+   },
+   {
+    "narration": "En az malzemeyle en büyük alanı sağlayan şekil altıgendir.",
+    "ekle": [
+     "hex_grid_4",
+     "gap_indicator",
+     "hex_grid_1",
+     "hex_grid_2",
+     "hex_grid_3",
+     "circle_cell_1",
+     "circle_cell_2",
+     "square_cell_1",
+     "square_cell_2"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "ust",
+    "odak": "hex_grid_2",
+    "etiket": "%100 VERİM",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "alkis",
+    "vurgu": [
+     "en az",
+     "altıgendir"
+    ]
+   },
+   {
+    "narration": "Fakat arılar aslında peteği baştan altıgen yapmaz!",
+    "ekle": [
+     "heat_light"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "heat_light",
+    "etiket": "45°C SICAKLIK",
+    "efekt": "none",
+    "zaman": "aksam",
+    "isik": true,
+    "karakter": "sasir",
+    "vurgu": [
+     "baştan",
+     "yapmaz"
+    ]
+   },
+   {
+    "narration": "Silindir örerler, vücut ısıları eritince yüzey gerilimiyle altıgenleşir!",
+    "ekle": [
+     "honey_fill"
+    ],
+    "kaldir": [
+     "heat_light"
+    ],
+    "hareket": [],
+    "kamera": "dron",
+    "odak": "honey_fill",
+    "etiket": "YÜZEY GERİLİMİ",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "basparmak",
+    "vurgu": [
+     "yüzey gerilimi",
+     "altıgenleşir"
+    ]
+   }
+  ],
+  "dunya": "genel",
+  "kind": "3d",
+  "tone": "belgesel",
+  "fmt": "doga"
  }
 }
