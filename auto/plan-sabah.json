@@ -1,45 +1,45 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-27-maden",
-  "title": "Altın madeni · Tropik ada"
+  "id": "kazi-2026-12-28-sera",
+  "title": "Yeraltı serası · Karlı dağ"
  },
- "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Tropik ada)",
+ "theme": "Yerin altına güneşsiz çalışan gizli bir sera kurmak (Karlı dağ)",
  "kazi": {
-  "sen": "maden",
-  "mekan": "ada",
-  "tohum": 867,
+  "sen": "sera",
+  "mekan": "kar",
+  "tohum": 6085,
   "metinler": [
-   "Issiz adadaki kulubenin altinda altin bulmak icin devasa bir kuyu kazarsin.",
-   "Tam bu noktada kimsenin bilmedigi gizli bir galeri tuneli acarsin.",
-   "Fakat tavani desteksiz birakirsan tonsuz toprak ani bir sekilde ustune coker.",
-   "Iste bu yuzden hemen saglam ahsap sutunlar ve destekler cakarsin.",
-   "Topraklari disari tasimak icin derhal rayli vagon sistemi dosersin.",
-   "Karanlikta olumcul gaz birikebilir diye kafese zavalli bir kanarya koyarsin.",
-   "Deniz kenarinda kazdikca iceri su sizar ve hemen pompayla disari atarsin.",
-   "Ve sonunda kapkaranlik kayanin icinde paril paril parlayan altin damarini bulursun.",
-   "Dunyanin en derin madenleri uc kilometreyi gecer, sen kac metre kazardin?"
+   "Karlı dağdaki kütük evinin altında gizli bir kuyu kazarsın.",
+   "Kimse bilmiyor ki bu karanlık oymadan kocaman bir oda çıkarırsın.",
+   "Duvarları betonla kaplayınca ne toprak dökülür ne de nem sızar.",
+   "Fakat aşağıda hiç güneş yok; tavanı pembe yapay lambalarla doldurursun.",
+   "Toprak saksılara en taze fideleri özenle dikip can suyu verirsin.",
+   "Kenara koyduğun dev depodan damla damla hayat akıtırsın.",
+   "Ama bitkiler de nefes almalı; yüzeye gizli bir boru uzatırsın.",
+   "Dışarıda kar fırtınası koparken yeraltı sığınaklarında hasat hiç bitmez.",
+   "Londrada yerin 33 metre altında gerçek bir çiftlik var, sen ilk ne yetiştirirdin?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "epik"
+  "muzik": "huzur"
  },
  "story": {
   "kind": "kazi",
-  "title": "Kutuk Evin Altinda Altin Madeni",
-  "hook": "Issiz adadaki kulubenin altinda altin bulmak icin devasa bir kuyu kazarsin.",
-  "metinSon": "Dunyanin en derin madenleri uc kilometreyi gecer, sen kac metre kazardin?",
-  "yt_title": "Issiz Adadaki Kulubenin Alti Nasil Altin Madenine Donusur?",
-  "yt_desc": "Tropik adadaki kulubenin altini kazarak devasa bir altin madeni insa ettik. Sence sen bu isi kac metreye kadar surdururdun?",
+  "title": "Karlı Dağda Gizli Sera",
+  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu kazarsın.",
+  "metinSon": "Londrada yerin 33 metre altında gerçek bir çiftlik var, sen ilk ne yetiştirirdin?",
+  "yt_title": "Kütük Evinin Altı Nasıl Yeraltı Serasına Dönüşür?",
+  "yt_desc": "Karlı dağdaki kütük evinin altına güneşsiz çalışan gizli bir sera kurduk. Sence bu yeraltı çiftliğinde hangi sebze en hızlı büyür?",
   "hashtags": [
    "#shorts",
-   "#altın",
-   "#maden",
-   "#3d",
+   "#serim",
+   "#tarim",
    "#kesit",
-   "#hazine",
-   "#keşfet"
+   "#gizli",
+   "#hayattaqalma",
+   "#bilgi"
   ]
  }
 }
