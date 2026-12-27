@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-27",
+  "slot": "sabah",
+  "sen": "maden",
+  "mekan": "ada",
+  "tohum": 867,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Bahçede altın bulmak için bir maden kuyusu ve galeriler kazmak (Tropik ada)",
+  "sourceId": "kazi-2026-12-27-maden",
+  "source": "Altın madeni · Tropik ada",
+  "title": "Kutuk Evin Altinda Altin Madeni",
+  "hook": "Issiz adadaki kulubenin altinda altin bulmak icin devasa bir kuyu kazarsin.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/Tos_LntpYXY",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-26",
   "slot": "dongu",
   "spec": "halka:teal_mor:merkez:8:18:0.23",
