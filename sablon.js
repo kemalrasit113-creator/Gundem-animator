@@ -994,6 +994,49 @@ export const SABLON = {
         varsayilan: { title: 'Hayatta Kalma Ağaç Evi', hook: 'Ormanda tek başına kalsan ne yapardın?', outro: 'Sen bu evde bir gece kalır mıydın?', yt_title: 'Ağacın Tepesini Kesip Üstüne Ev Yaptık 🌲', yt_desc: 'Issız bir ormanda hayatta kalmak için dev bir ağacın tepesini kesip gövdesinin üstüne ağaç ev yaptık. Sen bu evde bir gece kalır mıydın?', hashtags: ['#shorts', '#ağaçev', '#hayattakalma', '#doğa', '#bushcraft', '#nasılyapılır'] } };
     }
   },
+  gozlemevi: {
+    ad: 'Gözlemevi',
+    konu: 'Karlı bir dağın tepesine gözlemevi nasıl yapılır: kayaya oturan beton temel, yuvarlak gövde, dev aynalı teleskop ve gece açılıp dönen gümüş kubbe',
+    yap(seed = 1) {
+      const r = rng(seed * 6151);
+      const D = 20 + Math.round(r() * 2) * 2, HG = 11, AY = 4 + Math.round(r() * 2) * .5, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const saha = k('saha', 'zemin', [0, .02, 0], [40, .1, 40], 'toprak', { renk: '#7d7468' });
+      const yol = k('cevre_yol', 'zemin', [34, .03, -6], [34, .1, 7], 'beton', { renk: '#3c3f44', don: [0, -25, 0] });
+      const kamyon = [k('beton_mikseri', 'kamyon', [18, 0, 10], [9, 4, 3], 'boya', { renk: '#d9452b' }), k('kamyon', 'kamyon', [-17, 0, 12], [9, 4, 3], 'boya', { renk: '#e8e8e8' })];
+      const isci = [k('isci_1', 'insan', [6, 0, 14], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [8, 0, 15], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [-8, 0, 15], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const vinc = k('vinc', 'vinc', [-20, 0, -18], [30, HG + 26, 3], 'celik', { renk: '#e2b23a' });
+      const temel = k('temel', 'silindir', [0, 0, 0], [D + 3, 1.5, D + 3], 'beton', { renk: '#a7a39a' });
+      const govde = k('govde', 'silindir', [0, 1.5, 0], [D, HG, D], 'boya', { renk: '#eef0f2', giris: 'yuksel' });
+      const kapi = k('kapi', 'kutu', [0, 1.5, D / 2], [3, 4.2, .6], 'metal', { renk: '#30353c' });
+      const pencere = [];
+      for (let i = 0; i < 6; i++) { const a = (i * 60 + 30) * Math.PI / 180; pencere.push(k(`pencere_${i + 1}`, 'kutu', [Math.sin(a) * D / 2, 6.5, Math.cos(a) * D / 2], [1.6, 2.2, .5], 'boya', { renk: '#2d5f8a', don: [0, i * 60 + 30, 0] })); }
+      const bina = k('kontrol_binasi', 'kutu', [D / 2 + 7, 0, -4], [12, 6, 10], 'boya', { renk: '#c9ced4' });
+      const cati = k('kontrol_catisi', 'kutu', [D / 2 + 7, 6, -4], [13, .6, 11], 'metal', { renk: '#5a6068' });
+      const Y = 1.5 + HG;
+      const pier = k('teleskop_ayagi', 'silindir', [0, Y, 0], [3, 3, 3], 'beton', { renk: '#8d8f93' });
+      const catal = k('catal', 'kutu', [0, Y + 3, 0], [4.5, 1, 2], 'metal', { renk: '#2b6cb0' });
+      const tup = k('teleskop_tupu', 'silindir', [0, Y + 3.5, 0], [AY, 9, AY], 'boya', { renk: '#f2f2f2', don: [-40, 0, 0] });
+      const ayna = k('ana_ayna', 'silindir', [0, Y + 3.3, 0], [AY + .6, .6, AY + .6], 'metal', { renk: '#c7ccd2', don: [-40, 0, 0] });
+      const ray = k('kubbe_rayi', 'halka', [0, Y, 0], [D, .8, .3], 'metal', { renk: '#2c2f36', don: [90, 0, 0] });
+      const kubbe = k('kubbe', 'kubbe', [0, Y, 0], [D, D / 2, D], 'metal', { renk: '#dfe3e8', giris: 'dus' });
+      const yarik = k('kubbe_yarigi', 'halka', [0, Y - D / 2 - .3, 0], [D + .6, D + .6, 1.6], 'boya', { renk: '#1c1f24' });
+      const kar = [k('cevre_kaya_1', 'kure', [-30, -2, -26], [16, 9, 14], 'tas', { renk: '#8b8680' }), k('cevre_kaya_2', 'kure', [32, -2, -30], [18, 10, 15], 'tas', { renk: '#918c86' })];
+      const adim = [
+        { ekle: [saha, yol, ...kar, ...kamyon, ...isci, temel], kamera: 'alcak', odak: '*', etiket: 'ZİRVE', karakter: 'dusun', icerik: 'şehir ışıklarından uzak karlı bir zirvede kayaya oturan yuvarlak beton temel dökülür', varsayilan: 'Gözlemevi nasıl yapılır? Önce zirveye temel dökülür.' },
+        { ekle: [vinc, govde, kapi], kamera: 'yan', odak: '*', etiket: 'GÖVDE', karakter: 'goster', icerik: `${D} metre çapında yuvarlak beyaz gövde yükselir`, varsayilan: 'Yuvarlak beyaz gövde yükselir.' },
+        { ekle: [...pencere, bina, cati], kamera: 'genis', odak: '*', etiket: 'KONTROL', karakter: 'sasir', icerik: 'pencereler takılır, yanına gökbilimcilerin çalışacağı kontrol binası kurulur', varsayilan: 'Yanına kontrol binası kurulur.' },
+        { ekle: [pier, catal, tup, ayna], kamera: 'alcak', odak: 'teleskop_tupu', etiket: `${AY} M AYNA`, karakter: 'sasir', icerik: `üste titreşimsiz beton ayak ve ${AY} metrelik aynalı dev teleskop yerleştirilir`, varsayilan: `Tepeye ${AY} metrelik aynalı teleskop yerleşir.` },
+        { ekle: [ray, kubbe, yarik], kaldir: [vinc, ...kamyon, ...isci, saha], kamera: 'genis', odak: '*', etiket: 'KUBBE', karakter: 'goster', icerik: 'teleskobun üstüne raylar üzerinde dönen gümüş kubbe oturtulur, vinç sökülür', varsayilan: 'Üstüne dönen gümüş kubbe oturur.' },
+        { hareket: [{ id: kubbe, tip: 'don', eksen: 'y', hiz: .12 }, { id: yarik, tip: 'don', eksen: 'y', hiz: .12 }], kamera: 'genis', odak: '*', etiket: 'GECE', karakter: 'basparmak', zaman: 'gece', isik: true, icerik: 'gece olur, kubbe yarığını açıp yıldızlara döner', varsayilan: 'Gece kubbe yıldızlara döner.' }
+      ];
+      return {
+        ortam: 'kar', parcalar: P, adim,
+        olcu: { cap: D, ayna: AY },
+        varsayilan: { title: 'Gözlemevi', hook: 'Gözlemevleri neden dağ tepesinde?', outro: 'Sence en zor adım hangisi?', yt_title: 'Dağın Tepesine Gözlemevi Nasıl Yapılır? 🔭', yt_desc: `Karlı zirveye temel, yuvarlak gövde, ${AY} metrelik teleskop ve dönen kubbe. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#gözlemevi', '#uzay', '#nasılyapılır', '#inşaat', '#teleskop'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
