@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "slot": "dongu",
+  "spec": "altigen:pembe_lime:kenar:7:17:0.16",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Pembe ve Fıstık Yeşili Altıgen Katmanlar Dalga Gibi Dönüyor",
+  "sourceId": "dongu-2026-12-27",
+  "source": "Pembe ve Fıstık Yeşili Altıgen Katmanlar Dalga Gibi Dönüyor",
+  "title": "Pembe ve Fıstık Yeşili Altıgen Katmanlar Dalga Gibi Dönüyor",
+  "hook": "Pembe ve Fıstık Yeşili Altıgen Katmanlar Dalga Gibi Dönüyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/OmSQ8LXWsIA",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-27",
   "slot": "aksam",
   "style": "3d",
   "format": "doga",
