@@ -1,45 +1,44 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-28-sera",
-  "title": "Yeraltı serası · Karlı dağ"
+  "id": "kazi-2026-12-29-kutuphane",
+  "title": "Gizli kütüphane · Çöl"
  },
- "theme": "Yerin altına güneşsiz çalışan gizli bir sera kurmak (Karlı dağ)",
+ "theme": "Yerin altına iki katlı, mermer kaplı gizli bir kütüphane kazmak (Çöl)",
  "kazi": {
-  "sen": "sera",
-  "mekan": "kar",
-  "tohum": 6085,
+  "sen": "kutuphane",
+  "mekan": "col",
+  "tohum": 7711,
   "metinler": [
-   "Karlı dağdaki kütük evinin altında gizli bir kuyu kazarsın.",
-   "Kimse bilmiyor ki bu karanlık oymadan kocaman bir oda çıkarırsın.",
-   "Duvarları betonla kaplayınca ne toprak dökülür ne de nem sızar.",
-   "Fakat aşağıda hiç güneş yok; tavanı pembe yapay lambalarla doldurursun.",
-   "Toprak saksılara en taze fideleri özenle dikip can suyu verirsin.",
-   "Kenara koyduğun dev depodan damla damla hayat akıtırsın.",
-   "Ama bitkiler de nefes almalı; yüzeye gizli bir boru uzatırsın.",
-   "Dışarıda kar fırtınası koparken yeraltı sığınaklarında hasat hiç bitmez.",
-   "Londrada yerin 33 metre altında gerçek bir çiftlik var, sen ilk ne yetiştirirdin?"
+   "Çölün ortasındaki kerpiç evinin altına kimse görmeden derin bir kuyu kazarsın.",
+   "Zeminde oyduğun kemerli salon tonlarca ağırlıktaki kumu kusursuz şekilde taşır.",
+   "Fakat çölün kavurucu sıcağından korunmak için duvarları serin mermerle kaplarsın.",
+   "Yüksek tavanlı salonu boydan boya devasa ahşap kitap raflarıyla donatırsın.",
+   "Loş kandilleri yakarsın ve antik salon sarı bir ışıkla parıldar.",
+   "Ama nem değerli sayfaları çürütür ve hemen bir havalandırma borusu döşersin.",
+   "Birkaç metre derindeki bu serinlikte nadir eserler için ikinci kata inersin.",
+   "Kuru havayı koruyan odadaki masanın hemen yanına kilitli bir sandık yerleştirirsin.",
+   "Antik İskenderiye Kütüphanesinde yüz binlerce rulo vardı, senin ilk kitabın ne olurdu?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "huzur"
+  "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Karlı Dağda Gizli Sera",
-  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu kazarsın.",
-  "metinSon": "Londrada yerin 33 metre altında gerçek bir çiftlik var, sen ilk ne yetiştirirdin?",
-  "yt_title": "Kütük Evinin Altı Nasıl Yeraltı Serasına Dönüşür?",
-  "yt_desc": "Karlı dağdaki kütük evinin altına güneşsiz çalışan gizli bir sera kurduk. Sence bu yeraltı çiftliğinde hangi sebze en hızlı büyür?",
+  "title": "Çölün Altında Gizli Kütüphane",
+  "hook": "Çölün ortasındaki kerpiç evinin altına kimse görmeden derin bir kuyu kazarsın.",
+  "metinSon": "Antik İskenderiye Kütüphanesinde yüz binlerce rulo vardı, senin ilk kitabın ne olurdu?",
+  "yt_title": "Kerpiç Evin Altı Nasıl Gizli Kütüphaneye Dönüşür?",
+  "yt_desc": "Çölün ortasındaki kerpiç evinin altına mermer kaplı gizli bir kütüphane inşa ettik. Sence yeraltında okumak nasıl bir duygu?",
   "hashtags": [
    "#shorts",
-   "#serim",
-   "#tarim",
-   "#kesit",
+   "#kütüphane",
+   "#çöl",
+   "#mimari",
    "#gizli",
-   "#hayattaqalma",
-   "#bilgi"
+   "#keşfet"
   ]
  }
 }
