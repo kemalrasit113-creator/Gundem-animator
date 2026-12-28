@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-28",
+  "slot": "aksam",
+  "spec": "disli:daire:pembe:2.5:auto:46",
+  "mek": "disli",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Erteleme Döngüsü",
+  "sourceId": "sim-2026-12-28-aksam",
+  "source": "Erteleme Döngüsü",
+  "title": "Erteleme Döngüsü",
+  "hook": "Aslında yapmaktan korktuğun şey, sadece geciktirdiğin o görevdir.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/ZIKrf-S1byI",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-28",
   "slot": "ogle",
   "sablon": "havalimani",
   "style": "3d",
