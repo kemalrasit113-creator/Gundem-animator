@@ -1,0 +1,15 @@
+{
+ "title": "Yavuz'un Mısır Seferi 1517: Çölü Geçen Ordu ve Ters Yöne Bakan Toplar",
+ "description": "1516-17'de Yavuz Sultan Selim, Memlük Sultanı Tomanbay'ın üzerine yürüdü. Develerle taşınan suyla 13 günde geçilen Sina Çölü, çölde yağan yağmur, Ridaniye'de yere sabitlenen ve yanlış yöne bakan Memlük topları, Mukattam tepelerinin arkasından dolaşan Osmanlı ordusu ve padişahı hedef alan çadır baskını. Mısır Seferi'ni çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "soru": "Sence Yavuz'u kazandıran asıl şey neydi: çölü geçmek mi, yoksa topları dolaşmak mı?",
+ "tags": ["Mısır Seferi", "Yavuz Sultan Selim", "Ridaniye", "1517", "Tomanbay", "Memlükler", "Osmanlı", "tarih", "animasyon", "Osmanlı tarihi"],
+ "chapters": { "giris": "Giriş", "yavuz": "Yavuz Sultan Selim", "memluk": "Memlükler ve Mercidabık", "col": "Sina Çölü", "plan": "Ridaniye'deki tuzak", "savas": "Ridaniye Savaşı", "kahire": "Kahire'nin düşüşü", "emanet": "Kutsal emanetler", "final": "Final" },
+ "kapak": ["giris", "Hazırsan", 1.4],
+ "privacy": "public",
+ "shorts": [
+  { "sec": "savas", "title": "Yüzlerce Top Yere Sabitlendi, Ama Yanlış Yöne Bakıyordu 💥", "description": "Ridaniye 1517: Yavuz ordusunu tepelerin arkasından dolaştırdı, Tomanbay'ın sabit topları işe yaramadı." },
+  { "sec": "col", "title": "13 Gün Susuz Çöl, Sonra Çöle Yağmur Yağdı 🐪", "description": "Yavuz Sultan Selim'in ordusu Sina Çölü'nü binlerce deveyle nasıl geçti?" },
+  { "sec": "kahire+emanet", "title": "Mekke'nin Anahtarları Neden Yavuz'a Gönderildi? 🔑", "description": "Mısır Seferi'nden sonra kutsal emanetler İstanbul'a geldi ve bugün hâlâ Topkapı Sarayı'nda." }
+ ],
+ "ilkShort": "2026-12-28T14:30:00Z"
+}

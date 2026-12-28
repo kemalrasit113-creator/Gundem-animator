@@ -234,9 +234,9 @@ export function tentInterior(scene, x0, { wall = '#b8323a', motif = '#e8b23e' } 
   return { g, lamp: lamp.position.clone().add(V(x0, 0, 0)) };
 }
 // a European throne room: stone walls, tall windows, a red carpet to a throne on a dais, banners
-export function throneRoom(scene, x0, { banner = '#c8282e', emblem = '#f2e6c8' } = {}) {
+export function throneRoom(scene, x0, { banner = '#c8282e', emblem = '#f2e6c8', stone = '#b8b4c4', seamC = '#6a6480' } = {}) {
   const g = new THREE.Group(); g.position.x = x0; scene.add(g);
-  const st = painted(stoneTex({ base: '#b8b4c4', seam: '#6a6480', rep: [6, 3] }));
+  const st = painted(stoneTex({ base: stone, seam: seamC, rep: [6, 3] }));
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(16, 24), painted(stoneTex({ base: '#8a8496', seam: '#4a4458', bw: 128, bh: 128, rep: [4, 6] }))); fl.rotation.x = -Math.PI / 2; g.add(fl);
   const carpet = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 18), painted(carpetTex({ base: '#a82432', band: '#e0b050', rep: [1, 6], rows: 1 }))); carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, .01, 1); g.add(carpet);
   for (const [w, x, z, ry] of [[16, 0, -9, 0], [24, -8, 1, Math.PI / 2], [24, 8, 1, -Math.PI / 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 9), st); m.position.set(x, 4.5, z); m.rotation.y = ry; g.add(m); }
@@ -277,7 +277,9 @@ const DANUBE = [[16.37, 48.21], [17.1, 48.15], [17.8, 47.75], [18.75, 47.8], [19
 const DRAVA = [[15.6, 46.6], [16.8, 46.3], [17.8, 45.9], [18.69, 45.55], [18.95, 45.55]];
 export const CITIES = { 'İstanbul': [28.97, 41.01], 'Edirne': [26.55, 41.68], 'Sofya': [23.32, 42.7], 'Belgrad': [20.46, 44.82], 'Ösek': [18.69, 45.55], 'Mohaç': [18.68, 45.99], 'Budin': [19.05, 47.5], 'Viyana': [16.37, 48.21], 'Rodos': [28.2, 36.4] };
 export class ParchmentMap {
-  constructor(scene, x0, { w = 1600, h = 1250, size = 8 } = {}) {
+  constructor(scene, x0, { w = 1600, h = 1250, size = 8, bounds = MAP, cities = CITIES, seas = [BLACK_SEA, MED, MARMARA], rivers = [[DANUBE, 9], [DRAVA, 6]], labels = null, rodos = true } = {}) {
+    this.M = bounds; this.cities = cities; this.seas = seas; this.rivers = rivers; this.rodos = rodos;
+    this.labels = labels || [['KARADENİZ', [31.2, 43.6], 'sea'], ['AKDENİZ', [22.5, 35.6], 'sea'], ['Tuna', [24.4, 44.0], 'river'], ['Drava', [16.2, 46.15], 'river']];
     this.c = document.createElement('canvas'); this.c.width = w; this.c.height = h; this.g = this.c.getContext('2d'); this.w = w; this.h = h;
     this.tex = new THREE.CanvasTexture(this.c); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
     this.size = [size, size * h / w];
@@ -288,10 +290,10 @@ export class ParchmentMap {
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), flat('#3a2a2a')); fl.rotation.x = -Math.PI / 2; fl.position.y = -1.2; grp.add(fl);
     this.x0 = x0; this.key = ''; this.draw({});
   }
-  px([lon, lat]) { return [(lon - MAP.lon[0]) / (MAP.lon[1] - MAP.lon[0]) * this.w, (MAP.lat[1] - lat) / (MAP.lat[1] - MAP.lat[0]) * this.h]; }
+  px([lon, lat]) { const M = this.M; return [(lon - M.lon[0]) / (M.lon[1] - M.lon[0]) * this.w, (M.lat[1] - lat) / (M.lat[1] - M.lat[0]) * this.h]; }
   world(lonlat, y = .02) { const [x, yy] = this.px(lonlat); return V(this.x0 + (x / this.w - .5) * this.size[0], y, (yy / this.h - .5) * this.size[1]); }
   // routes: [{ pts:[city names or [lon,lat]], p:0..1, color }], show: [city names], pulse: city name, label size
-  draw({ routes = [], show = Object.keys(CITIES), pulse = null, t = 0, regions = [] }) {
+  draw({ routes = [], show = Object.keys(this.cities), pulse = null, t = 0, regions = [] }) {
     const key = JSON.stringify({ routes: routes.map(r => [r.p.toFixed(3), r.pts.length]), show, pulse, tt: pulse ? Math.round(t * 8) : 0, regions: regions.map(r => r.a.toFixed(2)) });
     if (key === this.key) return; this.key = key;
     const g = this.g, w = this.w, h = this.h, R = rng(9);
@@ -299,24 +301,24 @@ export class ParchmentMap {
     for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(150,110,60,${.03 + R() * .05})`; g.beginPath(); g.ellipse(R() * w, R() * h, 30 + R() * 120, 20 + R() * 80, R() * 3, 0, 6.29); g.fill(); }
     const poly = (pts, fill, stroke) => { g.beginPath(); pts.forEach((p, i) => { const [x, y] = this.px(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke) { g.strokeStyle = stroke; g.lineWidth = 5; g.stroke(); } };
     regions.forEach(r => { if (r.a > 0) { g.globalAlpha = r.a; poly(r.pts, r.color); g.globalAlpha = 1; } });
-    for (const sea of [BLACK_SEA, MED, MARMARA]) poly(sea, '#8fb4d0', '#4a5a7a');
-    g.fillStyle = '#8fb4d0'; g.beginPath(); const [rx, ry] = this.px(CITIES['Rodos']); g.ellipse(rx, ry, 14, 9, -.4, 0, 6.29); g.strokeStyle = '#4a5a7a'; g.lineWidth = 3; g.fillStyle = '#ead9b0'; g.fill(); g.stroke();
+    for (const sea of this.seas) poly(sea, '#8fb4d0', '#4a5a7a');
+    if (this.rodos && this.cities['Rodos']) { g.fillStyle = '#8fb4d0'; g.beginPath(); const [rx, ry] = this.px(this.cities['Rodos']); g.ellipse(rx, ry, 14, 9, -.4, 0, 6.29); g.strokeStyle = '#4a5a7a'; g.lineWidth = 3; g.fillStyle = '#ead9b0'; g.fill(); g.stroke(); }
     const line = (pts, col, lw) => { g.beginPath(); pts.forEach((p, i) => { const [x, y] = this.px(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = g.lineCap = 'round'; g.stroke(); };
-    line(DANUBE, '#6a94c0', 9); line(DRAVA, '#6a94c0', 6);
+    for (const [rv, lw] of this.rivers) line(rv, '#6a94c0', lw);
     g.font = '700 34px Georgia, serif'; g.fillStyle = '#5a6a8a'; const lbl = (s, ll) => { const [x, y] = this.px(ll); g.fillText(s, x, y); };
-    lbl('KARADENİZ', [31.2, 43.6]); lbl('AKDENİZ', [22.5, 35.6]); g.font = 'italic 700 26px Georgia, serif'; lbl('Tuna', [24.4, 44.0]); lbl('Drava', [16.2, 46.15]);
+    for (const [s, ll, k] of this.labels) { g.font = k === 'sea' ? '700 34px Georgia, serif' : k === 'land' ? '700 30px Georgia, serif' : 'italic 700 26px Georgia, serif'; g.fillStyle = k === 'land' ? '#8a6a4a' : '#5a6a8a'; lbl(s, ll); }
     for (const r of routes) {
-      const pts = r.pts.map(p => typeof p === 'string' ? CITIES[p] : p).map(p => this.px(p));
+      const pts = r.pts.map(p => typeof p === 'string' ? this.cities[p] : p).map(p => this.px(p));
       const seg = []; let L = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
       let left = L * r.p, end = pts[0];
       g.beginPath(); g.moveTo(...pts[0]);
       for (let i = 1; i < pts.length && left > 0; i++) { const k = Math.min(1, left / seg[i - 1]); end = [lerpN(pts[i - 1][0], pts[i][0], k), lerpN(pts[i - 1][1], pts[i][1], k)]; g.lineTo(...end); left -= seg[i - 1]; this.head = { x: end[0], y: end[1], dir: Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]) }; }
       g.strokeStyle = '#3a1a1a'; g.lineWidth = 16; g.setLineDash([]); g.stroke(); g.strokeStyle = r.color || '#c8282e'; g.lineWidth = 10; g.setLineDash([26, 16]); g.stroke(); g.setLineDash([]);
       if (r.p > .01 && this.head) { g.save(); g.translate(this.head.x, this.head.y); g.rotate(this.head.dir); g.fillStyle = r.color || '#c8282e'; g.strokeStyle = '#3a1a1a'; g.lineWidth = 5; g.beginPath(); g.moveTo(26, 0); g.lineTo(-16, -20); g.lineTo(-8, 0); g.lineTo(-16, 20); g.closePath(); g.fill(); g.stroke(); g.restore(); }
-      r.headWorld = this.head ? this.world([MAP.lon[0] + this.head.x / w * (MAP.lon[1] - MAP.lon[0]), MAP.lat[1] - this.head.y / h * (MAP.lat[1] - MAP.lat[0])]) : null;
+      r.headWorld = this.head ? this.world([this.M.lon[0] + this.head.x / w * (this.M.lon[1] - this.M.lon[0]), this.M.lat[1] - this.head.y / h * (this.M.lat[1] - this.M.lat[0])]) : null;
     }
     for (const name of show) {
-      const [x, y] = this.px(CITIES[name]), pz = name === pulse ? 1 + .35 * Math.abs(Math.sin(t * 5)) : 1;
+      const [x, y] = this.px(this.cities[name]), pz = name === pulse ? 1 + .35 * Math.abs(Math.sin(t * 5)) : 1;
       g.fillStyle = name === pulse ? '#c8282e' : '#3a2a2a'; g.beginPath(); g.arc(x, y, 11 * pz, 0, 6.29); g.fill(); g.strokeStyle = '#f2e6c8'; g.lineWidth = 4; g.stroke();
       g.font = `700 ${name === pulse ? 44 : 34}px Georgia, serif`; g.lineWidth = 8; g.strokeStyle = 'rgba(234,217,176,.9)'; g.strokeText(name, x + 18, y - 14); g.fillStyle = '#2a1a1a'; g.fillText(name, x + 18, y - 14);
     }
