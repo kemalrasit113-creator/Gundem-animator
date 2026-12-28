@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-28",
+  "slot": "sabah",
+  "sen": "sera",
+  "mekan": "kar",
+  "tohum": 6085,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Yerin altına güneşsiz çalışan gizli bir sera kurmak (Karlı dağ)",
+  "sourceId": "kazi-2026-12-28-sera",
+  "source": "Yeraltı serası · Karlı dağ",
+  "title": "Karlı Dağda Gizli Sera",
+  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/gN0CuoYGFno",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-27",
   "slot": "dongu",
   "spec": "altigen:pembe_lime:kenar:7:17:0.16",
