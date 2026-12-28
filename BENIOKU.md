@@ -80,6 +80,9 @@ Kullanıcı Fetih v3'ü onayladı (17 Aralık): yeni uzun videolar bu düzende y
 - **Kontrol:** Her bölümden 3 saniyelik kare şeritleri çıkarılıp bakılır (kamera sabit mi, karakterler hareketli mi).
 - **Yükleme:** Gizli yüklenir, yayına alma ve eski sürümleri silme kullanıcıda (API izni sadece yükleme).
 
+## Uzun video döngüsü (28 Aralık, kullanıcı kararı)
+Uzun tarih videoları otomatik bir döngüyle çıkar: yeni uzun video (yumurta stili, `yumurta/stories/<konu>/`) önizleme ve onay beklemeden doğrudan yayınlanır (`uzun.istek` içeriği `16 yukle`). Her uzun videodan tam **3 Short** çıkar (`bilgi.json` `shorts` 3 kayıt), ilki yükleme günü, sonra günde bir. Son Short yayına girdiği gün yeni uzun video hazırlanmaya başlar, yani yaklaşık 3 günde bir uzun video. Konu asla tekrar edilmez (yapılanlar: Malazgirt, Fetih, Preveze, Nusret, Fatih'in gemileri, Mohaç ve `yumurta/stories` altındaki diğerleri). Her gün çalışan zamanlanmış görev bu döngüyü kontrol eder.
+
 ## İzlenme/etkileşim kuralları (17 Aralık analizinden)
 
 - Akşam sıkıştırma/psikoloji (sim) videoları kaldırıldı: ortanca 267 izlenme, en düşük 4 video. Akşam artık 3D tür videosu (doğa, ne olur, kıyas, tarih; "duygu" yok). Gerekirse `AKSAM_SIM=1` ile geri açılır.
