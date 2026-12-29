@@ -1037,6 +1037,50 @@ export const SABLON = {
       };
     }
   },
+  kanal_kilidi: {
+    ad: 'Kanal Kilidi',
+    konu: 'Gemileri yokuş yukarı taşıyan kanal kilidi nasıl yapılır: dev beton havuz, yükselen duvarlar, kalkan çelik kapaklar ve suyla birlikte yükselen gemi',
+    yap(seed = 1) {
+      const r = rng(seed * 7417);
+      const L = 56 + Math.round(r() * 3) * 4, W = 14, HD = 9, DY = 5 + Math.round(r() * 2), P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const saha = k('saha', 'zemin', [0, .02, 0], [L + 40, .1, W + 40], 'toprak', { renk: '#8a6a48' });
+      const kamyon = [k('kamyon_1', 'kamyon', [-L / 2 + 6, 0, W / 2 + 12], [9, 4, 3], 'boya', { renk: '#e2b23a' }), k('beton_mikseri', 'kamyon', [L / 2 - 8, 0, W / 2 + 13], [9, 4, 3], 'boya', { renk: '#d9452b' })];
+      const isci = [k('isci_1', 'insan', [-6, 0, W / 2 + 7], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-3, 0, W / 2 + 8], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [8, 0, W / 2 + 7], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const vinc = k('vinc', 'vinc', [0, 0, -W / 2 - 14], [34, HD + 24, 3], 'celik', { renk: '#e2b23a' });
+      const taban = k('beton_taban', 'kutu', [0, 0, 0], [L, .8, W + 6], 'beton', { renk: '#9c9890' });
+      const duvar = [k('sol_duvar', 'kutu', [0, 0, -W / 2 - 1.5], [L, HD, 3], 'beton', { renk: '#b3afa6', giris: 'yuksel' }), k('sag_duvar', 'kutu', [0, 0, W / 2 + 1.5], [L, HD, 3], 'beton', { renk: '#b3afa6', giris: 'yuksel' })];
+      const set = [k('ust_set_sol', 'kutu', [L / 2 + 30, 0, -W / 2 - 4], [60, HD - 1, 8], 'toprak', { renk: '#6f8a4a' }), k('ust_set_sag', 'kutu', [L / 2 + 30, 0, W / 2 + 4], [60, HD - 1, 8], 'toprak', { renk: '#6f8a4a' }),
+        k('ust_taban', 'kutu', [L / 2 + 30, 0, 0], [60, DY - .5, W], 'toprak', { renk: '#7a6248' })];
+      const altKapak = k('alt_kapak', 'kutu', [-L / 2 + 1, 0, 0], [1.6, HD, W], 'metal', { renk: '#2f5d8a' });
+      const ustKapak = k('ust_kapak', 'kutu', [L / 2 - 1, 0, 0], [1.6, HD, W], 'metal', { renk: '#2f5d8a' });
+      const kule = [k('alt_kapak_kulesi_sol', 'kutu', [-L / 2 + 1, HD, -W / 2 - 1.5], [3, 8, 3], 'beton', { renk: '#c9c5bc' }), k('alt_kapak_kulesi_sag', 'kutu', [-L / 2 + 1, HD, W / 2 + 1.5], [3, 8, 3], 'beton', { renk: '#c9c5bc' }),
+        k('alt_kopru', 'kutu', [-L / 2 + 1, HD + 8, 0], [3, 1.2, W + 6], 'celik', { renk: '#d9452b' }),
+        k('ust_kapak_kulesi_sol', 'kutu', [L / 2 - 1, HD, -W / 2 - 1.5], [3, 8, 3], 'beton', { renk: '#c9c5bc' }), k('ust_kapak_kulesi_sag', 'kutu', [L / 2 - 1, HD, W / 2 + 1.5], [3, 8, 3], 'beton', { renk: '#c9c5bc' }),
+        k('ust_kopru', 'kutu', [L / 2 - 1, HD + 8, 0], [3, 1.2, W + 6], 'celik', { renk: '#d9452b' })];
+      const kontrol = [k('kontrol_kulubesi', 'kutu', [-6, HD, W / 2 + 1.5], [6, 4, 3], 'boya', { renk: '#e8e4da' }), k('kontrol_catisi', 'kutu', [-6, HD + 4, W / 2 + 1.5], [7, .5, 4], 'metal', { renk: '#3b4652' })];
+      const lamba = [-L / 4, 0, L / 4].map((x, i) => k(`lamba_${i + 1}`, 'lamba', [x, HD, -W / 2 - 1.5], [.6, 5, .6], 'metal', { renk: '#30353c' }));
+      const altSu = k('alt_kanal', 'su', [-L / 2 - 60, -1.5, 0], [120, 3, W], 'su');
+      const ustSu = k('ust_kanal', 'su', [L / 2 + 30, DY - .5, 0], [60, 1.6, W], 'su');
+      const havuzSu = k('havuz_suyu', 'su', [0, .8, 0], [L - 3, .7, W - .2], 'su');
+      const yukselen = k('yukselen_su', 'su', [0, .8, 0], [L - 3, DY + .2, W - .2], 'su', { giris: 'yuksel' });
+      const gemi = k('mavna', 'gemi', [-L / 2 - 34, -.6, 0], [28, 6, 8], 'celik', { renk: '#c9472f' });
+      const agac = [[-L / 2 - 8, -W / 2 - 16], [-L / 2 + 4, W / 2 + 18], [L / 2 + 10, -W / 2 - 18], [L / 2 + 22, W / 2 + 17]].map(([x, z], i) => k(`agac_${i + 1}`, 'agac', [x, 0, z], [5, 9, 5], 'boya', { renk: '#3f7a3a' }));
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci, taban], kamera: 'genis', odak: taban, etiket: 'KAZI', karakter: 'dusun', icerik: `${L} metre uzunluğunda dev bir çukur kazılır ve tabanına beton dökülür`, varsayilan: 'Gemiler yokuşu nasıl çıkar? Önce dev bir havuz kazılır.' },
+        { ekle: [vinc, ...duvar, ...set], kamera: 'genis', odak: taban, etiket: `${HD} M DUVAR`, karakter: 'goster', icerik: `iki yanda ${HD} metrelik beton duvarlar yükselir, üst kanalın toprak setleri yapılır`, varsayilan: 'İki yanda kalın beton duvarlar yükselir.' },
+        { ekle: [altKapak, ustKapak, ...kule, ...kontrol, ...lamba, ...agac], kamera: 'genis', odak: altKapak, etiket: 'KAPAKLAR', karakter: 'sasir', icerik: 'iki uca dev çelik kapaklar ve onları kaldıran kuleler takılır', varsayilan: 'İki uca dev çelik kapaklar takılır.' },
+        { ekle: [altSu, ustSu, havuzSu, gemi], kaldir: [vinc, ...kamyon, ...isci, saha], hareket: [{ id: altKapak, tip: 'git', hedef: [-L / 2 + 1, HD + .2, 0] }, { id: gemi, tip: 'git', hedef: [0, -.6, 0] }], kamera: 'genis', odak: taban, etiket: 'GEMİ', karakter: 'goster', icerik: 'su verilir, alt kapak kalkar ve mavna havuzun içine girer', varsayilan: 'Su verilir, alt kapak kalkar, gemi içeri girer.' },
+        { ekle: [yukselen], hareket: [{ id: altKapak, tip: 'git', hedef: [-L / 2 + 1, 0, 0] }, { id: gemi, tip: 'git', hedef: [0, DY - .6, 0] }], kamera: 'genis', odak: taban, etiket: `+${DY} M`, karakter: 'sasir', icerik: `kapak iner, havuz suyla dolar ve gemi ${DY} metre yukarı kalkar`, varsayilan: `Havuz dolar, gemi ${DY} metre yükselir!` },
+        { hareket: [{ id: ustKapak, tip: 'git', hedef: [L / 2 - 1, HD + .2, 0] }, { id: gemi, tip: 'git', hedef: [L / 2 + 26, DY - .6, 0] }], kamera: 'genis', odak: taban, etiket: 'ÜST KANAL', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'üst kapak kalkar, gemi yüksek kanaldan yoluna devam eder', varsayilan: 'Üst kapak açılır, gemi yoluna devam eder.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { uzunluk: L, yukselme: DY },
+        varsayilan: { title: 'Kanal Kilidi', hook: 'Gemiler yokuş yukarı nasıl çıkar?', outro: 'Sence en akıllıca adım hangisi?', yt_title: 'Gemiler Yokuş Yukarı Nasıl Çıkar? Kanal Kilidi 🚢', yt_desc: `Beton havuz, çelik kapaklar ve suyla ${DY} metre yükselen gemi. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#kanal', '#gemi', '#nasılyapılır', '#inşaat', '#mühendislik'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
