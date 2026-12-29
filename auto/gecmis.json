@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-29",
+  "slot": "dongu",
+  "spec": "halka:mor:kenar:7:30:-0.22",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Mor Halkalar Tek Tek Ters Dönüyor",
+  "sourceId": "dongu-2026-12-29",
+  "source": "Mor Halkalar Tek Tek Ters Dönüyor",
+  "title": "Mor Halkalar Tek Tek Ters Dönüyor",
+  "hook": "Mor Halkalar Tek Tek Ters Dönüyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/kOdMEQMIE8g",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-29",
   "slot": "aksam",
   "style": "3d",
   "format": "tarih",
