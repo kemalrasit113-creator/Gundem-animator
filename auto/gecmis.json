@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-29",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "tarih",
+  "theme": "Mısırlılar dev taşları piramidin tepesine nasıl çıkardı?",
+  "sourceId": "3d-2026-12-29-aksam",
+  "source": "Mısırlılar dev taşları piramidin tepesine nasıl çıkardı?",
+  "title": "Piramitlerin Sırrı Nasıl Çözüldü",
+  "hook": "Mısırlılar 2.5 tonluk taşları nasıl kaldırdı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/2EzKk757B9Q",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-29",
   "slot": "ogle",
   "sablon": "liman",
   "style": "3d",
