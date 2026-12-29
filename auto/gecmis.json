@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-29",
+  "slot": "sabah",
+  "sen": "kutuphane",
+  "mekan": "col",
+  "tohum": 7711,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Yerin altına iki katlı, mermer kaplı gizli bir kütüphane kazmak (Çöl)",
+  "sourceId": "kazi-2026-12-29-kutuphane",
+  "source": "Gizli kütüphane · Çöl",
+  "title": "Çölün Altında Gizli Kütüphane",
+  "hook": "Çölün ortasındaki kerpiç evinin altına kimse görmeden derin bir kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/y0hVrAB5ovE",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-28",
   "slot": "dongu",
   "spec": "karo:altin_siyah:kenar:8:0:0.08",
