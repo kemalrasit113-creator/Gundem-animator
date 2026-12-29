@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "date": "2026-12-30",
+  "slot": "sabah",
+  "tag": "onay-2026-12-30-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2026-12-30",
+   "slot": "sabah",
+   "sen": "kiler",
+   "mekan": "orman",
+   "tohum": 1626,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Orman)",
+   "sourceId": "kazi-2026-12-30-kiler",
+   "source": "Gizli kiler · Orman",
+   "title": "Orman Kulübesinin Altına Gizli Kiler",
+   "hook": "Ormanın derinliklerindeki kulübenin altını kazarak derin bir tünel açarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2026-12-30",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2026-12-30-kiler",
+    "title": "Gizli kiler · Orman"
+   },
+   "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Orman)",
+   "kazi": {
+    "sen": "kiler",
+    "mekan": "orman",
+    "tohum": 1626,
+    "metinler": [
+     "Ormanın derinliklerindeki kulübenin altını kazarak derin bir tünel açarsın.",
+     "Kemerli tavan yaparsın çünkü tonoz üstteki toprağın ağırlığını yanlara dağıtır.",
+     "Taş duvar örersin ki toprak dökülmesin ve nem her daim azalsın.",
+     "Raflara turşuları, reçelleri dizer ve lezzetli peynir fıçılarını yerleştirirsin.",
+     "Toprağın altında sıcaklık hep aynı kalır ve yiyecekler asla bozulmaz.",
+     "Fakat en arkada kimsenin bilmediği o gizli odayı kazarsın.",
+     "Girişini koca bir kitaplığın arkasına gizler ve ansızın açarsın.",
+     "İçeriye ahşap bir masa, eski ciltler ve kilitli bir sandık bırakırsın.",
+     "Ziyaretçiler sadece kileri görür ama gizli odayı asla bulamaz sen ne saklardın?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "gizem"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Orman Kulübesinin Altına Gizli Kiler",
+    "hook": "Ormanın derinliklerindeki kulübenin altını kazarak derin bir tünel açarsın.",
+    "metinSon": "Ziyaretçiler sadece kileri görür ama gizli odayı asla bulamaz sen ne saklardın?",
+    "yt_title": "Orman Kulübesinin Altı Nasıl Gizli Sığınağa Dönüşür?",
+    "yt_desc": "Ormanın ortasındaki kulübenin altına kemerli kiler ve gizli oda inşa ettik. Sence bu gizli odada ne saklanıyor?",
+    "hashtags": [
+     "#shorts",
+     "#gizlioda",
+     "#kiler",
+     "#orman",
+     "#3d",
+     "#kesit"
+    ]
+   }
+  }
+ }
+]
