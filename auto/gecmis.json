@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-29",
+  "slot": "ogle",
+  "sablon": "liman",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Dev Konteyner Limanı İnşası",
+  "sourceId": "3d-2026-12-29-ogle",
+  "source": "Dev Konteyner Limanı İnşası",
+  "title": "Dev Konteyner Limanı İnşası",
+  "hook": "Dev limanlar denize nasıl inşa edilir?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/Srdgyjuo1Ds",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-29",
   "slot": "sabah",
   "sen": "kutuphane",
   "mekan": "col",
