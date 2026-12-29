@@ -1081,6 +1081,50 @@ export const SABLON = {
       };
     }
   },
+  maden_kulesi: {
+    ad: 'Maden Kuyusu Kulesi',
+    konu: 'Yer altındaki madene inen kuyu kulesi nasıl yapılır: dikey kuyu, çelik kule, dev makaralar, halatlarla inen kafes ve cevher taşıyan bant',
+    yap(seed = 1) {
+      const r = rng(seed * 8123);
+      const HK = 28 + Math.round(r() * 3) * 2, D = 7, DM = 7 + Math.round(r() * 2), DER = 600 + Math.round(r() * 4) * 100, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const saha = k('saha', 'zemin', [0, .02, 0], [70, .1, 60], 'toprak', { renk: '#7a6248' });
+      const kamyon = [k('ekskavator_kamyonu', 'kamyon', [-16, 0, 14], [9, 4, 3], 'boya', { renk: '#e2b23a' }), k('beton_mikseri', 'kamyon', [16, 0, 15], [9, 4, 3], 'boya', { renk: '#d9452b' })];
+      const isci = [k('isci_1', 'insan', [-5, 0, 9], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [5, 0, 9], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [7, 0, 11], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const vinc = k('vinc', 'vinc', [-22, 0, -16], [30, HK + 20, 3], 'celik', { renk: '#e2b23a' });
+      const yaka = k('kuyu_yakasi', 'silindir', [0, 0, 0], [D + 4, 1, D + 4], 'beton', { renk: '#a7a39a' });
+      const agiz = k('kuyu_agzi', 'silindir', [0, .05, 0], [D, 1.05, D], 'boya', { renk: '#111214' });
+      const ayak = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz], i) => k(`kule_ayagi_${i + 1}`, 'kablo', [sx * (D / 2 + 1.5), .9, sz * (D / 2 + 1.5)], [1.2, 1.2, 1.2], 'celik', { son: [sx * 1.6, HK, sz * 1.6], renk: '#c9472f' }));
+      const capraz = [];
+      for (const y of [HK * .3, HK * .6]) { const w = (D / 2 + 1.5) - (D / 2 - .1) * y / HK; for (const sz of [-1, 1]) capraz.push(k(`capraz_${capraz.length + 1}`, 'kablo', [-w, y, sz * w], [.6, .6, .6], 'celik', { son: [w, y, sz * w], renk: '#c9472f' })); }
+      const payanda = [-1, 1].map((sz, i) => k(`payanda_${i + 1}`, 'kablo', [24, .9, sz * 3], [1.2, 1.2, 1.2], 'celik', { son: [2, HK - 2, sz * 1.6], renk: '#c9472f' }));
+      const platform = k('makara_platformu', 'kutu', [0, HK, 0], [6, .8, 6], 'celik', { renk: '#3b4652' });
+      const makara = [-1.4, 1.4].map((z, i) => k(`makara_${i + 1}`, 'halka', [0, HK + .8, z], [DM, DM, .6], 'metal', { renk: '#2b2e33' }));
+      const bina = k('vinc_makinesi_binasi', 'kutu', [34, 0, 0], [14, 9, 12], 'boya', { renk: '#b8513a' });
+      const cati = k('makine_catisi', 'kutu', [34, 9, 0], [15, .6, 13], 'metal', { renk: '#3b4652' });
+      const halat = [-1.4, 1.4].map((z, i) => k(`halat_${i + 1}`, 'kablo', [27, 6, z], [.3, .3, .3], 'celik', { son: [DM / 2, HK + .8 + DM / 2, z], renk: '#1c1c1c' }));
+      const inis = [-1.4, 1.4].map((z, i) => k(`dusey_halat_${i + 1}`, 'kablo', [-DM / 2, 3, z], [.3, .3, .3], 'celik', { son: [-DM / 2, HK + .8 + DM / 2, z], renk: '#1c1c1c' }));
+      const kafes = k('kafes', 'kutu', [-DM / 2, 3, 0], [2.6, 3.4, 4], 'boya', { renk: '#f2c230' });
+      const bant = k('cevher_bandi', 'kablo', [-5, 1, 0], [2.4, 1, 1.6], 'boya', { son: [-24, 11, 0], renk: '#4a4f56' });
+      const silo = k('cevher_silosu', 'tank', [-28, 0, 0], [8, 12, 8], 'metal', { renk: '#c9c4ba' });
+      const yigin = k('cevher_yigini', 'koni', [-28, 0, 14], [12, 6, 12], 'tas', { renk: '#5a5550' });
+      const tasiyici = k('cevher_kamyonu', 'kamyon', [-28, 0, 24], [10, 4.4, 3.4], 'boya', { renk: '#e8e8e8' });
+      const lamba = [[10, 12], [-12, -12], [26, -10]].map(([x, z], i) => k(`isik_diregi_${i + 1}`, 'lamba', [x, 0, z], [.6, 9, .6], 'metal', { renk: '#30353c' }));
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci, yaka, agiz], kamera: 'alcak', odak: yaka, etiket: `${DER} M`, karakter: 'dusun', icerik: `yerin ${DER} metre altına inen dikey bir kuyu açılır, ağzına beton yaka dökülür`, varsayilan: `Madene nasıl inilir? Önce ${DER} metrelik kuyu açılır.` },
+        { ekle: [vinc, ...ayak, ...capraz, ...payanda, platform], kamera: 'genis', odak: yaka, etiket: `${HK} M KULE`, karakter: 'goster', icerik: `kuyunun üstüne ${HK} metrelik kırmızı çelik kule ve onu tutan eğik payandalar kurulur`, varsayilan: `Üstüne ${HK} metrelik çelik kule kurulur.` },
+        { ekle: [...makara, bina, cati, ...halat], kamera: 'alcak', odak: platform, etiket: 'MAKARALAR', karakter: 'sasir', icerik: 'tepeye iki dev makara, yanına vinç makinesi binası yapılır ve halatlar çekilir', varsayilan: 'Tepeye dev makaralar, yanına makine binası.' },
+        { ekle: [...inis, kafes], kaldir: [vinc, ...isci, ...kamyon], hareket: [...makara.map(id => ({ id, tip: 'don', eksen: 'z', hiz: .6 })), { id: kafes, tip: 'git', hedef: [-DM / 2, -14, 0] }], kamera: 'genis', odak: platform, etiket: 'KAFES', karakter: 'sasir', icerik: 'makaralar döner, madencileri taşıyan sarı kafes kuyunun dibine iner', varsayilan: 'Makaralar döner, kafes kuyuya iner!' },
+        { ekle: [bant, silo, yigin, tasiyici], hareket: [{ id: tasiyici, tip: 'git', hedef: [-28, 0, 40] }], kamera: 'genis', odak: silo, etiket: 'CEVHER', karakter: 'goster', icerik: 'yukarı çıkan cevher eğik bantla siloya taşınır, kamyonlar yükü götürür', varsayilan: 'Cevher bantla siloya taşınır.' },
+        { ekle: [...lamba], hareket: makara.map(id => ({ id, tip: 'don', eksen: 'z', hiz: .9 })), kamera: 'genis', odak: yaka, etiket: 'AKŞAM VARDİYASI', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'akşam olur, ışıklar yanar ve kule gece vardiyasında çalışmaya devam eder', varsayilan: 'Akşam da kule durmadan çalışır.' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { kule: HK, derinlik: DER },
+        varsayilan: { title: 'Maden Kuyusu Kulesi', hook: 'Madenciler yerin yüzlerce metre altına nasıl iner?', outro: 'Sence en zor adım hangisi?', yt_title: 'Madenciler Yerin Altına Nasıl İner? ⛏️', yt_desc: `${DER} metrelik kuyu, ${HK} metrelik çelik kule, dev makaralar ve inen kafes. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#maden', '#nasılyapılır', '#inşaat', '#mühendislik', '#nasılçalışır'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
