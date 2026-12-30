@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-30",
+  "slot": "sabah",
+  "sen": "kiler",
+  "mekan": "orman",
+  "tohum": 1626,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Orman)",
+  "sourceId": "kazi-2026-12-30-kiler",
+  "source": "Gizli kiler · Orman",
+  "title": "Orman Kulübesinin Altına Gizli Kiler",
+  "hook": "Ormanın derinliklerindeki kulübenin altını kazarak derin bir tünel açarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/L1O94Mi0lGA",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-29",
   "slot": "dongu",
   "spec": "halka:mor:kenar:7:30:-0.22",
