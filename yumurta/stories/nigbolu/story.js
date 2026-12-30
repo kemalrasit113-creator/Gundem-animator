@@ -253,7 +253,7 @@ function buildShots() {
   sh(I('kusatma', 'Niğbolu') - .1, 'field', [[FX + 50, fy + 6, FZ + 60], [FX, fy + 5, FZ], 44], (t) => battle(t, { camp: 1 }), { to: [[FX + 40, fy + 8, FZ + 50], [FX, fy + 6, FZ], 42], weather: 'day' });
   sh(I('kusatma', 'İçeride') - .1, 'field', [[FX + 2.4, fy + 6.6, FZ + 9], [FX, fy + 6.2, FZ + 13.2], 38], (t) => battle(t, { dogan: 1 }), { weather: 'day' });
   sh(I('kusatma', 'Haçlılar') - .1, 'field', [[FX + 26, fy + 3, FZ + 34], [FX, fy + 4, FZ + 12], 44], (t) => battle(t, { siege: 1 }), { to: [[FX + 20, fy + 3, FZ + 30], [FX - 2, fy + 4, FZ + 12], 44], weather: 'day' });
-  sh(I('kusatma', 'Surları') - .1, 'field', [[FX + 14, fy + 3, FZ + 36], [FX - 2, fy + 4, FZ + 14], 42], (t) => battle(t, { siege: 1, ladders: 1 }), { weather: 'overcast' });
+  sh(I('kusatma', 'Surları') - .1, 'field', [[FX + 14, fy + 3, FZ + 36], [FX - 2, fy + 4, FZ + 14], 42], (t) => battle(t, { siege: 1, ladders: 1 }), { weather: 'day' });
   sh(I('kusatma', 'Doğan', 2) - .1, 'field', [[FX + 2.4, fy + 6.6, FZ + 9], [FX, fy + 6.2, FZ + 13.2], 38], (t) => battle(t, { dogan: 2 }), { to: [[FX + 1.8, fy + 6.6, FZ + 9.8], [FX, fy + 6.3, FZ + 13.2], 34], weather: 'overcast' });
   // ---- yol
   sh(I('yol', 'Haber') - .1, 'siege', [[SG + 9, 2, 30], [SG + 6, 1.6, 22], 42], (t) => siegeScene(t, { sultan: 1, messenger: lin(t, I('yol', 'Haber') - .5, I('yol', 'Kuşatmayı')) }), { to: [[SG + 8.2, 2, 28.6], [SG + 6, 1.7, 22], 40], weather: 'day' });
@@ -267,7 +267,7 @@ function buildShots() {
   sh(I('plan', 'En') - .1, 'field', [[-8, G(-8, 18) + 1.6, 18], [0, G(0, 25) + 1.2, 25], 42], (t) => battle(t, { line: 1 }), { to: [[-2, G(-2, 18) + 1.6, 18], [6, G(6, 25) + 1.2, 25], 42], weather: 'day' });
   sh(I('plan', 'Onların') - .1, 'field', [[-30, G(-30, SZ) + 1.3, SZ - 3], [-10, G(-10, SZ) + .9, SZ], 42], (t) => battle(t, { line: 1, dig: 1 }), { to: [[-6, G(-6, SZ) + 1.3, SZ - 3], [14, G(14, SZ) + .9, SZ], 42], weather: 'day' });
   sh(I('plan', 'Kazıkların') - .1, 'field', [[3, G(3, 43) + 1.8, 43], [0, G(0, 47) + 1.6, 47], 40], (t) => battle(t, { line: 1, archHero: 1 }), { weather: 'day' });
-  sh(I('plan', 'Ama') - .1, 'field', [[-20, G(-20, 88) + 6, 80], [0, G(0, 106) + 1, 106], 46], (t) => battle(t, { line: 1, sip: 1 }), { to: [[-12, G(-12, 88) + 6, 82], [6, G(6, 106) + 1, 106], 44], weather: 'day' });
+  sh(I('plan', 'Ama') - .1, 'field', [[-26, G(-26, 124) + 7, 124], [0, G(0, 106) + 1, 106], 46], (t) => battle(t, { line: 1, sip: 1 }), { to: [[-18, G(-18, 124) + 7, 122], [6, G(6, 106) + 1, 106], 44], weather: 'day' });
   sh(I('plan', 'Aşağıdan') - .1, 'field', [[0, 2.2, -30], [0, G(0, 60) + 4, 60], 44], (t) => battle(t, { line: 1, hero: 1 }), { weather: 'day' });
   // ---- savas
   sh(I('savas', 'Yirmi') - .1, 'hall', [[HL + 1.2, 1.7, -4.4], [HL, 1.7, -7.5], 38], (t) => hallScene(t, { sExpr: 'worried', talk: 1, emirs: 'angry' }), { weather: 'day' });
@@ -290,7 +290,7 @@ function buildShots() {
   // ---- final
   sh(I('final', 'Yani') - .1, 'field', [[-12, G(-12, 30) + 1.4, 30], [-2, G(-2, SZ) + .8, SZ], 42], (t) => battle(t, { line: 1 }), { to: [[-4, G(-4, 30) + 1.4, 30], [4, G(4, SZ) + .8, SZ], 42], weather: 'dusk' });
   sh(I('final', 'Sence') - .1, 'tent', [[TN - .9, 1.8, .4], [TN - 1.0, 1.72, -2.4], 38], (t) => tentScene(t, { bExpr: 'smile', talk: 1 }));
-  sh(I('final', 'Yorumlarda') - .1, 'field', [[by[0] - 4, by[1] + 2.6, by[2] - 5], [by[0], by[1] + 2.2, by[2]], 44], (t) => battle(t, { line: 1, sultan: 1 }), { to: [[by[0] - 30, by[1] + 30, by[2] - 50], [0, 0, 0], 50], weather: 'dusk', end: 1 });
+  sh(I('final', 'Yorumlarda') - .1, 'field', [[by[0] - 4, by[1] + 2.6, by[2] - 5], [by[0], by[1] + 2.2, by[2]], 44], (t) => battle(t, { line: 1, sultan: 1 }), { to: [[by[0] - 10, by[1] + 14, by[2] - 20], [FX, fy + 6, FZ], 50], weather: 'dusk', end: 1 });
   SHOTS.sort((a, b) => a.t - b.t);
 }
 function mapCam(lonlat, h) { const p = dyn.map.world(lonlat); return [[p.x, h, p.z + h * .55], [p.x, 0, p.z - h * .05], 44]; }
@@ -423,7 +423,7 @@ function mapDraw(t, o) { dyn.map.draw({ t, show: o.show || Object.keys(MCITY), .
 const WEATHER = {
   day:      { sky: 'B', hemi: ['#f4f0ff', '#6a7a4a', 2.2], key: ['#fff0d8', 3.0], fog: ['#d8e2ec', 110, 420], tint: [1, 1, 1], look: { sat: 1.15, lift: [.055, .05, .06], vignette: .18, bloom: .7, contrast: 1.02 } },
   overcast: { sky: 'O', hemi: ['#dde2ee', '#5a6a4a', 2.1], key: ['#f0f0f8', 1.5], fog: ['#a8b0bc', 70, 320], tint: [.95, .96, 1], look: { sat: 1.02, lift: [.07, .07, .09], vignette: .22, bloom: .5 } },
-  dusk:     { sky: 'D', hemi: ['#ffd8c8', '#5a4a6a', 1.8], key: ['#ffb070', 3.2], fog: ['#d8a890', 90, 380], tint: [1.04, .98, .95], look: { sat: 1.2, lift: [.08, .06, .1], vignette: .2, bloom: .9 } },
+  dusk:     { sky: 'D', hemi: ['#ffd8c8', '#6a5a6a', 2.6], key: ['#ffb070', 3.2], fog: ['#d8a890', 90, 380], tint: [1.04, .98, .95], look: { sat: 1.2, lift: [.08, .06, .1], vignette: .2, bloom: .9 } },
   none:     { sky: 'B', hemi: ['#cfe0ff', '#6a7a4a', 0], key: ['#fff0d8', 0], fog: ['#c8d8e8', 90, 340], tint: [1, 1, 1], look: { sat: 1.18, lift: [.055, .05, .08], vignette: .18, bloom: .7 } },
 };
 export function frame(t, ctx) {
