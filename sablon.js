@@ -1045,6 +1045,55 @@ export const SABLON = {
       };
     }
   },
+  tersane: {
+    ad: 'Tersane',
+    konu: 'Dev bir gemi tersanede nasıl yapılır: deniz kenarına havuz, raylı dev köprü vinç, blok blok yükselen gövde ve kapak açılınca denize çıkan gemi',
+    yap(seed = 1) {
+      const r = rng(seed * 9029);
+      const LD = 104 + Math.round(r() * 2) * 8, WD = 22, HV = 40 + Math.round(r() * 2) * 4, GR = ['#c9472f', '#2f5d8a', '#2f7a5a'][Math.floor(r() * 3)], P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const x0 = -LD / 2, x1 = LD / 2;
+      const kara = [k('sol_rihtim', 'kutu', [-4, -1, -WD / 2 - 14], [LD + 16, 4, 28], 'beton', { renk: '#a9a499' }), k('sag_rihtim', 'kutu', [-4, -1, WD / 2 + 14], [LD + 16, 4, 28], 'beton', { renk: '#a9a499' }),
+        k('arka_rihtim', 'kutu', [x0 - 18, -1, 0], [24, 4, WD + 56], 'beton', { renk: '#a9a499' })];
+      const taban = k('havuz_tabani', 'kutu', [0, -1, 0], [LD, 1.5, WD], 'beton', { renk: '#8d8a82' });
+      const kenar = [k('sol_kenar', 'kutu', [-4, 3, -WD / 2 - .6], [LD + 16, .3, 1.2], 'boya', { renk: '#e2b23a' }), k('sag_kenar', 'kutu', [-4, 3, WD / 2 + .6], [LD + 16, .3, 1.2], 'boya', { renk: '#e2b23a' })];
+      const kamyon = [k('kamyon_1', 'kamyon', [-30, 3, WD / 2 + 12], [10, 4, 3.2], 'boya', { renk: '#e0a020' }), k('celik_kamyonu', 'kamyon', [10, 3, -WD / 2 - 12], [10, 4, 3.2], 'boya', { renk: '#d8d8d8' })];
+      const isci = [k('isci_1', 'insan', [-12, 3, WD / 2 + 4], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-9, 3, WD / 2 + 5], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [14, 3, -WD / 2 - 4], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const ray = [k('vinc_rayi_sol', 'kutu', [-4, 3, -WD / 2 - 8], [LD + 14, .25, .8], 'metal', { renk: '#5a6068' }), k('vinc_rayi_sag', 'kutu', [-4, 3, WD / 2 + 8], [LD + 14, .25, .8], 'metal', { renk: '#5a6068' })];
+      const VXa = x0 + 14;
+      const ayak = [-1, 1].map((s, i) => k(`vinc_ayagi_${i + 1}`, 'kutu', [VXa, 3, s * (WD / 2 + 8)], [3, HV, 3], 'boya', { renk: '#e2b23a', giris: 'yuksel' }));
+      const kiris = k('kopru_kirisi', 'kutu', [VXa, 3 + HV, 0], [4.5, 4, WD + 22], 'boya', { renk: '#e2b23a' });
+      const araba = k('vinc_arabasi', 'kutu', [VXa, 3 + HV - 2.5, -4], [4, 2.5, 4], 'boya', { renk: '#30353c' });
+      const vinc = [...ayak, kiris, araba];
+      const yv = 1.5;
+      const omurga = []; for (let x = x0 + 12; x <= x1 - 16; x += 8) omurga.push(k(`kizak_blogu_${omurga.length + 1}`, 'kutu', [x, .5, 0], [2, 1, 6], 'ahsap', { renk: '#6a4a2a' }));
+      const alt = [], ust = [];
+      const BL = (LD - 30) / 5;
+      for (let i = 0; i < 5; i++) { const x = x0 + 16 + BL * (i + .5); alt.push(k(`alt_blok_${i + 1}`, 'kutu', [x, yv, 0], [BL - .4, 4.5, 15], 'boya', { renk: GR, giris: 'dus' })); }
+      for (let i = 0; i < 5; i++) { const x = x0 + 16 + BL * (i + .5); ust.push(k(`govde_blogu_${i + 1}`, 'kutu', [x, yv + 4.5, 0], [BL - .4, 4.5, 15], 'boya', { renk: '#2c2f36', giris: 'dus' })); }
+      const pruva = k('pruva', 'koni', [x1 - 14 + 4, yv + 4.5, 0], [15, 8, 15], 'boya', { renk: '#2c2f36', don: [0, 0, -90], giris: 'dus' });
+      const kopru = k('kaptan_kosku', 'kutu', [x0 + 22, yv + 9, 0], [10, 8, 12], 'boya', { renk: '#eef0f2', giris: 'dus' });
+      const baca = k('baca', 'silindir', [x0 + 20, yv + 17, 0], [3, 5, 3], 'boya', { renk: '#c9472f', giris: 'dus' });
+      const bloklar = [...omurga, ...alt, ...ust, pruva, kopru, baca];
+      const kapak = k('havuz_kapagi', 'kutu', [x1 + 1, -3, 0], [2, 6.5, WD + 2], 'metal', { renk: '#2f6fb0' });
+      const gemi = k('yeni_gemi', 'gemi', [0, -1.5, 0], [LD - 26, 12, 16], 'celik', { renk: GR });
+      const ofis = k('tersane_ofisi', 'bina', [x0 - 14, 3, -WD / 2 - 18], [12, 10, 10], 'boya', { renk: '#e9dfcc' });
+      const lamba = [x0 + 6, 0, x1 - 6].map((x, i) => k(`projektor_${i + 1}`, 'lamba', [x, 3, WD / 2 + 3], [1, 16, 1], 'metal'));
+      const adim = [
+        { ekle: [...kara, taban, ...kenar, ...kamyon, ...isci, kapak, ofis], kamera: 'genis', odak: taban, etiket: 'HAVUZ', karakter: 'dusun', icerik: `deniz kenarında ${LD} metre uzunluğunda beton bir gemi havuzu yapılır, ağzına çelik kapak takılır`, varsayilan: 'Dev gemiler nasıl yapılır? Önce deniz kenarına havuz kurulur.' },
+        { ekle: [...ray, ...vinc], kamera: 'yan', odak: taban, etiket: `${HV} M VİNÇ`, karakter: 'goster', icerik: `havuzun iki yanına raylar döşenir, üstünde ${HV} metrelik dev köprü vinç yükselir`, varsayilan: `Üstüne ${HV} metrelik köprü vinç kurulur.` },
+        { ekle: [...omurga, ...alt], hareket: [{ id: kiris, tip: 'git', hedef: [x1 - 20, 3 + HV, 0] }, { id: araba, tip: 'git', hedef: [x1 - 20, 3 + HV - 2.5, 0] }, ...ayak.map((id, i) => ({ id, tip: 'git', hedef: [x1 - 20, 3, (i ? 1 : -1) * (WD / 2 + 8)] }))], kamera: 'genis', odak: taban, etiket: 'ALT BLOKLAR', karakter: 'sasir', icerik: 'havuzun dibine kızak blokları dizilir, vinç geminin alt gövdesini blok blok yerine indirir', varsayilan: 'Gövde blok blok yerine indirilir.' },
+        { ekle: [...ust, pruva], hareket: [{ id: kiris, tip: 'git', hedef: [x1 - 14, 3 + HV, 0] }, { id: araba, tip: 'git', hedef: [x1 - 14, 3 + HV - 2.5, 0] }, ...ayak.map((id, i) => ({ id, tip: 'git', hedef: [x1 - 14, 3, (i ? 1 : -1) * (WD / 2 + 8)] }))], kamera: 'yan', odak: taban, etiket: 'GÖVDE', karakter: 'goster', icerik: 'üst gövde blokları ve sivri pruva kaynakla birleştirilir', varsayilan: 'Üst gövde ve sivri pruva eklenir.' },
+        { ekle: [kopru, baca], kaldir: [...kamyon, ...isci], kamera: 'alcak', odak: kopru, etiket: 'KAPTAN KÖŞKÜ', karakter: 'sasir', icerik: 'arkaya beyaz kaptan köşkü ve kırmızı baca oturtulur', varsayilan: 'Kaptan köşkü ve baca oturtulur.' },
+        { ekle: [gemi, ...lamba], kaldir: [...bloklar, taban], hareket: [{ id: kapak, tip: 'git', hedef: [x1 + 1, -9.5, 0] }, { id: gemi, tip: 'git', hedef: [x1 + 70, -1.5, 0] }], kamera: 'genis', odak: taban, etiket: 'DENİZE', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'havuza su dolar, kapak iner ve yeni gemi denize çıkar', varsayilan: 'Kapak açılır, gemi denize çıkar!' }
+      ];
+      return {
+        ortam: 'deniz', parcalar: P, adim,
+        olcu: { uzunluk: LD, vinc: HV },
+        varsayilan: { title: 'Tersane', hook: 'Dev gemiler nasıl yapılır?', outro: 'Sence en zor adım hangisi?', yt_title: 'Dev Bir Gemi Nasıl Yapılır? 🚢', yt_desc: `Beton havuz, ${HV} metrelik köprü vinç, blok blok gövde ve denize çıkan gemi. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#gemi', '#tersane', '#nasılyapılır', '#mühendislik', '#inşaat'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
