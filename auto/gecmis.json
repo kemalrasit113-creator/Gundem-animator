@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-31",
+  "slot": "dongu",
+  "spec": "kule:gok:kenar:8:48:0.16",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Gök Mavisi Sütunlar Deniz Dalgası Gibi Yükselip Alçalıyor",
+  "sourceId": "dongu-2026-12-31",
+  "source": "Gök Mavisi Sütunlar Deniz Dalgası Gibi Yükselip Alçalıyor",
+  "title": "Gök Mavisi Sütunlar Deniz Dalgası Gibi Yükselip Alçalıyor",
+  "hook": "Gök Mavisi Sütunlar Deniz Dalgası Gibi Yükselip Alçalıyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/jZjYMdv88gE",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-30",
   "slot": "aksam",
   "spec": "makas:altigen:buz:3:auto:46",
