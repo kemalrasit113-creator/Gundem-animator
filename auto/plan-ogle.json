@@ -1,1041 +1,205 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "style": "3d",
  "format": "muhendislik",
- "sablon": "liman",
+ "sablon": "su_kulesi",
  "source": {
-  "id": "3d-2026-12-29-ogle",
-  "title": "Dev Konteyner Limanı İnşası"
+  "id": "3d-2026-12-30-ogle",
+  "title": "Su Kulesi Nasıl Yapılır?"
  },
- "theme": "Dev Konteyner Limanı İnşası",
+ "theme": "Su Kulesi Nasıl Yapılır?",
  "story": {
-  "title": "Dev Konteyner Limanı İnşası",
-  "hook": "Dev limanlar denize nasıl inşa edilir?",
-  "outro": "Sen bu limanda çalışır mıydın?",
-  "yt_title": "Dev Konteyner Limanı Nasıl İnşa Edilir? 🏗️",
-  "yt_desc": "Deniz kenarına devasa bir konteyner limanı inşa etmenin tüm adımlarını keşfedin. Beton kazıklardan dev vinçlere kadar bu harika mühendislik sürecini izleyin.",
+  "title": "Su Kulesi Nasıl Yapılır?",
+  "hook": "Dev su kulesi nasıl inşa edilir?",
+  "outro": "Sence bu sistem kullanışlı mı?",
+  "yt_title": "Dev Su Kulesi Nasıl Yapılır? (3D Animasyon)",
+  "yt_desc": "Devasa bir su kulesinin sıfırdan nasıl inşa edildiğini adım adım görün. Elektrik ve pompa olmadan suyun evlere nasıl ulaştığını keşfedin.",
   "hashtags": [
    "#shorts",
    "#mühendislik",
-   "#liman",
-   "#animasyon",
    "#nasılyapılır",
+   "#3danimasyon",
+   "#bilim",
    "#teknoloji"
   ],
-  "ortam": "deniz",
+  "ortam": "kirsal",
   "parcalar": [
    {
-    "id": "kazik_1",
-    "tip": "silindir",
+    "id": "cevre_ev_1",
+    "tip": "ev",
     "poz": [
-     -62,
-     -4,
-     3
+     -36,
+     0,
+     -8
     ],
     "boy": [
-     3,
+     9,
      7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_2",
-    "tip": "silindir",
-    "poz": [
-     -62,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_3",
-    "tip": "silindir",
-    "poz": [
-     -62,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_4",
-    "tip": "silindir",
-    "poz": [
-     -62,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_5",
-    "tip": "silindir",
-    "poz": [
-     -62,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_6",
-    "tip": "silindir",
-    "poz": [
-     -46,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_7",
-    "tip": "silindir",
-    "poz": [
-     -46,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_8",
-    "tip": "silindir",
-    "poz": [
-     -46,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_9",
-    "tip": "silindir",
-    "poz": [
-     -46,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_10",
-    "tip": "silindir",
-    "poz": [
-     -46,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_11",
-    "tip": "silindir",
-    "poz": [
-     -30,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_12",
-    "tip": "silindir",
-    "poz": [
-     -30,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_13",
-    "tip": "silindir",
-    "poz": [
-     -30,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_14",
-    "tip": "silindir",
-    "poz": [
-     -30,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_15",
-    "tip": "silindir",
-    "poz": [
-     -30,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_16",
-    "tip": "silindir",
-    "poz": [
-     -14,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_17",
-    "tip": "silindir",
-    "poz": [
-     -14,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_18",
-    "tip": "silindir",
-    "poz": [
-     -14,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_19",
-    "tip": "silindir",
-    "poz": [
-     -14,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_20",
-    "tip": "silindir",
-    "poz": [
-     -14,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_21",
-    "tip": "silindir",
-    "poz": [
-     2,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_22",
-    "tip": "silindir",
-    "poz": [
-     2,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_23",
-    "tip": "silindir",
-    "poz": [
-     2,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_24",
-    "tip": "silindir",
-    "poz": [
-     2,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_25",
-    "tip": "silindir",
-    "poz": [
-     2,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_26",
-    "tip": "silindir",
-    "poz": [
-     18,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_27",
-    "tip": "silindir",
-    "poz": [
-     18,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_28",
-    "tip": "silindir",
-    "poz": [
-     18,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_29",
-    "tip": "silindir",
-    "poz": [
-     18,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_30",
-    "tip": "silindir",
-    "poz": [
-     18,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_31",
-    "tip": "silindir",
-    "poz": [
-     34,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_32",
-    "tip": "silindir",
-    "poz": [
-     34,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_33",
-    "tip": "silindir",
-    "poz": [
-     34,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_34",
-    "tip": "silindir",
-    "poz": [
-     34,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_35",
-    "tip": "silindir",
-    "poz": [
-     34,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_36",
-    "tip": "silindir",
-    "poz": [
-     50,
-     -4,
-     3
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_37",
-    "tip": "silindir",
-    "poz": [
-     50,
-     -4,
-     14
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_38",
-    "tip": "silindir",
-    "poz": [
-     50,
-     -4,
-     25
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_39",
-    "tip": "silindir",
-    "poz": [
-     50,
-     -4,
-     36
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "kazik_40",
-    "tip": "silindir",
-    "poz": [
-     50,
-     -4,
-     47
-    ],
-    "boy": [
-     3,
-     7,
-     3
-    ],
-    "malzeme": "beton",
-    "renk": "#d6d1c4",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "malzeme_dubasi",
-    "tip": "gemi",
-    "poz": [
-     -78,
-     -1.5,
-     -16
-    ],
-    "boy": [
-     34,
-     6,
-     11
+     8
     ],
     "malzeme": "boya",
-    "renk": "#7d858e",
-    "don": null,
+    "renk": "#e9dfcc",
+    "don": [
+     0,
+     77,
+     0
+    ],
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "rihtim",
-    "tip": "kutu",
+    "id": "cevre_ev_2",
+    "tip": "ev",
     "poz": [
+     -34,
      0,
-     -1,
-     26
+     10
     ],
     "boy": [
-     140,
-     4,
-     52
-    ],
-    "malzeme": "beton",
-    "renk": "#a9a499",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "rihtim_kenari",
-    "tip": "kutu",
-    "poz": [
-     0,
-     3,
-     0.8
-    ],
-    "boy": [
-     140,
-     0.3,
-     1.6
+     9,
+     7,
+     8
     ],
     "malzeme": "boya",
-    "renk": "#e2b23a",
-    "don": null,
+    "renk": "#d9c2a5",
+    "don": [
+     0,
+     106,
+     0
+    ],
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "baba_1",
-    "tip": "silindir",
+    "id": "cevre_ev_3",
+    "tip": "ev",
     "poz": [
-     -60,
-     3,
-     2.4
+     -16,
+     0,
+     -34
     ],
     "boy": [
-     0.9,
-     1,
-     0.9
+     9,
+     7,
+     8
     ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
-    "don": null,
+    "malzeme": "boya",
+    "renk": "#f0e6d6",
+    "don": [
+     0,
+     25,
+     0
+    ],
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "baba_2",
-    "tip": "silindir",
+    "id": "cevre_ev_4",
+    "tip": "ev",
     "poz": [
-     -40,
-     3,
-     2.4
+     12,
+     0,
+     -36
     ],
     "boy": [
-     0.9,
-     1,
-     0.9
+     9,
+     7,
+     8
     ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
-    "don": null,
+    "malzeme": "boya",
+    "renk": "#cfd8dc",
+    "don": [
+     0,
+     -18,
+     0
+    ],
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "baba_3",
-    "tip": "silindir",
+    "id": "cevre_ev_5",
+    "tip": "ev",
     "poz": [
-     -20,
-     3,
-     2.4
+     34,
+     0,
+     8
     ],
     "boy": [
-     0.9,
-     1,
-     0.9
+     9,
+     7,
+     8
     ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
-    "don": null,
+    "malzeme": "boya",
+    "renk": "#e9dfcc",
+    "don": [
+     0,
+     -103,
+     0
+    ],
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "baba_4",
-    "tip": "silindir",
+    "id": "cevre_ev_6",
+    "tip": "ev",
+    "poz": [
+     36,
+     0,
+     -14
+    ],
+    "boy": [
+     9,
+     7,
+     8
+    ],
+    "malzeme": "boya",
+    "renk": "#d9c2a5",
+    "don": [
+     0,
+     -69,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "saha",
+    "tip": "zemin",
     "poz": [
      0,
-     3,
-     2.4
+     0,
+     0
     ],
     "boy": [
-     0.9,
-     1,
-     0.9
+     34,
+     0.1,
+     34
     ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
+    "malzeme": "toprak",
+    "renk": "#8a7158",
     "don": null,
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "baba_5",
-    "tip": "silindir",
-    "poz": [
-     20,
-     3,
-     2.4
-    ],
-    "boy": [
-     0.9,
-     1,
-     0.9
-    ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "baba_6",
-    "tip": "silindir",
-    "poz": [
-     40,
-     3,
-     2.4
-    ],
-    "boy": [
-     0.9,
-     1,
-     0.9
-    ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "baba_7",
-    "tip": "silindir",
-    "poz": [
-     60,
-     3,
-     2.4
-    ],
-    "boy": [
-     0.9,
-     1,
-     0.9
-    ],
-    "malzeme": "metal",
-    "renk": "#2c2f36",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "kamyon_1",
+    "id": "beton_mikseri",
     "tip": "kamyon",
     "poz": [
-     -30,
-     3,
-     24
+     16,
+     0,
+     8
     ],
     "boy": [
-     10,
+     9,
      4,
-     3.2
+     3
     ],
     "malzeme": "boya",
     "renk": "#e0a020",
@@ -1045,25 +209,21 @@
     "hareket": null
    },
    {
-    "id": "kamyon_2",
+    "id": "kamyon",
     "tip": "kamyon",
     "poz": [
-     25,
-     3,
-     30
+     -15,
+     0,
+     -10
     ],
     "boy": [
-     10,
+     9,
      4,
-     3.2
+     3
     ],
     "malzeme": "boya",
     "renk": "#d8d8d8",
-    "don": [
-     0,
-     180,
-     0
-    ],
+    "don": null,
     "son": null,
     "giris": "",
     "hareket": null
@@ -1072,9 +232,9 @@
     "id": "isci_1",
     "tip": "insan",
     "poz": [
-     -10,
-     3,
-     8
+     4,
+     0,
+     12
     ],
     "boy": [
      1,
@@ -1092,9 +252,9 @@
     "id": "isci_2",
     "tip": "insan",
     "poz": [
-     -7,
-     3,
-     9
+     6,
+     0,
+     13
     ],
     "boy": [
      1,
@@ -1112,9 +272,9 @@
     "id": "isci_3",
     "tip": "insan",
     "poz": [
-     12,
-     3,
-     10
+     -6,
+     0,
+     12
     ],
     "boy": [
      1,
@@ -1129,55 +289,231 @@
     "hareket": null
    },
    {
-    "id": "ray_on",
-    "tip": "kutu",
+    "id": "orta_temel",
+    "tip": "silindir",
     "poz": [
      0,
-     3,
+     0,
+     0
+    ],
+    "boy": [
+     6,
+     1.5,
+     6
+    ],
+    "malzeme": "beton",
+    "renk": "#a9a499",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "temel_1",
+    "tip": "kutu",
+    "poz": [
+     -8,
+     0,
+     -8
+    ],
+    "boy": [
+     4,
+     1.5,
+     4
+    ],
+    "malzeme": "beton",
+    "renk": "#a9a499",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "temel_2",
+    "tip": "kutu",
+    "poz": [
+     8,
+     0,
+     -8
+    ],
+    "boy": [
+     4,
+     1.5,
+     4
+    ],
+    "malzeme": "beton",
+    "renk": "#a9a499",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "temel_3",
+    "tip": "kutu",
+    "poz": [
+     8,
+     0,
+     8
+    ],
+    "boy": [
+     4,
+     1.5,
+     4
+    ],
+    "malzeme": "beton",
+    "renk": "#a9a499",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "temel_4",
+    "tip": "kutu",
+    "poz": [
+     -8,
+     0,
+     8
+    ],
+    "boy": [
+     4,
+     1.5,
+     4
+    ],
+    "malzeme": "beton",
+    "renk": "#a9a499",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "ayak_1",
+    "tip": "kablo",
+    "poz": [
+     -8,
+     1.5,
+     -8
+    ],
+    "boy": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     -5,
+     28,
+     -5
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "ayak_2",
+    "tip": "kablo",
+    "poz": [
+     8,
+     1.5,
+     -8
+    ],
+    "boy": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     5,
+     28,
+     -5
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "ayak_3",
+    "tip": "kablo",
+    "poz": [
+     8,
+     1.5,
+     8
+    ],
+    "boy": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     5,
+     28,
      5
     ],
-    "boy": [
-     140,
-     0.3,
-     0.7
-    ],
-    "malzeme": "metal",
-    "renk": "#5a6068",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "ray_arka",
-    "tip": "kutu",
+    "id": "ayak_4",
+    "tip": "kablo",
+    "poz": [
+     -8,
+     1.5,
+     8
+    ],
+    "boy": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     -5,
+     28,
+     5
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "yukselen_boru",
+    "tip": "silindir",
     "poz": [
      0,
-     3,
-     21
+     1.5,
+     0
     ],
     "boy": [
-     140,
-     0.3,
-     0.7
+     1.6,
+     26.5,
+     1.6
     ],
     "malzeme": "metal",
-    "renk": "#5a6068",
+    "renk": "#8a939c",
     "don": null,
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "kule_vinc",
+    "id": "vinc",
     "tip": "vinc",
     "poz": [
-     58,
-     3,
-     40
+     -20,
+     0,
+     -20
     ],
     "boy": [
-     30,
+     28,
      50,
      3
     ],
@@ -1189,2405 +525,645 @@
     "hareket": null
    },
    {
-    "id": "vinc1_ayak_1",
-    "tip": "kutu",
+    "id": "kusak_1_1",
+    "tip": "kablo",
     "poz": [
-     -43,
-     3.3,
-     5
+     -6.9,
+     11,
+     -6.9
     ],
     "boy": [
-     1.8,
-     34,
-     1.8
+     0.8,
+     0.8,
+     0.8
     ],
     "malzeme": "boya",
-    "renk": "#c9472f",
+    "renk": "#4a7fb5",
     "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc1_ayak_2",
-    "tip": "kutu",
-    "poz": [
-     -43,
-     3.3,
-     21
+    "son": [
+     6.92,
+     11.04,
+     -6.92
     ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc1_ayak_3",
-    "tip": "kutu",
-    "poz": [
-     -29,
-     3.3,
-     5
-    ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc1_ayak_4",
-    "tip": "kutu",
-    "poz": [
-     -29,
-     3.3,
-     21
-    ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc1_capraz_5",
-    "tip": "kutu",
-    "poz": [
-     -36,
-     14,
-     5
-    ],
-    "boy": [
-     14,
-     1.2,
-     1.2
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "vinc1_capraz_21",
-    "tip": "kutu",
+    "id": "kusak_1_2",
+    "tip": "kablo",
     "poz": [
-     -36,
-     14,
-     21
+     6.9,
+     11,
+     -6.9
     ],
     "boy": [
-     14,
-     1.2,
-     1.2
+     0.8,
+     0.8,
+     0.8
     ],
     "malzeme": "boya",
-    "renk": "#c9472f",
+    "renk": "#4a7fb5",
     "don": null,
-    "son": null,
+    "son": [
+     6.92,
+     11.04,
+     6.92
+    ],
     "giris": "",
     "hareket": null
    },
    {
-    "id": "vinc1_kiris",
-    "tip": "kutu",
+    "id": "kusak_1_3",
+    "tip": "kablo",
     "poz": [
-     -36,
-     37.3,
-     13
+     6.9,
+     11,
+     6.9
     ],
     "boy": [
-     16,
-     2.4,
-     18.4
+     0.8,
+     0.8,
+     0.8
     ],
     "malzeme": "boya",
-    "renk": "#c9472f",
+    "renk": "#4a7fb5",
     "don": null,
-    "son": null,
+    "son": [
+     -6.92,
+     11.04,
+     6.92
+    ],
     "giris": "",
     "hareket": null
    },
    {
-    "id": "vinc1_bom",
-    "tip": "kutu",
+    "id": "kusak_1_4",
+    "tip": "kablo",
     "poz": [
-     -36,
-     39.7,
+     -6.9,
+     11,
+     6.9
+    ],
+    "boy": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     -6.92,
+     11.04,
+     -6.92
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kusak_2_1",
+    "tip": "kablo",
+    "poz": [
+     -5.9,
+     20,
+     -5.9
+    ],
+    "boy": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     5.9,
+     20.049999999999997,
+     -5.9
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kusak_2_2",
+    "tip": "kablo",
+    "poz": [
+     5.9,
+     20,
+     -5.9
+    ],
+    "boy": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     5.9,
+     20.049999999999997,
+     5.9
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kusak_2_3",
+    "tip": "kablo",
+    "poz": [
+     5.9,
+     20,
+     5.9
+    ],
+    "boy": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     -5.9,
+     20.049999999999997,
+     5.9
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kusak_2_4",
+    "tip": "kablo",
+    "poz": [
+     -5.9,
+     20,
+     5.9
+    ],
+    "boy": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "malzeme": "boya",
+    "renk": "#4a7fb5",
+    "don": null,
+    "son": [
+     -5.9,
+     20.049999999999997,
+     -5.9
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "capraz_1_1",
+    "tip": "kablo",
+    "poz": [
+     -8,
+     1.5,
      -8
     ],
     "boy": [
-     3,
-     2,
-     66
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc1_makine",
-    "tip": "kutu",
-    "poz": [
-     -36,
-     41.7,
-     18
-    ],
-    "boy": [
-     6,
-     4,
-     8
-    ],
-    "malzeme": "boya",
-    "renk": "#eef0f2",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc1_halat",
-    "tip": "kablo",
-    "poz": [
-     -36,
-     39.6,
-     -12
-    ],
-    "boy": [
-     0.4,
-     0.4,
-     0.4
+     0.5,
+     0.5,
+     0.5
     ],
     "malzeme": "celik",
-    "renk": "#2c2f36",
+    "renk": "#c9cdd2",
     "don": null,
     "son": [
-     -36,
-     12,
-     -12
+     6.92,
+     11.04,
+     -6.92
     ],
     "giris": "",
     "hareket": null
    },
    {
-    "id": "vinc2_ayak_3",
-    "tip": "kutu",
+    "id": "capraz_1_2",
+    "tip": "kablo",
     "poz": [
-     11,
-     3.3,
-     5
-    ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_ayak_4",
-    "tip": "kutu",
-    "poz": [
-     11,
-     3.3,
-     21
-    ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_ayak_1",
-    "tip": "kutu",
-    "poz": [
-     25,
-     3.3,
-     5
-    ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_ayak_2",
-    "tip": "kutu",
-    "poz": [
-     25,
-     3.3,
-     21
-    ],
-    "boy": [
-     1.8,
-     34,
-     1.8
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "yuksel",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_capraz_5",
-    "tip": "kutu",
-    "poz": [
-     18,
-     14,
-     5
-    ],
-    "boy": [
-     14,
-     1.2,
-     1.2
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_capraz_21",
-    "tip": "kutu",
-    "poz": [
-     18,
-     14,
-     21
-    ],
-    "boy": [
-     14,
-     1.2,
-     1.2
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_kiris",
-    "tip": "kutu",
-    "poz": [
-     18,
-     37.3,
-     13
-    ],
-    "boy": [
-     16,
-     2.4,
-     18.4
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_bom",
-    "tip": "kutu",
-    "poz": [
-     18,
-     39.7,
+     8,
+     1.5,
      -8
     ],
     "boy": [
-     3,
-     2,
-     66
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_makine",
-    "tip": "kutu",
-    "poz": [
-     18,
-     41.7,
-     18
-    ],
-    "boy": [
-     6,
-     4,
-     8
-    ],
-    "malzeme": "boya",
-    "renk": "#eef0f2",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "vinc2_halat",
-    "tip": "kablo",
-    "poz": [
-     18,
-     39.6,
-     -12
-    ],
-    "boy": [
-     0.4,
-     0.4,
-     0.4
+     0.5,
+     0.5,
+     0.5
     ],
     "malzeme": "celik",
-    "renk": "#2c2f36",
+    "renk": "#c9cdd2",
     "don": null,
     "son": [
-     18,
-     12,
-     -12
+     6.92,
+     11.04,
+     6.92
     ],
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_1_1_1",
-    "tip": "kutu",
+    "id": "capraz_1_3",
+    "tip": "kablo",
     "poz": [
-     -58,
-     3,
-     31
+     8,
+     1.5,
+     8
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_2_1",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_3_1",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_3_2",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     5.6,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_4_1",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_4_2",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     5.6,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_4_3",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     8.2,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_5_1",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_5_2",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     5.6,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_5_3",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     8.2,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_6_1",
-    "tip": "kutu",
-    "poz": [
-     12,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_6_2",
-    "tip": "kutu",
-    "poz": [
-     12,
-     5.6,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_6_3",
-    "tip": "kutu",
-    "poz": [
-     12,
-     8.2,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_7_1",
-    "tip": "kutu",
-    "poz": [
-     26,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_7_2",
-    "tip": "kutu",
-    "poz": [
-     26,
-     5.6,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_7_3",
-    "tip": "kutu",
-    "poz": [
-     26,
-     8.2,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_8_1",
-    "tip": "kutu",
-    "poz": [
-     40,
-     3,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_8_2",
-    "tip": "kutu",
-    "poz": [
-     40,
-     5.6,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_1_8_3",
-    "tip": "kutu",
-    "poz": [
-     40,
-     8.2,
-     31
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_1_1",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_2_1",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_2_2",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     5.6,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_3_1",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_3_2",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     5.6,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_3_3",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     8.2,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_4_1",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_4_2",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     5.6,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_4_3",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     8.2,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_5_1",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_6_1",
-    "tip": "kutu",
-    "poz": [
-     12,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_6_2",
-    "tip": "kutu",
-    "poz": [
-     12,
-     5.6,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_7_1",
-    "tip": "kutu",
-    "poz": [
-     26,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_7_2",
-    "tip": "kutu",
-    "poz": [
-     26,
-     5.6,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_7_3",
-    "tip": "kutu",
-    "poz": [
-     26,
-     8.2,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_8_1",
-    "tip": "kutu",
-    "poz": [
-     40,
-     3,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_8_2",
-    "tip": "kutu",
-    "poz": [
-     40,
-     5.6,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_2_8_3",
-    "tip": "kutu",
-    "poz": [
-     40,
-     8.2,
-     34
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_1_1",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_1_2",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_2_1",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_2_2",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_2_3",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     8.2,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_3_1",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_3_2",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_4_1",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_4_2",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_5_1",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_5_2",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_5_3",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     8.2,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_6_1",
-    "tip": "kutu",
-    "poz": [
-     12,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_6_2",
-    "tip": "kutu",
-    "poz": [
-     12,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_6_3",
-    "tip": "kutu",
-    "poz": [
-     12,
-     8.2,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_7_1",
-    "tip": "kutu",
-    "poz": [
-     26,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_7_2",
-    "tip": "kutu",
-    "poz": [
-     26,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_7_3",
-    "tip": "kutu",
-    "poz": [
-     26,
-     8.2,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_8_1",
-    "tip": "kutu",
-    "poz": [
-     40,
-     3,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_3_8_2",
-    "tip": "kutu",
-    "poz": [
-     40,
-     5.6,
-     37
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_1_1",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_2_1",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     3,
-     40
+    "son": [
+     -6.92,
+     11.04,
+     6.92
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_3_1",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_3_2",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     5.6,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_4_1",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_5_1",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_5_2",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     5.6,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_5_3",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     8.2,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_6_1",
-    "tip": "kutu",
-    "poz": [
-     12,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_7_1",
-    "tip": "kutu",
-    "poz": [
-     26,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_4_8_1",
-    "tip": "kutu",
-    "poz": [
-     40,
-     3,
-     40
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_1_1",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     3,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_1_2",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     5.6,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_2_1",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     3,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_2_2",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     5.6,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_3_1",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     3,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_3_2",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     5.6,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_4_1",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     3,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_4_2",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     5.6,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_5_1",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     3,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_5_2",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     5.6,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_6_1",
-    "tip": "kutu",
-    "poz": [
-     12,
-     3,
-     44
-    ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_5_6_2",
-    "tip": "kutu",
+    "id": "capraz_1_4",
+    "tip": "kablo",
     "poz": [
-     12,
-     5.6,
-     44
+     -8,
+     1.5,
+     8
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_7_1",
-    "tip": "kutu",
-    "poz": [
-     26,
-     3,
-     44
+    "son": [
+     -6.92,
+     11.04,
+     -6.92
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_5_8_1",
-    "tip": "kutu",
+    "id": "capraz_2_1",
+    "tip": "kablo",
     "poz": [
-     40,
-     3,
-     44
+     -6.9,
+     11,
+     -6.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_5_8_2",
-    "tip": "kutu",
-    "poz": [
-     40,
-     5.6,
-     44
+    "son": [
+     5.9,
+     20.049999999999997,
+     -5.9
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_1_1",
-    "tip": "kutu",
+    "id": "capraz_2_2",
+    "tip": "kablo",
     "poz": [
-     -58,
-     3,
-     47
+     6.9,
+     11,
+     -6.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_1_2",
-    "tip": "kutu",
-    "poz": [
-     -58,
-     5.6,
-     47
+    "son": [
+     5.9,
+     20.049999999999997,
+     5.9
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_2_1",
-    "tip": "kutu",
+    "id": "capraz_2_3",
+    "tip": "kablo",
     "poz": [
-     -44,
-     3,
-     47
+     6.9,
+     11,
+     6.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_2_2",
-    "tip": "kutu",
-    "poz": [
-     -44,
-     5.6,
-     47
+    "son": [
+     -5.9,
+     20.049999999999997,
+     5.9
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_3_1",
-    "tip": "kutu",
+    "id": "capraz_2_4",
+    "tip": "kablo",
     "poz": [
-     -30,
-     3,
-     47
+     -6.9,
+     11,
+     6.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#8a8f96",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_3_2",
-    "tip": "kutu",
-    "poz": [
-     -30,
-     5.6,
-     47
+    "son": [
+     -5.9,
+     20.049999999999997,
+     -5.9
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e07a2f",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_4_1",
-    "tip": "kutu",
+    "id": "capraz_3_1",
+    "tip": "kablo",
     "poz": [
-     -16,
-     3,
-     47
+     -5.9,
+     20,
+     -5.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_4_2",
-    "tip": "kutu",
-    "poz": [
-     -16,
-     5.6,
-     47
+    "son": [
+     5,
+     28,
+     -5
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#3c8f5a",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_5_1",
-    "tip": "kutu",
+    "id": "capraz_3_2",
+    "tip": "kablo",
     "poz": [
-     -2,
-     3,
-     47
+     5.9,
+     20,
+     -5.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#7a3f8f",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_5_2",
-    "tip": "kutu",
-    "poz": [
-     -2,
-     5.6,
-     47
+    "son": [
+     5,
+     28,
+     5
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#2a9d9a",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_6_1",
-    "tip": "kutu",
+    "id": "capraz_3_3",
+    "tip": "kablo",
     "poz": [
-     12,
-     3,
-     47
+     5.9,
+     20,
+     5.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_7_1",
-    "tip": "kutu",
-    "poz": [
-     26,
-     3,
-     47
+    "son": [
+     -5,
+     28,
+     5
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#c9472f",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "konteyner_6_7_2",
-    "tip": "kutu",
+    "id": "capraz_3_4",
+    "tip": "kablo",
     "poz": [
-     26,
-     5.6,
-     47
+     -5.9,
+     20,
+     5.9
     ],
     "boy": [
-     12,
-     2.6,
-     2.5
+     0.5,
+     0.5,
+     0.5
     ],
-    "malzeme": "boya",
-    "renk": "#2f6fb0",
+    "malzeme": "celik",
+    "renk": "#c9cdd2",
     "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_6_8_1",
-    "tip": "kutu",
-    "poz": [
-     40,
-     3,
-     47
+    "son": [
+     -5,
+     28,
+     -5
     ],
-    "boy": [
-     12,
-     2.6,
-     2.5
-    ],
-    "malzeme": "boya",
-    "renk": "#e0a020",
-    "don": null,
-    "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "liman_ofisi",
-    "tip": "bina",
+    "id": "merdiven",
+    "tip": "kablo",
     "poz": [
-     60,
-     3,
-     46
-    ],
-    "boy": [
-     12,
      9,
-     9
+     0,
+     0
+    ],
+    "boy": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "malzeme": "metal",
+    "renk": "#2c2f36",
+    "don": null,
+    "son": [
+     5.8,
+     28,
+     0
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "hazne_tabani",
+    "tip": "silindir",
+    "poz": [
+     0,
+     28,
+     0
+    ],
+    "boy": [
+     14,
+     1,
+     14
     ],
     "malzeme": "boya",
-    "renk": "#e9dfcc",
+    "renk": "#e8ecef",
     "don": null,
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "projektor_1",
-    "tip": "lamba",
+    "id": "hazne",
+    "tip": "silindir",
     "poz": [
-     -66,
-     3,
-     28
+     0,
+     29,
+     0
     ],
     "boy": [
-     1,
-     20,
-     1
+     16,
+     10,
+     16
+    ],
+    "malzeme": "boya",
+    "renk": "#e8ecef",
+    "don": null,
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "balkon",
+    "tip": "silindir",
+    "poz": [
+     0,
+     28.6,
+     0
+    ],
+    "boy": [
+     19,
+     0.4,
+     19
     ],
     "malzeme": "metal",
-    "renk": "",
+    "renk": "#2c2f36",
     "don": null,
     "son": null,
     "giris": "",
     "hareket": null
    },
    {
-    "id": "projektor_2",
+    "id": "korkuluk",
+    "tip": "halka",
+    "poz": [
+     0,
+     29,
+     0
+    ],
+    "boy": [
+     19,
+     1.2,
+     0.2
+    ],
+    "malzeme": "metal",
+    "renk": "#2c2f36",
+    "don": [
+     90,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "serit",
+    "tip": "silindir",
+    "poz": [
+     0,
+     34.5,
+     0
+    ],
+    "boy": [
+     16.3,
+     2,
+     16.3
+    ],
+    "malzeme": "boya",
+    "renk": "#2f6fb0",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "kubbe",
+    "tip": "kubbe",
+    "poz": [
+     0,
+     39,
+     0
+    ],
+    "boy": [
+     16,
+     8,
+     16
+    ],
+    "malzeme": "boya",
+    "renk": "#e8ecef",
+    "don": null,
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "ikaz_lambasi",
     "tip": "lamba",
     "poz": [
      0,
-     3,
-     28
+     47,
+     0
     ],
     "boy": [
-     1,
-     20,
-     1
+     0.6,
+     1.4,
+     0.6
     ],
     "malzeme": "metal",
     "renk": "",
@@ -3597,100 +1173,194 @@
     "hareket": null
    },
    {
-    "id": "projektor_3",
-    "tip": "lamba",
-    "poz": [
-     66,
-     3,
-     28
-    ],
-    "boy": [
-     1,
-     20,
-     1
-    ],
-    "malzeme": "metal",
-    "renk": "",
-    "don": null,
-    "son": null,
-    "giris": "",
-    "hareket": null
-   },
-   {
-    "id": "konteyner_gemisi",
-    "tip": "gemi",
+    "id": "ana_boru",
+    "tip": "boru",
     "poz": [
      0,
-     -1.5,
-     -12
+     0,
+     0
     ],
     "boy": [
-     110,
-     12,
-     18
+     3,
+     0.9,
+     0.9
     ],
-    "malzeme": "celik",
-    "renk": "#2f5d8a",
+    "malzeme": "metal",
+    "renk": "#5a6068",
     "don": null,
     "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "su_hatti_1",
+    "tip": "kablo",
+    "poz": [
+     0,
+     0.3,
+     0
+    ],
+    "boy": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "malzeme": "metal",
+    "renk": "#3a87c8",
+    "don": null,
+    "son": [
+     -31.119064699080234,
+     0.3,
+     -6.915347710906719
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "su_hatti_2",
+    "tip": "kablo",
+    "poz": [
+     0,
+     0.3,
+     0
+    ],
+    "boy": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "malzeme": "metal",
+    "renk": "#3a87c8",
+    "don": null,
+    "son": [
+     -29.203172492143647,
+     0.3,
+     8.58916838004225
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "su_hatti_3",
+    "tip": "kablo",
+    "poz": [
+     0,
+     0.3,
+     0
+    ],
+    "boy": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "malzeme": "metal",
+    "renk": "#3a87c8",
+    "don": null,
+    "son": [
+     -13.871014818350602,
+     0.3,
+     -29.475906488995026
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "su_hatti_4",
+    "tip": "kablo",
+    "poz": [
+     0,
+     0.3,
+     0
+    ],
+    "boy": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "malzeme": "metal",
+    "renk": "#3a87c8",
+    "don": null,
+    "son": [
+     10.418861169915811,
+     0.3,
+     -31.256583509747433
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "su_hatti_5",
+    "tip": "kablo",
+    "poz": [
+     0,
+     0.3,
+     0
+    ],
+    "boy": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "malzeme": "metal",
+    "renk": "#3a87c8",
+    "don": null,
+    "son": [
+     29.13291415833212,
+     0.3,
+     6.854803331372263
+    ],
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "su_hatti_6",
+    "tip": "kablo",
+    "poz": [
+     0,
+     0.3,
+     0
+    ],
+    "boy": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "malzeme": "metal",
+    "renk": "#3a87c8",
+    "don": null,
+    "son": [
+     31.33997664229352,
+     0.3,
+     -12.187768694225257
+    ],
     "giris": "",
     "hareket": null
    }
   ],
   "vadi": null,
-  "sablon": "liman",
+  "sablon": "su_kulesi",
   "dunya": "genel",
   "scenes": [
    {
-    "narration": "Deniz dibine yüzlerce beton kazık çakarsın.",
+    "narration": "Önce tepeye beş beton temel dökersin.",
     "ekle": [
-     "kazik_1",
-     "kazik_2",
-     "kazik_3",
-     "kazik_4",
-     "kazik_5",
-     "kazik_6",
-     "kazik_7",
-     "kazik_8",
-     "kazik_9",
-     "kazik_10",
-     "kazik_11",
-     "kazik_12",
-     "kazik_13",
-     "kazik_14",
-     "kazik_15",
-     "kazik_16",
-     "kazik_17",
-     "kazik_18",
-     "kazik_19",
-     "kazik_20",
-     "kazik_21",
-     "kazik_22",
-     "kazik_23",
-     "kazik_24",
-     "kazik_25",
-     "kazik_26",
-     "kazik_27",
-     "kazik_28",
-     "kazik_29",
-     "kazik_30",
-     "kazik_31",
-     "kazik_32",
-     "kazik_33",
-     "kazik_34",
-     "kazik_35",
-     "kazik_36",
-     "kazik_37",
-     "kazik_38",
-     "kazik_39",
-     "kazik_40",
-     "malzeme_dubasi"
+     "saha",
+     "beton_mikseri",
+     "kamyon",
+     "isci_1",
+     "isci_2",
+     "isci_3",
+     "orta_temel",
+     "temel_1",
+     "temel_2",
+     "temel_3",
+     "temel_4"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "alcak",
-    "odak": "kazik_13",
-    "etiket": "KAZIKLAR",
+    "odak": "*",
+    "etiket": "TEMEL",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
@@ -3698,30 +1368,20 @@
     "vurgu": []
    },
    {
-    "narration": "140 metrelik rıhtımı dökersin ama yetmez.",
+    "narration": "Ayaklar 28 metre yükselir ama esner.",
     "ekle": [
-     "rihtim",
-     "rihtim_kenari",
-     "baba_1",
-     "baba_2",
-     "baba_3",
-     "baba_4",
-     "baba_5",
-     "baba_6",
-     "baba_7",
-     "kamyon_1",
-     "kamyon_2",
-     "isci_1",
-     "isci_2",
-     "isci_3"
+     "vinc",
+     "ayak_1",
+     "ayak_2",
+     "ayak_3",
+     "ayak_4",
+     "yukselen_boru"
     ],
-    "kaldir": [
-     "malzeme_dubasi"
-    ],
+    "kaldir": [],
     "hareket": [],
-    "kamera": "alcak",
-    "odak": "rihtim",
-    "etiket": "RIHTIM",
+    "kamera": "yan",
+    "odak": "*",
+    "etiket": "AYAKLAR",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
@@ -3729,37 +1389,35 @@
     "vurgu": []
    },
    {
-    "narration": "Raylara 42 metrelik dev vinçleri monte edersin.",
+    "narration": "Rüzgâra karşı ayakları çapraz çeliklerle bağlarsın.",
     "ekle": [
-     "ray_on",
-     "ray_arka",
-     "kule_vinc",
-     "vinc1_ayak_1",
-     "vinc1_ayak_2",
-     "vinc1_ayak_3",
-     "vinc1_ayak_4",
-     "vinc1_capraz_5",
-     "vinc1_capraz_21",
-     "vinc2_ayak_3",
-     "vinc2_ayak_4",
-     "vinc2_ayak_1",
-     "vinc2_ayak_2",
-     "vinc2_capraz_5",
-     "vinc2_capraz_21",
-     "vinc1_kiris",
-     "vinc2_kiris",
-     "vinc1_bom",
-     "vinc2_bom",
-     "vinc1_makine",
-     "vinc2_makine",
-     "vinc1_halat",
-     "vinc2_halat"
+     "kusak_1_1",
+     "kusak_1_2",
+     "kusak_1_3",
+     "kusak_1_4",
+     "kusak_2_1",
+     "kusak_2_2",
+     "kusak_2_3",
+     "kusak_2_4",
+     "capraz_1_1",
+     "capraz_1_2",
+     "capraz_1_3",
+     "capraz_1_4",
+     "capraz_2_1",
+     "capraz_2_2",
+     "capraz_2_3",
+     "capraz_2_4",
+     "capraz_3_1",
+     "capraz_3_2",
+     "capraz_3_3",
+     "capraz_3_4",
+     "merdiven"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "alcak",
-    "odak": "vinc1_bom",
-    "etiket": "RAYLAR",
+    "odak": "*",
+    "etiket": "ÇAPRAZLAR",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
@@ -3767,80 +1425,44 @@
     "vurgu": []
    },
    {
-    "narration": "Arka alana renk renk konteynerleri dizersin.",
+    "narration": "Üste 2000 tonluk dev hazneyi kurarsın.",
     "ekle": [
-     "konteyner_1_1_1",
-     "konteyner_1_2_1",
-     "konteyner_1_3_1",
-     "konteyner_1_3_2",
-     "konteyner_1_4_1",
-     "konteyner_1_4_2",
-     "konteyner_1_4_3",
-     "konteyner_1_5_1",
-     "konteyner_1_5_2",
-     "konteyner_1_5_3",
-     "konteyner_1_6_1",
-     "konteyner_1_6_2",
-     "konteyner_1_6_3",
-     "konteyner_1_7_1",
-     "konteyner_1_7_2",
-     "konteyner_1_7_3",
-     "konteyner_1_8_1",
-     "konteyner_1_8_2",
-     "konteyner_1_8_3",
-     "konteyner_2_1_1",
-     "konteyner_2_2_1",
-     "konteyner_2_2_2",
-     "konteyner_2_3_1",
-     "konteyner_2_3_2",
-     "konteyner_2_3_3",
-     "konteyner_2_4_1",
-     "konteyner_2_4_2",
-     "konteyner_2_4_3",
-     "konteyner_2_5_1",
-     "konteyner_2_6_1",
-     "konteyner_2_6_2",
-     "konteyner_2_7_1",
-     "konteyner_2_7_2",
-     "konteyner_2_7_3",
-     "konteyner_2_8_1",
-     "konteyner_2_8_2",
-     "konteyner_2_8_3",
-     "konteyner_3_1_1",
-     "konteyner_3_1_2",
-     "konteyner_3_2_1",
-     "konteyner_3_2_2",
-     "konteyner_3_2_3",
-     "konteyner_3_3_1",
-     "konteyner_3_3_2",
-     "konteyner_3_4_1",
-     "konteyner_3_4_2",
-     "konteyner_3_5_1",
-     "konteyner_3_5_2",
-     "konteyner_3_5_3",
-     "konteyner_3_6_1",
-     "konteyner_3_6_2",
-     "konteyner_3_6_3",
-     "konteyner_3_7_1",
-     "konteyner_3_7_2",
-     "konteyner_3_7_3",
-     "konteyner_3_8_1",
-     "konteyner_3_8_2",
-     "liman_ofisi",
-     "projektor_1",
-     "projektor_2",
-     "projektor_3"
+     "hazne_tabani",
+     "balkon",
+     "korkuluk",
+     "hazne"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "alcak",
+    "odak": "hazne",
+    "etiket": "2000 TON",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": []
+   },
+   {
+    "narration": "Kubbeyi kapatıp tepeye ikaz lambası takarsın.",
+    "ekle": [
+     "serit",
+     "kubbe",
+     "ikaz_lambasi"
     ],
     "kaldir": [
-     "kule_vinc",
+     "vinc",
+     "beton_mikseri",
+     "kamyon",
      "isci_1",
      "isci_2",
-     "isci_3"
+     "isci_3",
+     "saha"
     ],
     "hareket": [],
-    "kamera": "ust",
+    "kamera": "genis",
     "odak": "*",
-    "etiket": "KONTEYNERLER",
+    "etiket": "KUBBE",
     "efekt": "none",
     "zaman": "gunduz",
     "isik": false,
@@ -3848,118 +1470,21 @@
     "vurgu": []
    },
    {
-    "narration": "Saha dolunca ilk dev gemin yanaşır.",
+    "narration": "Su yerçekimiyle pompasız musluğuna akar.",
     "ekle": [
-     "konteyner_gemisi",
-     "konteyner_4_1_1",
-     "konteyner_4_2_1",
-     "konteyner_4_3_1",
-     "konteyner_4_3_2",
-     "konteyner_4_4_1",
-     "konteyner_4_5_1",
-     "konteyner_4_5_2",
-     "konteyner_4_5_3",
-     "konteyner_4_6_1",
-     "konteyner_4_7_1",
-     "konteyner_4_8_1",
-     "konteyner_5_1_1",
-     "konteyner_5_1_2",
-     "konteyner_5_2_1",
-     "konteyner_5_2_2",
-     "konteyner_5_3_1",
-     "konteyner_5_3_2",
-     "konteyner_5_4_1",
-     "konteyner_5_4_2",
-     "konteyner_5_5_1",
-     "konteyner_5_5_2",
-     "konteyner_5_6_1",
-     "konteyner_5_6_2",
-     "konteyner_5_7_1",
-     "konteyner_5_8_1",
-     "konteyner_5_8_2",
-     "konteyner_6_1_1",
-     "konteyner_6_1_2",
-     "konteyner_6_2_1",
-     "konteyner_6_2_2",
-     "konteyner_6_3_1",
-     "konteyner_6_3_2",
-     "konteyner_6_4_1",
-     "konteyner_6_4_2",
-     "konteyner_6_5_1",
-     "konteyner_6_5_2",
-     "konteyner_6_6_1",
-     "konteyner_6_7_1",
-     "konteyner_6_7_2",
-     "konteyner_6_8_1"
+     "ana_boru",
+     "su_hatti_1",
+     "su_hatti_2",
+     "su_hatti_3",
+     "su_hatti_4",
+     "su_hatti_5",
+     "su_hatti_6"
     ],
     "kaldir": [],
     "hareket": [],
     "kamera": "genis",
     "odak": "*",
-    "etiket": "GEMİ",
-    "efekt": "none",
-    "zaman": "gunduz",
-    "isik": false,
-    "karakter": "sasir",
-    "vurgu": []
-   },
-   {
-    "narration": "Gece projektörler altında yüklemeyi tamamlarsın.",
-    "ekle": [],
-    "kaldir": [],
-    "hareket": [
-     {
-      "id": "konteyner_1_1_1",
-      "tip": "git",
-      "hedef": [
-       -11,
-       6.2,
-       -16
-      ],
-      "eksen": "y",
-      "hiz": 1,
-      "sure": 0
-     },
-     {
-      "id": "konteyner_1_2_1",
-      "tip": "git",
-      "hedef": [
-       1.1,
-       6.2,
-       -12
-      ],
-      "eksen": "y",
-      "hiz": 1,
-      "sure": 0
-     },
-     {
-      "id": "konteyner_1_3_2",
-      "tip": "git",
-      "hedef": [
-       13.2,
-       6.2,
-       -8
-      ],
-      "eksen": "y",
-      "hiz": 1,
-      "sure": 0
-     },
-     {
-      "id": "konteyner_1_4_3",
-      "tip": "git",
-      "hedef": [
-       25.3,
-       6.2,
-       -14
-      ],
-      "eksen": "y",
-      "hiz": 1,
-      "sure": 0
-     }
-    ],
-    "kamera": "alcak",
-    "odak": "konteyner_gemisi",
-    "etiket": "YÜKLEME",
+    "etiket": "POMPASIZ",
     "efekt": "none",
     "zaman": "aksam",
     "isik": true,
