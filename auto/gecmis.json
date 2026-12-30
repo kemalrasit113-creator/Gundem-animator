@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-30",
+  "slot": "aksam",
+  "spec": "makas:altigen:buz:3:auto:46",
+  "mek": "makas",
+  "tur": "psikolojik",
+  "style": "sim",
+  "format": "sim",
+  "theme": "Sahtekarlık Sendromu",
+  "sourceId": "sim-2026-12-30-aksam",
+  "source": "Sahtekarlık Sendromu",
+  "title": "Sahtekarlık Sendromu",
+  "hook": "Başarılarına rağmen hep bir sahtekar gibi hissediyorsun.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/XeGePhkB8eA",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-30",
   "slot": "ogle",
   "sablon": "su_kulesi",
   "style": "3d",
