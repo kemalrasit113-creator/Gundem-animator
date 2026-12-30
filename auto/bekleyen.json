@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "date": "2027-01-01",
+  "slot": "sabah",
+  "tag": "onay-2027-01-01-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2027-01-01",
+   "slot": "sabah",
+   "sen": "siginak",
+   "mekan": "ev",
+   "tohum": 4022,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Bahçenin altına gizli bir sığınak kazmak (Bahçeli ev)",
+   "sourceId": "kazi-2027-01-01-siginak",
+   "source": "Gizli sığınak · Bahçeli ev",
+   "title": "Bahçenin Altına Gizli Sığınak",
+   "hook": "Evinin bahçesinin altına kimseye bildirmeden derin bir kuyu kazarsın.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2027-01-01",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2027-01-01-siginak",
+    "title": "Gizli sığınak · Bahçeli ev"
+   },
+   "theme": "Bahçenin altına gizli bir sığınak kazmak (Bahçeli ev)",
+   "kazi": {
+    "sen": "siginak",
+    "mekan": "ev",
+    "tohum": 4022,
+    "metinler": [
+     "Evinin bahçesinin altına kimseye bildirmeden derin bir kuyu kazarsın.",
+     "Kuyunun dibinden yana doğru gizli bir oda oyarsın.",
+     "Fakat toprak aniden çöker, her yeri demirli betonla kaplarsın.",
+     "Girişine sadece içeriden açılan kalın çelik bir kapak takarsın.",
+     "Ama içeride oksijen tükenir, hemen filtreli havalandırma borusu döşersin.",
+     "Elektrik çekip ranzaları yerleştirirsin, burası artık tam bir yaşam alanıdır.",
+     "Bir kat alta inip aylarca yetecek konserve ve erzak depolarsın.",
+     "Su tankı ve jeneratör ekleyerek kesintisiz bir yaşam kurarsın.",
+     "İsvicrede neredeyse herkese yeten sığınak varken sen içeri ilk ne koyardın?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "epik"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Bahçenin Altına Gizli Sığınak",
+    "hook": "Evinin bahçesinin altına kimseye bildirmeden derin bir kuyu kazarsın.",
+    "metinSon": "İsvicrede neredeyse herkese yeten sığınak varken sen içeri ilk ne koyardın?",
+    "yt_title": "Bahçendeki Çukur Nasıl Gizli Sığınağa Dönüşür?",
+    "yt_desc": "Evinin bahçesinin altına gizli bir sığınak inşa ederek hayatta kalma alanı oluşturduk. Sen bu yeraltı sığınağına ilk olarak ne koyardın?",
+    "hashtags": [
+     "#shorts",
+     "#sığınak",
+     "#3dboyutlu",
+     "#kesit",
+     "#hayattağaltma",
+     "#bilgi"
+    ]
+   }
+  }
+ }
+]
