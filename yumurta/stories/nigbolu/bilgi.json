@@ -1,0 +1,15 @@
+{
+ "title": "Niğbolu 1396: Haçlı Şövalyeleri Yıldırım Bayezid'in Tuzağına Nasıl Düştü?",
+ "description": "1396'da Avrupa'nın dört bir yanından gelen Haçlı şövalyeleri, Tuna kıyısındaki Niğbolu Kalesi'ni kuşattı. Yıldırım Bayezid İstanbul kuşatmasını bırakıp hızla kuzeye yürüdü. Yamaca çakılan sivri kazıklar, okçular, tepenin arkasında saklanan sipahiler ve sabırsız Fransız şövalyeleri. Niğbolu Savaşı'nı çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "soru": "Sence o gün şövalyeleri asıl yenen neydi: kazıklar mı, tepe mi, yoksa kendi gururları mı?",
+ "tags": ["Niğbolu", "Niğbolu Savaşı", "1396", "Yıldırım Bayezid", "Haçlı Seferi", "Osmanlı", "tarih", "animasyon", "Osmanlı tarihi", "Sigismund"],
+ "chapters": { "giris": "Giriş", "yildirim": "Yıldırım Bayezid", "hacli": "Haçlı ordusu", "kusatma": "Niğbolu kuşatması", "yol": "Yıldırım hızı", "plan": "Kazıklar ve saklı süvariler", "savas": "Niğbolu Savaşı", "sonra": "Savaştan sonra", "final": "Final" },
+ "kapak": ["giris", "Hazırsan", 1.4],
+ "privacy": "public",
+ "shorts": [
+  { "sec": "savas", "title": "Şövalyeler Tepeye Vardı, Arkasından Süvariler Çıktı ⚔️", "description": "Niğbolu 1396: kazıklara çarpan şövalyeler yokuşu yaya tırmandı ve tepenin arkasındaki sürprizle karşılaştı." },
+  { "sec": "plan", "title": "Yamaca Yüzlerce Sivri Kazık Çaktırdı 🪵", "description": "Yıldırım Bayezid'in Niğbolu planı: hafif birlikler, kazıklar, okçular ve saklı süvariler." },
+  { "sec": "sonra", "title": "Kral Bir Kayığa Atlayıp Kaçtı 🛶", "description": "Niğbolu'dan sonra Sigismund Tuna'dan kaçtı, Jean de Nevers esir düştü." }
+ ],
+ "ilkShort": "2026-12-30T14:30:00Z"
+}
