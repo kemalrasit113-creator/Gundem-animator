@@ -1,44 +1,46 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-30-kiler",
-  "title": "Gizli kiler · Orman"
+  "id": "kazi-2026-12-31-sehir",
+  "title": "Yeraltı şehri · Karlı dağ"
  },
- "theme": "Evinin altına kemerli bir kiler ve kitaplığın arkasına gizli bir oda kazmak (Orman)",
+ "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Karlı dağ)",
  "kazi": {
-  "sen": "kiler",
-  "mekan": "orman",
-  "tohum": 1626,
+  "sen": "sehir",
+  "mekan": "kar",
+  "tohum": 7141,
   "metinler": [
-   "Ormanın derinliklerindeki kulübenin altını kazarak derin bir tünel açarsın.",
-   "Kemerli tavan yaparsın çünkü tonoz üstteki toprağın ağırlığını yanlara dağıtır.",
-   "Taş duvar örersin ki toprak dökülmesin ve nem her daim azalsın.",
-   "Raflara turşuları, reçelleri dizer ve lezzetli peynir fıçılarını yerleştirirsin.",
-   "Toprağın altında sıcaklık hep aynı kalır ve yiyecekler asla bozulmaz.",
-   "Fakat en arkada kimsenin bilmediği o gizli odayı kazarsın.",
-   "Girişini koca bir kitaplığın arkasına gizler ve ansızın açarsın.",
-   "İçeriye ahşap bir masa, eski ciltler ve kilitli bir sandık bırakırsın.",
-   "Ziyaretçiler sadece kileri görür ama gizli odayı asla bulamaz sen ne saklardın?"
+   "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
+   "Çıkan molozu karanlıkta taşırsın, komşuların asla fark etmez.",
+   "Fakat tavanı düz kesersen ağır kaya kütlesi çöker.",
+   "Bu tehlikeyi önlemek için tavanı kemerli taşa çevirirsin.",
+   "Zifiri karanlığı delmek için oyuklara meşaleler yerleştirirsin.",
+   "Ancak duman içeride boğar, hemen gizli bir baca uzatırsın.",
+   "Derinlerde kışın bile donmayan sıcaklıkla harika bir kiler kurarsın.",
+   "Taban suyuna ulaşıp evinden çıkmadan su ihtiyacını karşılarsın.",
+   "Tehlike anında dev sürgülü taşı yuvarlayıp yolu kapatırsın.",
+   "Kat kat oyarak ahırlar ve devasa odalar inşa edersin.",
+   "Derinkuyu sekiz kat derine iner, sen ilk nereyi kazardın?"
   ],
   "ses": "Charon|onyx",
   "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Orman Kulübesinin Altına Gizli Kiler",
-  "hook": "Ormanın derinliklerindeki kulübenin altını kazarak derin bir tünel açarsın.",
-  "metinSon": "Ziyaretçiler sadece kileri görür ama gizli odayı asla bulamaz sen ne saklardın?",
-  "yt_title": "Orman Kulübesinin Altı Nasıl Gizli Sığınağa Dönüşür?",
-  "yt_desc": "Ormanın ortasındaki kulübenin altına kemerli kiler ve gizli oda inşa ettik. Sence bu gizli odada ne saklanıyor?",
+  "title": "Karlı Dağdaki Yeraltı Şehri",
+  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
+  "metinSon": "Derinkuyu sekiz kat derine iner, sen ilk nereyi kazardın?",
+  "yt_title": "Karlı Dağdaki Kütük Evin Altı Nasıl Yeraltı Şehrine Dönüşür?",
+  "yt_desc": "Karlı dağın altında kimsenin bilmediği devasa bir yeraltı medeniyeti inşa ettik. Sen olsan bu labirentin ilk odasına ne ad verirdin?",
   "hashtags": [
    "#shorts",
-   "#gizlioda",
-   "#kiler",
-   "#orman",
-   "#3d",
-   "#kesit"
+   "#yeralti",
+   "#kapadokya",
+   "#derinkuyu",
+   "#mimari",
+   "#kesfet"
   ]
  }
 }
