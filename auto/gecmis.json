@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-31",
+  "slot": "ogle",
+  "sablon": "uzay_istasyonu",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Uzay İstasyonu Nasıl Kuruldu?",
+  "sourceId": "3d-2026-12-31-ogle",
+  "source": "Uzay İstasyonu Nasıl Kuruldu?",
+  "title": "Uzay İstasyonu Nasıl Kuruldu?",
+  "hook": "Bu dev yapı uzayda nasıl kuruldu?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/6vFCpVRPqiI",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-31",
   "slot": "sabah",
   "sen": "sehir",
   "mekan": "kar",
