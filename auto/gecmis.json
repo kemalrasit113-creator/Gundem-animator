@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-31",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "neolur",
+  "theme": "Ya Ay iki kat yakın olsaydı?",
+  "sourceId": "3d-2026-12-31-aksam",
+  "source": "Ya Ay iki kat yakın olsaydı?",
+  "title": "Ya Ay İki Kat Yakın Olsaydı?",
+  "hook": "Ya Ay yarın iki kat yakınımızda doğsaydı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/hdhwQrA17ks",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-31",
   "slot": "ogle",
   "sablon": "uzay_istasyonu",
   "style": "3d",
