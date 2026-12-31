@@ -1,44 +1,46 @@
 {
- "date": "2027-01-01",
+ "date": "2026-12-31",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2027-01-01-siginak",
-  "title": "Gizli sığınak · Bahçeli ev"
+  "id": "kazi-2026-12-31-sehir",
+  "title": "Yeraltı şehri · Karlı dağ"
  },
- "theme": "Bahçenin altına gizli bir sığınak kazmak (Bahçeli ev)",
+ "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Karlı dağ)",
  "kazi": {
-  "sen": "siginak",
-  "mekan": "ev",
-  "tohum": 4022,
+  "sen": "sehir",
+  "mekan": "kar",
+  "tohum": 7141,
   "metinler": [
-   "Evinin bahçesinin altına kimseye bildirmeden derin bir kuyu kazarsın.",
-   "Kuyunun dibinden yana doğru gizli bir oda oyarsın.",
-   "Fakat toprak aniden çöker, her yeri demirli betonla kaplarsın.",
-   "Girişine sadece içeriden açılan kalın çelik bir kapak takarsın.",
-   "Ama içeride oksijen tükenir, hemen filtreli havalandırma borusu döşersin.",
-   "Elektrik çekip ranzaları yerleştirirsin, burası artık tam bir yaşam alanıdır.",
-   "Bir kat alta inip aylarca yetecek konserve ve erzak depolarsın.",
-   "Su tankı ve jeneratör ekleyerek kesintisiz bir yaşam kurarsın.",
-   "İsvicrede neredeyse herkese yeten sığınak varken sen içeri ilk ne koyardın?"
+   "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
+   "Çıkan molozu karanlıkta taşırsın, komşuların asla fark etmez.",
+   "Fakat tavanı düz kesersen ağır kaya kütlesi çöker.",
+   "Bu tehlikeyi önlemek için tavanı kemerli taşa çevirirsin.",
+   "Zifiri karanlığı delmek için oyuklara meşaleler yerleştirirsin.",
+   "Ancak duman içeride boğar, hemen gizli bir baca uzatırsın.",
+   "Derinlerde kışın bile donmayan sıcaklıkla harika bir kiler kurarsın.",
+   "Taban suyuna ulaşıp evinden çıkmadan su ihtiyacını karşılarsın.",
+   "Tehlike anında dev sürgülü taşı yuvarlayıp yolu kapatırsın.",
+   "Kat kat oyarak ahırlar ve devasa odalar inşa edersin.",
+   "Derinkuyu sekiz kat derine iner, sen ilk nereyi kazardın?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "epik"
+  "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Bahçenin Altına Gizli Sığınak",
-  "hook": "Evinin bahçesinin altına kimseye bildirmeden derin bir kuyu kazarsın.",
-  "metinSon": "İsvicrede neredeyse herkese yeten sığınak varken sen içeri ilk ne koyardın?",
-  "yt_title": "Bahçendeki Çukur Nasıl Gizli Sığınağa Dönüşür?",
-  "yt_desc": "Evinin bahçesinin altına gizli bir sığınak inşa ederek hayatta kalma alanı oluşturduk. Sen bu yeraltı sığınağına ilk olarak ne koyardın?",
+  "title": "Karlı Dağdaki Yeraltı Şehri",
+  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
+  "metinSon": "Derinkuyu sekiz kat derine iner, sen ilk nereyi kazardın?",
+  "yt_title": "Karlı Dağdaki Kütük Evin Altı Nasıl Yeraltı Şehrine Dönüşür?",
+  "yt_desc": "Karlı dağın altında kimsenin bilmediği devasa bir yeraltı medeniyeti inşa ettik. Sen olsan bu labirentin ilk odasına ne ad verirdin?",
   "hashtags": [
    "#shorts",
-   "#sığınak",
-   "#3dboyutlu",
-   "#kesit",
-   "#hayattağaltma",
-   "#bilgi"
+   "#yeralti",
+   "#kapadokya",
+   "#derinkuyu",
+   "#mimari",
+   "#kesfet"
   ]
  }
 }

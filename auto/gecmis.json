@@ -1,6 +1,24 @@
 [
  {
   "date": "2026-12-31",
+  "slot": "sabah",
+  "sen": "sehir",
+  "mekan": "kar",
+  "tohum": 7141,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Karlı dağ)",
+  "sourceId": "kazi-2026-12-31-sehir",
+  "source": "Yeraltı şehri · Karlı dağ",
+  "title": "Karlı Dağdaki Yeraltı Şehri",
+  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/E10kbDZVaLQ",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2026-12-31",
   "slot": "dongu",
   "spec": "kule:gok:kenar:8:48:0.16",
   "style": "dongu",
