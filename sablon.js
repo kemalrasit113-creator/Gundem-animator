@@ -1174,6 +1174,63 @@ export const SABLON = {
       };
     }
   },
+  cami: {
+    ad: 'Cami',
+    konu: 'Kubbeli büyük bir cami nasıl yapılır: taş temel, kalın duvarlar, kubbeyi taşıyan kasnak, dev ana kubbe, yarım kubbeler, iki ince minare, avlu ve şadırvan',
+    yap(seed = 1) {
+      const r = rng(seed * 4813);
+      const D = 26 + Math.round(r() * 2) * 2, HW = 13, HM = 46 + Math.round(r() * 2) * 4, TAS = '#e6dccb', KUR = '#6f7c88', P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const W = D + 8;
+      const saha = k('santiye', 'zemin', [0, .02, 8], [W + 40, .1, W + 50], 'toprak', { renk: '#8a7a62' });
+      const kamyon = [k('beton_mikseri', 'kamyon', [W / 2 + 10, 0, 14], [9, 4, 3], 'boya', { renk: '#d9452b' }), k('tas_kamyonu', 'kamyon', [-W / 2 - 10, 0, 18], [9, 4, 3], 'boya', { renk: '#e8e8e8', don: [0, 180, 0] })];
+      const isci = [k('isci_1', 'insan', [4, 0, W / 2 + 5], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [7, 0, W / 2 + 6], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [-6, 0, W / 2 + 5], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const vinc = k('kule_vinc', 'vinc', [-W / 2 - 8, 0, -W / 2 - 6], [34, HW + D * .9, 3], 'celik', { renk: '#e2b23a' });
+      const temel = k('tas_temel', 'kutu', [0, 0, 0], [W + 2, 1.2, W + 2], 'tas', { renk: '#b9ad98' });
+      const duvar = k('ana_duvarlar', 'kutu', [0, 1.2, 0], [W, HW, W], 'tas', { renk: TAS, giris: 'yuksel' });
+      const kapi = k('tac_kapi', 'kutu', [0, 1.2, W / 2 + .2], [5, 8, .8], 'tas', { renk: '#cbbfa8' });
+      const pencere = [];
+      for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = -W / 2 + 5 + i * (W - 10) / 3; pencere.push(k(`pencere_${pencere.length + 1}`, 'kutu', [x, 5, s * (W / 2 + .2)], [1.8, 3.6, .4], 'boya', { renk: '#2d5f8a' })); }
+      const Y = 1.2 + HW;
+      const kasnak = k('kubbe_kasnagi', 'silindir', [0, Y, 0], [D, 3.5, D], 'tas', { renk: TAS });
+      const kpen = []; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; kpen.push(k(`kasnak_penceresi_${i + 1}`, 'kutu', [Math.sin(a) * D / 2, Y + 1, Math.cos(a) * D / 2], [1.2, 1.6, .4], 'boya', { renk: '#2d5f8a', don: [0, i * 30, 0] })); }
+      const yarim = [[0, W / 2 - D / 4], [0, -W / 2 + D / 4]].map(([x, z], i) => k(`yarim_kubbe_${i + 1}`, 'kubbe', [x, Y, z * 1.02], [D * .62, D * .31, D * .62], 'metal', { renk: KUR, giris: 'dus' }));
+      const kose = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz], i) => k(`kose_kubbesi_${i + 1}`, 'kubbe', [sx * (W / 2 - 4), Y, sz * (W / 2 - 4)], [6, 3, 6], 'metal', { renk: KUR, giris: 'dus' }));
+      const kubbe = k('ana_kubbe', 'kubbe', [0, Y + 3.5, 0], [D, D / 2, D], 'metal', { renk: KUR, giris: 'dus' });
+      const alem = k('alem', 'koni', [0, Y + 3.5 + D / 2, 0], [.8, 3, .8], 'metal', { renk: '#e2b23a' });
+      const MX = W / 2 + 4, MZ = -W / 2 + 2, min = [];
+      for (const s of [-1, 1]) {
+        const x = s * MX, n = min.length / 5 + 1;
+        min.push(k(`minare_${n}_kaidesi`, 'kutu', [x, 0, MZ], [4.2, 6, 4.2], 'tas', { renk: '#d8cdb8' }));
+        min.push(k(`minare_${n}_govdesi`, 'silindir', [x, 6, MZ], [2.6, HM - 10, 2.6], 'tas', { renk: TAS, giris: 'yuksel' }));
+        min.push(k(`minare_${n}_serefesi`, 'halka', [x, HM - 12, MZ], [3.8, 3.8, .7], 'tas', { renk: '#cbbfa8', don: [90, 0, 0] }));
+        min.push(k(`minare_${n}_kulahi`, 'koni', [x, HM - 4, MZ], [2.8, 7, 2.8], 'metal', { renk: KUR }));
+        min.push(k(`minare_${n}_alemi`, 'koni', [x, HM + 3, MZ], [.5, 2, .5], 'metal', { renk: '#e2b23a' }));
+      }
+      const AZ = W / 2 + 16;
+      const avlu = k('avlu', 'zemin', [0, .05, AZ], [W, .1, 26], 'tas', { renk: '#d4ccbe' });
+      const revak = [[-W / 2 + 1, AZ], [W / 2 - 1, AZ]].map(([x, z], i) => k(`revak_${i + 1}`, 'kutu', [x, 0, z], [2, 5, 24], 'tas', { renk: TAS }));
+      const revakK = [[-W / 2 + 1, AZ], [W / 2 - 1, AZ]].map(([x, z], i) => k(`revak_catisi_${i + 1}`, 'kutu', [x, 5, z], [3, .6, 25], 'metal', { renk: KUR }));
+      const sad = k('sadirvan', 'silindir', [0, 0, AZ], [6, 2.4, 6], 'tas', { renk: '#cbbfa8' });
+      const sadK = k('sadirvan_kubbesi', 'kubbe', [0, 3.6, AZ], [6.6, 3, 6.6], 'metal', { renk: KUR });
+      const sadA = [[-2.4, -2.4], [2.4, -2.4], [2.4, 2.4], [-2.4, 2.4]].map(([x, z], i) => k(`sadirvan_ayagi_${i + 1}`, 'silindir', [x, 0, AZ + z], [.4, 3.6, .4], 'tas', { renk: TAS }));
+      const agac = [[-W / 2 - 8, AZ + 6], [W / 2 + 8, AZ + 6], [-W / 2 - 8, AZ - 6], [W / 2 + 8, AZ - 6]].map(([x, z], i) => k(`servi_${i + 1}`, 'agac', [x, 0, z], [3, 10, 3], 'boya', { renk: '#2f5a3a' }));
+      const lamba = [[-8, AZ + 12], [8, AZ + 12]].map(([x, z], i) => k(`fener_${i + 1}`, 'lamba', [x, 0, z], [1, 6, 1], 'metal'));
+      const adim = [
+        { ekle: [saha, ...kamyon, ...isci, temel], kamera: 'alcak', odak: temel, etiket: 'TEMEL', karakter: 'dusun', icerik: `${W} metrelik kare bir alana kalın taş temel atılır`, varsayilan: 'Dev bir cami nasıl yapılır? Önce taş temel atılır.' },
+        { ekle: [vinc, duvar, kapi, ...pencere], kamera: 'yan', odak: duvar, etiket: 'DUVARLAR', karakter: 'goster', icerik: `taş duvarlar ${HW} metreye yükselir, taç kapı ve pencereler açılır`, varsayilan: 'Kalın taş duvarlar yükselir.' },
+        { ekle: [kasnak, ...kpen, ...kose], kamera: 'genis', odak: duvar, etiket: 'KASNAK', karakter: 'sasir', icerik: 'kubbeyi taşıyacak pencereli yuvarlak kasnak ve köşe kubbeleri örülür', varsayilan: 'Kubbeyi taşıyacak kasnak örülür.' },
+        { ekle: [...yarim, kubbe, alem], kamera: 'genis', odak: duvar, etiket: `${D} M KUBBE`, karakter: 'sasir', icerik: `${D} metre çapında dev ana kubbe ve onu destekleyen yarım kubbeler kapanır, tepesine alem takılır`, varsayilan: `${D} metrelik dev kubbe kapanır.` },
+        { ekle: [...min], kaldir: [vinc], kamera: 'genis', odak: duvar, etiket: `${HM} M MİNARE`, karakter: 'goster', icerik: `iki yanda ${HM} metrelik ince minareler şerefe ve külahıyla yükselir, vinç sökülür`, varsayilan: `İki yanda ${HM} metrelik minareler yükselir.` },
+        { ekle: [avlu, ...revak, ...revakK, sad, sadK, ...sadA, ...agac, ...lamba], kaldir: [...kamyon, ...isci, saha], kamera: 'genis', odak: sad, etiket: 'AVLU', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'önüne revaklı avlu ve kubbeli şadırvan yapılır, akşam ışıklar yanar', varsayilan: 'Avlu ve şadırvan da bitince cami hazır!' }
+      ];
+      return {
+        ortam: 'sehir', parcalar: P, adim,
+        olcu: { kubbe: D, minare: HM },
+        varsayilan: { title: 'Cami', hook: 'Dev kubbeler nasıl yapılır?', outro: 'Sence en zor adım hangisi?', yt_title: 'Dev Kubbeli Bir Cami Nasıl Yapılır? 🕌', yt_desc: `Taş temel, kasnak, ${D} metrelik ana kubbe, ${HM} metrelik minareler ve şadırvan. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#cami', '#mimari', '#nasılyapılır', '#mühendislik', '#inşaat'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
