@@ -1,0 +1,15 @@
+{
+ "title": "Kosova 1389: Zafer Günü Şehit Düşen Sultan Murad",
+ "description": "1389'da Sultan Birinci Murad ile Sırp prensi Lazar, Kosova Ovası'nda karşılaştı. Sırp ağır süvarileri Osmanlı'nın sol kanadını geri itti, ama şehzade Bayezid'in yıldırım gibi yan saldırısı savaşı çevirdi. Zafer kazanıldıktan sonra teslim olur gibi yaklaşan Miloş, sakladığı hançerle Sultan Murad'ı şehit etti. Kosova Savaşı'nı çizgi film tadında, gerçek tarihî detaylarla anlatıyoruz.",
+ "soru": "Sence Sultan Murad o adamı yanına kabul etmeli miydi?",
+ "tags": ["Kosova", "Kosova Savaşı", "1389", "Sultan Murad", "Hüdavendigar", "Yıldırım Bayezid", "Osmanlı", "tarih", "animasyon", "Osmanlı tarihi"],
+ "chapters": { "giris": "Giriş", "murad": "Sultan Murad Hüdavendigâr", "lazar": "Prens Lazar", "ova": "Kosova Ovası", "hucum": "Sırp süvari hücumu", "bayezid": "Bayezid'in yan saldırısı", "suikast": "Zafer gününde suikast", "sonra": "Savaştan sonra", "final": "Final" },
+ "kapak": ["giris", "Hazırsan", 1.4],
+ "privacy": "public",
+ "shorts": [
+  { "sec": "suikast", "title": "Teslim Olur Gibi Yaklaştı, Hançeri Çıkardı 🗡️", "description": "Kosova 1389: zaferden sonra Sultan Murad'ın çadırında yaşanan suikast." },
+  { "sec": "bayezid", "title": "Savaş Kaybediliyordu, Bayezid Yıldırım Gibi Saldırdı ⚡", "description": "Kosova 1389: şehzade Bayezid'in yan saldırısı savaşı nasıl çevirdi?" },
+  { "sec": "hucum", "title": "Zırhlı Süvariler Bir Duvar Gibi Çarptı 🐎", "description": "Kosova 1389: Sırp ağır süvarilerinin Osmanlı sol kanadına hücumu." }
+ ],
+ "ilkShort": "2027-01-01T14:30:00Z"
+}
