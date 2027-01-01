@@ -1,6 +1,22 @@
 [
  {
   "date": "2027-01-01",
+  "slot": "dongu",
+  "spec": "karo:turkuaz_amber:kose:7:19:0.22",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Turkuaz ve Amber Karolar Köşeden Köşeye Ters Dönüyor",
+  "sourceId": "dongu-2027-01-01",
+  "source": "Turkuaz ve Amber Karolar Köşeden Köşeye Ters Dönüyor",
+  "title": "Turkuaz ve Amber Karolar Köşeden Köşeye Ters Dönüyor",
+  "hook": "Turkuaz ve Amber Karolar Köşeden Köşeye Ters Dönüyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/h_ruE52GoXE",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2027-01-01",
   "slot": "aksam",
   "spec": "pres:daire:neon:2.3:auto:46",
   "mek": "pres",
