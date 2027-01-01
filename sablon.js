@@ -1231,6 +1231,51 @@ export const SABLON = {
       };
     }
   },
+  kutup_ussu: {
+    ad: 'Kutup araştırma üssü',
+    konu: 'Antarktika buzunun üstüne araştırma üssü nasıl yapılır: buza çakılan çelik ayaklar, kar altında kalmasın diye yükseltilmiş platform, renkli yaşam modülleri, radar kubbesi, anten direği ve kutup gecesinde yanan ışıklar',
+    yap(seed = 1) {
+      const r = rng(seed * 5309);
+      const N = 3 + Math.round(r()), MW = 12, HA = 5 + Math.round(r() * 2), HD = 24 + Math.round(r() * 2) * 4, P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const L = N * MW, x0 = -L / 2;
+      const saha = k('buz_sahasi', 'zemin', [0, .02, 0], [L + 50, .1, 70], 'kar', { renk: '#e8eef4' });
+      const yol = k('kar_yolu', 'zemin', [0, .03, 24], [L + 50, .1, 6], 'kar', { renk: '#cfd8e2' });
+      const arac = [k('kar_paleti', 'kamyon', [x0 - 10, 0, 24], [8, 3.4, 3], 'boya', { renk: '#d9452b' }), k('yakit_kizagi', 'kamyon', [x0 + L + 8, 0, 20], [9, 3.4, 3], 'boya', { renk: '#e0a020', don: [0, 180, 0] })];
+      const isci = [k('isci_1', 'insan', [-6, 0, 12], [1, 1.8, 1], 'boya', { renk: '#d9452b' }), k('isci_2', 'insan', [-3, 0, 13], [1, 1.8, 1], 'boya', { renk: '#d9452b' }), k('isci_3', 'insan', [8, 0, 12], [1, 1.8, 1], 'boya', { renk: '#d9452b' })];
+      const vinc = k('paletli_vinc', 'vinc', [x0 - 6, 0, -14], [24, HA + 18, 3], 'celik', { renk: '#e2b23a' });
+      const ayak = [];
+      for (let i = 0; i <= N; i++) for (const z of [-5, 5]) ayak.push(k(`celik_ayak_${ayak.length + 1}`, 'silindir', [x0 + i * MW, 0, z], [1, HA, 1], 'celik', { renk: '#5a6068', giris: 'yuksel' }));
+      const kiris = [-5, 5].map((z, i) => k(`ana_kiris_${i + 1}`, 'kutu', [0, HA, z], [L + 1, 1, 1], 'celik', { renk: '#3c4248' }));
+      const plat = k('platform', 'kutu', [0, HA + 1, 0], [L + 2, .5, 12], 'metal', { renk: '#8d939a' });
+      const RENK = ['#2f6fb0', '#d9452b', '#e0a020', '#2f6fb0', '#3c8f5a'];
+      const modul = [], pen = [];
+      for (let i = 0; i < N; i++) { const x = x0 + MW * (i + .5); modul.push(k(`modul_${i + 1}`, 'kutu', [x, HA + 1.5, 0], [MW - 1.2, 6, 10], 'boya', { renk: RENK[i % RENK.length], giris: 'dus' }));
+        for (const s of [-1, 1]) pen.push(k(`pencere_${pen.length + 1}`, 'kutu', [x, HA + 4.6, s * 5.05], [6, 1.4, .2], 'boya', { renk: '#1f3550' })); }
+      const merdiven = k('merdiven', 'kutu', [x0 - 3, HA / 2 + .5, 0], [5, .5, 2.4], 'metal', { renk: '#5a6068', don: [0, 0, 40] });
+      const radKaide = k('radar_kaidesi', 'silindir', [x0 + MW * .5, HA + 7.5, 0], [4, 1, 4], 'metal', { renk: '#8d939a' });
+      const radar = k('radar_kubbesi', 'kubbe', [x0 + MW * .5, HA + 8.5, 0], [8, 4, 8], 'boya', { renk: '#f2f2f2', giris: 'dus' });
+      const direk = k('anten_diregi', 'kablo', [x0 + L - 4, HA + 7.5, 0], [.5, .5, .5], 'celik', { son: [x0 + L - 4, HA + 7.5 + HD, 0], renk: '#c9472f' });
+      const anten = k('anten_canagi', 'silindir', [x0 + L - 4, HA + 7.5 + HD * .6, 1.2], [3, .4, 3], 'metal', { renk: '#eef0f2', don: [70, 0, 0] });
+      const turbin = [-1, 1].map((s, i) => k(`ruzgar_turbini_${i + 1}`, 'silindir', [s * (L / 2 + 7), 0, -12], [1, 14, 1], 'boya', { renk: '#eef0f2' }));
+      const kanat = [-1, 1].map((s, i) => k(`turbin_kanadi_${i + 1}`, 'halka', [s * (L / 2 + 7), 14, -11.2], [6, 6, .4], 'boya', { renk: '#eef0f2' }));
+      const depo = [k('yakit_tanki_1', 'silindir', [x0 + 6, 0, -15], [5, 4, 5], 'boya', { renk: '#e0a020' }), k('yakit_tanki_2', 'silindir', [x0 + 13, 0, -15], [5, 4, 5], 'boya', { renk: '#e0a020' })];
+      const lamba = [x0 - 2, 0, x0 + L + 2].map((x, i) => k(`projektor_${i + 1}`, 'lamba', [x, 0, 10], [1, 10, 1], 'metal'));
+      const adim = [
+        { ekle: [saha, yol, ...arac, ...isci, ...ayak], kamera: 'alcak', odak: plat, etiket: 'AYAKLAR', karakter: 'dusun', icerik: `Antarktika buzuna ${(N + 1) * 2} çelik ayak çakılır`, varsayilan: 'Buzun üstüne üs nasıl yapılır? Önce çelik ayaklar çakılır.' },
+        { ekle: [vinc, ...kiris, plat, merdiven], kamera: 'yan', odak: plat, etiket: `${HA} M YUKARI`, karakter: 'goster', icerik: `kar biriktikçe gömülmesin diye platform buzun ${HA} metre üstüne kurulur`, varsayilan: `Kar gömmesin diye platform ${HA} metre yükseğe kurulur.` },
+        { ekle: [...modul, ...pen], kamera: 'alcak', odak: modul[1], etiket: 'MODÜLLER', karakter: 'sasir', icerik: 'rengârenk yaşam ve laboratuvar modülleri vinçle platforma indirilir', varsayilan: 'Renkli yaşam modülleri yerine iner.' },
+        { ekle: [radKaide, radar, direk, anten], kamera: 'yan', odak: radar, etiket: 'RADAR', karakter: 'sasir', icerik: `çatıya beyaz radar kubbesi ve ${HD} metrelik kırmızı anten direği takılır`, varsayilan: `Çatıya radar kubbesi ve ${HD} metrelik anten takılır.` },
+        { ekle: [...turbin, ...kanat, ...depo], kaldir: [vinc, ...isci], kamera: 'genis', odak: plat, etiket: 'ENERJİ', karakter: 'goster', icerik: 'yanına rüzgâr türbinleri ve yakıt tankları kurulur, vinç sökülür', varsayilan: 'Rüzgâr türbinleri ve yakıt tankları kurulur.' },
+        { ekle: [...lamba], kaldir: [...arac], hareket: kanat.map(id => ({ id, tip: 'don', eksen: 'z', hiz: .6 })), kamera: 'genis', odak: plat, etiket: 'KUTUP GECESİ', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'kutup gecesi çöker, türbinler döner ve üsün ışıkları yanar', varsayilan: 'Kutup gecesinde üs ışıl ışıl!' }
+      ];
+      return {
+        ortam: 'kar', parcalar: P, adim,
+        olcu: { modul: N, anten: HD },
+        varsayilan: { title: 'Kutup Üssü', hook: 'Buzun üstüne üs nasıl yapılır?', outro: 'Sence en zor adım hangisi?', yt_title: 'Antarktika Buzuna Araştırma Üssü Nasıl Yapılır? 🧊', yt_desc: `Çelik ayaklar, yükseltilmiş platform, renkli modüller, radar kubbesi ve ${HD} metrelik anten. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#antarktika', '#kutup', '#nasılyapılır', '#mühendislik', '#inşaat'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
