@@ -192,7 +192,7 @@ function buildShots() {
   const mx = TENT[0] + 6, mz = TENT[1] - 10, my = G(mx, mz);
   // ---- giris
   sh(0, 'field', [[4, 5, -34], [0, 1, -90], 46], (t) => battle(t, { rout: .5 + .5 * lin(t, 0, 7), win: 1 }), { to: [[3, 5.4, -38], [0, 1, -94], 46], weather: 'dusk' });
-  sh(I('giris', 'Düşman') - .1, 'field', [[6, 1.6, -24], [0, .6, -30], 42], (t) => battle(t, { fallen: 1, rout: .85 }), { to: [[4, 1.8, -25], [0, .5, -30], 40], weather: 'dusk' });
+  sh(I('giris', 'Düşman') - .1, 'field', [[6, 1.6, -24], [0, .6, -30], 42], (t) => battle(t, { fallen: 1, rout: .7 }), { to: [[4, 1.8, -25], [0, .5, -30], 40], weather: 'dusk' });
   sh(I('giris', 'Sultan') - .1, 'field', [[mx - 5, my + 2.6, mz - 6], [mx, my + 2.2, mz], 40], (t) => battle(t, { murad: 1, guards: 1 }), { to: [[mx - 4, my + 2.6, mz - 5], [mx, my + 2.2, mz], 38], weather: 'dusk' });
   sh(I('giris', 'Tam') - .1, 'tent', [[TN + 2.4, 1.8, 2.6], [TN + .8, 1.5, -2.2], 46], (t) => tentScene(t, { milos: 'in', mExpr: 'focused' }), { to: [[TN + 2.0, 1.8, 2.0], [TN + .8, 1.5, -2.2], 42] });
   sh(I('giris', 'Ve') - .1, 'tent', [[TN + 1.0, 1.6, 1.5], [TN + .9, 1.2, -2.1], 42], (t) => tentScene(t, { milos: 'kneel', mExpr: 'neutral' }));
@@ -223,7 +223,7 @@ function buildShots() {
   sh(I('hucum', 'Sol') - .1, 'field', [[-40, 30, -40], [-36, 0, 24], 48], (t) => battle(t, { line: 1, hucum: 1, push: lerpN(.4, .8, lin(t, I('hucum', 'Sol'), I('bayezid', 'İşte'))) }), { to: [[-46, 34, -46], [-36, 0, 28], 48], weather: 'day' });
   sh(I('hucum', 'Bir') - .1, 'field', [[mx - 4, my + 2.4, mz - 5], [mx, my + 2.2, mz], 40], (t) => battle(t, { murad: 2, guards: 1 }), { weather: 'day' });
   // ---- bayezid
-  sh(I('bayezid', 'İşte') - .1, 'field', [[52, G(52, 14) + 2.6, 14], [46, G(46, 20) + 2.2, 20], 40], (t) => battle(t, { line: 1, hucum: 1, push: .8, bayezidH: 2 }), { weather: 'day' });
+  sh(I('bayezid', 'İşte') - .1, 'field', [[51, G(51, 22) + 2.4, 22], [46, G(46, 27) + 2.2, 27], 40], (t) => battle(t, { line: 1, hucum: 1, push: .8, bayezidH: 2 }), { weather: 'day' });
   sh(I('bayezid', 'Sağ') - .1, 'field', [[70, 8, -20], [30, 1, 20], 48], (t) => battle(t, { line: 1, hucum: 1, push: .8, flank: lin(t, I('bayezid', 'Sağ') - .3, I('bayezid', 'Sırp') + .5) }), { to: [[40, 8, -30], [0, 1, 20], 48], weather: 'day' });
   sh(I('bayezid', 'Sırp') - .1, 'field', [[-10, 24, -50], [-30, 0, 16], 48], (t) => battle(t, { line: 1, hucum: 1, push: .8, flank: 1, rout: lin(t, I('bayezid', 'Sırp') + .4, I('bayezid', 'Birkaç')) }), { weather: 'day' });
   sh(I('bayezid', 'Prens') - .1, 'field', [[-30, 2.4, -26], [-34, 1.7, -30], 40], (t) => battle(t, { lazarCap: 1, rout: 1 }), { to: [[-31, 2.4, -26.6], [-34, 1.8, -30], 36], weather: 'day' });
@@ -308,7 +308,7 @@ function battle(t, o) {
   let s = 0;
   if (o.flank != null || o.bayezidH) {
     const f = S(o.flank || 0);
-    for (let r = 0; r < 3; r++) for (let q = 0; q < 28; q++) { const x0 = 30 + q * 1.9, z0 = 24 + r * 3; const x = lerpN(x0, -30 + q * 1.2, f), z = lerpN(z0, -12 + r * 3 - q * .5, f) - (rout ? rout * 20 : 0); horseAt(dyn.sh, s++, x, z, f > 0 ? yawTo(-1, -.6) : yawTo(0, -1), t, f > 0 && f < 1 || rout > 0); }
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 28; q++) { const x0 = 30 + q * 1.9, z0 = 24 + r * 3; const x = lerpN(x0, -30 + q * 1.2, f), z = lerpN(z0, -12 + r * 3 - q * .5, f) - (rout ? rout * 20 : 0); if (o.bayezidH && Math.hypot(x - 46, z - 27) < 7) continue; horseAt(dyn.sh, s++, x, z, f > 0 ? yawTo(-1, -.6) : yawTo(0, -1), t, f > 0 && f < 1 || rout > 0); }
   }
   clearRest(dyn.sh, s, dyn.sN);
   // ---- characters
@@ -318,7 +318,7 @@ function battle(t, o) {
     put(cast.pasa, x - 1.6, y, z + .4, { expr: o.murad === 2 ? 'worried' : 'smile', look: .6, armR: [30, 40], armL: [20, 60] }); }
   if (o.bayezidS) { const x = TENT[0] + 6, z = TENT[1] - 10, y = G(x, z);
     put(cast.bayezid, x, y, z, { expr: 'focused', look: -.2, armR: [30, 60], armL: [20, 70] }); put(cast.pasa, x - 1.6, y, z + .4, { expr: 'worried', look: .6, armR: [60, 40], armL: [20, 60] }); put(cast.yen2, x + 1.6, y, z + .4, { expr: 'focused', look: -.5, propR: 'banner', armR: [40, 40], bannerColor: '#c8282e', bannerMark: '#f2e6c8', wave: t * 4 }); }
-  if (o.bayezidH) { const x = 46, z = 20, y = G(x, z); dyn.horseB.visible = true; dyn.horseB.position.set(x, y, z); dyn.horseB.rotation.set(0, yawTo(-.5, -1), 0); dyn.horseB.scale.setScalar(.9);
+  if (o.bayezidH) { const x = 46, z = 27, y = G(x, z); dyn.horseB.visible = true; dyn.horseB.position.set(x, y, z); dyn.horseB.rotation.set(0, yawTo(-.5, -1), 0); dyn.horseB.scale.setScalar(.9);
     put(cast.bayezid, x, y + .78, z, { expr: o.bayezidH === 2 ? 'angry' : 'focused', look: -.4, propR: 'sword', armR: o.bayezidH === 2 ? [150, -20] : [50, 30], armL: [30, 60], mouth: o.bayezidH === 2 ? .5 + .4 * Math.sin(t * 11) : 0 }, .86); }
   if (o.lazarCap) { const x = -34, z = -30, y = G(x, z);
     put(cast.lazar, x, y, z, { expr: 'worried', look: .4, armR: [10, 10], armL: [10, 10], lean: 6 });
