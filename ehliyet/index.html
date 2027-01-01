@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ehliyet Soruları</title>
+<meta name="description" content="Ehliyet sınavına hazırlık: MEB'in yayımladığı çıkmış sorular ve alıştırma soruları.">
+<meta name="theme-color" content="#0b4ea2">
+<meta name="claude:search" content="Türkçe ehliyet sınavı hazırlık uygulaması. Çıkmış MEB sınav soruları, 50 soruluk süreli deneme sınavı, konu testleri, trafik işaretleri ve gösterge soruları; yanlışlar ve kaydedilen sorular tekrar çözülür. Mavi başlıklı, kart menülü mobil ekran.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0c1220);--kart:light-dark(#fff,#172034);--yazi:light-dark(#121a2b,#eef2fb);--soluk:light-dark(#536079,#a6b2c9);--cizgi:light-dark(#d3dae6,#2c3953);--ana:light-dark(#0b4ea2,#7db4ff);--ana-yazi:light-dark(#fff,#071a35);--ust:light-dark(#0b4ea2,#0d3a78);--sari:#ffd028;--d:light-dark(#d8f3df,#14402a);--dk:light-dark(#14723b,#5fd190);--y:light-dark(#fcdcd8,#4d1f1c);--yk:light-dark(#b3261e,#ff9a91)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--yazi);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:auto;padding:0 16px 48px}
+.bas{background:var(--ust);color:#fff;margin:0 calc(50% - 50vw);padding:28px max(16px,calc(50vw - 324px)) 72px}
+.bas .soluk{color:#dbe7fb}
+h1{font-size:32px;line-height:1.1;margin:0 0 4px}h2{font-size:19px;margin:28px 0 10px}
+p{margin:6px 0}.soluk{color:var(--soluk);font-size:15px}
+button{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer;text-align:left;width:100%}
+button.ana{background:var(--ana);color:var(--ana-yazi);border-color:var(--ana);font-weight:700;text-align:center}
+button.deneme{margin-top:-48px;background:var(--sari);color:#1b1600;border:0;padding:20px;border-radius:16px}
+.deneme b{display:block;font-size:22px;line-height:1.2}
+button:disabled{cursor:default}button:disabled:not(.sik){opacity:.45}:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(min-width:620px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.menu button{border-radius:16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.menu svg{width:38px;height:38px}.menu b{display:block;line-height:1.25}.menu small{color:var(--soluk);font-size:14px}
+.liste{display:grid;gap:10px}.satir{display:flex;justify-content:space-between;align-items:center;gap:12px}.satir small{color:var(--soluk);font-size:14px;white-space:nowrap}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:10px;font-variant-numeric:tabular-nums;padding-top:14px}
+.ust button{width:auto}.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.alt button{text-align:center}
+progress{width:100%;height:6px;accent-color:var(--ana);margin:12px 0 4px}
+.soru{font-size:19px;font-weight:600;margin:8px 0 16px;white-space:pre-line}
+.gorsel{display:block;max-width:100%;height:auto;margin:10px auto 16px;background:#fff;border-radius:10px}
+.harf{grid-template-columns:repeat(4,minmax(0,1fr))}.harf button{text-align:center;padding:12px 4px}
+.sec{border-color:var(--ana);box-shadow:inset 0 0 0 2px var(--ana)}
+.liste .dogru{background:var(--d);border-color:var(--dk)}.liste .yanlis{background:var(--y);border-color:var(--yk)}
+.not{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--kart);border:1px solid var(--cizgi)}
+.palet{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:10px}.palet button{padding:0;min-height:44px;text-align:center;font-size:15px}
+.palet .dolu{background:var(--ana);color:var(--ana-yazi)}.palet .simdi{outline:3px solid var(--sari);outline-offset:1px}
+.palet .pd{background:var(--d);border-color:var(--dk)}.palet .py{background:var(--y);border-color:var(--yk)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--soluk)}summary::after{content:"▾";margin-left:8px}details{margin-top:16px}
+.puan{font-size:60px;font-weight:800;line-height:1.1}
+.cubuk{height:8px;border-radius:4px;background:var(--cizgi);overflow:hidden;margin-top:6px}.cubuk i{display:block;height:100%;background:var(--ana)}
+</style>
+</head>
+<body>
+<main id="u"></main>
+<script src="alistirma.js"></script>
+<script src="cikmis.js"></script>
+<script>
+const DERS={ilkyardim:"İlk yardım",trafik:"Trafik ve çevre",arac:"Araç tekniği",adap:"Trafik adabı"};
+const DAGILIM={ilkyardim:12,trafik:23,arac:9,adap:6},SURE=45*60; // MEB MTSK e-Sınav Kılavuzu 2027
+const u=document.getElementById("u");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yaz=s=>esc(s).replace(/⟦/g,"<u>").replace(/⟧/g,"</u>");
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SINAVLAR=window.CIKMIS||[];
+SINAVLAR.forEach(x=>x.sorular.forEach(q=>{q.id=x.id+"-"+q.n;q.kaynak=x.ad}));
+const ALIS=(window.ALISTIRMA||[]).map((q,i)=>({id:"a"+i,ders:q[0],s:q[1],o:q[2],d:0,a:q[3],karisik:true}));
+const TUM=SINAVLAR.flatMap(x=>x.sorular),CIK=TUM.filter(q=>!q.t),HEPSI=[...TUM,...ALIS]; // t: başka sınavda da çıkmış, havuza bir kez girer
+const ISARET=CIK.filter(q=>q.ders==="trafik"&&/trafik işaret|levha|yatay işaret|yer işaret|yol çizgi|çizgiler/i.test(q.s)),GOSTERGE=CIK.filter(q=>q.ders==="arac"&&/gösterge|ikaz ışı|uyarı lamba|uyarı ışı/i.test(q.s));
+const oku=(k,v)=>{try{return JSON.parse(localStorage["ehliyet"+k])??v}catch{return v}};
+const yanlis=new Set(oku("Yanlis",[])),kayit=new Set(oku("Kayit",[]));
+const ist=oku("Ist",{}),biten=oku("Biten",{}); // ist: ders → [doğru, toplam]; biten: sınav → en iyi puan
+const kaydet=()=>{try{localStorage.ehliyetYanlis=JSON.stringify([...yanlis]);localStorage.ehliyetKayit=JSON.stringify([...kayit]);localStorage.ehliyetIst=JSON.stringify(ist);localStorage.ehliyetBiten=JSON.stringify(biten)}catch{}};
+const sec=k=>HEPSI.filter(q=>k.has(q.id));
+let t=null,sayac=null;
+
+const S=(d,r="currentColor")=>`<svg viewBox="0 0 24 24" fill="none" stroke="${r}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const KART=[
+ ["cikmis","Çıkmış sınavlar",()=>`${SINAVLAR.length} sınav`,S('<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',"#3a86e0")],
+ ["konular","Konu testleri",()=>`${CIK.length+ALIS.length} soru`,S('<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',"#1f9d57")],
+ ["isaret","Trafik işaretleri",()=>`${ISARET.length} soru`,S('<path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.01"/>',"#e0352b")],
+ ["gosterge","Gösterge paneli",()=>`${GOSTERGE.length} soru`,S('<path d="M3 17a9 9 0 1 1 18 0"/><path d="m12 17 4-6"/>',"#d98a00")],
+ ["yanlis","Yanlışlarım",()=>`${sec(yanlis).length} soru`,S('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',"#c2410c")],
+ ["kayitli","Kaydettiklerim",()=>`${sec(kayit).length} soru`,S('<path d="M6 3h12v18l-6-4-6 4z"/>',"#7c5cd6")]];
+const dur=()=>{clearInterval(sayac);t=null;scrollTo(0,0)};
+function ana(){
+  dur();
+  u.innerHTML=`<div class="bas"><h1>Ehliyet Soruları</h1><p class="soluk">Ücretsiz, reklamsız, üyeliksiz</p></div>
+  <button class="deneme" data-b="deneme"><b>Deneme sınavına başla</b>50 soru, 45 dakika, geçme notu 70</button>
+  <div class="menu">${KART.map(([k,a,n,s])=>`<button data-b="${k}">${s}<span><b>${a}</b><small>${n()}</small></span></button>`).join("")}</div>
+  ${Object.keys(ist).length?`<h2>Başarın</h2><div class="liste">${Object.keys(DERS).filter(k=>ist[k]).map(k=>{const[d,n]=ist[k],y=Math.round(d/n*100);return`<div><div class="satir"><span>${DERS[k]}</span><small>${n} soruda %${y}</small></div><div class="cubuk"><i style="width:${y}%"></i></div></div>`}).join("")}</div>`:""}
+  <p class="soluk" style="margin-top:28px">Çıkmış sorular ve cevapları MEB'in yayımladığı 2016–2018 kitapçıklarından alındı. Sonraki e-Sınavların soruları MEB tarafından yayımlanmıyor. Sorular kendi tarihindeki kurallara göredir; hız sınırı, süre ve ceza gibi bilgiler değişmiş olabilir. Bu uygulama resmî bir MEB uygulaması değildir.</p>`;
+}
+const sayfa=(ad,ic)=>{dur();u.innerHTML=`<div class="ust"><button data-b="ana">Ana sayfa</button></div><h1 style="margin:18px 0 14px">${ad}</h1>${ic}`};
+const cikmis=()=>sayfa("Çıkmış sınavlar",`<p class="soluk">1. grup: 2015 ve öncesinde kursa yazılanlar. 2. grup: 2016 sonrası. Bugünkü sınav düzeni 2. grupla aynıdır.</p><div class="liste" style="margin-top:14px">${SINAVLAR.map((x,i)=>`<button class="satir" data-b="sinav" data-v="${i}"><span>${esc(x.ad)}</span><small>${biten[x.id]!=null?`en iyi ${biten[x.id]} puan`:`${x.sorular.length} soru`}</small></button>`).join("")}</div>`);
+const konular=()=>sayfa("Konu testleri",`<div class="liste">${Object.keys(DERS).map(k=>`<button class="satir" data-b="ders" data-v="${k}"><span>${DERS[k]}</span><small>${CIK.filter(q=>q.ders===k).length} soru</small></button>`).join("")}<button class="satir" data-b="alistirma"><span>Açıklamalı alıştırma (çıkmış soru değil)</span><small>${ALIS.length} soru</small></button></div>`);
+function basla(ad,l,sinav,sid){
+  if(!l.length)return sayfa(ad,`<p>Burada henüz soru yok. ${ad==="Yanlışlarım"?"Yanlış cevapladığın sorular buraya eklenir.":"Soru ekranındaki Kaydet düğmesiyle ekleyebilirsin."}</p>`);
+  dur();
+  t={ad,sinav,sid,i:0,l:l.map(q=>({q,sira:q.karisik?kar([0,1,2,3]):[0,1,2,3],c:null})),bitis:Date.now()+SURE*1000};
+  if(sinav)sayac=setInterval(()=>{const k=kalan(),e=document.getElementById("sure");if(e)e.textContent=sureYaz(k);if(k<=0)bitir()},500);
+  ciz();
+}
+const kalan=()=>Math.max(0,Math.ceil((t.bitis-Date.now())/1000));
+const sureYaz=k=>`${k/60|0}:${String(k%60).padStart(2,"0")}`;
+function siklar(x,g){return x.sira.map((n,i)=>{
+  const d=n===x.q.d,s=n===x.c,c=g?(d?"dogru":s?"yanlis":""):(s?"sec":""),e=g?(d?" ✓":s?" ✗":""):"";
+  return `<button class="sik ${c}" data-b="cevap" data-v="${n}" aria-pressed="${s}" aria-label="${"ABCD"[i]}${g&&d?", doğru cevap":g&&s?", senin cevabın, yanlış":""}${x.q.o?": "+esc(x.q.o[n].replace(/[⟦⟧]/g,"")):""}" ${g?"disabled":""}><b>${"ABCD"[i]}${x.q.o?")":""}</b> ${x.q.o?yaz(x.q.o[n]):""}${e}</button>`}).join("")}
+const govde=(x,g)=>{const q=x.q;return `<p class="soluk">${DERS[q.ders]} · ${esc(q.kaynak?q.kaynak+", soru "+q.n:"Alıştırma sorusu")}</p>${q.g?`<img class="gorsel" src="${esc(q.g)}" width="${Math.round(q.w/1.4)}" height="${Math.round(q.h/1.4)}" alt="${esc(q.s||"Sorunun görseli")}">`:`<p class="soru">${yaz(q.s)}</p>`}<div class="liste ${q.g?"harf":""}">${siklar(x,g)}</div>${g&&q.a?`<p class="not">${esc(q.a)}</p>`:""}`};
+function ciz(acik){
+  const x=t.l[t.i],son=t.i===t.l.length-1,bos=t.l.filter(y=>y.c===null).length;
+  const bitirYazi=`Bitir${bos?` (${bos} boş)`:""}`;
+  u.innerHTML=`<div class="ust"><button data-b="cik">Çık</button><span>${t.i+1} / ${t.l.length}</span>${t.sinav?`<b id="sure">${sureYaz(kalan())}</b>`:""}<button data-b="isaretle" aria-pressed="${kayit.has(x.q.id)}">${kayit.has(x.q.id)?"Kaydedildi":"Kaydet"}</button></div>
+  <progress max="${t.l.length}" value="${t.i+1}" aria-label="İlerleme"></progress>${govde(x,!t.sinav&&x.c!==null)}
+  <div class="alt"><button data-b="geri" ${t.i?"":"disabled"}>Önceki</button>${son?`<button class="ana" data-b="bitir">${bitirYazi}</button>`:`<button class="ana" data-b="ileri">Sonraki</button>`}</div>
+  <details ${acik?"open":""}><summary>Soru listesi</summary>${son?"":`<button data-b="bitir" style="text-align:center">${bitirYazi}</button>`}<div class="palet">${t.l.length>200?"":t.l.map((y,i)=>`<button data-b="git" data-v="${i}" class="${y.c===null?"":t.sinav?"dolu":y.c===y.q.d?"pd":"py"} ${i===t.i?"simdi":""}" aria-label="Soru ${i+1}${y.c===null?", boş":", cevaplandı"}">${i+1}</button>`).join("")}</div></details>`;
+}
+function isle(x){if(x.c===null)return;const d=x.c===x.q.d,k=ist[x.q.ders]||=[0,0];k[1]++;if(d){k[0]++;yanlis.delete(x.q.id)}else yanlis.add(x.q.id);kaydet()}
+function bitir(){
+  clearInterval(sayac);if(t.sinav)t.l.forEach(isle);
+  const d=t.l.filter(x=>x.c===x.q.d).length,b=t.l.filter(x=>x.c===null).length,p=Math.floor(d/t.l.length*100),h=t.l.filter(x=>x.c!==x.q.d&&(t.sinav||x.c!==null));
+  if(t.sid){biten[t.sid]=Math.max(p,biten[t.sid]??0);kaydet()}
+  const tam=t.sinav;
+  u.innerHTML=`<h1 style="padding-top:28px">${esc(t.ad)}</h1><p class="puan">${tam?p+" puan":d+" doğru"}</p>${tam?`<p><b>${p>=70?"Geçtin.":"Kaldın."}</b> Geçme notu 70.</p>`:""}
+  <p class="soluk">${d} doğru, ${t.l.length-d-b} yanlış, ${b} boş</p><button class="ana" data-b="ana">Ana sayfa</button>
+  ${h.length?`<h2>${tam?"Yanlış ve boşların":"Yanlışların"}</h2>${h.map(x=>`<section style="margin-bottom:36px">${govde(x,true)}</section>`).join("")}`:""}`;
+  scrollTo(0,0);
+}
+const deneme=()=>Object.entries(DAGILIM).flatMap(([k,n])=>kar(CIK.filter(q=>q.ders===k)).slice(0,n));
+// Onay penceresi yerine: aynı düğmeye ikinci dokunuş
+const emin=(b,yazi,f)=>{if(b.dataset.emin)return f();b.dataset.emin=1;b.textContent=yazi};
+const git=i=>{t.i=i;ciz();scrollTo(0,0)};
+u.onclick=e=>{
+  const b=e.target.closest("button[data-b]");if(!b||b.disabled)return;const v=b.dataset.v;
+  ({ana,cikmis,konular,
+    deneme:()=>basla("Deneme sınavı",deneme(),true),
+    sinav:()=>basla(SINAVLAR[v].ad,SINAVLAR[v].sorular,true,SINAVLAR[v].id),
+    ders:()=>basla(DERS[v],kar(CIK.filter(q=>q.ders===v)),false),
+    alistirma:()=>basla("Açıklamalı alıştırma",kar(ALIS),false),
+    isaret:()=>basla("Trafik işaretleri",kar(ISARET),false),gosterge:()=>basla("Gösterge paneli",kar(GOSTERGE),false),
+    yanlis:()=>basla("Yanlışlarım",kar(sec(yanlis)),false),kayitli:()=>basla("Kaydettiklerim",sec(kayit),false),
+    cevap:()=>{const x=t.l[t.i];x.c=+v;if(!t.sinav)isle(x);ciz(u.querySelector("details").open)},
+    isaretle:()=>{const i=t.l[t.i].q.id;kayit.has(i)?kayit.delete(i):kayit.add(i);kaydet();ciz(u.querySelector("details").open)},
+    geri:()=>git(t.i-1),ileri:()=>git(t.i+1),git:()=>git(+v),
+    bitir:()=>t.l.some(x=>x.c===null)&&t.sinav?emin(b,"Boşlarla bitirilsin mi?",bitir):bitir(),
+    cik:()=>t.sinav?emin(b,"Çıkılsın mı?",ana):ana()}[b.dataset.b])();
+};
+ana();
+</script>
+</body>
+</html>

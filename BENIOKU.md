@@ -86,3 +86,6 @@ Kullanıcı Fetih v3'ü onayladı (17 Aralık): yeni uzun videolar bu düzende y
 - Tekrar yasak: öğlen yapısı 10 gün içinde tekrar etmez; kazı senaryosu 6 gün içinde tekrar etmez, aynı senaryo+mekân hiç tekrar etmez; akşam konusu/başlığı son 60 günün başlıklarına benziyorsa değiştirilir.
 - Her açıklama yorum sorusuyla başlar ve abone çağrısı içerir (uzun videolarda `bilgi.json` → `soru`).
 - Yabancı izleyici: Shorts başlık ve açıklaması yüklemede en, es, pt, hi, id, ar, de, ru dillerine çevrilip `localizations` olarak eklenir (ses ve ekrandaki Türkçe altyazı aynı kalır). `CEVIRI_OFF=1` ile kapanır; YouTube reddederse çevirisiz yüklenir.
+
+## 🚗 Ehliyet Soruları (ehliyet/)
+Ücretsiz ehliyet sınavı hazırlık sayfası: 23 çıkmış MEB sınavı (2016–2018, 1148 soru), 50 soruluk deneme, konu testleri, trafik işaretleri, gösterge soruları, yanlışlarım ve kaydettiklerim. `ehliyet/index.html` doğrudan tarayıcıda açılır. `cikmis.js` ve `gorsel/` MEB ÖDSGM kitapçıklarından çıkarıldı; `alistirma.js` özgün alıştırma sorularıdır. MEB, e-Sınav sorularını yayımlamadığı için 2018 sonrası sınav yoktur.
