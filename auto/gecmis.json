@@ -1,5 +1,23 @@
 [
  {
+  "date": "2027-01-01",
+  "slot": "sabah",
+  "sen": "siginak",
+  "mekan": "ev",
+  "tohum": 4022,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Bahçenin altına gizli bir sığınak kazmak (Bahçeli ev)",
+  "sourceId": "kazi-2027-01-01-siginak",
+  "source": "Gizli sığınak · Bahçeli ev",
+  "title": "Bahçenin Altına Gizli Sığınak",
+  "hook": "Evinin bahçesinin altına kimseye bildirmeden derin bir kuyu kazarsın.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/AVB2fQSPVpU",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2026-12-31",
   "slot": "aksam",
   "style": "3d",
