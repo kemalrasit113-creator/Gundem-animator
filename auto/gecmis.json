@@ -1,6 +1,22 @@
 [
  {
   "date": "2027-01-01",
+  "slot": "ogle",
+  "sablon": "gozlemevi",
+  "style": "3d",
+  "format": "muhendislik",
+  "theme": "Zirveye Dev Gözlemevi Nasıl Yapılır?",
+  "sourceId": "3d-2027-01-01-ogle",
+  "source": "Zirveye Dev Gözlemevi Nasıl Yapılır?",
+  "title": "Zirveye Dev Gözlemevi Nasıl Yapılır?",
+  "hook": "Bu karlı zirveye gözlemevi nasıl yapıldı?",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/n1AgvcAYJ6E",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2027-01-01",
   "slot": "sabah",
   "sen": "siginak",
   "mekan": "ev",
