@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "date": "2027-01-02",
+  "slot": "sabah",
+  "tag": "onay-2027-01-02-sabah",
+  "onizleme": null,
+  "onay": true,
+  "entry": {
+   "date": "2027-01-02",
+   "slot": "sabah",
+   "sen": "metro",
+   "mekan": "ada",
+   "tohum": 259,
+   "style": "kazi",
+   "format": "kazi",
+   "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Tropik ada)",
+   "sourceId": "kazi-2027-01-02-metro",
+   "source": "Gizli metro · Tropik ada",
+   "title": "Adadaki Gizli Metro",
+   "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
+   "voice": true
+  },
+  "plan": {
+   "date": "2027-01-02",
+   "style": "kazi",
+   "format": "kazi",
+   "source": {
+    "id": "kazi-2027-01-02-metro",
+    "title": "Gizli metro · Tropik ada"
+   },
+   "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Tropik ada)",
+   "kazi": {
+    "sen": "metro",
+    "mekan": "ada",
+    "tohum": 259,
+    "metinler": [
+     "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
+     "Derinlerde gizli bir peron oyup genisletmeye baslarsin.",
+     "Tunel acarken tavan birden cokmeye baslar ama durmazsin.",
+     "Toprak kaymasini onlemek icin her iki metreye kemer koyarsin.",
+     "Peronu parlak karolarla kaplayip tüneli betonla saglamlastirirsin.",
+     "Karsi yone raylar doserken tuzlu su sizma riski baslar.",
+     "Hava bacasi acip lambalari yakarak istasyonu tamamlarsin.",
+     "Karanlik tunelden gelen ilk vagon tam kulubenin altinda durur.",
+     "Dunyanin ilk metrosu 1863te Londrada acildi, senin hattin nereye gider?"
+    ],
+    "ses": "Charon|onyx",
+    "muzik": "epik"
+   },
+   "story": {
+    "kind": "kazi",
+    "title": "Adadaki Gizli Metro",
+    "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
+    "metinSon": "Dunyanin ilk metrosu 1863te Londrada acildi, senin hattin nereye gider?",
+    "yt_title": "Kulübenin Altı Nasıl Gizli Metroya Dönüşür?",
+    "yt_desc": "Issiz adadaki kulubeni gizli bir metro istasyonuna donusturmenin sirrini izle. Bu tren nereye varir?",
+    "hashtags": [
+     "#shorts",
+     "#metro",
+     "#tunel",
+     "#gizli",
+     "#kesit",
+     "#animasyon"
+    ]
+   }
+  }
+ }
+]
