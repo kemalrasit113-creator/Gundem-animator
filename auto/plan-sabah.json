@@ -1,44 +1,44 @@
 {
- "date": "2027-01-02",
+ "date": "2027-01-03",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2027-01-02-metro",
-  "title": "Gizli metro · Tropik ada"
+  "id": "kazi-2027-01-03-hazine",
+  "title": "Hazine odası · Orman"
  },
- "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Tropik ada)",
+ "theme": "Yerin altına taş kapılı, iki katlı gizli bir hazine odası kazmak (Orman)",
  "kazi": {
-  "sen": "metro",
-  "mekan": "ada",
-  "tohum": 259,
+  "sen": "hazine",
+  "mekan": "orman",
+  "tohum": 206,
   "metinler": [
-   "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
-   "Derinlerde gizli bir peron oyup genisletmeye baslarsin.",
-   "Tunel acarken tavan birden cokmeye baslar ama durmazsin.",
-   "Toprak kaymasini onlemek icin her iki metreye kemer koyarsin.",
-   "Peronu parlak karolarla kaplayip tüneli betonla saglamlastirirsin.",
-   "Karsi yone raylar doserken tuzlu su sizma riski baslar.",
-   "Hava bacasi acip lambalari yakarak istasyonu tamamlarsin.",
-   "Karanlik tunelden gelen ilk vagon tam kulubenin altinda durur.",
-   "Dunyanin ilk metrosu 1863te Londrada acildi, senin hattin nereye gider?"
+   "Orman kulübenin altında gizli bir kuyu kazarsın.",
+   "Derinlerde ağaç köklerinin arasından gizlice ilerlersin.",
+   "Kemerli tavan devasa toprak yükünü tek başına taşır.",
+   "Odanın duvarlarını sağlam taşlarla tamamen örersin.",
+   "İçeriye sandıkları ve küpleri güvenle dizersin.",
+   "Fakat hırsız gelirse dev taş kapı yolu kapatır.",
+   "En değerli hazineler için bir kat daha inersin.",
+   "Altın binlerce yıl geçse de asla kararmaz.",
+   "Toprak altındaki altın ilk günkü gibi parlıyor, sen ne saklardın?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "epik"
+  "muzik": "gizem"
  },
  "story": {
   "kind": "kazi",
-  "title": "Adadaki Gizli Metro",
-  "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
-  "metinSon": "Dunyanin ilk metrosu 1863te Londrada acildi, senin hattin nereye gider?",
-  "yt_title": "Kulübenin Altı Nasıl Gizli Metroya Dönüşür?",
-  "yt_desc": "Issiz adadaki kulubeni gizli bir metro istasyonuna donusturmenin sirrini izle. Bu tren nereye varir?",
+  "title": "Orman Kulübesine Gizli Hazine Odası",
+  "hook": "Orman kulübenin altında gizli bir kuyu kazarsın.",
+  "metinSon": "Toprak altındaki altın ilk günkü gibi parlıyor, sen ne saklardın?",
+  "yt_title": "Orman Kulübenin Altı Nasıl Hazine Odasına Dönüşür?",
+  "yt_desc": "Orman kulübenin altına gizli bir hazine odası kazdık ve taş kapıyla kapattık. Sence bu gizli kasada ne saklanmalı?",
   "hashtags": [
    "#shorts",
-   "#metro",
-   "#tunel",
-   "#gizli",
-   "#kesit",
-   "#animasyon"
+   "#hazine",
+   "#yeraltı",
+   "#animasyon",
+   "#keşfet",
+   "#gizem"
   ]
  }
 }
