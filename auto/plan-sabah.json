@@ -1,46 +1,44 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-02",
  "style": "kazi",
  "format": "kazi",
  "source": {
-  "id": "kazi-2026-12-31-sehir",
-  "title": "Yeraltı şehri · Karlı dağ"
+  "id": "kazi-2027-01-02-metro",
+  "title": "Gizli metro · Tropik ada"
  },
- "theme": "Evinin altına Kapadokya tarzı bir yeraltı şehri kazmak (Karlı dağ)",
+ "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Tropik ada)",
  "kazi": {
-  "sen": "sehir",
-  "mekan": "kar",
-  "tohum": 7141,
+  "sen": "metro",
+  "mekan": "ada",
+  "tohum": 259,
   "metinler": [
-   "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
-   "Çıkan molozu karanlıkta taşırsın, komşuların asla fark etmez.",
-   "Fakat tavanı düz kesersen ağır kaya kütlesi çöker.",
-   "Bu tehlikeyi önlemek için tavanı kemerli taşa çevirirsin.",
-   "Zifiri karanlığı delmek için oyuklara meşaleler yerleştirirsin.",
-   "Ancak duman içeride boğar, hemen gizli bir baca uzatırsın.",
-   "Derinlerde kışın bile donmayan sıcaklıkla harika bir kiler kurarsın.",
-   "Taban suyuna ulaşıp evinden çıkmadan su ihtiyacını karşılarsın.",
-   "Tehlike anında dev sürgülü taşı yuvarlayıp yolu kapatırsın.",
-   "Kat kat oyarak ahırlar ve devasa odalar inşa edersin.",
-   "Derinkuyu sekiz kat derine iner, sen ilk nereyi kazardın?"
+   "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
+   "Derinlerde gizli bir peron oyup genisletmeye baslarsin.",
+   "Tunel acarken tavan birden cokmeye baslar ama durmazsin.",
+   "Toprak kaymasini onlemek icin her iki metreye kemer koyarsin.",
+   "Peronu parlak karolarla kaplayip tüneli betonla saglamlastirirsin.",
+   "Karsi yone raylar doserken tuzlu su sizma riski baslar.",
+   "Hava bacasi acip lambalari yakarak istasyonu tamamlarsin.",
+   "Karanlik tunelden gelen ilk vagon tam kulubenin altinda durur.",
+   "Dunyanin ilk metrosu 1863te Londrada acildi, senin hattin nereye gider?"
   ],
   "ses": "Charon|onyx",
-  "muzik": "gizem"
+  "muzik": "epik"
  },
  "story": {
   "kind": "kazi",
-  "title": "Karlı Dağdaki Yeraltı Şehri",
-  "hook": "Karlı dağdaki kütük evinin altında gizli bir kuyu açarsın.",
-  "metinSon": "Derinkuyu sekiz kat derine iner, sen ilk nereyi kazardın?",
-  "yt_title": "Karlı Dağdaki Kütük Evin Altı Nasıl Yeraltı Şehrine Dönüşür?",
-  "yt_desc": "Karlı dağın altında kimsenin bilmediği devasa bir yeraltı medeniyeti inşa ettik. Sen olsan bu labirentin ilk odasına ne ad verirdin?",
+  "title": "Adadaki Gizli Metro",
+  "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
+  "metinSon": "Dunyanin ilk metrosu 1863te Londrada acildi, senin hattin nereye gider?",
+  "yt_title": "Kulübenin Altı Nasıl Gizli Metroya Dönüşür?",
+  "yt_desc": "Issiz adadaki kulubeni gizli bir metro istasyonuna donusturmenin sirrini izle. Bu tren nereye varir?",
   "hashtags": [
    "#shorts",
-   "#yeralti",
-   "#kapadokya",
-   "#derinkuyu",
-   "#mimari",
-   "#kesfet"
+   "#metro",
+   "#tunel",
+   "#gizli",
+   "#kesit",
+   "#animasyon"
   ]
  }
 }
