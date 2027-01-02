@@ -1196,6 +1196,49 @@ export const SABLON = {
       };
     }
   },
+  kemer_kopru: {
+    ad: 'Taş kemer köprü',
+    konu: 'Bir nehrin üstüne tek kemerli taş köprü nasıl yapılır: nehir kıyısına taş ayaklar, ahşap kalıp iskelesi, taş taş örülen dev kemer, kalıbın sökülmesi, eğimli yol, korkuluklar ve iki uçta kuleler',
+    yap(seed = 1) {
+      const r = rng(seed * 3917);
+      const SP = 32 + Math.round(r() * 2) * 4, HK = SP * .45, D = 7, TAS = ['#cdbf9e', '#bfae8a', '#d6c8a8'][Math.floor(r() * 3)], P = [];
+      const k = (id, tip, poz, boy, malzeme, ek = {}) => { P.push({ id, tip, poz: poz.map(r1), boy: boy.map(r1), malzeme, ...ek }); return id; };
+      const B = 0, UY = 5, T = B + HK, RX = SP / 2;
+      const kiyi = [-1, 1].map((s, i) => k(`kiyi_${i + 1}`, 'kutu', [s * (RX + 30), 0, 0], [56, UY, 60], 'toprak', { renk: '#6f8a4a' }));
+      const yatak = k('nehir_yatagi', 'zemin', [0, B + .02, 0], [SP + 8, .1, 60], 'kum', { renk: '#8a7a5a' });
+      const su = k('nehir', 'su', [0, B, 0], [SP + 8, 2.4, 60], 'su', { renk: '#3f86b8', giris: 'yuksel' });
+      const ayak = [-1, 1].map((s, i) => k(`kemer_ayagi_${i + 1}`, 'kutu', [s * (RX + 2.5), B, 0], [5, UY + 2, D + 1], 'tas', { renk: TAS, giris: 'yuksel' }));
+      const kalip = k('ahsap_kalip', 'kemer', [0, B, 0], [SP - 1, HK - 1.5, D - 1], 'ahsap', { renk: '#9a6a3a' });
+      const iskele = []; for (let i = -2; i <= 2; i++) iskele.push(k(`iskele_diregi_${i + 3}`, 'kutu', [i * SP / 6, B, 0], [.6, Math.max(1, (HK - 2) * Math.cos(i / 2.6 * Math.PI / 2)), D - 1.5], 'ahsap', { renk: '#7a5030' }));
+      const kemer = k('tas_kemer', 'kemer', [0, B, 0], [SP, HK, D], 'tas', { renk: TAS, giris: 'dus' });
+      const dolgu = [];
+      for (const s of [-1, 1]) { dolgu.push(k(`dolgu_alt_${s > 0 ? 2 : 1}`, 'kutu', [s * (RX + 1), 0, 0], [6, Math.max(UY + 1, HK * .55), D], 'tas', { renk: TAS })); dolgu.push(k(`dolgu_ust_${s > 0 ? 2 : 1}`, 'kutu', [s * (RX * .6), HK * .55 + B, 0], [RX * .5, HK * .35, D], 'tas', { renk: TAS })); }
+      const RI = T + 1.2 - UY, LY = Math.hypot(RX + 18, RI), AN = Math.atan2(RI, RX + 18) * 180 / Math.PI;
+      const yol = [-1, 1].map((s, i) => k(`egimli_yol_${i + 1}`, 'kutu', [s * (RX + 18) / 2, UY + RI / 2 - .6, 0], [LY + .6, 1.2, D + .4], 'tas', { renk: '#b8ab92', don: [0, 0, -s * AN] }));
+      const kor = []; for (const z of [-D / 2, D / 2]) for (const s of [-1, 1]) kor.push(k(`korkuluk_${kor.length + 1}`, 'kutu', [s * (RX + 18) / 2, UY + RI / 2 + .5, z], [LY + .6, 1, .5], 'tas', { renk: TAS, don: [0, 0, -s * AN] }));
+      const kule = [], kulah = [];
+      for (const s of [-1, 1]) { const x = s * (RX + 22); kule.push(k(`kule_${s > 0 ? 2 : 1}`, 'kutu', [x, UY, -D / 2 - 4], [6, 12, 6], 'tas', { renk: TAS })); kulah.push(k(`kule_catisi_${s > 0 ? 2 : 1}`, 'piramit', [x, UY + 12, -D / 2 - 4], [7, 4, 7], 'tugla', { renk: '#a8503a' })); }
+      const kamyon = [k('tas_kamyonu', 'kamyon', [-(RX + 26), UY, 14], [9, 4, 3], 'boya', { renk: '#e0a020' }), k('kamyon_2', 'kamyon', [RX + 26, UY, 14], [9, 4, 3], 'boya', { renk: '#d8d8d8', don: [0, 180, 0] })];
+      const isci = [k('isci_1', 'insan', [-(RX + 8), UY, 8], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_2', 'insan', [-(RX + 10), UY, 9], [1, 1.8, 1], 'boya', { renk: '#f2a516' }), k('isci_3', 'insan', [RX + 9, UY, 8], [1, 1.8, 1], 'boya', { renk: '#f2a516' })];
+      const vinc = k('vinc', 'vinc', [RX + 14, UY, -14], [30, HK + 20, 3], 'celik', { renk: '#e2b23a' });
+      const yaya = [k('yaya_1', 'insan', [-(RX + 10), UY, 0], [1, 1.8, 1], 'boya', { renk: '#c9472f' }), k('yaya_2', 'insan', [RX + 12, UY, 1], [1, 1.8, 1], 'boya', { renk: '#2f6fb0' })];
+      const agac = [[-(RX + 14), -16], [RX + 16, -18], [-(RX + 34), 16], [RX + 36, 18]].map(([x, z], i) => k(`agac_${i + 1}`, 'agac', [x, UY, z], [4, 8, 4], 'boya', { renk: '#4f7a44' }));
+      const lamba = [-1, 1].map((s, i) => k(`fener_${i + 1}`, 'lamba', [s * (RX + 20), UY, D / 2 + 2], [1, 6, 1], 'metal'));
+      const adim = [
+        { ekle: [...kiyi, yatak, su, ...kamyon, ...isci, ...agac, ...ayak], kamera: 'genis', odak: su, etiket: 'AYAKLAR', karakter: 'dusun', icerik: `${SP} metre genişliğinde bir nehrin iki kıyısına kalın taş ayaklar örülür`, varsayilan: 'Nehre taş köprü nasıl yapılır? Önce iki kıyıya ayak örülür.' },
+        { ekle: [vinc, kalip, ...iskele], kamera: 'alcak', odak: kalip, etiket: 'KALIP', karakter: 'goster', icerik: 'iki ayağın arasına kemerin şeklinde ahşap kalıp ve direkleri kurulur', varsayilan: 'Araya ahşap bir kalıp kurulur.' },
+        { ekle: [kemer], kamera: 'alcak', odak: kemer, etiket: `${SP} M KEMER`, karakter: 'sasir', icerik: `kalıbın üstüne taşlar tek tek dizilir, ${SP} metrelik dev kemer tepedeki kilit taşıyla kapanır`, varsayilan: `Kalıbın üstüne ${SP} metrelik taş kemer örülür.` },
+        { kaldir: [kalip, ...iskele], ekle: [...dolgu], kamera: 'yan', odak: kemer, etiket: 'KALIP SÖKÜLÜR', karakter: 'sasir', icerik: 'kalıp sökülür, kemer kendi ağırlığıyla ayakta kalır, yanları taşla doldurulur', varsayilan: 'Kalıp sökülür, kemer kendi kendini taşır!' },
+        { ekle: [...yol, ...kor], kaldir: [vinc], kamera: 'genis', odak: kemer, etiket: 'YOL', karakter: 'goster', icerik: 'üstüne eğimli taş yol ve iki yanına korkuluklar yapılır, vinç gider', varsayilan: 'Üstüne eğimli yol ve korkuluklar yapılır.' },
+        { ekle: [...kule, ...kulah, ...lamba, ...yaya], kaldir: [...kamyon, ...isci], hareket: [{ id: yaya[0], tip: 'git', hedef: [RX + 10, UY, 0] }, { id: yaya[1], tip: 'git', hedef: [-(RX + 12), UY, 1] }], kamera: 'genis', odak: kemer, etiket: 'KÖPRÜ', karakter: 'basparmak', zaman: 'aksam', isik: true, icerik: 'iki uca kuleler dikilir, akşam fenerler yanar ve ilk yolcular karşıya geçer', varsayilan: 'Köprü hazır, ilk yolcular geçiyor!' }
+      ];
+      return {
+        ortam: 'kirsal', parcalar: P, adim,
+        olcu: { aciklik: SP },
+        varsayilan: { title: 'Taş Kemer Köprü', hook: 'Taş köprüler nasıl ayakta kalır?', outro: 'Sence en zor adım hangisi?', yt_title: 'Tek Kemerli Taş Köprü Nasıl Yapılır? 🌉', yt_desc: `Taş ayaklar, ahşap kalıp, ${SP} metrelik kemer, kalıbın sökülmesi ve kuleler. Hangi adım seni şaşırttı?`, hashtags: ['#shorts', '#köprü', '#taşköprü', '#nasılyapılır', '#mühendislik', '#inşaat'] }
+      };
+    }
+  },
   kale: {
     ad: 'Ortaçağ kalesi',
     konu: 'Ortaçağda taş bir kale nasıl yapılırdı: hendek, kalın surlar, köşe burçları, asma köprülü kapı, iç kale ve mazgallar',
