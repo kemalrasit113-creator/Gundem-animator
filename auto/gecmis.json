@@ -1,5 +1,23 @@
 [
  {
+  "date": "2027-01-02",
+  "slot": "sabah",
+  "sen": "metro",
+  "mekan": "ada",
+  "tohum": 259,
+  "style": "kazi",
+  "format": "kazi",
+  "theme": "Evinin altına kendi gizli metro istasyonunu ve tünelini kazmak (Tropik ada)",
+  "sourceId": "kazi-2027-01-02-metro",
+  "source": "Gizli metro · Tropik ada",
+  "title": "Adadaki Gizli Metro",
+  "hook": "Issiz adadaki kulubende kimse gormeden dik bir kuyu kazarsin.",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/2lYVZV_EOHU",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
   "date": "2027-01-01",
   "slot": "dongu",
   "spec": "karo:turkuaz_amber:kose:7:19:0.22",
