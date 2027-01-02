@@ -1,6 +1,22 @@
 [
  {
   "date": "2027-01-02",
+  "slot": "dongu",
+  "spec": "kup:mercan:kenar:8:43:0.07",
+  "style": "dongu",
+  "format": "dongu",
+  "theme": "Mercan Küp Katmanları Kenardan Kenara Dönüyor",
+  "sourceId": "dongu-2027-01-02",
+  "source": "Mercan Küp Katmanları Kenardan Kenara Dönüyor",
+  "title": "Mercan Küp Katmanları Kenardan Kenara Dönüyor",
+  "hook": "Mercan Küp Katmanları Kenardan Kenara Dönüyor",
+  "voice": false,
+  "youtube": "https://youtube.com/shorts/KYLETMRgHAY",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2027-01-02",
   "slot": "aksam",
   "style": "3d",
   "format": "kiyas",
