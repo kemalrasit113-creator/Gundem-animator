@@ -1,42 +1,524 @@
 {
- "date": "2027-01-01",
- "style": "sim",
- "format": "sim",
- "spec": "pres:daire:neon:2.3:auto:46",
- "mek": "pres",
- "tur": "psikolojik",
+ "date": "2027-01-02",
+ "style": "3d",
+ "format": "kiyas",
  "source": {
-  "id": "sim-2027-01-01-aksam",
-  "title": "Ogrenilmis Caresizlik"
+  "id": "3d-2027-01-02-aksam",
+  "title": "Dünyanın en büyük kazı makinesi bir evin yanında",
+  "trend": {
+   "id": "PQJ99Dq68uY",
+   "title": "From a marble to the Las Vegas Sphere",
+   "views": 13028897
+  }
  },
- "theme": "Ogrenilmis Caresizlik",
- "metin": {
-  "baslik": "Ogrenilmis Caresizlik",
-  "tur": "psikolojik",
-  "cumleler": [
-   "Bazen geçmişteki engeller bugünkü adımlarını görünmez zincirlerle bağlar.",
-   "Denemekten vazgeçtiğin an, zihnin o kapının hep kapalı kalacağına inanır.",
-   "Kafesteki filler gibi, büyüdüğünde bile o ipi koparamayacağını sanırsın.",
-   "Oysa zaman akar, sen büyürsün ve güçlenirsin.",
-   "Geçmişin hayaletleri bugünkü gerçek gücünü görmene engel olur.",
-   "Tek bir cesur adım, o eski ezberleri tamamen bozabilir.",
-   "Kilidi açmak senin elinde, sadece denemeyi yeniden hatırlamalısın."
-  ]
- },
+ "theme": "Dünyanın en büyük kazı makinesi bir evin yanında",
  "story": {
-  "kind": "sim",
-  "title": "Ogrenilmis Caresizlik",
-  "hook": "Bazen geçmişteki engeller bugünkü adımlarını görünmez zincirlerle bağlar.",
-  "yt_title": "Zihnindeki görünmez zincirlerden nasıl kurtulursun?",
-  "yt_desc": "Geçmişte yaşadığın hayal kırıklıkları bugünkü adımlarını engelliyor olabilir. Zihninin kurduğu bu görünmez sınırları birlikte fark edelim.",
+  "title": "Dünyanın En Büyük Kazı Makinesi",
+  "hook": "Bu dev makine evini bir saniyede yutabilir!",
+  "outro": "Sen böyle devasa bir makinede çalışmak ister miydin?",
+  "yt_title": "Dünyanın En Büyük Kazı Makinesi Evin Yanında!",
+  "yt_desc": "Dünyanın en büyük kazı makinesi Bagger 288'in boyutlarını normal bir ev ve insanla kıyaslıyoruz. Mühendislik harikası bu dev nasıl çalışıyor?",
   "hashtags": [
    "#shorts",
-   "#psikoloji",
-   "#kisiselgelisim",
-   "#farkindalik",
-   "#motivasyon",
-   "#zihin",
-   "#hayat"
-  ]
+   "#teknoloji",
+   "#muhendislik",
+   "#bilim",
+   "#bagger288"
+  ],
+  "ortam": "santiye",
+  "parcalar": [
+   {
+    "id": "normal_ev",
+    "tip": "ev",
+    "poz": [
+     -20,
+     0,
+     0
+    ],
+    "boy": [
+     8,
+     8,
+     10
+    ],
+    "malzeme": "tugla",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "insan_figuri",
+    "tip": "insan",
+    "poz": [
+     -15,
+     0,
+     5
+    ],
+    "boy": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "malzeme": "plastik",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "araba_1",
+    "tip": "araba",
+    "poz": [
+     -22,
+     0,
+     8
+    ],
+    "boy": [
+     4.3,
+     1.5,
+     1.8
+    ],
+    "malzeme": "boya",
+    "renk": "#cc0000",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "",
+    "hareket": null
+   },
+   {
+    "id": "palet_taban",
+    "tip": "kutu",
+    "poz": [
+     20,
+     0,
+     0
+    ],
+    "boy": [
+     25,
+     6,
+     40
+    ],
+    "malzeme": "celik",
+    "renk": "#333333",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "ana_govde",
+    "tip": "kutu",
+    "poz": [
+     20,
+     6,
+     0
+    ],
+    "boy": [
+     30,
+     15,
+     30
+    ],
+    "malzeme": "celik",
+    "renk": "#e6b800",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "kule_kafes",
+    "tip": "kule",
+    "poz": [
+     20,
+     21,
+     0
+    ],
+    "boy": [
+     12,
+     45,
+     12
+    ],
+    "malzeme": "celik",
+    "renk": "#333333",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "yuksel",
+    "hareket": null
+   },
+   {
+    "id": "kazici_kol",
+    "tip": "kutu",
+    "poz": [
+     55,
+     20,
+     0
+    ],
+    "boy": [
+     60,
+     6,
+     8
+    ],
+    "malzeme": "celik",
+    "renk": "#e6b800",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   },
+   {
+    "id": "arka_denge_kolu",
+    "tip": "kutu",
+    "poz": [
+     -15,
+     22,
+     0
+    ],
+    "boy": [
+     40,
+     5,
+     6
+    ],
+    "malzeme": "celik",
+    "renk": "#e6b800",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   },
+   {
+    "id": "denge_agirligi",
+    "tip": "kutu",
+    "poz": [
+     -32,
+     20,
+     0
+    ],
+    "boy": [
+     10,
+     8,
+     10
+    ],
+    "malzeme": "beton",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "dus",
+    "hareket": null
+   },
+   {
+    "id": "ana_kablolar",
+    "tip": "kablo",
+    "poz": [
+     20,
+     66,
+     0
+    ],
+    "boy": [
+     1,
+     1,
+     1
+    ],
+    "malzeme": "celik",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     85,
+     22,
+     0
+    ],
+    "giris": "ciz",
+    "hareket": null
+   },
+   {
+    "id": "kovali_cark",
+    "tip": "cark",
+    "poz": [
+     85,
+     20,
+     0
+    ],
+    "boy": [
+     22,
+     22,
+     3
+    ],
+    "malzeme": "celik",
+    "renk": "#333333",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "buyu",
+    "hareket": null
+   },
+   {
+    "id": "konveyor_bant",
+    "tip": "boru",
+    "poz": [
+     0,
+     8,
+     -15
+    ],
+    "boy": [
+     50,
+     4,
+     4
+    ],
+    "malzeme": "lastik",
+    "renk": "",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   },
+   {
+    "id": "kamyon_dev",
+    "tip": "kamyon",
+    "poz": [
+     50,
+     0,
+     -25
+    ],
+    "boy": [
+     15,
+     7,
+     8
+    ],
+    "malzeme": "boya",
+    "renk": "#ffcc00",
+    "don": [
+     0,
+     0,
+     0
+    ],
+    "son": null,
+    "giris": "kay",
+    "hareket": null
+   }
+  ],
+  "scenes": [
+   {
+    "narration": "Bak, bu iki katlı mütevazı bir ev.",
+    "ekle": [
+     "normal_ev",
+     "insan_figuri",
+     "araba_1"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yakin",
+    "odak": "normal_ev",
+    "etiket": "8 METRE",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "mütevazı"
+    ]
+   },
+   {
+    "narration": "Ama yanına bu dev paletleri koysak ne olur?",
+    "ekle": [
+     "palet_taban"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "alcak",
+    "odak": "palet_taban",
+    "etiket": "DEV PALET",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "dev paletleri"
+    ]
+   },
+   {
+    "narration": "Fakat bu devin dengede durması için gövde şart.",
+    "ekle": [
+     "ana_govde",
+     "kule_kafes"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "genis",
+    "odak": "kule_kafes",
+    "etiket": "66 METRE",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "dusun",
+    "vurgu": [
+     "dengede"
+    ]
+   },
+   {
+    "narration": "Ancak 60 metrelik bu dev kol uzanmalı.",
+    "ekle": [
+     "kazici_kol"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "dron",
+    "odak": "kazici_kol",
+    "etiket": "60 M KOL",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "uzanmalı"
+    ]
+   },
+   {
+    "narration": "Ama ön taraf ağırlaşınca arkaya beton şart!",
+    "ekle": [
+     "denge_agirligi",
+     "arka_denge_kolu",
+     "ana_kablolar"
+    ],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "yan",
+    "odak": "denge_agirligi",
+    "etiket": "DENGE",
+    "efekt": "uyari",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "sasir",
+    "vurgu": [
+     "beton şart"
+    ]
+   },
+   {
+    "narration": "Fakat asıl güç 8 katlı çarkta saklı!",
+    "ekle": [
+     "kovali_cark"
+    ],
+    "kaldir": [],
+    "hareket": [
+     {
+      "id": "kovali_cark",
+      "tip": "don",
+      "hedef": null,
+      "eksen": "z",
+      "hiz": 1,
+      "sure": 0
+     }
+    ],
+    "kamera": "yakin",
+    "odak": "kovali_cark",
+    "etiket": "22 M ÇARK",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "goster",
+    "vurgu": [
+     "çarkta"
+    ]
+   },
+   {
+    "narration": "Lakin çıkan tonlarca toprağı taşımak gerek!",
+    "ekle": [
+     "kamyon_dev",
+     "konveyor_bant"
+    ],
+    "kaldir": [],
+    "hareket": [
+     {
+      "id": "kamyon_dev",
+      "tip": "git",
+      "hedef": [
+       10,
+       0,
+       -25
+      ],
+      "eksen": "y",
+      "hiz": 1,
+      "sure": 0
+     }
+    ],
+    "kamera": "ust",
+    "odak": "kamyon_dev",
+    "etiket": "240.000 TON",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "basparmak",
+    "vurgu": [
+     "taşımak"
+    ]
+   },
+   {
+    "narration": "İşte 13.500 tonluk dev mühendislik harikası!",
+    "ekle": [],
+    "kaldir": [],
+    "hareket": [],
+    "kamera": "genis",
+    "odak": "ana_govde",
+    "etiket": "BAGGER 288",
+    "efekt": "none",
+    "zaman": "gunduz",
+    "isik": false,
+    "karakter": "alkis",
+    "vurgu": [
+     "mühendislik harikası"
+    ]
+   }
+  ],
+  "dunya": "genel",
+  "kind": "3d",
+  "tone": "belgesel",
+  "fmt": "kiyas"
  }
 }

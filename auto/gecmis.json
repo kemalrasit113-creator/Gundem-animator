@@ -1,6 +1,21 @@
 [
  {
   "date": "2027-01-02",
+  "slot": "aksam",
+  "style": "3d",
+  "format": "kiyas",
+  "theme": "Dünyanın en büyük kazı makinesi bir evin yanında",
+  "sourceId": "3d-2027-01-02-aksam",
+  "source": "Dünyanın en büyük kazı makinesi bir evin yanında",
+  "title": "Dünyanın En Büyük Kazı Makinesi",
+  "hook": "Bu dev makine evini bir saniyede yutabilir!",
+  "voice": true,
+  "youtube": "https://youtube.com/shorts/Yq818DLk7S0",
+  "privacy": "public",
+  "check": "public"
+ },
+ {
+  "date": "2027-01-02",
   "slot": "ogle",
   "sablon": "kanal_kilidi",
   "style": "3d",
